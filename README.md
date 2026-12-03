@@ -1,6 +1,6 @@
 # Five Exact Optima for Short Binary Deletion-Correcting Codes
 
-Computational research release **v0.1.0**. Each instance includes an explicit codebook and a replayable upper-bound certificate.
+Research integration branch. Each instance includes an explicit codebook and a replayable upper-bound certificate. The initial public snapshot is tagged `v0.1.0`. See the [delivery status](DELIVERY-STATUS.md) for the manuscript, verification evidence and release gates.
 
 | Instance | Word length | Deletions | Exact size | Excluded residual clique |
 |---|---:|---:|---:|---:|
@@ -10,7 +10,7 @@ Computational research release **v0.1.0**. Each instance includes an explicit co
 | BD-04 | 14 | 5 | 6 | 5 |
 | BD-05 | 15 | 5 | 7 | 6 |
 
-A code corrects up to *t* arbitrary deletions when every possible received subsequence determines at most one transmitted word. For words of a fixed length *n*, this is equivalent to requiring disjoint sets of length *n − t* subsequences. Under this definition, the five optima above have independently replayed finite computation certificates. The **Lean snapshot has zero completed unconditional optimum theorems**.
+A code corrects up to *t* arbitrary deletions when every possible received subsequence determines at most one transmitted word. For words of a fixed length *n*, this is equivalent to requiring disjoint sets of length *n − t* subsequences. Under this definition, the five optima above have independently replayed finite computation certificates. For all five instances, the research candidate also has an unconditional Lean optimum theorem with a type and axiom audit. The [delivery status](DELIVERY-STATUS.md) records the separate frozen-byte replay work.
 
 ## Reproduce the certificates
 
