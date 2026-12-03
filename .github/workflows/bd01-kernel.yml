@@ -4,6 +4,11 @@ on:
   push:
     branches: [research/BD-01]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      candidate_sha:
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -11,6 +16,7 @@ permissions:
 env:
   LEAN_PROJECT: 05-LEAN/source/Lean-Formalization
   BD01: 05-LEAN/BD-01
+  DEP_CACHE_KEY: bd01-ubuntu24-lean4.36.0-mathlib-fc4f59e-1${{ inputs.candidate_sha && format('-{0}', inputs.candidate_sha) || '' }}
 
 jobs:
   prepare:
@@ -25,7 +31,7 @@ jobs:
           path: |
             ~/.elan
             05-LEAN/source/Lean-Formalization/.lake/packages
-          key: bd01-ubuntu24-lean4.36.0-mathlib-fc4f59e-1
+          key: ${{ env.DEP_CACHE_KEY }}
       - name: Prepare locked Lean dependencies
         working-directory: 05-LEAN/source/Lean-Formalization
         run: |
@@ -85,7 +91,7 @@ jobs:
           path: |
             ~/.elan
             05-LEAN/source/Lean-Formalization/.lake/packages
-          key: bd01-ubuntu24-lean4.36.0-mathlib-fc4f59e-1
+          key: ${{ env.DEP_CACHE_KEY }}
           fail-on-cache-miss: true
       - name: Generate and replay proof shard
         env:
@@ -125,7 +131,7 @@ jobs:
           path: |
             ~/.elan
             05-LEAN/source/Lean-Formalization/.lake/packages
-          key: bd01-ubuntu24-lean4.36.0-mathlib-fc4f59e-1
+          key: ${{ env.DEP_CACHE_KEY }}
           fail-on-cache-miss: true
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -133,6 +139,7 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/verified
       - name: Assemble and audit the unconditional exact theorem
+        if: ${{ !inputs.candidate_sha }}
         run: |
           set -o pipefail
           python -B "$BD01/generate_table_proofs.py"
@@ -145,8 +152,36 @@ jobs:
             BinaryDeletionFormalization.Maximum BinaryDeletionFormalization.M3_12
           lake env python -B -u "$GITHUB_WORKSPACE/$BD01/replay.py" audit \
             --bundle "$RUNNER_TEMP/verified" 2>&1 | tee "$RUNNER_TEMP/bd01-axioms.log"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Publish standalone audit
+        if: ${{ !inputs.candidate_sha }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: bd01-axioms
           path: ${{ runner.temp }}/bd01-axioms.log
+          if-no-files-found: error
+      - name: Verify candidate SHA, assemble shards, and record final type and axioms
+        if: inputs.candidate_sha
+        env:
+          CANDIDATE: ${{ inputs.candidate_sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          mkdir -p "$RUNNER_TEMP/audit"
+          python -B "$BD01/generate_table_proofs.py"
+          python -B "$BD01/generate_search_proofs.py" --index
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$LEAN_PROJECT"
+          cp .bootstrap/upstream-config/root-lakefile.lean lakefile.lean
+          cp .bootstrap/upstream-config/root-git-manifest.json lake-manifest.json
+          python -B "$GITHUB_WORKSPACE/ci/candidate-lean.py" BD01 "$RUNNER_TEMP/audit" --bundle "$RUNNER_TEMP/verified"
+      - name: Hash candidate evidence
+        if: always() && inputs.candidate_sha
+        run: |
+          cd "$RUNNER_TEMP/audit"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - name: Publish candidate evidence
+        if: always() && inputs.candidate_sha
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidate-BD01
+          path: ${{ runner.temp }}/audit/
           if-no-files-found: error

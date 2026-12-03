@@ -1,0 +1,58 @@
+name: Candidate materials
+on:
+  workflow_call:
+    inputs:
+      assemble:
+        description: Collect the five checked Lean artifacts and candidate materials
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  materials:
+    if: ${{ !inputs.assemble }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reproduce the frozen computation and render the paper
+        run: bash scripts/release/materials.sh "$RUNNER_TEMP/candidate-materials"
+      - name: Preserve the outputs, including partial failure logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidate-materials
+          path: ${{ runner.temp }}/candidate-materials
+          if-no-files-found: error
+
+  assemble:
+    if: inputs.assemble
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: candidate-*
+          path: ${{ runner.temp }}/receipts
+      - name: Bind the tested source, paper and six evidence receipts
+        run: bash scripts/release/bundle.sh "$RUNNER_TEMP/receipts" "$RUNNER_TEMP/distribution"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-inputs-${{ env.CANDIDATE_SHA }}
+          path: ${{ runner.temp }}/distribution
+          compression-level: 0
+          if-no-files-found: error
