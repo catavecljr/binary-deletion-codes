@@ -121,7 +121,7 @@ def render_boundary(body, label, mask, width):
         proof = nm
     # Source range and append terms have exactly the same long runs on both sides.
     body.append(f"private theorem {label} : {iv(mask,width)} = {ls(mask,width)} := by")
-    body.append(f"  simpa only [List.cons_append, List.nil_append, List.append_nil, List.range_eq_range'] using {proof}")
+    body.append(f"  simpa only [Nat.reduceAdd, List.append_assoc, List.cons_append, List.nil_append, List.append_nil, List.range_eq_range'] using {proof}")
 
 
 def split_pass(directory, name, rows, pool, basis, theorem, modules, root_slice, block_slices):
