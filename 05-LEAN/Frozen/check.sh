@@ -119,6 +119,9 @@ case "${2:?component}" in
     run degree-sample timeout -k 15s 10m python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/check_degrees.py" "$generated" --mode sample
     run degree-full python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/check_degrees.py" "$generated" --mode full
     ;;
+  final-replay)
+    source "$GITHUB_WORKSPACE/05-LEAN/Frozen/check_final_replay.sh"
+    ;;
   coverage-full)
     generated="$RUNNER_TEMP/bd04-inputs"
     run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"

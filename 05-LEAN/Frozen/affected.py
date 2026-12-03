@@ -31,6 +31,11 @@ deps = {
     "check_layer_chunks": "layer-chunks",
     "FrozenDegree": "degrees",
     "check_degrees": "degrees",
+    # The expensive joint replay uses a clean runner after the component jobs pass.
+    # Its trigger is an explicit Git trailer on a push touching this workflow's paths.
+    "FrozenBD04ExactReplay": "",
+    "check_final_replay": "",
+    "check_final_axioms": "",
     "check_full_graph": "graph-full",
     "FrozenInputOrder": "input-order",
     "FrozenDecodeBinding": "input-order",
@@ -76,7 +81,12 @@ def affected(before, after):
                 jobs.update(all_jobs)
         elif path.startswith(("05-LEAN/source/","05-LEAN/Frozen/")) and file.suffix not in (".md",".log"):
             jobs.update(fixtures.get(file.stem, deps.get(file.stem, " ".join(all_jobs))).split())
-    return [j for j in all_jobs if j in jobs]
+    final = subprocess.check_output(["git", "show", "-s",
+        "--format=%(trailers:key=Frozen-BD04-Final,valueonly)", after], text=True).splitlines()
+    components = [j for j in all_jobs if j in jobs]
+    if "verify" in final:
+        components.append("final-replay")
+    return components
 
 
 if __name__ == "__main__":
