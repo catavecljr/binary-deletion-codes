@@ -1,0 +1,74 @@
+{
+  "run": 47078529747,
+  "attempt": 1,
+  "job": 144219745470,
+  "job_finished_utc": "2026-12-03T11:31:54Z",
+  "sha": "12650d7c729e6e164ac32cf7dff0a2c94c4f7e50",
+  "distribution_artifact": 15714345323,
+  "zip_bytes": 9844466,
+  "zip_digest": "sha256:39ecf879bc36732c4e6b387a5adb19f5a6982b7105b98038b08ae14eeff02612",
+  "tar_bytes": 9844002,
+  "inner_checksum": "1f6905129e9e47f3d76e27bcc8794e2f81919639a773bf3bd1f11d5a8aea466f  candidate-12650d7c729e6e164ac32cf7dff0a2c94c4f7e50.tar.gz",
+  "direct": [
+    {
+      "case": "BD01",
+      "artifact_id": 15711454800,
+      "zip_bytes": 2895,
+      "zip_digest": "sha256:7886689f22e5cac7e7cc8672d175f6ea42ef7a4a1d7e9c5ba90328cc368513a8",
+      "files": 10,
+      "manifest_entries": 9,
+      "local_files_compared": 10,
+      "head": "12650d7c729e6e164ac32cf7dff0a2c94c4f7e50"
+    },
+    {
+      "case": "BD02",
+      "artifact_id": 15705801401,
+      "zip_bytes": 2850,
+      "zip_digest": "sha256:7e64376701a45f55aa13cede33c218b021106e4193e247c492a20ffab19da94d",
+      "files": 10,
+      "manifest_entries": 9,
+      "local_files_compared": 10,
+      "head": "12650d7c729e6e164ac32cf7dff0a2c94c4f7e50"
+    },
+    {
+      "case": "BD03",
+      "artifact_id": 15708002389,
+      "zip_bytes": 4631,
+      "zip_digest": "sha256:8bc55dcda68b2301256c532ba2aed0158f599d4f14cd989caed5239490af8d48",
+      "files": 10,
+      "manifest_entries": 9,
+      "local_files_compared": 10,
+      "head": "12650d7c729e6e164ac32cf7dff0a2c94c4f7e50"
+    },
+    {
+      "case": "BD04",
+      "artifact_id": 15705256934,
+      "zip_bytes": 3269,
+      "zip_digest": "sha256:a62fd9c00702aee4d4e991186f09d671e67a2ac10a585df50bd00b0d9e21abd0",
+      "files": 10,
+      "manifest_entries": 9,
+      "local_files_compared": 10,
+      "head": "12650d7c729e6e164ac32cf7dff0a2c94c4f7e50"
+    },
+    {
+      "case": "BD05",
+      "artifact_id": 15708050417,
+      "zip_bytes": 7558,
+      "zip_digest": "sha256:d242f0a9b12cfe8198971b81d14a4e22437732e13ea3cac91b639d799de96214",
+      "files": 11,
+      "manifest_entries": 10,
+      "local_files_compared": 11,
+      "head": "12650d7c729e6e164ac32cf7dff0a2c94c4f7e50"
+    },
+    {
+      "case": "materials",
+      "artifact_id": 15705950762,
+      "zip_bytes": 244318,
+      "zip_digest": "sha256:a82cd72baa213c460883bb3d1c89e9c266a3d33b0ef0c617cf2608076f58fc97",
+      "files": 44,
+      "manifest_entries": 43,
+      "local_files_compared": 13,
+      "head": "12650d7c729e6e164ac32cf7dff0a2c94c4f7e50"
+    }
+  ]
+}

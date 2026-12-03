@@ -1,0 +1,12 @@
+$ git rev-parse HEAD
+exit=0 log=head.txt
+$ lean --version
+exit=0 log=lean-version.txt
+$ lake --version
+exit=0 log=lake-version.txt
+$ git rev-parse HEAD:05-LEAN/source/Lean-Formalization
+exit=0 log=lean-tree.txt
+$ lake build BinaryDeletionFormalization.BallDP BinaryDeletionFormalization.BD01Compose BinaryDeletionFormalization.Maximum BinaryDeletionFormalization.M3_12
+exit=0 log=build.log
+$ lake env python -B -u /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/BD-01/replay.py audit --bundle /home/runner/work/_temp/verified
+exit=0 log=axioms.log

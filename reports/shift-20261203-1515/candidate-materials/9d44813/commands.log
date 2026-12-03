@@ -1,0 +1,38 @@
+[linux] uname -a 
+[linux] exit=0
+[python-version] python3 --version 
+[python-version] exit=0
+[frozen-input-identity] git diff --exit-code 13f2aa36b5cafde4ed13be43c37e7df21061eb8e 9d44813b46f8a043afc9858f045692a8ceb630f4 -- 00-FREEZE 02-CONSTRUCTIONS/CODEWORDS.json 03-VERIFIER/original/DC/certificate 
+[frozen-input-identity] exit=0
+[freeze-archive] git archive -o /tmp/tmp.rFMtQzMBkS/freeze.tar 13f2aa36b5cafde4ed13be43c37e7df21061eb8e 
+[freeze-archive] exit=0
+[freeze-extract] tar -xf /tmp/tmp.rFMtQzMBkS/freeze.tar -C /tmp/tmp.rFMtQzMBkS/frozen 
+[freeze-extract] exit=0
+[freeze-verify] python3 -B /tmp/tmp.rFMtQzMBkS/frozen/00-FREEZE/verify_sha256.py 
+[freeze-verify] exit=0
+[python-env] python3 -m venv /tmp/tmp.rFMtQzMBkS/venv 
+[python-env] exit=0
+[install-pytest] /tmp/tmp.rFMtQzMBkS/venv/bin/python -m pip install pytest==8.3.5 
+[install-pytest] exit=0
+[pytest] /tmp/tmp.rFMtQzMBkS/venv/bin/python -B -m pytest -q -p no:cacheprovider 03-VERIFIER/original/DC/verifier/test_verifier.py 
+[pytest] exit=0
+[replay] /tmp/tmp.rFMtQzMBkS/venv/bin/python -B 03-VERIFIER/independent/audit.py 
+[replay] exit=0
+[manuscript-check] /tmp/tmp.rFMtQzMBkS/venv/bin/python -B scripts/release/check-paper.py /home/runner/work/_temp/candidate-materials/replay.stdout 
+[manuscript-check] exit=0
+[apt-update] sudo apt-get -q update 
+[apt-update] exit=0
+[install-paper-tools] sudo apt-get -q -y --no-install-recommends install pandoc texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils 
+[install-paper-tools] exit=0
+[pandoc-version] pandoc --version 
+[pandoc-version] exit=0
+[tex-version] pdflatex --version 
+[tex-version] exit=0
+[paper] pandoc --from=markdown+tex_math_single_backslash --pdf-engine=pdflatex -V geometry:margin=20mm -V fontsize=10pt /home/runner/work/_temp/candidate-materials/manuscript.md -o /home/runner/work/_temp/candidate-materials/manuscript.pdf 
+[paper] exit=0
+[pdf-info] pdfinfo /home/runner/work/_temp/candidate-materials/manuscript.pdf 
+[pdf-info] exit=0
+[pdf-text] pdftotext -layout /home/runner/work/_temp/candidate-materials/manuscript.pdf /tmp/tmp.rFMtQzMBkS/paper.txt 
+[pdf-text] exit=0
+[pdf-check] /tmp/tmp.rFMtQzMBkS/venv/bin/python -B scripts/release/check-paper.py /home/runner/work/_temp/candidate-materials/replay.stdout /tmp/tmp.rFMtQzMBkS/paper.txt 
+[pdf-check] exit=0

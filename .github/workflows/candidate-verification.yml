@@ -1,0 +1,89 @@
+name: Verify release candidate
+
+on:
+  push:
+    branches: [collab/shift-20261203-1515]
+    paths:
+      - '.github/workflows/candidate-*.yml'
+      - '.github/workflows/bd01-kernel.yml'
+      - 'ci/**'
+      - 'scripts/release/**'
+      - '00-FREEZE/**'
+      - '01-THEOREMS/**'
+      - '02-CONSTRUCTIONS/**'
+      - '03-VERIFIER/**'
+      - '04-LITERATURE/**'
+      - '05-LEAN/source/**'
+      - '05-LEAN/BD-01/*.py'
+      - '06-ARCHIVE/**'
+      - 'paper/**'
+      - 'reports/shift-20261203-1515/REPRODUCE.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    name: Kernel and axioms / ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [BD05, BD02, BD03, BD04]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: 2
+    defaults:
+      run:
+        shell: bash
+        working-directory: 05-LEAN/source/Lean-Formalization
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Prepare the pinned Lean environment and upstream dependency cache
+        run: |
+          mkdir -p "$RUNNER_TEMP/audit"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cp .bootstrap/upstream-config/root-lakefile.lean lakefile.lean
+          cp .bootstrap/upstream-config/root-git-manifest.json lake-manifest.json
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset \
+            Mathlib.Data.Finset.Card Mathlib.Data.Finset.Image Mathlib.Data.Finset.Lattice.Fold \
+            Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Pi Mathlib.Data.List.OfFn
+      - name: Build the exact theorem, check its type, and audit axioms
+        env:
+          CASE: ${{ matrix.case }}
+        run: python -B "$GITHUB_WORKSPACE/ci/candidate-lean.py" "$CASE" "$RUNNER_TEMP/audit"
+      - name: Hash raw evidence
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/audit"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - name: Publish evidence including partial command receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidate-${{ matrix.case }}
+          path: ${{ runner.temp }}/audit/
+          if-no-files-found: error
+
+  bd01:
+    uses: ./.github/workflows/bd01-kernel.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+
+  python-paper:
+    uses: ./.github/workflows/candidate-package.yml
+
+  bundle:
+    needs: [exact, bd01, python-paper]
+    uses: ./.github/workflows/candidate-package.yml
+    with:
+      assemble: true

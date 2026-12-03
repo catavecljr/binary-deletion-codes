@@ -1,0 +1,12 @@
+$ git rev-parse --verify '9d44813b46f8a043afc9858f045692a8ceb630f4^{commit}'
+9d44813b46f8a043afc9858f045692a8ceb630f4
+exit=0
+$ git rev-parse 9d44813b46f8a043afc9858f045692a8ceb630f4:05-LEAN/source/Lean-Formalization
+cf5eaccb64e95c8a80959c67fd24843f3b7bab18
+exit=0
+$ git ls-tree -r --name-only 9d44813b46f8a043afc9858f045692a8ceb630f4 -- 05-LEAN/source/Lean-Formalization
+tracked_lean_files=787
+exit=0
+$ git grep --threads=1 -Iln -E '(^|[^[:alnum:]_])(sorry|admit|sorryAx|axiom|native_decide)([^[:alnum:]_]|$)' 9d44813b46f8a043afc9858f045692a8ceb630f4 -- '05-LEAN/source/Lean-Formalization/*.lean'
+exit=1
+Git grep exit 1 indicates no matching source text. Generated shards and dependency axioms are covered by the separate hosted kernel jobs.

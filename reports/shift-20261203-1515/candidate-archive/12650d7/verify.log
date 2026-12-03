@@ -1,0 +1,36 @@
+$ gh run view 47078529747 --json databaseId,headSha,attempt,status,conclusion,url,jobs
+exit=0
+$ gh api repos/catavecljr/binary-deletion-codes/actions/runs/47078529747/artifacts?per_page=100
+exit=0
+$ gh api repos/catavecljr/binary-deletion-codes/actions/artifacts/15714345323/zip > E:\科研学术\AI4Math\二元删除码\验证归档\12650d7\github-zip\reviewed-inputs-12650d7c729e6e164ac32cf7dff0a2c94c4f7e50.zip
+exit=0 bytes=9844466 sha256=39ecf879bc36732c4e6b387a5adb19f5a6982b7105b98038b08ae14eeff02612
+$ D:\Python\python.exe -B E:\科研学术\AI4Math\.tools\verify-downloaded-archive.py E:\科研学术\AI4Math\二元删除码\验证归档\12650d7\distribution\candidate-12650d7c729e6e164ac32cf7dff0a2c94c4f7e50.tar.gz 12650d7c729e6e164ac32cf7dff0a2c94c4f7e50
+exit=0
+candidate=12650d7c729e6e164ac32cf7dff0a2c94c4f7e50
+
+archive_sha256=1f6905129e9e47f3d76e27bcc8794e2f81919639a773bf3bd1f11d5a8aea466f
+
+verified_manifest_files=1113
+
+verified_git_blobs=1016
+
+verified_receipt_heads=6
+$ gh api repos/catavecljr/binary-deletion-codes/actions/artifacts/15711454800/zip > E:\科研学术\AI4Math\二元删除码\验证归档\12650d7\github-zip\candidate-BD01.zip
+exit=0 bytes=2895 sha256=7886689f22e5cac7e7cc8672d175f6ea42ef7a4a1d7e9c5ba90328cc368513a8
+BD01 package_vs_direct_all_files=10 receipt_manifest_entries=9 local_files_compared=10 head=12650d7c729e6e164ac32cf7dff0a2c94c4f7e50
+$ gh api repos/catavecljr/binary-deletion-codes/actions/artifacts/15705801401/zip > E:\科研学术\AI4Math\二元删除码\验证归档\12650d7\github-zip\candidate-BD02.zip
+exit=0 bytes=2850 sha256=7e64376701a45f55aa13cede33c218b021106e4193e247c492a20ffab19da94d
+BD02 package_vs_direct_all_files=10 receipt_manifest_entries=9 local_files_compared=10 head=12650d7c729e6e164ac32cf7dff0a2c94c4f7e50
+$ gh api repos/catavecljr/binary-deletion-codes/actions/artifacts/15708002389/zip > E:\科研学术\AI4Math\二元删除码\验证归档\12650d7\github-zip\candidate-BD03.zip
+exit=0 bytes=4631 sha256=8bc55dcda68b2301256c532ba2aed0158f599d4f14cd989caed5239490af8d48
+BD03 package_vs_direct_all_files=10 receipt_manifest_entries=9 local_files_compared=10 head=12650d7c729e6e164ac32cf7dff0a2c94c4f7e50
+$ gh api repos/catavecljr/binary-deletion-codes/actions/artifacts/15705256934/zip > E:\科研学术\AI4Math\二元删除码\验证归档\12650d7\github-zip\candidate-BD04.zip
+exit=0 bytes=3269 sha256=a62fd9c00702aee4d4e991186f09d671e67a2ac10a585df50bd00b0d9e21abd0
+BD04 package_vs_direct_all_files=10 receipt_manifest_entries=9 local_files_compared=10 head=12650d7c729e6e164ac32cf7dff0a2c94c4f7e50
+$ gh api repos/catavecljr/binary-deletion-codes/actions/artifacts/15708050417/zip > E:\科研学术\AI4Math\二元删除码\验证归档\12650d7\github-zip\candidate-BD05.zip
+exit=0 bytes=7558 sha256=d242f0a9b12cfe8198971b81d14a4e22437732e13ea3cac91b639d799de96214
+BD05 package_vs_direct_all_files=11 receipt_manifest_entries=10 local_files_compared=11 head=12650d7c729e6e164ac32cf7dff0a2c94c4f7e50
+$ gh api repos/catavecljr/binary-deletion-codes/actions/artifacts/15705950762/zip > E:\科研学术\AI4Math\二元删除码\验证归档\12650d7\github-zip\candidate-materials.zip
+exit=0 bytes=244318 sha256=a82cd72baa213c460883bb3d1c89e9c266a3d33b0ef0c617cf2608076f58fc97
+materials package_vs_direct_all_files=44 receipt_manifest_entries=43 local_files_compared=13 head=12650d7c729e6e164ac32cf7dff0a2c94c4f7e50
+PASS distribution, Git source blobs, six full reference artifacts and direct receipt manifests

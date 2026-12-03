@@ -1,0 +1,8 @@
+'BinaryDeletion.lower_12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.isDeletionCode_iff_atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.BD01.checkTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.BD01.TableProofs.modelValid' depends on axioms: [propext, Quot.sound]
+'BinaryDeletion.BD01.rootBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.BD01.exactOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.BD01.maxCodeSize_12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryDeletion.BD01.maxCodeSize_12_3 : BinaryDeletion.maxCodeSize 12 3 = 12

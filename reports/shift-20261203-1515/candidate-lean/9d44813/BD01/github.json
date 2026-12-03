@@ -1,0 +1,22 @@
+{
+  "run_id": 47084728435,
+  "head_sha": "9d44813b46f8a043afc9858f045692a8ceb630f4",
+  "job": "bd01 / audit",
+  "job_id": 144250804439,
+  "job_url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47084728435/job/144250804439",
+  "job_conclusion": "success",
+  "job_completed_at_utc": "2026-12-03T12:29:22Z",
+  "artifact_name": "candidate-BD01",
+  "artifact_id": 15720670290,
+  "artifact_sha256": "03d43d575c2e6dcc4165286e1d15ac79085e479edf410fb2882760603fe08cd8",
+  "artifact_size_bytes": 2902,
+  "run_attempt": 1,
+  "job_run_attempt": 1,
+  "job_started_at_utc": "2026-12-03T12:26:58Z",
+  "artifact_created_at_utc": "2026-12-03T12:29:19Z",
+  "distribution_artifact_id": 15718502075,
+  "distribution_artifact_created_at_utc": "2026-12-03T12:29:38Z",
+  "distribution_artifact_sha256": "8192257c4dc7e77fa1159967b7510c77e8610ac4b5a7f686043712ac8aec313a",
+  "distribution_tar_sha256": "1ee3518772e11c06acd325ec76a5e401c0d3d4433cf1252bcc3446d90379d586",
+  "package_members_compared_to_artifact": 10
+}
