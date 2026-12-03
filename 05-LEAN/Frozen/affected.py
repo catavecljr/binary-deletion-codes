@@ -5,11 +5,11 @@ import subprocess
 import sys
 from pathlib import PurePosixPath
 
-all_jobs = "input tree balls graph bound replay coverage calibration kernel graph-cert nodes decode coverage-full".split()
+all_jobs = "input tree balls graph bound replay coverage calibration kernel graph-cert nodes decode coverage-full input-order".split()
 deps = {
-    "bind_bd04": "input replay calibration graph-cert kernel nodes decode coverage-full",
-    "ExportBD04Inputs": "input replay calibration graph-cert kernel nodes",
-    "FrozenBalls": "balls bound replay coverage calibration decode coverage-full",
+    "bind_bd04": "input replay calibration graph-cert kernel nodes decode coverage-full input-order",
+    "ExportBD04Inputs": "input replay calibration graph-cert kernel nodes input-order",
+    "FrozenBalls": "balls bound replay coverage calibration decode coverage-full input-order",
     "FrozenGraph": "graph bound replay graph-cert",
     "FrozenTree": "tree bound replay kernel nodes",
     "FrozenBound": "bound",
@@ -22,6 +22,7 @@ deps = {
     "generate_graph_certificate": "graph-cert kernel nodes",
     "FrozenBD04KernelReplay": "kernel",
     "FrozenNodeChunks": "nodes",
+    "FrozenInputOrder": "input-order",
     "FrozenDecodeBinding": "decode",
 }
 fixtures = {"FrozenTreeTests":"tree","FrozenBallsTests":"balls","FrozenGraphTests":"graph",

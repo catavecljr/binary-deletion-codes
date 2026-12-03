@@ -46,6 +46,13 @@ case "${2:?component}" in
       run graph-window lean FrozenBD04GraphWindow_0_1_64.lean
     fi
     ;;
+  input-order)
+    generated="$RUNNER_TEMP/bd04-inputs"
+    run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
+    run basis lake build BinaryDeletionFormalization.FrozenBalls
+    project_path=$(lake env printenv LEAN_PATH)
+    run order timeout -k 15s 10m env "LEAN_PATH=$generated:$project_path" lean -s 131072 "$GITHUB_WORKSPACE/05-LEAN/Frozen/FrozenInputOrder.lean"
+    ;;
   decode)
     generated="$RUNNER_TEMP/bd04-inputs"
     run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
