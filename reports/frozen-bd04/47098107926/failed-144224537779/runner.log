@@ -1,0 +1,652 @@
+﻿2026-12-03T11:40:20.0467549Z Current runner version: '2.338.2'
+2026-12-03T11:40:20.0486911Z ##[group]Runner Image Provisioner
+2026-12-03T11:40:20.0487457Z Hosted Compute Agent
+2026-12-03T11:40:20.0487914Z Version: 20261111.635
+2026-12-03T11:40:20.0488314Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T11:40:20.0488781Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T11:40:20.0489214Z Worker ID: {e54cc39f-e19f-4c1b-a608-1847d3e3a6cf}
+2026-12-03T11:40:20.0489861Z Region: westus3
+2026-12-03T11:40:20.0490285Z Cloud: Azure
+2026-12-03T11:40:20.0490623Z ##[endgroup]
+2026-12-03T11:40:20.0491753Z ##[group]Operating System
+2026-12-03T11:40:20.0492235Z Ubuntu
+2026-12-03T11:40:20.0492566Z 24.04.5
+2026-12-03T11:40:20.0492926Z LTS
+2026-12-03T11:40:20.0493257Z ##[endgroup]
+2026-12-03T11:40:20.0493587Z ##[group]Runner Image
+2026-12-03T11:40:20.0494040Z Image: ubuntu-24.04
+2026-12-03T11:40:20.0494484Z Version: 20261122.23.1
+2026-12-03T11:40:20.0495287Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T11:40:20.0496421Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-03T11:40:20.0497068Z ##[endgroup]
+2026-12-03T11:40:20.0497748Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T11:40:20.0499189Z Contents: read
+2026-12-03T11:40:20.0499552Z Metadata: read
+2026-12-03T11:40:20.0500177Z ##[endgroup]
+2026-12-03T11:40:20.0501732Z Secret source: Actions
+2026-12-03T11:40:20.0502321Z Cache mode: write
+2026-12-03T11:40:20.0502920Z Prepare workflow directory
+2026-12-03T11:40:20.0750867Z Prepare all required actions
+2026-12-03T11:40:20.0795746Z Getting action download info
+2026-12-03T11:40:20.5115024Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T11:40:20.6402286Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T11:40:20.8395859Z Complete job name: check (layer-chunks)
+2026-12-03T11:40:20.9249815Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-03T11:40:20.9250419Z with:
+2026-12-03T11:40:20.9250682Z   fetch-depth: 0
+2026-12-03T11:40:20.9250966Z   persist-credentials: false
+2026-12-03T11:40:20.9251308Z   repository: catavecljr/binary-deletion-codes
+2026-12-03T11:40:20.9253639Z   token: ***
+2026-12-03T11:40:20.9253898Z   ssh-strict: true
+2026-12-03T11:40:20.9254162Z   ssh-user: git
+2026-12-03T11:40:20.9254423Z   clean: true
+2026-12-03T11:40:20.9254697Z   sparse-checkout-cone-mode: true
+2026-12-03T11:40:20.9255021Z   fetch-tags: false
+2026-12-03T11:40:20.9255302Z   show-progress: true
+2026-12-03T11:40:20.9255588Z   lfs: false
+2026-12-03T11:40:20.9255842Z   submodules: false
+2026-12-03T11:40:20.9256114Z   set-safe-directory: true
+2026-12-03T11:40:20.9256418Z   allow-unsafe-pr-checkout: false
+2026-12-03T11:40:20.9256799Z env:
+2026-12-03T11:40:20.9257041Z   LEAN_NUM_THREADS: 2
+2026-12-03T11:40:20.9257389Z ##[endgroup]
+2026-12-03T11:40:21.1606733Z Syncing repository: catavecljr/binary-deletion-codes
+2026-12-03T11:40:21.1608905Z ##[group]Getting Git version info
+2026-12-03T11:40:21.1609604Z Working directory is '/home/runner/work/binary-deletion-codes/binary-deletion-codes'
+2026-12-03T11:40:21.1610536Z [command]/usr/bin/git version
+2026-12-03T11:40:21.1692953Z git version 2.56.1
+2026-12-03T11:40:21.1706319Z ##[endgroup]
+2026-12-03T11:40:21.1717272Z Temporarily overriding HOME='/home/runner/work/_temp/da571bf3-7ca6-4fc0-b41e-f27ce56cbf88' before making global git config changes
+2026-12-03T11:40:21.1718766Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T11:40:21.1721333Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/binary-deletion-codes/binary-deletion-codes
+2026-12-03T11:40:21.1772807Z Deleting the contents of '/home/runner/work/binary-deletion-codes/binary-deletion-codes'
+2026-12-03T11:40:21.1776448Z ##[group]Initializing the repository
+2026-12-03T11:40:21.1780002Z [command]/usr/bin/git init /home/runner/work/binary-deletion-codes/binary-deletion-codes
+2026-12-03T11:40:21.1904223Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T11:40:21.1904971Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T11:40:21.1905525Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T11:40:21.1906039Z hint: call:
+2026-12-03T11:40:21.1906392Z hint:
+2026-12-03T11:40:21.1906763Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T11:40:21.1907131Z hint:
+2026-12-03T11:40:21.1907477Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T11:40:21.1908023Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T11:40:21.1908460Z hint:
+2026-12-03T11:40:21.1908712Z hint: 	git branch -m <name>
+2026-12-03T11:40:21.1908995Z hint:
+2026-12-03T11:40:21.1909519Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T11:40:21.1912721Z Initialized empty Git repository in /home/runner/work/binary-deletion-codes/binary-deletion-codes/.git/
+2026-12-03T11:40:21.1923197Z [command]/usr/bin/git remote add origin https://github.com/catavecljr/binary-deletion-codes
+2026-12-03T11:40:21.1988023Z ##[endgroup]
+2026-12-03T11:40:21.1989012Z ##[group]Disabling automatic garbage collection
+2026-12-03T11:40:21.1991267Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T11:40:21.2035964Z ##[endgroup]
+2026-12-03T11:40:21.2036427Z ##[group]Setting up auth
+2026-12-03T11:40:21.2043147Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T11:40:21.2080686Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T11:40:21.2451408Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T11:40:21.2490534Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T11:40:21.2694148Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T11:40:21.2736207Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T11:40:21.2938596Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T11:40:21.2983324Z ##[endgroup]
+2026-12-03T11:40:21.2984125Z ##[group]Fetching the repository
+2026-12-03T11:40:21.2993139Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-03T11:40:22.6598517Z From https://github.com/catavecljr/binary-deletion-codes
+2026-12-03T11:40:22.6604313Z  * [new branch]      ci/workflow-b-bd03-bd04 -> origin/ci/workflow-b-bd03-bd04
+2026-12-03T11:40:22.6605983Z  * [new branch]      collab/frozen-tree-bd04 -> origin/collab/frozen-tree-bd04
+2026-12-03T11:40:22.6607064Z  * [new branch]      collab/shift-20261203-1515 -> origin/collab/shift-20261203-1515
+2026-12-03T11:40:22.6608120Z  * [new branch]      main                    -> origin/main
+2026-12-03T11:40:22.6609448Z  * [new branch]      research/BD-01          -> origin/research/BD-01
+2026-12-03T11:40:22.6610188Z  * [new branch]      research/progress       -> origin/research/progress
+2026-12-03T11:40:22.6610844Z  * [new tag]         v0.1.0                  -> v0.1.0
+2026-12-03T11:40:22.6626710Z [command]/usr/bin/git branch --list --remote origin/collab/frozen-tree-bd04
+2026-12-03T11:40:22.6753747Z   origin/collab/frozen-tree-bd04
+2026-12-03T11:40:22.6774613Z [command]/usr/bin/git rev-parse refs/remotes/origin/collab/frozen-tree-bd04
+2026-12-03T11:40:22.6832147Z 7bc661cbc050a51eaf3f92c2bf3d548c9746ab98
+2026-12-03T11:40:22.6837397Z ##[endgroup]
+2026-12-03T11:40:22.6839079Z ##[group]Determining the checkout info
+2026-12-03T11:40:22.6840769Z ##[endgroup]
+2026-12-03T11:40:22.6847726Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T11:40:22.6945221Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T11:40:22.6994401Z ##[group]Checking out the ref
+2026-12-03T11:40:22.6996864Z [command]/usr/bin/git checkout --progress --force -B collab/frozen-tree-bd04 refs/remotes/origin/collab/frozen-tree-bd04
+2026-12-03T11:40:22.8996717Z Switched to a new branch 'collab/frozen-tree-bd04'
+2026-12-03T11:40:22.8999477Z branch 'collab/frozen-tree-bd04' set up to track 'origin/collab/frozen-tree-bd04'.
+2026-12-03T11:40:22.9034403Z ##[endgroup]
+2026-12-03T11:40:22.9083528Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T11:40:22.9114672Z 7bc661cbc050a51eaf3f92c2bf3d548c9746ab98
+2026-12-03T11:40:22.9122045Z ##[group]Removing auth
+2026-12-03T11:40:22.9124698Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T11:40:22.9159496Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T11:40:22.9355226Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T11:40:22.9386283Z http.https://github.com/.extraheader
+2026-12-03T11:40:22.9391326Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T11:40:22.9427720Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T11:40:22.9631765Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T11:40:22.9670641Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T11:40:22.9873926Z ##[endgroup]
+2026-12-03T11:40:23.0054527Z ##[group]Run cp .bootstrap/upstream-config/root-lakefile.lean lakefile.lean
+2026-12-03T11:40:23.0054916Z [36;1mcp .bootstrap/upstream-config/root-lakefile.lean lakefile.lean[0m
+2026-12-03T11:40:23.0055232Z [36;1mcp .bootstrap/upstream-config/root-git-manifest.json lake-manifest.json[0m
+2026-12-03T11:40:23.0055674Z [36;1mcurl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan.sh"[0m
+2026-12-03T11:40:23.0056041Z [36;1msh "$RUNNER_TEMP/elan.sh" -y --default-toolchain none[0m
+2026-12-03T11:40:23.0056253Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-03T11:40:23.0056437Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-03T11:40:23.0056638Z [36;1melan toolchain install "$(cat lean-toolchain)"[0m
+2026-12-03T11:40:23.0057321Z [36;1mlake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card Mathlib.Data.Finset.Image Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Pi Mathlib.Data.List.OfFn Mathlib.Data.List.Sort[0m
+2026-12-03T11:40:23.0099212Z shell: /usr/bin/bash -e {0}
+2026-12-03T11:40:23.0099375Z env:
+2026-12-03T11:40:23.0099495Z   LEAN_NUM_THREADS: 2
+2026-12-03T11:40:23.0099837Z ##[endgroup]
+2026-12-03T11:40:23.0690230Z info: downloading installer
+2026-12-03T11:40:24.0778125Z info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+2026-12-03T11:40:30.0970702Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0
+2026-12-03T11:40:37.5749221Z 
+2026-12-03T11:40:37.6106294Z leanprover/lean4:v4.36.0 installed - Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-03T11:40:37.6106838Z 
+2026-12-03T11:40:38.0109530Z info: mathlib: materializing new dependency
+2026-12-03T11:40:38.0406108Z info: mathlib: fetching revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' from https://github.com/leanprover-community/mathlib4
+2026-12-03T11:40:40.3315571Z info: mathlib: checking out revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+2026-12-03T11:40:52.2891515Z info: plausible: materializing new dependency
+2026-12-03T11:40:52.3904296Z info: plausible: fetching revision '054b228ce0ac61d767c6e71ba73a24728f191b72' from https://github.com/leanprover-community/plausible
+2026-12-03T11:40:53.1310402Z info: plausible: checking out revision '054b228ce0ac61d767c6e71ba73a24728f191b72'
+2026-12-03T11:40:54.5791653Z info: LeanSearchClient: materializing new dependency
+2026-12-03T11:40:54.7752386Z info: LeanSearchClient: fetching revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9' from https://github.com/leanprover-community/LeanSearchClient
+2026-12-03T11:40:55.4102954Z info: LeanSearchClient: checking out revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+2026-12-03T11:40:56.3778601Z info: importGraph: materializing new dependency
+2026-12-03T11:40:56.3974930Z info: importGraph: fetching revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0' from https://github.com/leanprover-community/import-graph
+2026-12-03T11:40:56.9589309Z info: importGraph: checking out revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+2026-12-03T11:40:58.0945309Z info: proofwidgets: materializing new dependency
+2026-12-03T11:40:58.1275667Z info: proofwidgets: fetching revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203' from https://github.com/leanprover-community/ProofWidgets4
+2026-12-03T11:40:58.6896961Z info: proofwidgets: checking out revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+2026-12-03T11:41:00.4717953Z info: aesop: materializing new dependency
+2026-12-03T11:41:00.4949188Z info: aesop: fetching revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a' from https://github.com/leanprover-community/aesop
+2026-12-03T11:41:01.1656831Z info: aesop: checking out revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+2026-12-03T11:41:02.3955437Z info: Qq: materializing new dependency
+2026-12-03T11:41:02.4213212Z info: Qq: fetching revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b' from https://github.com/leanprover-community/quote4
+2026-12-03T11:41:02.9776397Z info: Qq: checking out revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+2026-12-03T11:41:03.9980845Z info: batteries: materializing new dependency
+2026-12-03T11:41:04.0167947Z info: batteries: fetching revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458' from https://github.com/leanprover-community/batteries
+2026-12-03T11:41:04.9925945Z info: batteries: checking out revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+2026-12-03T11:41:06.5239735Z info: Cli: materializing new dependency
+2026-12-03T11:41:06.5546622Z info: Cli: fetching revision '50810f72af7618bee62fe9800dc26e806c188703' from https://github.com/leanprover/lean4-cli
+2026-12-03T11:41:07.0594609Z info: Cli: checking out revision '50810f72af7618bee62fe9800dc26e806c188703'
+2026-12-03T11:41:08.5812601Z ✔ [2/8] Built Cache.Cli (182ms)
+2026-12-03T11:41:08.7844989Z ✔ [6/22] Built Cache.Lean (229ms)
+2026-12-03T11:41:08.9817301Z ✔ [8/22] Built Cache.Env (202ms)
+2026-12-03T11:41:09.1833595Z ✔ [10/28] Built Batteries.Tactic.OpenPrivate (553ms)
+2026-12-03T11:41:09.2822099Z ✔ [12/36] Built Cache.Infra (240ms)
+2026-12-03T11:41:09.5823402Z ✔ [15/62] Built Cache.Location (283ms)
+2026-12-03T11:41:09.6825012Z ✔ [17/62] Built Cache.Cli:c.o (100ms)
+2026-12-03T11:41:09.7827070Z ✔ [18/62] Built Cache.Lean:c.o (120ms)
+2026-12-03T11:41:10.0836660Z ✔ [19/62] Built Cache.IO (870ms)
+2026-12-03T11:41:10.1836567Z ✔ [20/62] Built Cache.Env:c.o (149ms)
+2026-12-03T11:41:10.2840809Z ✔ [21/62] Built Cache.Infra:c.o (108ms)
+2026-12-03T11:41:10.4862928Z ✔ [23/62] Built Batteries.Tactic.OpenPrivate:c.o (724ms)
+2026-12-03T11:41:10.4863781Z ✔ [24/62] Built Cache.Location:c.o (154ms)
+2026-12-03T11:41:10.8868221Z ✔ [25/62] Built Cache.Hashing (411ms)
+2026-12-03T11:41:11.2874643Z ✔ [27/62] Built Cache.Hashing:c.o (340ms)
+2026-12-03T11:41:11.5879097Z ✔ [28/62] Built Cache.IO:c.o (1.1s)
+2026-12-03T11:41:12.2888081Z ✔ [29/62] Built Cache.Requests (1.1s)
+2026-12-03T11:41:12.5891731Z ✔ [31/62] Built Cache.Marker (250ms)
+2026-12-03T11:41:12.6884937Z ✔ [33/62] Built Cache.Marker:c.o (95ms)
+2026-12-03T11:41:12.8887362Z ✔ [34/62] Built Cache.Upload.Curl (249ms)
+2026-12-03T11:41:13.1891343Z ✔ [35/62] Built Cache.Upload.Rclone (265ms)
+2026-12-03T11:41:13.4886674Z ✔ [38/62] Built Cache.Query (307ms)
+2026-12-03T11:41:13.5888931Z ✔ [40/62] Built Cache.Upload.Curl:c.o (120ms)
+2026-12-03T11:41:13.7892187Z ✔ [41/62] Built Cache.Upload.Rclone:c.o (149ms)
+2026-12-03T11:41:13.8883678Z ✔ [42/62] Built Cache.Query:c.o (159ms)
+2026-12-03T11:41:14.0891458Z ✔ [43/62] Built Cache.Upload.Azure (223ms)
+2026-12-03T11:41:14.1889813Z ✔ [44/62] Built Cache.Requests:c.o (1.9s)
+2026-12-03T11:41:14.3893017Z ✔ [46/62] Built Cache.Upload.S3 (305ms)
+2026-12-03T11:41:14.4894910Z ✔ [48/62] Built Cache.Warning (324ms)
+2026-12-03T11:41:14.4941027Z ✔ [50/62] Built Cache.Upload.Azure:c.o (100ms)
+2026-12-03T11:41:14.6901271Z ✔ [51/62] Built Cache.Upload.S3:c.o (184ms)
+2026-12-03T11:41:14.7897365Z ✔ [52/62] Built Cache.Upload.Defs (246ms)
+2026-12-03T11:41:14.8897826Z ✔ [54/62] Built Cache.Upload.Defs:c.o (100ms)
+2026-12-03T11:41:14.8898140Z ✔ [55/62] Built Cache.Warning:c.o (206ms)
+2026-12-03T11:41:15.0901610Z ✔ [56/62] Built Cache.Upload (207ms)
+2026-12-03T11:41:15.1902844Z ✔ [58/62] Built Cache.Upload:c.o (83ms)
+2026-12-03T11:41:15.5907273Z ✔ [59/62] Built Cache.Main (504ms)
+2026-12-03T11:41:16.1914451Z ✔ [61/62] Built Cache.Main:c.o (563ms)
+2026-12-03T11:41:16.6925559Z ✔ [62/62] Built cache:exe (560ms)
+2026-12-03T11:41:18.7022909Z Current branch: HEAD
+2026-12-03T11:41:18.7023279Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-03T11:41:18.7023691Z Attempting to download 803 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-12-03T11:41:18.8153894Z 
+2026-12-03T11:41:18.9171242Z Downloaded: 1 file(s) [attempted 1/803 = 0%, 1326 KB/s]
+2026-12-03T11:41:19.0270890Z Downloaded: 98 file(s) [attempted 98/803 = 12%, 2838 KB/s]
+2026-12-03T11:41:19.1240120Z Downloaded: 168 file(s) [attempted 168/803 = 20%, 2134 KB/s]
+2026-12-03T11:41:19.2244142Z Downloaded: 256 file(s) [attempted 256/803 = 31%, 216 KB/s]
+2026-12-03T11:41:19.3347065Z Downloaded: 407 file(s) [attempted 407/803 = 50%, 1207 KB/s]
+2026-12-03T11:41:19.4385249Z Downloaded: 524 file(s) [attempted 524/803 = 65%, 1919 KB/s]
+2026-12-03T11:41:19.5577150Z Downloaded: 668 file(s) [attempted 668/803 = 83%, 23888 KB/s]
+2026-12-03T11:41:19.5941092Z Downloaded: 773 file(s) [attempted 773/803 = 96%, 2307 KB/s]
+2026-12-03T11:41:19.5941939Z Downloaded: 803 file(s) [attempted 803/803 = 100%, 2307 KB/s]
+2026-12-03T11:41:19.5942561Z Still decompressing downloaded files...
+2026-12-03T11:41:20.8326638Z Decompressed 803 file(s)
+2026-12-03T11:41:20.8326866Z Already decompressed 803 file(s)
+2026-12-03T11:41:20.9058338Z ##[group]Run bash 05-LEAN/Frozen/check.sh "$RUNNER_TEMP/frozen" layer-chunks
+2026-12-03T11:41:20.9058666Z [36;1mbash 05-LEAN/Frozen/check.sh "$RUNNER_TEMP/frozen" layer-chunks[0m
+2026-12-03T11:41:20.9094689Z shell: /usr/bin/bash -e {0}
+2026-12-03T11:41:20.9094839Z env:
+2026-12-03T11:41:20.9094952Z   LEAN_NUM_THREADS: 2
+2026-12-03T11:41:20.9095079Z ##[endgroup]
+2026-12-03T11:41:20.9210547Z exit=0 log=head.log
+2026-12-03T11:41:20.9583184Z exit=0 log=version.log
+2026-12-03T11:41:25.2525597Z exit=0 log=basis.log
+2026-12-03T11:41:25.2947206Z exit=0 log=generate-fixture.log
+2026-12-03T11:41:26.0257805Z exit=0 log=fixture-FrozenLayerBasis.log
+2026-12-03T11:41:26.7677157Z exit=0 log=fixture-FrozenLayerOrder1Pass0.log
+2026-12-03T11:41:27.4903960Z exit=0 log=fixture-FrozenLayerOrder1.log
+2026-12-03T11:41:28.2279973Z exit=0 log=fixture-FrozenLayerStop1Pass0.log
+2026-12-03T11:41:28.9180447Z exit=0 log=fixture-FrozenLayerStop1.log
+2026-12-03T11:41:29.6567850Z exit=0 log=fixture-FrozenNodeChunksFixture1.log
+2026-12-03T11:41:30.3952232Z exit=0 log=fixture-FrozenLayerOrder2Pass0.log
+2026-12-03T11:41:31.1052685Z exit=0 log=fixture-FrozenLayerOrder2.log
+2026-12-03T11:41:31.8741443Z exit=0 log=fixture-FrozenLayerStop2Pass0.log
+2026-12-03T11:41:32.6082018Z exit=0 log=fixture-FrozenLayerStop2.log
+2026-12-03T11:41:33.3637991Z exit=0 log=fixture-FrozenNodeChunksFixture2.log
+2026-12-03T11:41:34.1709126Z exit=0 log=fixture-FrozenLayerOrder0Pass0.log
+2026-12-03T11:41:34.9404317Z exit=0 log=fixture-FrozenLayerOrder0Pass1.log
+2026-12-03T11:41:35.6974249Z exit=0 log=fixture-FrozenLayerOrder0Pass2.log
+2026-12-03T11:41:36.4229878Z exit=0 log=fixture-FrozenLayerOrder0.log
+2026-12-03T11:41:37.2305438Z exit=0 log=fixture-FrozenLayerStop0Pass0.log
+2026-12-03T11:41:37.9921299Z exit=0 log=fixture-FrozenLayerStop0Pass1.log
+2026-12-03T11:41:38.7463518Z exit=0 log=fixture-FrozenLayerStop0.log
+2026-12-03T11:41:39.5060211Z exit=0 log=fixture-FrozenNodeChunksFixtureAll.log
+2026-12-03T11:41:42.9351322Z exit=0 log=inputs.log
+2026-12-03T11:41:45.0016133Z exit=0 log=graph-inputs.log
+2026-12-03T11:42:03.6614485Z exit=0 log=literals.log
+2026-12-03T11:42:04.1728000Z exit=0 log=generate-real.log
+2026-12-03T11:42:04.8551054Z exit=0 log=actual-FrozenLayerBasis.log
+2026-12-03T11:42:06.3386774Z exit=0 log=actual-FrozenLayerOrder1Pass0.log
+2026-12-03T11:42:07.0915673Z exit=0 log=actual-FrozenLayerOrder1.log
+2026-12-03T11:42:08.5928937Z exit=0 log=actual-FrozenLayerStop1Pass0.log
+2026-12-03T11:42:09.3171226Z exit=0 log=actual-FrozenLayerStop1.log
+2026-12-03T11:42:10.0753554Z exit=0 log=actual-FrozenNodeChunksBD041.log
+2026-12-03T11:42:11.5581685Z exit=0 log=actual-FrozenLayerOrder2Pass0.log
+2026-12-03T11:42:12.2812622Z exit=0 log=actual-FrozenLayerOrder2.log
+2026-12-03T11:42:13.7561051Z exit=0 log=actual-FrozenLayerStop2Pass0.log
+2026-12-03T11:42:14.4277775Z exit=0 log=actual-FrozenLayerStop2.log
+2026-12-03T11:42:15.1719412Z exit=0 log=actual-FrozenNodeChunksBD042.log
+2026-12-03T11:42:16.6419588Z exit=0 log=actual-FrozenLayerOrder3Pass0.log
+2026-12-03T11:42:17.3759138Z exit=0 log=actual-FrozenLayerOrder3.log
+2026-12-03T11:42:18.8864787Z exit=0 log=actual-FrozenLayerStop3Pass0.log
+2026-12-03T11:42:19.6010015Z exit=0 log=actual-FrozenLayerStop3.log
+2026-12-03T11:42:20.3419237Z exit=0 log=actual-FrozenNodeChunksBD043.log
+2026-12-03T11:42:21.9228675Z exit=0 log=actual-FrozenLayerOrder4Pass0.log
+2026-12-03T11:42:22.6817943Z exit=0 log=actual-FrozenLayerOrder4.log
+2026-12-03T11:42:24.3116026Z exit=0 log=actual-FrozenLayerStop4Pass0.log
+2026-12-03T11:42:25.0707807Z exit=0 log=actual-FrozenLayerStop4.log
+2026-12-03T11:42:25.8837040Z exit=0 log=actual-FrozenNodeChunksBD044.log
+2026-12-03T11:42:26.7737978Z exit=0 log=actual-FrozenLayerOrder5Pass0.log
+2026-12-03T11:42:27.6208596Z exit=0 log=actual-FrozenLayerOrder5Pass1.log
+2026-12-03T11:42:28.3743251Z exit=0 log=actual-FrozenLayerOrder5Pass2.log
+2026-12-03T11:42:29.0928131Z exit=0 log=actual-FrozenLayerOrder5.log
+2026-12-03T11:42:29.9655314Z exit=0 log=actual-FrozenLayerStop5Pass0.log
+2026-12-03T11:42:30.7566781Z exit=0 log=actual-FrozenLayerStop5Pass1.log
+2026-12-03T11:42:31.5069092Z exit=0 log=actual-FrozenLayerStop5Pass2.log
+2026-12-03T11:42:32.2314955Z exit=0 log=actual-FrozenLayerStop5.log
+2026-12-03T11:42:32.9932828Z exit=0 log=actual-FrozenNodeChunksBD045.log
+2026-12-03T11:42:33.8379377Z exit=0 log=actual-FrozenLayerOrder6Pass0.log
+2026-12-03T11:42:34.6521138Z exit=0 log=actual-FrozenLayerOrder6Pass1.log
+2026-12-03T11:42:35.4281628Z exit=0 log=actual-FrozenLayerOrder6Pass2.log
+2026-12-03T11:42:36.1707307Z exit=0 log=actual-FrozenLayerOrder6.log
+2026-12-03T11:42:37.0069945Z exit=0 log=actual-FrozenLayerStop6Pass0.log
+2026-12-03T11:42:37.7923631Z exit=0 log=actual-FrozenLayerStop6Pass1.log
+2026-12-03T11:42:38.5632039Z exit=0 log=actual-FrozenLayerStop6Pass2.log
+2026-12-03T11:42:39.3389131Z exit=0 log=actual-FrozenLayerStop6.log
+2026-12-03T11:42:40.0930878Z exit=0 log=actual-FrozenNodeChunksBD046.log
+2026-12-03T11:42:40.9611686Z exit=0 log=actual-FrozenLayerOrder7Pass0.log
+2026-12-03T11:42:41.7594723Z exit=0 log=actual-FrozenLayerOrder7Pass1.log
+2026-12-03T11:42:42.5993302Z exit=0 log=actual-FrozenLayerOrder7Pass2.log
+2026-12-03T11:42:43.3348656Z exit=0 log=actual-FrozenLayerOrder7.log
+2026-12-03T11:42:44.1592537Z exit=0 log=actual-FrozenLayerStop7Pass0.log
+2026-12-03T11:42:44.9868327Z exit=0 log=actual-FrozenLayerStop7Pass1.log
+2026-12-03T11:42:45.7715650Z exit=0 log=actual-FrozenLayerStop7Pass2.log
+2026-12-03T11:42:46.4704301Z exit=0 log=actual-FrozenLayerStop7.log
+2026-12-03T11:42:47.2013562Z exit=0 log=actual-FrozenNodeChunksBD047.log
+2026-12-03T11:42:48.0048409Z exit=0 log=actual-FrozenLayerOrder8Pass0.log
+2026-12-03T11:42:48.7798615Z exit=0 log=actual-FrozenLayerOrder8Pass1.log
+2026-12-03T11:42:49.5404329Z exit=0 log=actual-FrozenLayerOrder8Pass2.log
+2026-12-03T11:42:50.2814670Z exit=0 log=actual-FrozenLayerOrder8.log
+2026-12-03T11:42:51.1008605Z exit=0 log=actual-FrozenLayerStop8Pass0.log
+2026-12-03T11:42:51.8799838Z exit=0 log=actual-FrozenLayerStop8Pass1.log
+2026-12-03T11:42:52.6204079Z exit=0 log=actual-FrozenLayerStop8Pass2.log
+2026-12-03T11:42:53.3314260Z exit=0 log=actual-FrozenLayerStop8.log
+2026-12-03T11:42:54.0818301Z exit=0 log=actual-FrozenNodeChunksBD048.log
+2026-12-03T11:42:54.9270448Z exit=0 log=actual-FrozenLayerOrder9Pass0.log
+2026-12-03T11:42:55.7257844Z exit=0 log=actual-FrozenLayerOrder9Pass1.log
+2026-12-03T11:42:56.5110189Z exit=0 log=actual-FrozenLayerOrder9Pass2.log
+2026-12-03T11:42:57.2490232Z exit=0 log=actual-FrozenLayerOrder9.log
+2026-12-03T11:42:58.0586181Z exit=0 log=actual-FrozenLayerStop9Pass0.log
+2026-12-03T11:42:58.8573830Z exit=0 log=actual-FrozenLayerStop9Pass1.log
+2026-12-03T11:42:59.6121088Z exit=0 log=actual-FrozenLayerStop9Pass2.log
+2026-12-03T11:43:00.3409503Z exit=0 log=actual-FrozenLayerStop9.log
+2026-12-03T11:43:01.0751246Z exit=0 log=actual-FrozenNodeChunksBD049.log
+2026-12-03T11:43:01.9876461Z exit=0 log=actual-FrozenLayerOrder10Pass0.log
+2026-12-03T11:43:02.7941317Z exit=0 log=actual-FrozenLayerOrder10Pass1.log
+2026-12-03T11:43:03.5562820Z exit=0 log=actual-FrozenLayerOrder10Pass2.log
+2026-12-03T11:43:04.3048474Z exit=0 log=actual-FrozenLayerOrder10.log
+2026-12-03T11:43:05.1090141Z exit=0 log=actual-FrozenLayerStop10Pass0.log
+2026-12-03T11:43:05.8891342Z exit=0 log=actual-FrozenLayerStop10Pass1.log
+2026-12-03T11:43:06.6307940Z exit=0 log=actual-FrozenLayerStop10Pass2.log
+2026-12-03T11:43:07.3248742Z exit=0 log=actual-FrozenLayerStop10.log
+2026-12-03T11:43:08.0723399Z exit=0 log=actual-FrozenNodeChunksBD0410.log
+2026-12-03T11:43:08.8987138Z exit=0 log=actual-FrozenLayerOrder12Pass0.log
+2026-12-03T11:43:09.5998996Z exit=0 log=actual-FrozenLayerOrder12.log
+2026-12-03T11:43:10.3795724Z exit=0 log=actual-FrozenLayerStop12Pass0.log
+2026-12-03T11:43:11.0941537Z exit=0 log=actual-FrozenLayerStop12.log
+2026-12-03T11:43:11.8490926Z exit=0 log=actual-FrozenNodeChunksBD0412.log
+2026-12-03T11:43:12.7032654Z exit=0 log=actual-FrozenLayerOrder11Pass0.log
+2026-12-03T11:43:13.5064809Z exit=0 log=actual-FrozenLayerOrder11Pass1.log
+2026-12-03T11:43:14.2711015Z exit=0 log=actual-FrozenLayerOrder11Pass2.log
+2026-12-03T11:43:15.0273832Z exit=0 log=actual-FrozenLayerOrder11Pass3.log
+2026-12-03T11:43:15.7856025Z exit=0 log=actual-FrozenLayerOrder11.log
+2026-12-03T11:43:16.6444519Z exit=0 log=actual-FrozenLayerStop11Pass0.log
+2026-12-03T11:43:17.4383334Z exit=0 log=actual-FrozenLayerStop11Pass1.log
+2026-12-03T11:43:18.1963548Z exit=0 log=actual-FrozenLayerStop11Pass2.log
+2026-12-03T11:43:18.9007960Z exit=0 log=actual-FrozenLayerStop11.log
+2026-12-03T11:43:19.6830782Z exit=0 log=actual-FrozenNodeChunksBD0411.log
+2026-12-03T11:43:20.5635491Z exit=0 log=actual-FrozenLayerOrder13Pass0.log
+2026-12-03T11:43:21.4095392Z exit=0 log=actual-FrozenLayerOrder13Pass1.log
+2026-12-03T11:43:22.1692766Z exit=0 log=actual-FrozenLayerOrder13Pass2.log
+2026-12-03T11:43:22.9491020Z exit=0 log=actual-FrozenLayerOrder13.log
+2026-12-03T11:43:23.8303235Z exit=0 log=actual-FrozenLayerStop13Pass0.log
+2026-12-03T11:43:24.6581557Z exit=0 log=actual-FrozenLayerStop13Pass1.log
+2026-12-03T11:43:25.3964194Z exit=0 log=actual-FrozenLayerStop13Pass2.log
+2026-12-03T11:43:26.1145283Z exit=0 log=actual-FrozenLayerStop13.log
+2026-12-03T11:43:26.8878339Z exit=0 log=actual-FrozenNodeChunksBD0413.log
+2026-12-03T11:43:27.8363274Z exit=0 log=actual-FrozenLayerOrder14Pass0.log
+2026-12-03T11:43:28.5931962Z exit=0 log=actual-FrozenLayerOrder14Pass1.log
+2026-12-03T11:43:29.3474702Z exit=0 log=actual-FrozenLayerOrder14Pass2.log
+2026-12-03T11:43:30.0950921Z exit=0 log=actual-FrozenLayerOrder14.log
+2026-12-03T11:43:31.0579108Z exit=0 log=actual-FrozenLayerStop14Pass0.log
+2026-12-03T11:43:31.8103341Z exit=0 log=actual-FrozenLayerStop14Pass1.log
+2026-12-03T11:43:32.5634202Z exit=0 log=actual-FrozenLayerStop14Pass2.log
+2026-12-03T11:43:33.2732233Z exit=0 log=actual-FrozenLayerStop14.log
+2026-12-03T11:43:34.0046237Z exit=0 log=actual-FrozenNodeChunksBD0414.log
+2026-12-03T11:43:34.8250966Z exit=0 log=actual-FrozenLayerOrder15Pass0.log
+2026-12-03T11:43:35.6582495Z exit=0 log=actual-FrozenLayerOrder15Pass1.log
+2026-12-03T11:43:36.4646822Z exit=0 log=actual-FrozenLayerOrder15Pass2.log
+2026-12-03T11:43:37.2103754Z exit=0 log=actual-FrozenLayerOrder15.log
+2026-12-03T11:43:38.0466973Z exit=0 log=actual-FrozenLayerStop15Pass0.log
+2026-12-03T11:43:38.8186386Z exit=0 log=actual-FrozenLayerStop15Pass1.log
+2026-12-03T11:43:39.6882988Z exit=0 log=actual-FrozenLayerStop15Pass2.log
+2026-12-03T11:43:40.4050336Z exit=0 log=actual-FrozenLayerStop15.log
+2026-12-03T11:43:41.1739962Z exit=0 log=actual-FrozenNodeChunksBD0415.log
+2026-12-03T11:43:41.9901533Z exit=0 log=actual-FrozenLayerOrder17Pass0.log
+2026-12-03T11:43:42.7076987Z exit=0 log=actual-FrozenLayerOrder17.log
+2026-12-03T11:43:43.4956381Z exit=0 log=actual-FrozenLayerStop17Pass0.log
+2026-12-03T11:43:44.2003051Z exit=0 log=actual-FrozenLayerStop17.log
+2026-12-03T11:43:44.9799118Z exit=0 log=actual-FrozenNodeChunksBD0417.log
+2026-12-03T11:43:45.8447331Z exit=0 log=actual-FrozenLayerOrder16Pass0.log
+2026-12-03T11:43:46.6356746Z exit=0 log=actual-FrozenLayerOrder16Pass1.log
+2026-12-03T11:43:47.3658393Z exit=0 log=actual-FrozenLayerOrder16Pass2.log
+2026-12-03T11:43:48.1199886Z exit=0 log=actual-FrozenLayerOrder16Pass3.log
+2026-12-03T11:43:48.8876513Z exit=0 log=actual-FrozenLayerOrder16.log
+2026-12-03T11:43:49.7840392Z exit=0 log=actual-FrozenLayerStop16Pass0.log
+2026-12-03T11:43:50.5844639Z exit=0 log=actual-FrozenLayerStop16Pass1.log
+2026-12-03T11:43:51.3496263Z exit=0 log=actual-FrozenLayerStop16Pass2.log
+2026-12-03T11:43:52.0634632Z exit=0 log=actual-FrozenLayerStop16.log
+2026-12-03T11:43:52.8794303Z exit=0 log=actual-FrozenNodeChunksBD0416.log
+2026-12-03T11:43:53.6740871Z exit=0 log=actual-FrozenLayerOrder19Pass0.log
+2026-12-03T11:43:54.3714083Z exit=0 log=actual-FrozenLayerOrder19.log
+2026-12-03T11:43:55.1754699Z exit=0 log=actual-FrozenLayerStop19Pass0.log
+2026-12-03T11:43:55.8793224Z exit=0 log=actual-FrozenLayerStop19.log
+2026-12-03T11:43:56.6085934Z exit=0 log=actual-FrozenNodeChunksBD0419.log
+2026-12-03T11:43:57.5056230Z exit=0 log=actual-FrozenLayerOrder18Pass0.log
+2026-12-03T11:43:58.3233975Z exit=0 log=actual-FrozenLayerOrder18Pass1.log
+2026-12-03T11:43:59.0469989Z exit=0 log=actual-FrozenLayerOrder18Pass2.log
+2026-12-03T11:43:59.7878673Z exit=0 log=actual-FrozenLayerOrder18Pass3.log
+2026-12-03T11:44:00.5570772Z exit=0 log=actual-FrozenLayerOrder18.log
+2026-12-03T11:44:01.3799918Z exit=0 log=actual-FrozenLayerStop18Pass0.log
+2026-12-03T11:44:02.2127328Z exit=0 log=actual-FrozenLayerStop18Pass1.log
+2026-12-03T11:44:03.0351661Z exit=0 log=actual-FrozenLayerStop18Pass2.log
+2026-12-03T11:44:03.7628479Z exit=0 log=actual-FrozenLayerStop18.log
+2026-12-03T11:44:04.5614654Z exit=0 log=actual-FrozenNodeChunksBD0418.log
+2026-12-03T11:44:05.4176347Z exit=0 log=actual-FrozenLayerOrder20Pass0.log
+2026-12-03T11:44:06.2367380Z exit=0 log=actual-FrozenLayerOrder20Pass1.log
+2026-12-03T11:44:06.9914597Z exit=0 log=actual-FrozenLayerOrder20Pass2.log
+2026-12-03T11:44:07.7721306Z exit=0 log=actual-FrozenLayerOrder20.log
+2026-12-03T11:44:08.6529900Z exit=0 log=actual-FrozenLayerStop20Pass0.log
+2026-12-03T11:44:09.4232832Z exit=0 log=actual-FrozenLayerStop20Pass1.log
+2026-12-03T11:44:10.1618657Z exit=0 log=actual-FrozenLayerStop20Pass2.log
+2026-12-03T11:44:10.8392110Z exit=0 log=actual-FrozenLayerStop20.log
+2026-12-03T11:44:11.5943633Z exit=0 log=actual-FrozenNodeChunksBD0420.log
+2026-12-03T11:44:12.4247271Z exit=0 log=actual-FrozenLayerOrder21Pass0.log
+2026-12-03T11:44:13.2455165Z exit=0 log=actual-FrozenLayerOrder21Pass1.log
+2026-12-03T11:44:13.9886762Z exit=0 log=actual-FrozenLayerOrder21Pass2.log
+2026-12-03T11:44:14.7573892Z exit=0 log=actual-FrozenLayerOrder21.log
+2026-12-03T11:44:15.6033665Z exit=0 log=actual-FrozenLayerStop21Pass0.log
+2026-12-03T11:44:16.4157830Z exit=0 log=actual-FrozenLayerStop21Pass1.log
+2026-12-03T11:44:17.1771402Z exit=0 log=actual-FrozenLayerStop21Pass2.log
+2026-12-03T11:44:17.8493076Z exit=0 log=actual-FrozenLayerStop21.log
+2026-12-03T11:44:18.5877836Z exit=0 log=actual-FrozenNodeChunksBD0421.log
+2026-12-03T11:44:19.6016202Z exit=0 log=actual-FrozenLayerOrder22Pass0.log
+2026-12-03T11:44:20.4291418Z exit=0 log=actual-FrozenLayerOrder22Pass1.log
+2026-12-03T11:44:21.1422622Z exit=0 log=actual-FrozenLayerOrder22Pass2.log
+2026-12-03T11:44:21.9254327Z exit=0 log=actual-FrozenLayerOrder22.log
+2026-12-03T11:44:22.9159782Z exit=0 log=actual-FrozenLayerStop22Pass0.log
+2026-12-03T11:44:23.7430181Z exit=0 log=actual-FrozenLayerStop22Pass1.log
+2026-12-03T11:44:24.4468906Z exit=0 log=actual-FrozenLayerStop22Pass2.log
+2026-12-03T11:44:25.1744962Z exit=0 log=actual-FrozenLayerStop22.log
+2026-12-03T11:44:25.9399402Z exit=0 log=actual-FrozenNodeChunksBD0422.log
+2026-12-03T11:44:27.0000769Z exit=0 log=actual-FrozenLayerOrder23Pass0.log
+2026-12-03T11:44:27.7774499Z exit=0 log=actual-FrozenLayerOrder23Pass1.log
+2026-12-03T11:44:28.5206360Z exit=0 log=actual-FrozenLayerOrder23Pass2.log
+2026-12-03T11:44:29.2856410Z exit=0 log=actual-FrozenLayerOrder23.log
+2026-12-03T11:44:30.3077371Z exit=0 log=actual-FrozenLayerStop23Pass0.log
+2026-12-03T11:44:31.1136510Z exit=0 log=actual-FrozenLayerStop23Pass1.log
+2026-12-03T11:44:31.8670678Z exit=0 log=actual-FrozenLayerStop23Pass2.log
+2026-12-03T11:44:32.5943782Z exit=0 log=actual-FrozenLayerStop23.log
+2026-12-03T11:44:33.3594880Z exit=0 log=actual-FrozenNodeChunksBD0423.log
+2026-12-03T11:44:34.2839414Z exit=0 log=actual-FrozenLayerOrder24Pass0.log
+2026-12-03T11:44:35.0435605Z exit=0 log=actual-FrozenLayerOrder24Pass1.log
+2026-12-03T11:44:35.7964415Z exit=0 log=actual-FrozenLayerOrder24Pass2.log
+2026-12-03T11:44:36.6245386Z exit=0 log=actual-FrozenLayerOrder24.log
+2026-12-03T11:44:37.5627667Z exit=0 log=actual-FrozenLayerStop24Pass0.log
+2026-12-03T11:44:38.3135547Z exit=0 log=actual-FrozenLayerStop24Pass1.log
+2026-12-03T11:44:39.0460213Z exit=0 log=actual-FrozenLayerStop24Pass2.log
+2026-12-03T11:44:39.7630625Z exit=0 log=actual-FrozenLayerStop24.log
+2026-12-03T11:44:40.5179831Z exit=0 log=actual-FrozenNodeChunksBD0424.log
+2026-12-03T11:44:41.4431289Z exit=0 log=actual-FrozenLayerOrder25Pass0.log
+2026-12-03T11:44:42.1873824Z exit=0 log=actual-FrozenLayerOrder25Pass1.log
+2026-12-03T11:44:42.9039044Z exit=0 log=actual-FrozenLayerOrder25Pass2.log
+2026-12-03T11:44:43.6388728Z exit=0 log=actual-FrozenLayerOrder25.log
+2026-12-03T11:44:44.5513564Z exit=0 log=actual-FrozenLayerStop25Pass0.log
+2026-12-03T11:44:45.3189570Z exit=0 log=actual-FrozenLayerStop25Pass1.log
+2026-12-03T11:44:46.0273407Z exit=0 log=actual-FrozenLayerStop25Pass2.log
+2026-12-03T11:44:46.7201835Z exit=0 log=actual-FrozenLayerStop25.log
+2026-12-03T11:44:47.4845125Z exit=0 log=actual-FrozenNodeChunksBD0425.log
+2026-12-03T11:44:48.4676130Z exit=0 log=actual-FrozenLayerOrder26Pass0.log
+2026-12-03T11:44:49.3264946Z exit=0 log=actual-FrozenLayerOrder26Pass1.log
+2026-12-03T11:44:50.0643170Z exit=0 log=actual-FrozenLayerOrder26Pass2.log
+2026-12-03T11:44:50.8117603Z exit=0 log=actual-FrozenLayerOrder26.log
+2026-12-03T11:44:51.7923065Z exit=0 log=actual-FrozenLayerStop26Pass0.log
+2026-12-03T11:44:52.6873015Z exit=0 log=actual-FrozenLayerStop26Pass1.log
+2026-12-03T11:44:53.4075691Z exit=0 log=actual-FrozenLayerStop26Pass2.log
+2026-12-03T11:44:54.0936228Z exit=0 log=actual-FrozenLayerStop26.log
+2026-12-03T11:44:54.8626041Z exit=0 log=actual-FrozenNodeChunksBD0426.log
+2026-12-03T11:44:55.8945861Z exit=0 log=actual-FrozenLayerOrder27Pass0.log
+2026-12-03T11:44:56.7889283Z exit=0 log=actual-FrozenLayerOrder27Pass1.log
+2026-12-03T11:44:57.5018309Z exit=0 log=actual-FrozenLayerOrder27Pass2.log
+2026-12-03T11:44:58.2961313Z exit=0 log=actual-FrozenLayerOrder27.log
+2026-12-03T11:44:59.3513177Z exit=0 log=actual-FrozenLayerStop27Pass0.log
+2026-12-03T11:45:00.2222676Z exit=0 log=actual-FrozenLayerStop27Pass1.log
+2026-12-03T11:45:00.9771337Z exit=0 log=actual-FrozenLayerStop27Pass2.log
+2026-12-03T11:45:01.6925923Z exit=0 log=actual-FrozenLayerStop27.log
+2026-12-03T11:45:02.4587181Z exit=0 log=actual-FrozenNodeChunksBD0427.log
+2026-12-03T11:45:03.3950365Z exit=0 log=actual-FrozenLayerOrder28Pass0.log
+2026-12-03T11:45:04.1394480Z exit=0 log=actual-FrozenLayerOrder28Pass1.log
+2026-12-03T11:45:04.8727043Z exit=0 log=actual-FrozenLayerOrder28Pass2.log
+2026-12-03T11:45:05.6344503Z exit=0 log=actual-FrozenLayerOrder28.log
+2026-12-03T11:45:06.6243422Z exit=0 log=actual-FrozenLayerStop28Pass0.log
+2026-12-03T11:45:07.4004209Z exit=0 log=actual-FrozenLayerStop28Pass1.log
+2026-12-03T11:45:08.1440981Z exit=0 log=actual-FrozenLayerStop28Pass2.log
+2026-12-03T11:45:08.8646409Z exit=0 log=actual-FrozenLayerStop28.log
+2026-12-03T11:45:09.6044892Z exit=0 log=actual-FrozenNodeChunksBD0428.log
+2026-12-03T11:45:10.4721601Z exit=0 log=actual-FrozenLayerOrder29Pass0.log
+2026-12-03T11:45:11.3264694Z exit=0 log=actual-FrozenLayerOrder29Pass1.log
+2026-12-03T11:45:12.0586923Z exit=0 log=actual-FrozenLayerOrder29Pass2.log
+2026-12-03T11:45:12.8438803Z exit=0 log=actual-FrozenLayerOrder29.log
+2026-12-03T11:45:13.7080827Z exit=0 log=actual-FrozenLayerStop29Pass0.log
+2026-12-03T11:45:14.6093330Z exit=0 log=actual-FrozenLayerStop29Pass1.log
+2026-12-03T11:45:15.3584597Z exit=0 log=actual-FrozenLayerStop29Pass2.log
+2026-12-03T11:45:16.0542703Z exit=0 log=actual-FrozenLayerStop29.log
+2026-12-03T11:45:16.8057609Z exit=0 log=actual-FrozenNodeChunksBD0429.log
+2026-12-03T11:45:17.7721466Z exit=0 log=actual-FrozenLayerOrder30Pass0.log
+2026-12-03T11:45:18.5050595Z exit=0 log=actual-FrozenLayerOrder30Pass1.log
+2026-12-03T11:45:19.2397733Z exit=0 log=actual-FrozenLayerOrder30Pass2.log
+2026-12-03T11:45:20.0154882Z exit=0 log=actual-FrozenLayerOrder30.log
+2026-12-03T11:45:21.0263746Z exit=0 log=actual-FrozenLayerStop30Pass0.log
+2026-12-03T11:45:21.8493101Z exit=0 log=actual-FrozenLayerStop30Pass1.log
+2026-12-03T11:45:22.5958240Z exit=0 log=actual-FrozenLayerStop30Pass2.log
+2026-12-03T11:45:23.3134014Z exit=0 log=actual-FrozenLayerStop30.log
+2026-12-03T11:45:24.0671885Z exit=0 log=actual-FrozenNodeChunksBD0430.log
+2026-12-03T11:45:25.0871632Z exit=0 log=actual-FrozenLayerOrder31Pass0.log
+2026-12-03T11:45:25.8496577Z exit=0 log=actual-FrozenLayerOrder31Pass1.log
+2026-12-03T11:45:26.5899428Z exit=0 log=actual-FrozenLayerOrder31Pass2.log
+2026-12-03T11:45:27.3586508Z exit=0 log=actual-FrozenLayerOrder31.log
+2026-12-03T11:45:28.3737047Z exit=0 log=actual-FrozenLayerStop31Pass0.log
+2026-12-03T11:45:29.1745989Z exit=0 log=actual-FrozenLayerStop31Pass1.log
+2026-12-03T11:45:29.8734609Z exit=0 log=actual-FrozenLayerStop31Pass2.log
+2026-12-03T11:45:30.5644608Z exit=0 log=actual-FrozenLayerStop31.log
+2026-12-03T11:45:31.3175008Z exit=0 log=actual-FrozenNodeChunksBD0431.log
+2026-12-03T11:45:32.3776837Z exit=0 log=actual-FrozenLayerOrder32Pass0.log
+2026-12-03T11:45:33.1509807Z exit=0 log=actual-FrozenLayerOrder32Pass1.log
+2026-12-03T11:45:33.9388843Z exit=0 log=actual-FrozenLayerOrder32Pass2.log
+2026-12-03T11:45:34.7145378Z exit=0 log=actual-FrozenLayerOrder32.log
+2026-12-03T11:45:35.7429594Z exit=0 log=actual-FrozenLayerStop32Pass0.log
+2026-12-03T11:45:36.5301625Z exit=0 log=actual-FrozenLayerStop32Pass1.log
+2026-12-03T11:45:37.3147999Z exit=0 log=actual-FrozenLayerStop32Pass2.log
+2026-12-03T11:45:38.0779314Z exit=0 log=actual-FrozenLayerStop32.log
+2026-12-03T11:45:38.8783031Z exit=0 log=actual-FrozenNodeChunksBD0432.log
+2026-12-03T11:45:39.9793802Z exit=0 log=actual-FrozenLayerOrder33Pass0.log
+2026-12-03T11:45:40.7751539Z exit=0 log=actual-FrozenLayerOrder33Pass1.log
+2026-12-03T11:45:41.5325939Z exit=0 log=actual-FrozenLayerOrder33Pass2.log
+2026-12-03T11:45:42.3411088Z exit=0 log=actual-FrozenLayerOrder33.log
+2026-12-03T11:45:43.3235612Z exit=0 log=actual-FrozenLayerStop33Pass0.log
+2026-12-03T11:45:44.0767219Z exit=0 log=actual-FrozenLayerStop33Pass1.log
+2026-12-03T11:45:44.8176561Z exit=0 log=actual-FrozenLayerStop33Pass2.log
+2026-12-03T11:45:45.5072950Z exit=0 log=actual-FrozenLayerStop33.log
+2026-12-03T11:45:46.2423683Z exit=0 log=actual-FrozenNodeChunksBD0433.log
+2026-12-03T11:45:47.2650976Z exit=0 log=actual-FrozenLayerOrder34Pass0.log
+2026-12-03T11:45:48.0166196Z exit=0 log=actual-FrozenLayerOrder34Pass1.log
+2026-12-03T11:45:48.7396645Z exit=0 log=actual-FrozenLayerOrder34Pass2.log
+2026-12-03T11:45:49.5394673Z exit=0 log=actual-FrozenLayerOrder34.log
+2026-12-03T11:45:50.5386381Z exit=0 log=actual-FrozenLayerStop34Pass0.log
+2026-12-03T11:45:51.2853971Z exit=0 log=actual-FrozenLayerStop34Pass1.log
+2026-12-03T11:45:52.0189013Z exit=0 log=actual-FrozenLayerStop34Pass2.log
+2026-12-03T11:45:52.7289328Z exit=0 log=actual-FrozenLayerStop34.log
+2026-12-03T11:45:53.4862050Z exit=0 log=actual-FrozenNodeChunksBD0434.log
+2026-12-03T11:45:54.5228120Z exit=0 log=actual-FrozenLayerOrder35Pass0.log
+2026-12-03T11:45:55.2847738Z exit=0 log=actual-FrozenLayerOrder35Pass1.log
+2026-12-03T11:45:56.0181726Z exit=0 log=actual-FrozenLayerOrder35Pass2.log
+2026-12-03T11:45:56.7855614Z exit=0 log=actual-FrozenLayerOrder35.log
+2026-12-03T11:45:57.7877053Z exit=0 log=actual-FrozenLayerStop35Pass0.log
+2026-12-03T11:45:58.5101340Z exit=0 log=actual-FrozenLayerStop35Pass1.log
+2026-12-03T11:45:59.2376695Z exit=0 log=actual-FrozenLayerStop35Pass2.log
+2026-12-03T11:45:59.9445741Z exit=0 log=actual-FrozenLayerStop35.log
+2026-12-03T11:46:00.7061219Z exit=0 log=actual-FrozenNodeChunksBD0435.log
+2026-12-03T11:46:01.7046215Z exit=0 log=actual-FrozenLayerOrder36Pass0.log
+2026-12-03T11:46:02.4573287Z exit=0 log=actual-FrozenLayerOrder36Pass1.log
+2026-12-03T11:46:03.1820862Z exit=0 log=actual-FrozenLayerOrder36Pass2.log
+2026-12-03T11:46:03.9353123Z exit=0 log=actual-FrozenLayerOrder36.log
+2026-12-03T11:46:04.9775365Z exit=0 log=actual-FrozenLayerStop36Pass0.log
+2026-12-03T11:46:05.7191517Z exit=0 log=actual-FrozenLayerStop36Pass1.log
+2026-12-03T11:46:06.4226259Z exit=0 log=actual-FrozenLayerStop36Pass2.log
+2026-12-03T11:46:07.1417475Z exit=0 log=actual-FrozenLayerStop36.log
+2026-12-03T11:46:07.9768323Z exit=0 log=actual-FrozenNodeChunksBD0436.log
+2026-12-03T11:46:09.3698867Z exit=0 log=actual-FrozenLayerOrder37Pass0.log
+2026-12-03T11:46:10.1880701Z exit=0 log=actual-FrozenLayerOrder37Pass1.log
+2026-12-03T11:46:10.9120094Z exit=0 log=actual-FrozenLayerOrder37Pass2.log
+2026-12-03T11:46:11.7548183Z exit=0 log=actual-FrozenLayerOrder37.log
+2026-12-03T11:46:12.7597643Z exit=0 log=actual-FrozenLayerStop37Pass0.log
+2026-12-03T11:46:13.5928935Z exit=0 log=actual-FrozenLayerStop37Pass1.log
+2026-12-03T11:46:14.3217299Z exit=0 log=actual-FrozenLayerStop37Pass2.log
+2026-12-03T11:46:15.1154155Z exit=0 log=actual-FrozenLayerStop37.log
+2026-12-03T11:46:15.8401804Z exit=0 log=actual-FrozenNodeChunksBD0437.log
+2026-12-03T11:46:17.0747466Z exit=0 log=actual-FrozenLayerOrder38Pass0.log
+2026-12-03T11:46:17.8856091Z exit=0 log=actual-FrozenLayerOrder38Pass1.log
+2026-12-03T11:46:18.6722576Z exit=0 log=actual-FrozenLayerOrder38.log
+2026-12-03T11:46:19.9531190Z exit=0 log=actual-FrozenLayerStop38Pass0.log
+2026-12-03T11:46:20.7507065Z exit=0 log=actual-FrozenLayerStop38Pass1.log
+2026-12-03T11:46:21.4670684Z exit=0 log=actual-FrozenLayerStop38.log
+2026-12-03T11:46:22.4036873Z exit=0 log=actual-FrozenNodeChunksBD0438.log
+2026-12-03T11:46:23.6918963Z exit=0 log=actual-FrozenLayerOrder39Pass0.log
+2026-12-03T11:46:24.4692430Z exit=0 log=actual-FrozenLayerOrder39Pass1.log
+2026-12-03T11:46:25.2249209Z exit=0 log=actual-FrozenLayerOrder39.log
+2026-12-03T11:46:26.3924861Z exit=0 log=actual-FrozenLayerStop39Pass0.log
+2026-12-03T11:46:27.1585375Z exit=0 log=actual-FrozenLayerStop39Pass1.log
+2026-12-03T11:46:27.8636889Z exit=0 log=actual-FrozenLayerStop39.log
+2026-12-03T11:46:28.6662532Z exit=0 log=actual-FrozenNodeChunksBD0439.log
+2026-12-03T11:46:29.9171839Z exit=0 log=actual-FrozenLayerOrder40Pass0.log
+2026-12-03T11:46:30.7057035Z exit=0 log=actual-FrozenLayerOrder40Pass1.log
+2026-12-03T11:46:31.4640089Z exit=0 log=actual-FrozenLayerOrder40.log
+2026-12-03T11:46:32.6499442Z exit=0 log=actual-FrozenLayerStop40Pass0.log
+2026-12-03T11:46:33.4420296Z exit=0 log=actual-FrozenLayerStop40Pass1.log
+2026-12-03T11:46:34.1346936Z exit=0 log=actual-FrozenLayerStop40.log
+2026-12-03T11:46:34.8940637Z exit=0 log=actual-FrozenNodeChunksBD0440.log
+2026-12-03T11:46:36.0815379Z exit=0 log=actual-FrozenLayerOrder41Pass0.log
+2026-12-03T11:46:36.8457182Z exit=0 log=actual-FrozenLayerOrder41Pass1.log
+2026-12-03T11:46:37.5963343Z exit=0 log=actual-FrozenLayerOrder41.log
+2026-12-03T11:46:38.7835403Z exit=0 log=actual-FrozenLayerStop41Pass0.log
+2026-12-03T11:46:39.5511298Z exit=0 log=actual-FrozenLayerStop41Pass1.log
+2026-12-03T11:46:40.2425043Z exit=0 log=actual-FrozenLayerStop41.log
+2026-12-03T11:46:40.9661252Z exit=0 log=actual-FrozenNodeChunksBD0441.log
+2026-12-03T11:46:41.7951923Z exit=0 log=actual-FrozenLayerOrder43Pass0.log
+2026-12-03T11:46:42.4855437Z exit=0 log=actual-FrozenLayerOrder43.log
+2026-12-03T11:46:43.3428151Z exit=0 log=actual-FrozenLayerStop43Pass0.log
+2026-12-03T11:46:44.0233046Z exit=0 log=actual-FrozenLayerStop43.log
+2026-12-03T11:46:44.7244146Z exit=0 log=actual-FrozenNodeChunksBD0443.log
+2026-12-03T11:46:46.2105128Z exit=0 log=actual-FrozenLayerOrder42Pass0.log
+2026-12-03T11:46:47.1131891Z exit=0 log=actual-FrozenLayerOrder42Pass1.log
+2026-12-03T11:46:47.8634654Z exit=0 log=actual-FrozenLayerOrder42Pass2.log
+2026-12-03T11:46:48.5779953Z exit=0 log=actual-FrozenLayerOrder42Pass3.log
+2026-12-03T11:46:49.5101230Z exit=0 log=actual-FrozenLayerOrder42.log
+2026-12-03T11:46:51.0248832Z exit=0 log=actual-FrozenLayerStop42Pass0.log
+2026-12-03T11:46:51.9527160Z exit=0 log=actual-FrozenLayerStop42Pass1.log
+2026-12-03T11:46:52.7428801Z exit=0 log=actual-FrozenLayerStop42Pass2.log
+2026-12-03T11:46:53.5164498Z exit=0 log=actual-FrozenLayerStop42.log
+2026-12-03T11:46:54.3713674Z exit=0 log=actual-FrozenNodeChunksBD0442.log
+2026-12-03T11:46:55.1926812Z exit=0 log=actual-FrozenLayerOrder45Pass0.log
+2026-12-03T11:46:55.8815629Z exit=0 log=actual-FrozenLayerOrder45.log
+2026-12-03T11:46:56.6756483Z exit=0 log=actual-FrozenLayerStop45Pass0.log
+2026-12-03T11:46:57.3466623Z exit=0 log=actual-FrozenLayerStop45.log
+2026-12-03T11:46:58.0945474Z exit=0 log=actual-FrozenNodeChunksBD0445.log
+2026-12-03T11:46:59.4447806Z exit=0 log=actual-FrozenLayerOrder44Pass0.log
+2026-12-03T11:47:00.7783578Z exit=0 log=actual-FrozenLayerOrder44Pass1.log
+2026-12-03T11:47:01.5356361Z exit=0 log=actual-FrozenLayerOrder44Pass2.log
+2026-12-03T11:47:02.2461064Z exit=0 log=actual-FrozenLayerOrder44Pass3.log
+2026-12-03T11:47:03.2044874Z exit=0 log=actual-FrozenLayerOrder44.log
+2026-12-03T11:47:04.4689036Z exit=0 log=actual-FrozenLayerStop44Pass0.log
+2026-12-03T11:47:05.6877749Z exit=0 log=actual-FrozenLayerStop44Pass1.log
+2026-12-03T11:47:06.4479057Z exit=0 log=actual-FrozenLayerStop44Pass2.log
+2026-12-03T11:47:07.1870230Z exit=0 log=actual-FrozenLayerStop44.log
+2026-12-03T11:47:08.0687330Z exit=0 log=actual-FrozenNodeChunksBD0444.log
+2026-12-03T11:47:13.9807486Z exit=0 log=actual-FrozenLayerOrder46Pass0.log
+2026-12-03T11:47:14.8925097Z exit=0 log=actual-FrozenLayerOrder46Pass1.log
+2026-12-03T11:47:15.6404085Z exit=0 log=actual-FrozenLayerOrder46Pass2.log
+2026-12-03T11:47:16.9868245Z exit=0 log=actual-FrozenLayerOrder46.log
+2026-12-03T11:47:22.8942749Z exit=0 log=actual-FrozenLayerStop46Pass0.log
+2026-12-03T11:47:23.8153558Z exit=0 log=actual-FrozenLayerStop46Pass1.log
+2026-12-03T11:47:24.5575142Z exit=0 log=actual-FrozenLayerStop46Pass2.log
+2026-12-03T11:47:25.4240846Z exit=0 log=actual-FrozenLayerStop46.log
+2026-12-03T11:47:26.3227662Z exit=0 log=actual-FrozenNodeChunksBD0446.log
+2026-12-03T11:47:32.1751168Z exit=0 log=actual-FrozenLayerOrder47Pass0.log
+2026-12-03T11:47:33.1207568Z exit=0 log=actual-FrozenLayerOrder47Pass1.log
+2026-12-03T11:47:33.8795583Z exit=0 log=actual-FrozenLayerOrder47Pass2.log
+2026-12-03T11:47:35.1742878Z exit=0 log=actual-FrozenLayerOrder47.log
+2026-12-03T11:47:41.1061074Z exit=0 log=actual-FrozenLayerStop47Pass0.log
+2026-12-03T11:47:42.0220379Z exit=0 log=actual-FrozenLayerStop47Pass1.log
+2026-12-03T11:47:42.7705201Z exit=0 log=actual-FrozenLayerStop47Pass2.log
+2026-12-03T11:47:43.5712039Z exit=0 log=actual-FrozenLayerStop47.log
+2026-12-03T11:47:44.4584793Z exit=0 log=actual-FrozenNodeChunksBD0447.log
+2026-12-03T11:52:03.8099073Z ##[error]Process completed with exit code 143.
+2026-12-03T11:52:03.8116600Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-12-03T11:52:03.9706403Z Cleaning up orphan processes
+2026-12-03T11:52:04.1343186Z Terminate orphan process: pid (7771) (timeout)
+2026-12-03T11:52:04.2572737Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

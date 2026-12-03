@@ -1,0 +1,13 @@
+{
+  "run_id": 47099635683,
+  "job": {
+    "id": 144229804856,
+    "name": "check",
+    "status": "completed",
+    "conclusion": "skipped",
+    "run_id": 47099635683,
+    "logs_url": null,
+    "steps": null
+  },
+  "run_artifacts": []
+}
