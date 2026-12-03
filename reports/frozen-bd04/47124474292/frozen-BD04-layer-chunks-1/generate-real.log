@@ -1,0 +1,5 @@
+$ git -C /home/runner/work/binary-deletion-codes/binary-deletion-codes cat-file blob 13f2aa36b5cafde4ed13be43c37e7df21061eb8e:03-VERIFIER/original/DC/certificate/balls_14_5.bin
+exit=0 length=604032 sha256=577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223 worktree_equal=true
+$ git -C /home/runner/work/binary-deletion-codes/binary-deletion-codes cat-file blob 13f2aa36b5cafde4ed13be43c37e7df21061eb8e:03-VERIFIER/original/DC/certificate/no_clique_tree_14_5.bin
+exit=0 length=48 sha256=5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e worktree_equal=true
+mode=all slice=64 nodes=48 modules=702

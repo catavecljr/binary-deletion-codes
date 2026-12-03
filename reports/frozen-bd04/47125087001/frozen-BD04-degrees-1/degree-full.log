@@ -1,0 +1,8 @@
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreePredicate.olean FrozenBD04DegreePredicate.lean
+elapsed_s=0.95 max_rss_kb=1812892
+module=FrozenBD04DegreePredicate exit=0 elapsed_s=0.957
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock00000.olean FrozenBD04DegreeBlock00000.lean
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Command terminated by signal 6
+elapsed_s=67.18 max_rss_kb=3590272
+module=FrozenBD04DegreeBlock00000 exit=134 elapsed_s=67.188
