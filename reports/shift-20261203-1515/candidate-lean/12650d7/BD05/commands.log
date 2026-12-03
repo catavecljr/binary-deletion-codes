@@ -1,0 +1,14 @@
+$ git rev-parse HEAD
+exit=0 log=head.txt
+$ lean --version
+exit=0 log=lean-version.txt
+$ lake --version
+exit=0 log=lake-version.txt
+$ git rev-parse HEAD:05-LEAN/source/Lean-Formalization
+exit=0 log=lean-tree.txt
+$ lake --fail-fast build BinaryDeletionFormalization.BD05Exact
+exit=0 log=build.log
+$ lake env lean BD05FinalAxiomAudit.lean
+exit=0 log=axioms.log
+$ lake env lean /home/runner/work/_temp/audit/driver.lean
+exit=0 log=type.log

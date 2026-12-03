@@ -1,0 +1,35 @@
+[
+  {
+    "n": 14,
+    "t": 5,
+    "exact_computational_optimum": 6,
+    "witness": {
+      "words": [
+        "00000000000000",
+        "11111111111111",
+        "11000000001111",
+        "11111111000000",
+        "00001111110011",
+        "10101010101010"
+      ],
+      "position_combinations_per_word": 2002,
+      "ball_sizes": [
+        1,
+        1,
+        14,
+        6,
+        30,
+        382
+      ],
+      "max_pairwise_lcs": 8
+    },
+    "vertices": 9438,
+    "edges": 1200868,
+    "forbidden_clique": 5,
+    "proof_nodes": 48,
+    "candidate_sha256": "577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223",
+    "adjacency_sha256": "62212d4a279ec1d1fb282883ca0cab762933f40020b79bfebe5a0e1dc71df106",
+    "tree_sha256": "5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e",
+    "elapsed_seconds": 1.833
+  }
+]

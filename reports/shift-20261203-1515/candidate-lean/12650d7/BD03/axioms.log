@@ -1,0 +1,4 @@
+'BinaryDeletion.BD03.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.BD03.noClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.BD03.exactOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.BD03.maxCodeSize_13_4' depends on axioms: [propext, Classical.choice, Quot.sound]
