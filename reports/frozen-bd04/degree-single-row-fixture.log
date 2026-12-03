@@ -1,0 +1,14 @@
+> python -B pr4-degree-ci-structure.py
+workflow: calibrate -> 8 shards -> assemble; optional final-replay consumes current-run degree proof
+exit=0
+> python -B pr4-degree-single-fixture.py
+8 shards + calibration partition exactly 9438 rows
+assembled 5 blocks covering [0,38)
+38 ordered toy rows: one checked row statement each; 5 blocks cover [0,38)
+isolating 4 rows after FrozenBD04DegreeRows00008x4 exit=134
+synthetic resource-exit branch replaced one failed 4-row group with exactly four singleton imports
+exit=0
+> bash -n 05-LEAN/Frozen/degree_stage.sh
+exit=0
+> bash -n 05-LEAN/Frozen/check_final_replay.sh
+exit=0

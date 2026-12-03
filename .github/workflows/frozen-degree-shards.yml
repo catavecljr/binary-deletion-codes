@@ -1,0 +1,109 @@
+name: Frozen degree kernel verification
+on:
+  workflow_call:
+    inputs:
+      joint:
+        type: boolean
+        required: true
+permissions:
+  contents: read
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/frozen-degree-env
+      - run: bash 05-LEAN/Frozen/degree_stage.sh calibrate
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bd04-degree-graph-inputs
+          path: ${{ runner.temp }}/degree-inputs
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bd04-degree-part-calibration
+          path: ${{ runner.temp }}/degree-parts/calibration/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frozen-BD04-degrees-calibration-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/degree-receipt/
+          if-no-files-found: warn
+
+  shard:
+    needs: calibrate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/frozen-degree-env
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: bd04-degree-graph-inputs
+          path: ${{ runner.temp }}/degree-inputs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: bd04-degree-part-calibration
+          path: ${{ runner.temp }}/degree-parts/calibration
+      - run: bash 05-LEAN/Frozen/degree_stage.sh shard ${{ matrix.part }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bd04-degree-part-shard-0${{ matrix.part }}
+          path: ${{ runner.temp }}/degree-parts/shard-0${{ matrix.part }}/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frozen-BD04-degrees-shard-${{ matrix.part }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/degree-receipt/
+          if-no-files-found: warn
+
+  assemble:
+    needs: shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/frozen-degree-env
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: bd04-degree-graph-inputs
+          path: ${{ runner.temp }}/degree-inputs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: bd04-degree-part-*
+          path: ${{ runner.temp }}/downloaded-degree-parts
+      - run: bash 05-LEAN/Frozen/degree_stage.sh assemble
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frozen-BD04-degrees-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/degree-receipt/
+          if-no-files-found: warn
+      - name: Joint frozen file replay on the same checked commit
+        if: inputs.joint
+        shell: bash
+        env:
+          BD04_SAME_RUN_DEGREES: '1'
+        run: bash 05-LEAN/Frozen/check.sh "$RUNNER_TEMP/final-receipt" final-replay
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && inputs.joint
+        with:
+          name: frozen-BD04-final-replay-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/final-receipt/
+          if-no-files-found: warn

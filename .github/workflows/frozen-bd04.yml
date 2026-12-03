@@ -6,6 +6,8 @@ on:
       - '05-LEAN/Frozen/**'
       - '05-LEAN/source/**'
       - '.github/workflows/frozen-bd04.yml'
+      - '.github/workflows/frozen-degree-shards.yml'
+      - '.github/actions/frozen-degree-env/**'
 permissions:
   contents: read
 jobs:
@@ -13,6 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       components: ${{ steps.affected.outputs.components }}
+      regular: ${{ steps.affected.outputs.regular }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -24,13 +27,22 @@ jobs:
         run: |
           components=$(python -B 05-LEAN/Frozen/affected.py "$BEFORE" "$GITHUB_SHA")
           echo "components=$components" >> "$GITHUB_OUTPUT"
+          regular=$(jq -c 'map(select(. != "degrees" and . != "final-replay"))' <<< "$components")
+          echo "regular=$regular" >> "$GITHUB_OUTPUT"
+
+  degrees:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.components), 'degrees') || contains(fromJSON(needs.changes.outputs.components), 'final-replay')
+    uses: ./.github/workflows/frozen-degree-shards.yml
+    with:
+      joint: ${{ contains(fromJSON(needs.changes.outputs.components), 'final-replay') }}
   check:
     needs: changes
-    if: needs.changes.outputs.components != '[]'
+    if: needs.changes.outputs.regular != '[]'
     strategy:
       fail-fast: false
       matrix:
-        component: ${{ fromJSON(needs.changes.outputs.components) }}
+        component: ${{ fromJSON(needs.changes.outputs.regular) }}
 
     runs-on: ubuntu-24.04
     timeout-minutes: 150

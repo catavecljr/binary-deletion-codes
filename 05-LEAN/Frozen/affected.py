@@ -32,6 +32,7 @@ deps = {
     "check_layer_chunks": "layer-chunks",
     "FrozenDegree": "degrees",
     "check_degrees": "degrees",
+    "degree_stage": "degrees",
     # The expensive joint replay uses a clean runner after the component jobs pass.
     # Its trigger is an explicit Git trailer on a push touching this workflow's paths.
     "FrozenBD04ExactReplay": "",
@@ -70,6 +71,8 @@ def affected(before, after):
             old, new = (show(ref,path).partition("    timeout-minutes:")[2] for ref in (before,after))
             if not old or old != new:
                 jobs.update(all_jobs)
+        elif path == ".github/workflows/frozen-degree-shards.yml" or path.startswith(".github/actions/frozen-degree-env/"):
+            jobs.add("degrees")
         elif path == "05-LEAN/Frozen/check.sh":
             (old, a), (new, b) = (commands(show(ref,path)) for ref in (before,after))
             if old != new or not a or not b:
