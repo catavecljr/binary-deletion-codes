@@ -11,6 +11,8 @@
 | `b61476b` | 托管 Lean 编译输入常量并把它们写回两个二进制文件；604,032 和 48 字节分别逐字节等于冻结 Git blob。[绑定回执](../../reports/frozen-bd04/47082366961/frozen-BD04-input-1/input-binding.log) |
 | `052ff24` | 从原始输入解码 9,438 个球，与从所有码字重建的候选核对一致。Lean 运行时得到 `replay=some 48`，四种树损坏均被拒绝。[原始执行输出](../../reports/frozen-bd04/47083851509/frozen-BD04-replay-1/full-replay.log) |
 | `052ff24` | 一般图上的 `replay_sound` 和 `replay_consumes` 通过 Lean 内核，八项例子符合预期。两定理的原始公理集合均为 `propext`、`Classical.choice`、`Quot.sound`。[类型与公理](../../reports/frozen-bd04/47083851509/frozen-BD04-tree-1/fixtures.log) |
+| `ad03bcb` | 实际 48 字节再次返回 `some 48`。候选记录交换、重复或截断均被拒绝；树的错误根叶、非法标签、缺支、截断及尾随均返回 `none`。[逐项结果](../../reports/frozen-bd04/47085107937/frozen-BD04-replay-1/full-replay.log) |
+| `ad03bcb` | 实际码字与候选行各取 16 个，两个样本分片的 Lean 命令均退出 0。[逐命令回执](../../reports/frozen-bd04/47085107937/frozen-BD04-calibration-1/commands.log) · [全部 404 个分片的独立作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47089250269) |
 
 发布条款还要求在实际输入常量上取得无条件的 `NoBallClique 14 5 5`。运行时的 `some 48`、对任意图的健全性定理、给定前提的数学归约分别归档。仅当具体前提也获得内核证明后，才在此登记最终实例。
 
