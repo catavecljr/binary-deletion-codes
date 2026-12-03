@@ -62,7 +62,7 @@ def emit_pass(directory, name, rows, pool, size, basis, theorem):
         body += [f"private theorem h{i} : layer rowAtRank {hex(before)} p{i} = (a{i}, b{i}) := by",
                  f"  apply joinSlices (after := {hex(blocked)}) (xs := pSlice{i}) (ys := p{i+1})",
                  f"    (a := aSlice{i}) (b := bSlice{i}) (c := a{i+1}) (d := b{i+1})",
-                 "  路 decide +kernel", "  路 decide +kernel", f"  路 exact h{i+1}"]
+                 "  · decide +kernel", "  · decide +kernel", f"  · exact h{i+1}"]
     body += [f"theorem {theorem} : layer rowAtRank 0 {ls(pool,width)} = ({ls(picked,width)}, {ls(left,width)}) := by",
              f"  rw [show {ls(pool,width)} = p0 by decide +kernel, h0] <;> decide +kernel"]
     source(directory, name, [basis], body)

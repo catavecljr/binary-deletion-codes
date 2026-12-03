@@ -1,0 +1,5 @@
+✔ [1278/1285] Built BinaryDeletionFormalization.CliqueSearch (590ms)
+✔ [1280/1285] Built BinaryDeletionFormalization.FrozenTree (691ms)
+✔ [1282/1285] Built BinaryDeletionFormalization.FrozenNodeChunks (498ms)
+✔ [1284/1285] Built BinaryDeletionFormalization.FrozenLayerChunks (557ms)
+Build completed successfully (1285 jobs).
