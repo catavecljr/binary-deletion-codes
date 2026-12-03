@@ -14,8 +14,8 @@
 
 ## 仍待完成
 
-- 第一候选 `732812b` 因论文排版修订取消。以 `12650d7` 的 Linux 运行收齐 BD-01 和候选归档。BD-02 至 BD-05、五棵 Python 树及论文作业的 ZIP 和包内清单均已独立核对。[当前候选运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47078529747)
+- 汇总论文更正后的候选 `9d44813b46f8a043afc9858f045692a8ceb630f4`。其 BD-02、BD-04、五棵 Python 树和论文回执均已取得。BD-01 的 20 个分片、独立 BD-03/05 作业及最终归档可由同一运行接续。保留 `12650d7` 的独立运行和已归档证据。[修订候选 Linux 运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47084728435) · [阶段候选 Linux 运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47078529747)
 - 冻结字节重放已在 [PR #4](https://github.com/catavecljr/binary-deletion-codes/pull/4) 开始。先交付 BD-04 的绑定与健全性样板，逐组完成后在最终发布候选验收。阶段版和 `v1.0.0` 按[发布验收口径](RELEASE-ACCEPTANCE.md)推进。五份真实树全部只使用标签 `1`，用独立样例覆盖合法标签 `0`。[样板验收用例](../reports/shift-20261203-1515/bd04-frozen-replay-cases.md)
-- 六页候选 PDF 的十个完整哈希排版已复核。论文 §9.1 须把权重上界改为 BD-02 与 BD-04，并在最终候选重建 PDF。已从出版原文复核 2007 年和 2016 年的同参上下界，2015 年论文仍待取得。核对发布归档的文件清单和 SHA-256，把 CI、审计、论文和 `v1.0.0` 绑定到同一提交。[文献复核](../reports/shift-20261203-1515/literature-review.md) · [论文复核意见](https://github.com/catavecljr/binary-deletion-codes/pull/1#issuecomment-7374428546)
+- 已更正论文 §9.1。BD-02、BD-04 使用整数权重上界，BD-03、BD-05 使用分支与着色。已从修订后的六页 PDF 核对这段文字、十个哈希和 38 个码字。2007 年和 2016 年的上下界经原文核实，2015 年学位论文仍待取得。归档作业通过后，校对归档 SHA-256、内部文件清单和受检源码。[修订论文及回执](../reports/shift-20261203-1515/candidate-materials/9d44813/) · [文献复核](../reports/shift-20261203-1515/literature-review.md)
 
 协作回报应包含实际基线 SHA、通过的步骤、失败日志以及仍需接手的工作。最终审计用三项标准公理核对，分别为 `propext`、`Classical.choice` 和 `Quot.sound`。
