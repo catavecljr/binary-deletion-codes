@@ -89,7 +89,7 @@ def iv(mask, width):
     return f"(vertexInterval {hex(mask)} 0 {width})"
 
 
-def render_boundary(body, label, mask, width):
+def render_boundary(body, label, mask, width, *, public=False):
     """Transport only the exterior pool or retained branch list to its public encoding.
     An all-ones or all-zeros run is certified by one bounded-mask equality.
     Right association retains every long range symbolically, even at the root.
@@ -120,8 +120,9 @@ def render_boundary(body, label, mask, width):
         body.append(f"private def {nm} := interval_join_eq {segs[idx][0]} {proof}")
         proof = nm
     # Source range and append terms have exactly the same long runs on both sides.
-    body.append(f"private theorem {label} : {iv(mask,width)} = {ls(mask,width)} := by")
-    body.append(f"  simpa only [List.cons_append, List.nil_append, List.append_nil, List.range_eq_range'] using {proof}")
+    visibility = "" if public else "private "
+    body.append(f"{visibility}theorem {label} : {iv(mask,width)} = {ls(mask,width)} := by")
+    body.append(f"  simpa only [List.append_assoc, List.cons_append, List.nil_append, List.append_nil, List.range_eq_range'] using {proof}")
 
 
 def split_pass(directory, name, rows, pool, basis, theorem, modules, root_slice, block_slices):
@@ -197,11 +198,11 @@ def split_pass(directory, name, rows, pool, basis, theorem, modules, root_slice,
 
 def root_finish(body, tag, node, residual, groups, lemmas, width):
     k=node.need-1
-    render_boundary(body,"poolBinding",residual,width)
     pool=iv(residual,width)
     zero=f"show {iv(0,width)} = [] from interval_zeros (by decide +kernel)"
     remaining=residual
     if tag=="Order":
+        render_boundary(body,"poolBinding",residual,width)
         for j in range(k,len(groups)):
             render_boundary(body,f"chosenBinding{j}",groups[j],width)
         vertices_str=literal([v for v,_,_ in node.children])
@@ -222,7 +223,7 @@ def root_finish(body, tag, node, residual, groups, lemmas, width):
         body += ["  decide +kernel","#print axioms order0"]
     else:
         body += [f"theorem stop0 : cutoff rowAtRank {k} {ls(residual,width)} = true := by",
-                 "  rewrite [← poolBinding]"]
+                 "  rewrite [← stop0PoolBinding]"]
         body += [f"  apply prependCutoff {q}" for q in lemmas]
         body += [f"  rewrite [{zero}]", "  exact cutoffEmpty _ _","#print axioms stop0"]
 
@@ -233,6 +234,14 @@ def prove_colours(directory, rows, node, residual, size, basis, tag, modules, ro
     name = f"FrozenLayer{tag}{ix}"
     pool = residual
     groups, lemmas, passes = [], [], []
+    if ix == 0 and tag == "Stop":
+        boundary = name + "Boundary"
+        body = []
+        render_boundary(body,"stop0PoolBinding",residual,width,public=True)
+        body.append("#print axioms stop0PoolBinding")
+        source(directory,boundary,["BinaryDeletionFormalization.FrozenLayerChunks"],body)
+        modules.append(boundary)
+        passes.append(boundary)
     while pool:
         j = len(groups)
         module = name + "Pass" + str(j)
@@ -298,6 +307,15 @@ def main():
         source(directory, "FrozenLayerBasis", ["BinaryDeletionFormalization.FrozenLayerChunks","FrozenBD04GraphInputs"], [])
     nodes = read_trace(rows,data,target)
     modules = ["FrozenLayerBasis"]
+    if args.fixture:
+        # Long ranges interleaved with singletons force append reassociation,
+        # the exact boundary shape missing from the small three-node tree.
+        width = 24
+        keep = ((1 << width) - 1) ^ sum(1 << v for v in (5, 7, 13, 18))
+        body = []
+        render_boundary(body,"mixedRuns",keep,width)
+        source(directory,"FrozenLayerBoundaryFixture",["BinaryDeletionFormalization.FrozenLayerChunks"],body)
+        modules.insert(0,"FrozenLayerBoundaryFixture")
     selected = nodes if args.mode == "all" else nodes[-1:]
     prefix = "FrozenNodeChunks" + ("Fixture" if args.fixture else "BD04")
     root = nodes[-1]
@@ -306,9 +324,12 @@ def main():
         start = len(modules)
         dependencies = [prefix + str(v.start) for _, v, _ in n.children]
         if n.tag == 1:
-            dependencies.append(prove_colours(directory,rows,n,n.pool,args.slice,"FrozenLayerBasis","Order",modules,args.root_slice,args.block_slices))
             rest = n.children[-1][2] if n.children else n.pool
-            dependencies.append(prove_colours(directory,rows,n,rest,args.slice,"FrozenLayerBasis","Stop",modules,args.root_slice,args.block_slices))
+            colour_pools = [("Order",n.pool),("Stop",rest)]
+            if n is root:
+                colour_pools.reverse()
+            for tag,pool in colour_pools:
+                dependencies.append(prove_colours(directory,rows,n,pool,args.slice,"FrozenLayerBasis",tag,modules,args.root_slice,args.block_slices))
         if n is root:
             root_modules = modules[start:]
             del modules[start:]
@@ -319,7 +340,8 @@ def main():
                     print("import " + module,file=out)
                 emit(out,nodes,len(rows),len(data),"all",args.fixture,checked_layers=True,single=n)
             modules.append(name)
-    modules[1:1] = root_modules
+    root_index = modules.index("FrozenLayerBasis") + 1
+    modules[root_index:root_index] = root_modules
     (directory/"layer-modules.txt").write_text("\n".join(modules)+"\n",encoding="utf8",newline="\n")
     print(f"mode={args.mode} slice={args.slice} nodes={len(selected)} modules={len(modules)}",flush=True)
 

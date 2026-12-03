@@ -1,0 +1,4 @@
+FrozenLayerStop0Pass3Join2At0.lean:8:0: warning: Definition `join0_9438` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+elapsed_seconds=0.76 max_rss_kb=1726188
