@@ -42,12 +42,12 @@ run manuscript-check "$py" -B scripts/release/check-paper.py "$out/replay.stdout
 
 run apt-update sudo apt-get -q update
 run install-paper-tools sudo apt-get -q -y --no-install-recommends install \
-    pandoc texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+    pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern fonts-noto-cjk poppler-utils
 run pandoc-version pandoc --version
-run tex-version pdflatex --version
+run tex-version xelatex --version
 cp paper/manuscript.md "$out/manuscript.md"
-run paper pandoc --from=markdown+tex_math_single_backslash --pdf-engine=pdflatex \
-    -V geometry:margin=20mm -V fontsize=10pt "$out/manuscript.md" -o "$out/manuscript.pdf"
+run paper pandoc --from=markdown+tex_math_single_backslash --pdf-engine=xelatex \
+    --no-highlight -V documentclass=amsart -V "CJKmainfont=Noto Serif CJK SC" -V geometry:margin=22mm -V fontsize=10pt "$out/manuscript.md" -o "$out/manuscript.pdf"
 run pdf-info pdfinfo "$out/manuscript.pdf"
 run pdf-text pdftotext -layout "$out/manuscript.pdf" "$tmp/paper.txt"
 run pdf-check "$py" -B scripts/release/check-paper.py "$out/replay.stdout" "$tmp/paper.txt"

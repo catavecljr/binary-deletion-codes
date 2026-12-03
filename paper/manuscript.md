@@ -1,10 +1,12 @@
 # Five Exact Optima for Short Binary Deletion-Correcting Codes
 
-**Review manuscript — 3 December 2026**
+**Haoqin Zhang (张皓钦), Yifei Xiang (向逸飞)**
+
+**Revised manuscript — 4 December 2026**
 
 ## Abstract
 
-Let \(M_t(n)\) be the largest cardinality of a binary code of length \(n\) that uniquely corrects up to \(t\) deletions. We determine five finite values that were left as intervals in the reference tables examined here:
+Let \(M_t(n)\) be the largest cardinality of a binary code of length \(n\) that uniquely corrects up to \(t\) deletions. We give explicit constructions and independently checkable upper-bound certificates for five finite values:
 \[
 M_3(12)=12,\quad M_4(12)=6,\quad M_4(13)=7,\quad
 M_5(14)=6,\quad M_5(15)=7.
@@ -21,17 +23,17 @@ A deletion channel removes symbols from a transmitted word without revealing the
 
 Write \(M_t(n)\) for the maximum cardinality of a subset \(C\subseteq\{0,1\}^n\) such that the transmitted codeword is uniquely determined after at most \(t\) deletions.
 
-The following entries record the intervals in the two comparison tables. Section 9 gives an additional upper bound for the second row.
+Table 1 separates the published comparisons by source. An interval \([L,U]\) reports \(L\le M_t(n)\le U\). The endpoints are inclusive, and \(L<U\) means the cited table leaves a gap. A dash indicates that the source does not report this case.
 
-| \(n\) | \(t\) | Interval in cited table | Value proved here |
-|---:|---:|---:|---:|
-| 12 | 3 | 12–16 | 12 |
-| 12 | 4 | 6–10 | 6 |
-| 13 | 4 | 6–14 | 7 |
-| 14 | 5 | 5–10 | 6 |
-| 15 | 5 | 6–14 | 7 |
+| \((n,t)\) | Landjev–Haralambiev [4], pp. 20, 24 | Kolev [2], Table 1 | Weindel–Heckel [1], Table 2 | Exact here |
+|---|---:|---:|---:|---:|
+| (12,3) | 10–22 | 11–22 | 12–16 | 12 |
+| (12,4) | 5–10 | 6–10 | — | 6 |
+| (13,4) | 5–14 | 6–14 | — | 7 |
+| (14,5) | 5–10 | 5–10 | — | 6 |
+| (15,5) | 5–14 | 6–14 | — | 7 |
 
-The interval for \((n,t)=(12,3)\) is reported by Weindel and Heckel in their 2026 study of LLM-guided search for deletion-correcting codes. The other four intervals appear in Kolev's table of known binary deletion-code bounds. We provide a certificate for each exact value. These table entries alone do not establish a priority claim.
+Table: Published intervals by source and verified values. Section 9 gives the earlier matching upper bound for \((12,4)\).
 
 The contribution is finite and exact: five extremal values, explicit witnesses, and reproducible exhaustive upper-bound searches. We do not claim a new asymptotic bound or a new general coding-theoretic construction. The graph reduction and greedy-colouring search use established ideas; the evidence consists of explicit witnesses and independently checkable upper bounds.
 
@@ -99,7 +101,7 @@ The first task is a direct finite check. The second is an exact graph search.
 
 ## 4. Explicit constructions
 
-The following table gives the witnesses used for the lower bounds. The empty word is not involved: all codewords have the prescribed common length.
+Table 2 lists the sizes attained by the witnesses. The empty word is not involved: all codewords have the prescribed common length.
 
 | \((n,t)\) | Code size | Codewords |
 |---|---:|---|
@@ -109,9 +111,15 @@ The following table gives the witnesses used for the lower bounds. The empty wor
 | (14,5) | 6 | listed in Appendix A |
 | (15,5) | 7 | listed in Appendix A |
 
+Table: Explicit lower-bound constructions.
+
 For each witness, the verifier enumerates every choice of \(n-t\) retained positions. It converts the resulting subsequence to its binary integer encoding and checks that no output is shared by two distinct codewords. This is an exact set-disjointness test; no floating-point arithmetic or probabilistic test is used.
 
 The number of distinct outputs across all codewords in the five witnesses is respectively 230, 184, 217, 434, and 756. These totals are recorded as consistency checks in the computation certificates; the proof relies on pairwise disjointness, not on the totals alone.
+
+### 4.1. Runs and deletion-ball sizes
+
+Excluding the constant words, the median run counts in the five displayed witnesses are \(3,3.5,3,3.5,3\), respectively. Among all length-\(n\) words whose balls avoid the two constant outputs, the corresponding medians are \(7,7,7,8,8\). The median sizes of the residual witness balls are \(10,19,11,22,15\), and those of the distinct candidate balls are \(38,56,74,124,166\). For \((12,3)\), the twelve ball sizes in Appendix A order are \(1,1,4,4,4,4,10,10,29,67,29,67\). For one deletion, a word has one distinct output per run [2, Sec. 2]. For multiple deletions, the witness statistics suggest trying low run counts or small balls early in a constructive search. These statistics describe the displayed witnesses. The \((15,5)\) witness also contains an alternating word with a ball of size 638.
 
 ## 5. Exact construction of the compatibility graph
 
@@ -139,7 +147,7 @@ All of these operations are exact. In particular, the graph is not sampled, appr
 
 To rule out a clique of target size \(q=m-1\), the search is applied to the compatibility graph.
 
-At each search node, let \(S\) be the currently available vertex set. A deterministic greedy proper colouring partitions \(S\) into independent colour classes. A clique can contain at most one vertex from each class. Moreover, the search schedule orders vertices by nondecreasing colour, so every prefix ending at a vertex of colour \(c\) has clique number at most \(c\).
+At each search node, let \(S\) be the currently available vertex set. A deterministic greedy proper colouring partitions \(S\) into independent colour classes. A clique can contain at most one vertex from each class. Moreover, the search schedule orders vertices by nondecreasing colour, so every prefix ending at a vertex of colour \(c\) has clique number at most \(c\). The implementation assigns colours starting at 1. With a zero-based colour index, the same bound is the index plus one.
 
 The search processes this schedule in reverse. For a vertex \(v\), it branches on cliques that contain \(v\) and whose other vertices are still available neighbors of \(v\). The recursive target decreases from \(q\) to \(q-1\). Once the current prefix has colour bound below the target, the branch is impossible and the remaining prefix is pruned.
 
@@ -153,13 +161,15 @@ For each parameter pair, the decision target is \(m-1\). A clique of that size, 
 
 The independent implementation uses direct enumeration of retained-position combinations, rather than recurrence (5.1), to generate deletion balls. It then builds the compatibility graph and performs the same mathematically justified exact clique decision. A cross-check compares the full sorted candidate-ball lists and the full adjacency lists produced by the submitted recurrence implementation and the independent combinations implementation.
 
-| \((n,t)\) | Claimed \(M_t(n)\) | Vertices | Edges | Target | Calls |
+| \((n,t)\) | Claimed \(M_t(n)\) | Vertices | Edges | Target clique | Search calls |
 |---|---:|---:|---:|---:|---:|
 | (12,3) | 12 | 3,498 | 2,378,777 | 11 | 1,990,243 |
 | (12,4) | 6 | 2,508 | 206,666 | 5 | 75 |
 | (13,4) | 7 | 6,006 | 2,207,322 | 6 | 9,548 |
 | (14,5) | 6 | 9,438 | 1,200,868 | 5 | 48 |
 | (15,5) | 7 | 22,880 | 14,073,711 | 6 | 2,668 |
+
+Table: Compatibility graphs and recursive calls for the exact clique search.
 
 The adjacency fingerprints below are SHA-256 hashes of the complete packed adjacency matrices. Vertices are initially ordered by increasing integer deletion-ball bitset. Each adjacency row is packed into a fixed-width little-endian byte string; rows are concatenated in vertex order before hashing.
 
@@ -172,9 +182,11 @@ The adjacency fingerprints below are SHA-256 hashes of the complete packed adjac
 (15,5)  26a7b04adc2fd5466123171f188574449c244708907ad7ac4bac46a5b98dc609
 ```
 
+**Table 4. Packed adjacency SHA-256 for each case.**
+
 ### 7.1. Compact no-clique proof trees
 
-For each graph search, we additionally export a compact preorder proof tree. A byte equal to 0 denotes a cardinality-prune leaf. A byte equal to 1 denotes a branch node. At a branch node, the checker recomputes the deterministic reverse greedy-colour schedule and consumes one child proof for every schedule entry whose colour is at least the current target. The first entry with a smaller colour is the terminal, valid colouring prune. Thus the child count is recomputed from the graph and search state rather than trusted from the certificate file.
+For each graph search, we additionally export a compact preorder proof tree. A byte equal to 0 denotes a cardinality-prune leaf. A byte equal to 1 denotes a branch node. At a branch node, the checker recomputes the deterministic reverse greedy-colour schedule and consumes one child proof for every schedule entry whose colour is at least the current target. The first entry with a smaller colour is the terminal, valid colouring prune. The checker derives the child count from the graph and search state. The exporter emits exactly one one-byte tag per visited recursive search node, with no per-node payload or file header. The call counts in Table 3 therefore equal the byte lengths reported below.
 
 The candidate deletion-ball bitsets are stored separately as fixed-width little-endian records. The checker reconstructs the complete graph, checks the candidate-ball and adjacency fingerprints, then consumes the entire proof tree. It rejects a truncated tree, unused trailing bytes, an invalid tag, a missing colour cutoff, or any graph/hash mismatch.
 
@@ -187,7 +199,9 @@ The candidate deletion-ball bitsets are stored separately as fixed-width little-
 (15,5)      2,668  560f88b2baea2afdac882fedc0b7626277f7cd6b5a92b1d4b85846779e24616d
 ```
 
-The direct-combinations implementation and the submitted recurrence implementation produced identical candidate-ball lists and identical adjacency lists in all five cases. Their clique searches returned the same decision and recursive-call count in all five cases. The independent witness checker also confirmed pairwise disjoint deletion balls for every construction. The Python proof-tree checker accepted all five exported trees, including the 1,990,243-node tree for (12,3). The Lean development checks structured certificates in theorem-specific modules. The archived Python byte stream and the data consumed by these modules have different formats. Verification of the structured inputs establishes no correspondence between their encodings.
+**Table 5. Archived proof-tree lengths and SHA-256.**
+
+The direct-combinations and recurrence implementations produced identical candidate lists and adjacency rows, and agreed on the search decision and call count in every case. The Python checker validated the witnesses and all five frozen byte trees. Section 9.1 gives separate receipts for the Lean theorems and the frozen-byte validation.
 
 These records make the computations reproducible and detect accidental changes in candidate ordering, bit encoding, graph construction, or search behavior. The hashes are fingerprints, not substitutes for the mathematical proof of search completeness given in Section 6.
 
@@ -212,29 +226,49 @@ M_5(15)=7.
 
 The results are finite exact determinations. They do not imply an asymptotic formula for \(M_t(n)\), classify all optimal codes, or establish uniqueness up to equivalence. The graph-search method is tailored to the five parameter pairs and is not claimed to scale to arbitrary \(n,t\).
 
-The variable-length binary insertion–deletion table maintained by Houghten gives \(D_2(12,10)=7\) [3]. For length-12 words, four-deletion correction implies insertion–deletion distance at least ten, since this distance is twice twelve minus twice the longest common subsequence length. Adjoining the empty word to any such fixed-length code gives a variable-length code with minimum distance at least ten: its distance from each original word is twelve. Thus \(M_4(12)+1\leq 7\). The six-word construction in Appendix A attains this earlier upper bound. This deduction uses the variable-length insertion–deletion table. Substitution-inclusive edit-distance tables have a different metric.
+Houghten's online *Table of Bounds on Optimal Binary Insertion-Deletion Correcting Codes* [3] gives \(D_2(12,10)=7\) at row \(n=12\), column \(d=10\) (accessed 4 December 2026). Here \(n\) is the maximum word length and \(d\) is the minimum insertion–deletion distance. A four-deletion-correcting fixed-length code of length 12 has pairwise longest common subsequence length at most 7, so its minimum insertion–deletion distance is at least \(2(12-7)=10\). Adding the empty word maintains that distance, since its distance from each length-12 word is 12. Hence \(M_4(12)+1\le 7\). Together with the six-word lower bound in Kolev [2], this already yields the exact value \(M_4(12)=6\). Our contribution for this case is an explicit witness and independent certificates.
 
-The lower and upper bounds in Landjev and Haralambiev [4, pp. 20, 24] give the intervals 10–22, 5–10, 5–14, 5–10 and 5–14 for the five parameter pairs in the order of Section 1. Each of these intervals is strict. The 2015 thesis cited as the source for Kolev's Table 1 remains to be examined. Our independent certificates and explicit constructions support the stated values. Historical priority requires separate review.
+For \((12,3)\), Weindel and Heckel [1, Table 2] report a twelve-word construction and an upper bound of sixteen. Our certificate establishes the matching upper bound. For \((13,4)\), \((14,5)\), and \((15,5)\), the checked case-specific sources give the intervals in Table 1. We did not locate prior matching upper bounds for these three cases or for \((12,3)\) in the reviewed sources. K. Landjev's 2015 MSc thesis [5], cited by Kolev as the source of Table 1, could not be obtained for direct comparison. The paper makes no claim of historical priority.
 
 ### 9.1. Reproduction and proof scope
 
-From a clean candidate checkout, run the following on a Linux runner.
+**Data and code availability.** The [Binary Deletion Codes repository](https://github.com/catavecljr/binary-deletion-codes) holds the [pinned reproduction checkout](https://github.com/catavecljr/binary-deletion-codes/tree/9770b9dc6e9997779b1559b3f43a67f058894902). The witnesses are in `02-CONSTRUCTIONS/CODEWORDS.json`. The `03-VERIFIER/original/DC/certificate/` directory contains the `balls_N_T.bin`, `no_clique_tree_N_T.bin`, and `proof_tree_N_T.json` files. The latter record candidate-ball, adjacency and tree digests. The original data are also available in the [v0.1.0 release with checksum](https://github.com/catavecljr/binary-deletion-codes/releases/tag/v0.1.0). The [audited candidate run](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47084728435) and [archived reproduction guide](https://github.com/catavecljr/binary-deletion-codes/blob/0b55ec83baeda23c377b3d4c923d8583c6bf0c0c/reports/shift-20261203-1515/REPRODUCE.md) identify the corresponding toolchain, source and evidence.
 
-```bash
-python3 -B 03-VERIFIER/independent/audit.py
-python3 -B -m pytest -q 03-VERIFIER/original/DC/verifier/test_verifier.py
+Use Git and CPython 3.12 on a clean checkout. The commands below work from a shell in Ubuntu 24.04 with Git and Python installed. Both modes use the standard library.
+
+```{=latex}
+\begin{samepage}
 ```
 
-The first command processes all five archived byte trees. The Lean job separately builds the exact-theorem modules and records their types and axiom dependencies. It uses structured certificates. BD-02 and BD-04 use integer weights on deletion outputs to bound disjoint packings. BD-03 and BD-05 use branching and colouring certificates for the residual graph. The archive binds each job's evidence to the Git commit in its receipt. The v1.0.0 acceptance decision also requires Lean to bind and consume each original byte stream and derive its no-clique result, either by direct decoding or by a kernel-checked conversion. The reproducibility guide in the distribution describes the input files, commands, package contents and digest checks.
+```bash
+git clone https://github.com/catavecljr/binary-deletion-codes.git
+cd binary-deletion-codes
+git checkout --detach 9770b9dc6e9997779b1559b3f43a67f058894902
+python3 -B reproduce.py
+python3 -B reproduce.py --full
+```
+
+```{=latex}
+\end{samepage}
+```
+
+The quick command rebuilds the graphs from frozen candidate lists and validates the witnesses. The full command independently enumerates all candidates and checks every node of every frozen proof tree. On one Windows 11 (build 26200) run with CPython 3.12.10, an Intel Core Ultra 9 290HX Plus, and 16 GiB of RAM, the quick and full commands took 7.14 and 124.79 seconds of wall time. The corresponding peak Python working sets were 108.4 and 253.7 MiB. These measurements are for those Python invocations.
+
+**Lean theorem and byte audit.** The five unconditional Lean declarations in the [archived type and axiom receipts](https://github.com/catavecljr/binary-deletion-codes/tree/0b55ec83baeda23c377b3d4c923d8583c6bf0c0c/reports/shift-20261203-1515/candidate-lean/9d44813) prove the five mathematical equalities in Theorem 8.1 through theorem-specific structured certificates. The checks use Lean 4.36.0, Lake, and the pinned Mathlib revisions in the repository. BD-02 and BD-04 use integer weights on deletion outputs. BD-03 and BD-05 use branching and colouring, and BD-01 uses its own structured search certificates. The independent Python replay checks the original on-disk format in all five cases.
+
+For the original BD-04 bytes, the [hosted tree build](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47158177434) compiled `NodeChunks.consumes`, which evaluates `treeBytes.data` to `some 48` under the frozen ranked graph. The Lean inputs were exported back to bytes and compared to the original Git blobs. Separate [component receipts](https://github.com/catavecljr/binary-deletion-codes/pull/4) cover decoding, candidate coverage, graph edges, rank and degrees. The fresh [joint kernel run](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012) was launched to obtain a single receipt for the closed no-clique conclusion on the original bytes. The preceding component and tree receipts are the checked results reported here. The other four original byte trees are covered by the Python replay described above.
 
 ## References
 
-1. F. Weindel and R. Heckel, “LLM-Guided Search for Deletion-Correcting Codes,” arXiv:2504.00613v2, 5 June 2026. https://arxiv.org/abs/2504.00613
+1. F. Weindel and R. Heckel, “LLM-Guided Search for Deletion-Correcting Codes,” *Transactions on Machine Learning Research* (2026). [arXiv:2504.00613v2, Table 2](https://arxiv.org/html/2504.00613v2#S5.T2).
 2. E. Kolev, “Optimal Binary \(t\)-Deletion-Correcting Codes,” *Mathematics and Education in Mathematics*, Proceedings of the Forty Fifth Spring Conference of the Union of Bulgarian Mathematicians, Pleven, 2016, pp. 135–139. https://www.math.bas.bg/~smb/2016_PK/tom_2016/pdf/135-139.pdf
-3. S. Baker, R. Flack and S. Houghten, “Optimal Variable-Length Insertion-Deletion Correcting Codes and Edit Metric Codes,” *Congressus Numerantium* 186, pp. 65–80. [Author's binary insertion–deletion table, row 12, column 10](https://www.cosc.brocku.ca/~shoughten/insdel.html).
-4. I. Landjev and K. Haralambiev, “On Multiple Deletion Codes,” *Serdica Journal of Computing* 1(1), 13–26 (2007). [Journal article and tables, pp. 20 and 24](https://serdica-comp.math.bas.bg/index.php/serdicajcomputing/article/download/sjc.2007.1.13-26/pdf).
+3. S. Baker, R. Flack and S. Houghten, “Optimal Variable-Length Insertion-Deletion Correcting Codes and Edit Metric Codes,” *Congressus Numerantium* 186, pp. 65–80. [Companion online table, row 12, column 10](https://cosc.brocku.ca/~shoughten/insdel.html), accessed 4 December 2026.
+4. I. Landjev and K. Haralambiev, “On Multiple Deletion Codes,” *Serdica Journal of Computing* 1(1), 13–26 (2007). [doi:10.55630/sjc.2007.1.13-26](https://doi.org/10.55630/sjc.2007.1.13-26). [Printed pp. 20 and 24](https://serdica-comp.math.bas.bg/index.php/serdicajcomputing/article/download/sjc.2007.1.13-26/pdf).
+5. K. Landjev, *Codes Correcting Deletions*, MSc thesis, Sofia University, 2015 (in Bulgarian). Bibliographic identification from [Kolev’s reference list, p. 286](https://www.math.bas.bg/serdica/2016/2016-277-286.pdf#page=11).
 
----
+```{=latex}
+\clearpage
+```
 
 ## Appendix A. Explicit codewords
 
@@ -278,3 +312,13 @@ Each block lists the codewords for one parameter pair.
 111111000000000   000111111111000   111000111000111
 010101010101010
 ```
+
+## Author contributions
+
+Haoqin Zhang and Yifei Xiang jointly contributed to formal analysis, software, validation, and writing (original draft and review & editing).
+
+Haoqin Zhang led conceptualization, methodology, data curation, and project administration. Zhang defined the research scope and release criteria, curated the frozen codebooks and certificates, and integrated the evidence and release checks. Zhang developed and audited the local BD-05 Lean replay, independently rechecked BD-04 and repaired its root-cutoff boundary, and prepared the initial research draft and reviewed proof attributions.
+
+Yifei Xiang developed Lean checks for BD-04 frozen-input decoding, candidate coverage, and the ordered graph. Xiang independently replayed the Python certificates, implemented hosted Lean theorem and axiom audits, and prepared and revised the review manuscript and reproduction guide.
+
+GitHub contribution records. [Zhang's freeze and initial draft](https://github.com/catavecljr/binary-deletion-codes/commit/13f2aa36b5cafde4ed13be43c37e7df21061eb8e) · [Zhang's local Lean audit](https://github.com/catavecljr/binary-deletion-codes/commit/a20d396697463f0e5d3fd171f53110ec4f55df16) · [Xiang's manuscript and audit](https://github.com/catavecljr/binary-deletion-codes/commit/732812b09f76a863953085f00a31fa0383edd52f) · [Xiang's frozen-input work](https://github.com/catavecljr/binary-deletion-codes/pull/4).

@@ -1,0 +1,7 @@
+(n,t)  V  E  sha256(adjacency)  witness  clique-bound
+(12,3)  3498  2378777  d7648fa683533f31344cd7e464404d578ee92f9f6a3479939531c10989fab851  witness-ok  clique-bound-ok
+(12,4)  2508  206666  5fa192a5b1a52e5d04e06c1b342232b9430512b95ab423f1b95678c0626b944e  witness-ok  clique-bound-ok
+(13,4)  6006  2207322  5f3f6ca262f3ff0bee90f2a7e649e918567325d701f90a4583e800a341e66a77  witness-ok  clique-bound-ok
+(14,5)  9438  1200868  62212d4a279ec1d1fb282883ca0cab762933f40020b79bfebe5a0e1dc71df106  witness-ok  clique-bound-ok
+(15,5)  22880  14073711  26a7b04adc2fd5466123171f188574449c244708907ad7ac4bac46a5b98dc609  witness-ok  clique-bound-ok
+elapsed 124.72 s

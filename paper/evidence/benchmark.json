@@ -1,0 +1,19 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "cpu": "Intel Core Ultra 9 290HX Plus",
+  "runs": [
+    {
+      "mode": "quick",
+      "wall_s": 7.14,
+      "peak_working_set_mib": 108.4,
+      "exit": 0
+    },
+    {
+      "mode": "full",
+      "wall_s": 124.79,
+      "peak_working_set_mib": 253.7,
+      "exit": 0
+    }
+  ]
+}
