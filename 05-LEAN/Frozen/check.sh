@@ -70,6 +70,15 @@ case "${2:?component}" in
     run root-source python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/FrozenNodeChunks.py" "$generated" --mode root-order
     run root-order timeout -k 15s 15m lean -s 131072 FrozenNodeChunksBD04RootOrder.lean
     ;;
+  coverage-full)
+    generated="$RUNNER_TEMP/bd04-inputs"
+    run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
+    run generate python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/generate_coverage.py" "$generated"
+    run basis lake build BinaryDeletionFormalization.FrozenCoverage
+    export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+    export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+    run full-coverage python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/check_coverage_shards.py" "$generated" "$out/coverage-shards" --workers 2
+    ;;
   calibration)
     generated="$RUNNER_TEMP/bd04-inputs"
     run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
