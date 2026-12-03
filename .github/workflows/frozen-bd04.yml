@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        component: [input, tree, balls, graph, bound, replay, coverage, calibration]
+        component: [input, tree, balls, graph, bound, replay, coverage, calibration, kernel, graph-cert]
 
     runs-on: ubuntu-24.04
     timeout-minutes: 150

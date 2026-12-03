@@ -214,4 +214,19 @@ theorem replay_sound {rows : Array Nat} {k consumed : Nat} {bytes : Array UInt8}
   | none => simp [replay, hn] at h
   | some j => exact node_sound _ _ _ _ _ _ C hn (fun v hv => List.mem_range.mpr (hp v hv)) hc
 
+/-- Indexable rows permit the concrete graph to share immutable chunks across reductions. -/
+def replayIndexed (row : Nat → Nat) (size k : Nat) (bytes : Array UInt8) : Option Nat := do
+  let endPos ← node row bytes k (List.range size) 0
+  if endPos == bytes.size then some endPos else none
+
+theorem replayIndexed_array (rows : Array Nat) (k : Nat) (bytes : Array UInt8) :
+    replayIndexed (rowAt rows) rows.size k bytes = replay rows k bytes := rfl
+
+theorem replayIndexed_sound {row : Nat → Nat} {size k consumed : Nat} {bytes : Array UInt8}
+    (h : replayIndexed row size k bytes = some consumed) (C : Finset Nat)
+    (hp : ∀ v ∈ C, v < size) (hc : Clique row C) : C.card < k := by
+  cases hn : node row bytes k (List.range size) 0 with
+  | none => simp [replayIndexed, hn] at h
+  | some j => exact node_sound _ _ _ _ _ _ C hn (fun v hv => List.mem_range.mpr (hp v hv)) hc
+
 end BinaryDeletion.FrozenTree

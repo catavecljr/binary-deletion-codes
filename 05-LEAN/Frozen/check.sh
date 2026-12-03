@@ -23,6 +23,29 @@ case "${2:?component}" in
     project_path=$(lake env printenv LEAN_PATH)
     run full-replay env "LEAN_PATH=$RUNNER_TEMP/bd04-inputs:$project_path" lean --run FrozenBD04Run.lean
     ;;
+  kernel|graph-cert)
+    generated="$RUNNER_TEMP/bd04-inputs"
+    run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
+    run graph-inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/generate_graph_certificate.py" "$generated" --inputs-only
+    if [[ $2 == kernel ]]; then
+      run basis lake build BinaryDeletionFormalization.FrozenTree
+    else
+      run basis lake build BinaryDeletionFormalization.FrozenGraphCertificate
+      run graph-fixtures lake env lean FrozenGraphCertificateTests.lean
+    fi
+    project_path=$(lake env printenv LEAN_PATH)
+    export LEAN_PATH="$generated:$project_path"
+    export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+    driver="$PWD/FrozenBD04KernelReplay.lean"
+    cd "$generated"
+    run graph-literals lean -o FrozenBD04GraphInputs.olean FrozenBD04GraphInputs.lean
+    if [[ $2 == kernel ]]; then
+      run kernel-replay timeout -k 20s 20m lean -s 131072 "$driver"
+    else
+      run graph-window-source python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/generate_graph_certificate.py" "$generated" --skip-inputs --first-row 0 --rows 1 --columns 64
+      run graph-window lean FrozenBD04GraphWindow_0_1_64.lean
+    fi
+    ;;
   calibration)
     generated="$RUNNER_TEMP/bd04-inputs"
     run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
