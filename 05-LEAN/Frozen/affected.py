@@ -26,6 +26,7 @@ deps = {
     "FrozenIncidence": "incidence graph-full",
     "FrozenIncidenceTests": "incidence",
     "check_input_order": "input-order",
+    "hosted_receipt": "layer-chunks",
     "FrozenLayerChunks": "layer-chunks",
     "generate_layer_chunks": "layer-chunks",
     "check_layer_chunks": "layer-chunks",

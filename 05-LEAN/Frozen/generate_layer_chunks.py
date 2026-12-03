@@ -69,7 +69,58 @@ def emit_pass(directory, name, rows, pool, size, basis, theorem):
     return picked, left
 
 
-def prove_colours(directory, rows, node, residual, size, basis, tag, modules):
+def join_proofs(body, pieces):
+    """Combine Scan witnesses in a balanced tree, sharing the exact blocked boundaries."""
+    level = pieces
+    while len(level) > 1:
+        following = []
+        for i in range(0, len(level) - 1, 2):
+            start, _, a = level[i]
+            _, end, b = level[i+1]
+            name = f"join{start}_{end}"
+            body.append(f"private def {name} := Scan.join {a} {b}")
+            following.append((start, end, name))
+        if len(level) % 2:
+            following.append(level[-1])
+        level = following
+    return level[0][2]
+
+
+def split_pass(directory, name, rows, pool, basis, theorem, modules, root_slice, block_slices):
+    chunks = list(colour_chunks(rows, pool, root_slice))
+    width = len(rows)
+    group_proofs, imports = [], []
+    for start in range(0, len(chunks), block_slices):
+        group = name + "Block" + str(start)
+        imports.append(group)
+        body, pieces = [], []
+        for i in range(start, min(start + block_slices, len(chunks))):
+            before, after, part, keep, defer = chunks[i]
+            helper = f"step{i}"
+            body += [f"private theorem {helper} : Scan rowAtRank {hex(before)} {hex(after)}"
+                     f" {ls(part,width)} {ls(keep,width)} {ls(defer,width)} := by",
+                     "  constructor <;> decide +kernel"]
+            pieces.append((i,i+1,helper))
+        merged = join_proofs(body, pieces)
+        first, last = pieces[0][0], pieces[-1][1]
+        visible = f"scan{group}"
+        part, keep, defer = (sum(c[index] for c in chunks[first:last]) for index in (2,3,4))
+        body.append(f"theorem {visible} : Scan rowAtRank {hex(chunks[first][0])} {hex(chunks[last-1][1])}"
+                    f" {ls(part,width)} {ls(keep,width)} {ls(defer,width)} := {merged}")
+        source(directory, group, [basis], body)
+        modules.append(group)
+        group_proofs.append((first,last,visible))
+    body = []
+    merged = join_proofs(body, group_proofs)
+    picked, left = (sum(c[index] for c in chunks) for index in (3,4))
+    body += [f"theorem {theorem} : layer rowAtRank 0 {ls(pool,width)} ="
+             f" ({ls(picked,width)}, {ls(left,width)}) := {merged}.result",
+             f"#print axioms {theorem}"]
+    source(directory, name, imports, body)
+    return picked, left
+
+
+def prove_colours(directory, rows, node, residual, size, basis, tag, modules, root_slice, block_slices):
     width = len(rows)
     ix = node.start
     name = f"FrozenLayer{tag}{ix}"
@@ -79,7 +130,10 @@ def prove_colours(directory, rows, node, residual, size, basis, tag, modules):
         j = len(groups)
         module = name + "Pass" + str(j)
         lemma = f"scan{tag}{ix}_{j}"
-        kept, pool = emit_pass(directory,module,rows,pool,size,basis,lemma)
+        if ix == 0:
+            kept, pool = split_pass(directory,module,rows,pool,basis,lemma,modules,root_slice,block_slices)
+        else:
+            kept, pool = emit_pass(directory,module,rows,pool,size,basis,lemma)
         modules.append(module)
         passes.append(module)
         groups.append(kept)
@@ -111,9 +165,11 @@ def main():
     p.add_argument("--fixture",action="store_true")
     p.add_argument("--mode",choices=("root","all"),default="root")
     p.add_argument("--slice",type=int,default=64)
+    p.add_argument("--root-slice", type=int, default=16)
+    p.add_argument("--block-slices", type=int, default=8)
     args=p.parse_args()
     directory=args.directory.resolve()
-    if args.slice <= 0:
+    if min(args.slice,args.root_slice,args.block_slices) <= 0:
         p.error("slice must be positive")
     directory.mkdir(parents=True,exist_ok=True)
     if args.fixture:
@@ -134,12 +190,18 @@ def main():
     modules = ["FrozenLayerBasis"]
     selected = nodes if args.mode == "all" else nodes[-1:]
     prefix = "FrozenNodeChunks" + ("Fixture" if args.fixture else "BD04")
+    root = nodes[-1]
+    root_modules = []
     for n in selected:
+        start = len(modules)
         dependencies = [prefix + str(v.start) for _, v, _ in n.children]
         if n.tag == 1:
-            dependencies.append(prove_colours(directory,rows,n,n.pool,args.slice,"FrozenLayerBasis","Order",modules))
+            dependencies.append(prove_colours(directory,rows,n,n.pool,args.slice,"FrozenLayerBasis","Order",modules,args.root_slice,args.block_slices))
             rest = n.children[-1][2] if n.children else n.pool
-            dependencies.append(prove_colours(directory,rows,n,rest,args.slice,"FrozenLayerBasis","Stop",modules))
+            dependencies.append(prove_colours(directory,rows,n,rest,args.slice,"FrozenLayerBasis","Stop",modules,args.root_slice,args.block_slices))
+        if n is root:
+            root_modules = modules[start:]
+            del modules[start:]
         if args.mode == "all":
             name = prefix + ("All" if n.start == 0 else str(n.start))
             with (directory/(name+".lean")).open("w",encoding="utf8",newline="\n") as out:
@@ -147,6 +209,7 @@ def main():
                     print("import " + module,file=out)
                 emit(out,nodes,len(rows),len(data),"all",args.fixture,checked_layers=True,single=n)
             modules.append(name)
+    modules[1:1] = root_modules
     (directory/"layer-modules.txt").write_text("\n".join(modules)+"\n",encoding="utf8",newline="\n")
     print(f"mode={args.mode} slice={args.slice} nodes={len(selected)} modules={len(modules)}",flush=True)
 

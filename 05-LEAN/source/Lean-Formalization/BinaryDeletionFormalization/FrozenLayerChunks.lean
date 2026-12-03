@@ -28,6 +28,24 @@ theorem joinSlices {row : Nat → Nat} {before after : Nat}
     layer row before (xs ++ ys) = (a ++ c, b ++ d) := by
   rw [layer_append, left, boundary, right]
 
+/-- Both the partition and the outgoing blocked mask of a consecutive scan. -/
+structure Scan (row : Nat → Nat) (before after : Nat) (xs keep defer : List Nat) : Prop where
+  result : layer row before xs = (keep, defer)
+  boundary : afterSlice row before xs = after
+
+private theorem afterSlice_append (row : Nat → Nat) (before : Nat) (xs ys : List Nat) :
+    afterSlice row before (xs ++ ys) = afterSlice row (afterSlice row before xs) ys := by
+  induction xs generalizing before with
+  | nil => rfl
+  | cons v vs ih => simp only [List.cons_append, afterSlice, ih]
+
+theorem Scan.join {row : Nat → Nat} {a b c : Nat}
+    {xs ys keepL keepR deferL deferR : List Nat}
+    (left : Scan row a b xs keepL deferL) (right : Scan row b c ys keepR deferR) :
+    Scan row a c (xs ++ ys) (keepL ++ keepR) (deferL ++ deferR) :=
+  ⟨joinSlices left.result left.boundary right.result, by
+    rw [afterSlice_append, left.boundary, right.boundary]⟩
+
 theorem prependLayer {row : Nat → Nat} {p a b : List Nat} {fuel : Nat}
     {cols : List (List Nat)} (ne : p ≠ []) (scan : layer row 0 p = (a, b))
     (tail : layers row fuel b = some cols) : layers row (fuel+1) p = some (a :: cols) := by

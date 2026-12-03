@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Sourced by check.sh after the component checks pass.
 scripts="$GITHUB_WORKSPACE/05-LEAN/Frozen"
+source "$scripts/hosted_receipt.sh"
 generated="$RUNNER_TEMP/bd04-final"
 run basis lake build BinaryDeletionFormalization.FrozenBound BinaryDeletionFormalization.FrozenCoverage BinaryDeletionFormalization.FrozenIncidence BinaryDeletionFormalization.FrozenLayerChunks BinaryDeletionFormalization.FrozenDegree
 project_path=$(lake env printenv LEAN_PATH)
