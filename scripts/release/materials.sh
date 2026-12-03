@@ -50,7 +50,6 @@ run paper pandoc --from=markdown+tex_math_single_backslash --pdf-engine=pdflatex
     -V geometry:margin=20mm -V fontsize=10pt "$out/manuscript.md" -o "$out/manuscript.pdf"
 run pdf-info pdfinfo "$out/manuscript.pdf"
 run pdf-text pdftotext -layout "$out/manuscript.pdf" "$tmp/paper.txt"
-run pdf-witness grep -F 010101010101010 "$tmp/paper.txt"
-run pdf-scope grep -F 'structured certificates' "$tmp/paper.txt"
+run pdf-check "$py" -B scripts/release/check-paper.py "$out/replay.stdout" "$tmp/paper.txt"
 
 (cd "$out" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)

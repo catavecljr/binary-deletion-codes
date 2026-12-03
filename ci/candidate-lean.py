@@ -48,7 +48,7 @@ def check_axioms(case, name, report):
 
 def bd05_proof_paths():
     modules = Path(PREFIX)
-    search = (modules / "BD05Search.lean").read_text()
+    search = (modules / "BD05Search.lean").read_text(encoding="utf-8")
     groups = [f"Search{i:05d}" for i in range(0, 1268, 8)]
     colours = [f"BD05RootColour{i}" for i in range(5)]
     imports = re.findall(r"^import BinaryDeletionFormalization\.BD05Proofs\.(Search\d+)$",
@@ -60,7 +60,7 @@ def bd05_proof_paths():
     proofs = []
     for group in groups:
         shard = Path("BD05Proofs", group)
-        source = (modules / shard.with_suffix(".lean")).read_text()
+        source = (modules / shard.with_suffix(".lean")).read_text(encoding="utf-8")
         row = re.search(rf"def vertices{group[6:]} : List Nat := \[([\d,\s]+)\]", source)
         if row is None:
             raise ValueError(f"Missing vertex list in {group}")

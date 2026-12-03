@@ -91,6 +91,7 @@ where \(\omega(G)\) denotes the clique number of \(G\).
 Conversely, any clique in \(G_{n,t}\) gives a family of pairwise disjoint residual deletion balls. Choose one representative word for each vertex and adjoin \(0^n\) and \(1^n\). The residual balls avoid the two constant outputs, and the two constant balls are distinct because \(n>2t\). The resulting code is deletion-correcting and has two more codewords than the clique. Thus \(M_t(n)\ge 2+\omega(G_{n,t})\). \(\square\)
 
 Consequently, to prove \(M_t(n)=m\), it suffices to:
+
 1. exhibit \(m\) codewords whose deletion balls are pairwise disjoint; and
 2. prove that \(G_{n,t}\) has no clique of size \(m-1\).
 
@@ -162,13 +163,14 @@ The independent implementation uses direct enumeration of retained-position comb
 
 The adjacency fingerprints below are SHA-256 hashes of the complete packed adjacency matrices. Vertices are initially ordered by increasing integer deletion-ball bitset. Each adjacency row is packed into a fixed-width little-endian byte string; rows are concatenated in vertex order before hashing.
 
-| \((n,t)\) | SHA-256, first 32 digits | Last 32 digits |
-|---|---|---|
-| (12,3) | d7648fa683533f31344cd7e464404d57 | 8ee92f9f6a3479939531c10989fab851 |
-| (12,4) | 5fa192a5b1a52e5d04e06c1b342232b9 | 430512b95ab423f1b95678c0626b944e |
-| (13,4) | 5f3f6ca262f3ff0bee90f2a7e649e918 | 567325d701f90a4583e800a341e66a77 |
-| (14,5) | 62212d4a279ec1d1fb282883ca0cab76 | 2933f40020b79bfebe5a0e1dc71df106 |
-| (15,5) | 26a7b04adc2fd5466123171f18857444 | 9c244708907ad7ac4bac46a5b98dc609 |
+```
+(n,t)   SHA-256 of packed adjacency matrix
+(12,3)  d7648fa683533f31344cd7e464404d578ee92f9f6a3479939531c10989fab851
+(12,4)  5fa192a5b1a52e5d04e06c1b342232b9430512b95ab423f1b95678c0626b944e
+(13,4)  5f3f6ca262f3ff0bee90f2a7e649e918567325d701f90a4583e800a341e66a77
+(14,5)  62212d4a279ec1d1fb282883ca0cab762933f40020b79bfebe5a0e1dc71df106
+(15,5)  26a7b04adc2fd5466123171f188574449c244708907ad7ac4bac46a5b98dc609
+```
 
 ### 7.1. Compact no-clique proof trees
 
@@ -176,13 +178,14 @@ For each graph search, we additionally export a compact preorder proof tree. A b
 
 The candidate deletion-ball bitsets are stored separately as fixed-width little-endian records. The checker reconstructs the complete graph, checks the candidate-ball and adjacency fingerprints, then consumes the entire proof tree. It rejects a truncated tree, unused trailing bytes, an invalid tag, a missing colour cutoff, or any graph/hash mismatch.
 
-| (n,t) | Bytes | SHA-256, first 32 digits | Last 32 digits |
-|---|---:|---|---|
-| (12,3) | 1,990,243 | 9413e72ddf4bf5a0f8e9a0bcbbde3a5c | e75dbfd91c390423ab6b4fc5afa74100 |
-| (12,4) | 75 | d67717c08947c9234faf18674a322d0e | f4328bb90d6b2ef54933fd2cafb08d7c |
-| (13,4) | 9,548 | 46d379231dcb27bde6a76d4ee080ab6d | 581512742d15f08f764bee4cabf11825 |
-| (14,5) | 48 | 5bf90435cd45d0475cbb0ace7e7e3a67 | 2ed2a3a4984ad3e8624d8878725a9c2e |
-| (15,5) | 2,668 | 560f88b2baea2afdac882fedc0b76262 | 77f7cd6b5a92b1d4b85846779e24616d |
+```
+(n,t)        Bytes  SHA-256 of proof tree
+(12,3)  1,990,243  9413e72ddf4bf5a0f8e9a0bcbbde3a5ce75dbfd91c390423ab6b4fc5afa74100
+(12,4)         75  d67717c08947c9234faf18674a322d0ef4328bb90d6b2ef54933fd2cafb08d7c
+(13,4)      9,548  46d379231dcb27bde6a76d4ee080ab6d581512742d15f08f764bee4cabf11825
+(14,5)         48  5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e
+(15,5)      2,668  560f88b2baea2afdac882fedc0b7626277f7cd6b5a92b1d4b85846779e24616d
+```
 
 The direct-combinations implementation and the submitted recurrence implementation produced identical candidate-ball lists and identical adjacency lists in all five cases. Their clique searches returned the same decision and recursive-call count in all five cases. The independent witness checker also confirmed pairwise disjoint deletion balls for every construction. The Python proof-tree checker accepted all five exported trees, including the 1,990,243-node tree for (12,3). The Lean development checks structured certificates in theorem-specific modules. The archived Python byte stream and the data consumed by these modules have different formats. Verification of the structured inputs establishes no correspondence between their encodings.
 
@@ -211,7 +214,7 @@ The results are finite exact determinations. They do not imply an asymptotic for
 
 The variable-length binary insertion–deletion table maintained by Houghten gives \(D_2(12,10)=7\) [3]. For length-12 words, four-deletion correction implies insertion–deletion distance at least ten, since this distance is twice twelve minus twice the longest common subsequence length. Adjoining the empty word to any such fixed-length code gives a variable-length code with minimum distance at least ten: its distance from each original word is twelve. Thus \(M_4(12)+1\leq 7\). The six-word construction in Appendix A attains this earlier upper bound. This deduction uses the variable-length insertion–deletion table. Substitution-inclusive edit-distance tables have a different metric.
 
-The comparison is limited to the cited tables and the sources documented in the repository literature review. In particular the 2015 thesis behind Kolev's Table 1 and the full Landjev–Haralambiev paper still require examination. We claim independent certificates and explicit constructions for the stated values. The priority of individual values requires separate historical review.
+The lower and upper bounds in Landjev and Haralambiev [4, pp. 20, 24] give the intervals 10–22, 5–10, 5–14, 5–10 and 5–14 for the five parameter pairs in the order of Section 1. Each of these intervals is strict. The 2015 thesis cited as the source for Kolev's Table 1 remains to be examined. Our independent certificates and explicit constructions support the stated values. Historical priority requires separate review.
 
 ### 9.1. Reproduction and proof scope
 
@@ -229,62 +232,49 @@ The first command processes all five archived byte trees. The Lean job separatel
 1. F. Weindel and R. Heckel, “LLM-Guided Search for Deletion-Correcting Codes,” arXiv:2504.00613v2, 5 June 2026. https://arxiv.org/abs/2504.00613
 2. E. Kolev, “Optimal Binary \(t\)-Deletion-Correcting Codes,” *Mathematics and Education in Mathematics*, Proceedings of the Forty Fifth Spring Conference of the Union of Bulgarian Mathematicians, Pleven, 2016, pp. 135–139. https://www.math.bas.bg/~smb/2016_PK/tom_2016/pdf/135-139.pdf
 3. S. Baker, R. Flack and S. Houghten, “Optimal Variable-Length Insertion-Deletion Correcting Codes and Edit Metric Codes,” *Congressus Numerantium* 186, pp. 65–80. [Author's binary insertion–deletion table, row 12, column 10](https://www.cosc.brocku.ca/~shoughten/insdel.html).
+4. I. Landjev and K. Haralambiev, “On Multiple Deletion Codes,” *Serdica Journal of Computing* 1(1), 13–26 (2007). [Journal article and tables, pp. 20 and 24](https://serdica-comp.math.bas.bg/index.php/serdicajcomputing/article/download/sjc.2007.1.13-26/pdf).
 
 ---
 
 ## Appendix A. Explicit codewords
 
-All words in each row have the stated common length.
+Each block lists the codewords for one parameter pair.
 
 ### A.1. Length 12, three deletions; size 12
 
-- 000000000000
-- 111111111111
-- 000000001111
-- 000011111111
-- 111100000000
-- 111111110000
-- 000011110000
-- 111100001111
-- 001100001100
-- 100010010101
-- 110011110011
-- 010101101110
+```
+000000000000   111111111111   000000001111
+000011111111   111100000000   111111110000
+000011110000   111100001111   001100001100
+100010010101   110011110011   010101101110
+```
 
 ### A.2. Length 12, four deletions; size 6
 
-- 000000000000
-- 111111111111
-- 000000011111
-- 111110000000
-- 001110111100
-- 101001010101
+```
+000000000000   111111111111   000000011111
+111110000000   001110111100   101001010101
+```
 
 ### A.3. Length 13, four deletions; size 7
 
-- 0000000000000
-- 1111111111111
-- 0000000011111
-- 1111100000000
-- 0001111111100
-- 1110001010111
-- 0101010101000
+```
+0000000000000   1111111111111   0000000011111
+1111100000000   0001111111100   1110001010111
+0101010101000
+```
 
 ### A.4. Length 14, five deletions; size 6
 
-- 00000000000000
-- 11111111111111
-- 11000000001111
-- 11111111000000
-- 00001111110011
-- 10101010101010
+```
+00000000000000   11111111111111   11000000001111
+11111111000000   00001111110011   10101010101010
+```
 
 ### A.5. Length 15, five deletions; size 7
 
-- 000000000000000
-- 111111111111111
-- 000000000111111
-- 111111000000000
-- 000111111111000
-- 111000111000111
-- 010101010101010
+```
+000000000000000   111111111111111   000000000111111
+111111000000000   000111111111000   111000111000111
+010101010101010
+```

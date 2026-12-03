@@ -17,6 +17,7 @@ on:
       - '05-LEAN/BD-01/*.py'
       - '06-ARCHIVE/**'
       - 'paper/**'
+      - 'reports/shift-20261203-1515/REPRODUCE.md'
   workflow_dispatch:
 
 permissions:

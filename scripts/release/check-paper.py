@@ -21,14 +21,32 @@ for row, appendix in zip(rows, appendices):
     adj, tree = row["adjacency_sha256"], row["tree_sha256"]
     expected = [
         params + " | ".join(f"{value:,}" for value in counts) + " |",
-        params + f"{adj[:32]} | {adj[32:]} |",
-        params + f"{row['proof_nodes']:,} | {tree[:32]} | {tree[32:]} |",
+        f"({n},{t})  {adj}",
+        f"({n},{t})  {row['proof_nodes']:9,}  {tree}",
         f"M_{t}({n})={m}",
     ]
     for entry in expected:
         if entry not in paper:
             sys.exit(f"Manuscript missing {entry!r}")
-    words = re.findall(r"^- ([01]+)$", appendix, flags=re.MULTILINE)
+    block = re.search(r"```\n([01\s]+)\n```", appendix)
+    words = block[1].split() if block else []
     if sorted(words) != sorted(row["witness"]["words"]):
         sys.exit(f"Appendix witness mismatch for ({n},{t})")
     print(f"({n},{t}) optimum={m} witness={len(words)} nodes={row['proof_nodes']} OK")
+
+if len(sys.argv) > 2:
+    rendered = Path(sys.argv[2]).read_text(encoding="utf-8")
+    digests = sorted(re.findall(r"\b[0-9a-f]{64}\b", rendered))
+    expected = sorted(r[key] for r in rows for key in ("adjacency_sha256", "tree_sha256"))
+    if digests != expected:
+        sys.exit("PDF must contain all ten complete graph and tree digests")
+    sections = re.split(r"\bA\.[1-5]\.\s+Length\s+", rendered)[1:]
+    if len(sections) != len(rows):
+        sys.exit("Missing PDF appendix section")
+    for section, row in zip(sections, rows):
+        words = re.findall(rf"\b[01]{{{row['n']}}}\b", section)
+        if sorted(words) != sorted(row["witness"]["words"]):
+            sys.exit(f"PDF appendix mismatch for ({row['n']},{row['t']})")
+    if "structured certificates" not in " ".join(rendered.split()):
+        sys.exit("Missing PDF proof scope")
+    print("PDF: all ten digests and all five appendix witness groups match the replay")
