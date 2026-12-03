@@ -17,6 +17,13 @@ run head git rev-parse HEAD
 run version lean --version
 case "${2:?component}" in
   input) run input-binding python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$RUNNER_TEMP/bd04-inputs" ;;
+  replay)
+    run input-binding python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$RUNNER_TEMP/bd04-inputs"
+    run prepare lake build BinaryDeletionFormalization.FrozenGraph BinaryDeletionFormalization.FrozenBalls BinaryDeletionFormalization.FrozenTree
+    project_path=$(lake env printenv LEAN_PATH)
+    run full-replay env "LEAN_PATH=$RUNNER_TEMP/bd04-inputs:$project_path" lean --run FrozenBD04Run.lean
+    ;;
+  bound) run bridge lake build BinaryDeletionFormalization.FrozenBound ;;
   tree|balls|graph)
     module="Frozen${2^}"
     run build lake build "BinaryDeletionFormalization.$module"

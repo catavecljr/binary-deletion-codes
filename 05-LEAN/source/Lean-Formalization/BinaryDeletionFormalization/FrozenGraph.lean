@@ -1,6 +1,7 @@
 module
 
 public import BinaryDeletionFormalization.BitMasks
+public import Mathlib.Data.List.Sort
 
 @[expose] public section
 
@@ -16,8 +17,8 @@ def adjacent (a : Array Nat) (i j : Nat) : Bool :=
 def permutation (a : Array Nat) : List Nat :=
   let indices := List.range a.size
   let keyed := indices.map fun i => (i, indices.countP (adjacent a i))
-  let ordered := keyed.mergeSort fun x y =>
-    decide (x.2 > y.2 ∨ (x.2 = y.2 ∧ x.1 ≤ y.1))
+  let ordered := keyed.insertionSort (fun x y =>
+    x.2 > y.2 ∨ (x.2 = y.2 ∧ x.1 ≤ y.1))
   ordered.map Prod.fst
 
 def orderedMasks (a : Array Nat) : Array Nat :=
@@ -34,6 +35,6 @@ theorem has_row (a : Array Nat) (i : Fin a.size) (j : Nat) :
 
 theorem permutation_mem (a : Array Nat) (i : Nat) :
     i ∈ permutation a ↔ i < a.size := by
-  simp [permutation, List.mem_mergeSort]
+  simp [permutation, List.mem_insertionSort]
 
 end BinaryDeletion.FrozenGraph

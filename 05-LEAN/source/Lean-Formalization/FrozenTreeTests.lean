@@ -14,3 +14,16 @@ example : replay paths 3 #[1, 1] = none := by decide +kernel
 example : replay paths 3 #[1, 1, 1, 0] = none := by decide +kernel
 example : replay paths 3 #[2, 1, 1] = none := by decide +kernel
 example : replay paths 3 #[1, 0, 1] = none := by decide +kernel
+
+#check replay_sound
+#print axioms BinaryDeletion.FrozenTree.replay_sound
+#print axioms BinaryDeletion.FrozenTree.replay_consumes
+
+#eval [("cardinality leaf", replay #[0] 2 #[0]),
+  ("missing colour cutoff", replay #[0] 1 #[1]),
+  ("complete children", replay paths 3 #[1, 1, 1]),
+  ("truncated root", replay paths 3 #[]),
+  ("missing child", replay paths 3 #[1, 1]),
+  ("trailing byte", replay paths 3 #[1, 1, 1, 0]),
+  ("illegal tag", replay paths 3 #[2, 1, 1]),
+  ("false cardinality prune", replay paths 3 #[1, 0, 1])]

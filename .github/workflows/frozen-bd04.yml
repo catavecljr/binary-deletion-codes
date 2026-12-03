@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        component: [input, tree, balls, graph]
+        component: [input, tree, balls, graph, bound, replay]
 
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -34,7 +34,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           elan toolchain install "$(cat lean-toolchain)"
-          lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card Mathlib.Data.Finset.Image Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Pi Mathlib.Data.List.OfFn
+          lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card Mathlib.Data.Finset.Image Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Pi Mathlib.Data.List.OfFn Mathlib.Data.List.Sort
       - name: Build and check frozen format fixtures
         run: bash 05-LEAN/Frozen/check.sh "$RUNNER_TEMP/frozen" ${{ matrix.component }}
       - name: Save outputs and numeric exits

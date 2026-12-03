@@ -92,13 +92,8 @@ private theorem mem_uniqueRuns (v : Nat) : ∀ xs : List Nat, v ∈ uniqueRuns x
   | a :: b :: tail => by
     by_cases h : a = b
     · subst a
-      simp only [uniqueRuns, if_pos rfl, mem_uniqueRuns v (b :: tail), List.mem_cons]
-      constructor
-      · exact Or.inr
-      · rintro (hv | hv)
-        · exact Or.inl hv
-        · exact hv
-    · simp only [uniqueRuns, if_neg h, List.mem_cons, mem_uniqueRuns v (b :: tail)]
+      simp [uniqueRuns, mem_uniqueRuns v (b :: tail)]
+    · simp [uniqueRuns, h, mem_uniqueRuns v (b :: tail)]
 
 /-- Enumerate the masks of all words, keep precisely the admissible masks, and
     put the distinct representatives in the numeric order of the frozen rows. -/

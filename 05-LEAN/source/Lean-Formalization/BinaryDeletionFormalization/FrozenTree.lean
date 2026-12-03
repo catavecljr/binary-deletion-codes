@@ -197,15 +197,13 @@ private theorem node_sound (row : Nat → Nat) (bytes : Array UInt8) (k : Nat)
     | some tag =>
       by_cases hlen : p.length < k + 1
       · exact Nat.lt_of_le_of_lt (within_card hp) hlen
-      · by_cases hg : (tag == 1 && k != 0) = true
-        · cases hs : layers row p.length p with
-          | none => simp [node, htag, hlen, hg, hs] at h
-          | some cols =>
-            apply visits_sound row (node row bytes k) (cutoff row k) k ih
-              (fun pool D => cutoff_sound row k pool D)
-              ((cols.drop k).flatMap id).reverse p (i+1) j C _ hp hc
-            simpa [node, htag, hlen, hg, hs] using h
-        · simp [node, htag, hlen, hg] at h
+      · cases hs : layers row p.length p with
+        | none => simp [node, htag, hlen, hs] at h
+        | some cols =>
+          simp [node, htag, hlen, hs] at h
+          exact visits_sound row (node row bytes k) (cutoff row k) k ih
+            (fun pool D => cutoff_sound row k pool D)
+            ((cols.drop k).flatMap id).reverse p (i+1) j C h.2 hp hc
 
 /-- Soundness uses the accepted subtree at every required vertex and the
 independent classes that cover the remaining pool at the colour cutoff. -/
