@@ -1,0 +1,12 @@
+Start: 2026-12-03 16:07:07 +08:00 (Beijing)
+Directory: E:\科研学术\AI4Math\二元删除码\binary-deletion-codes
+Branch: collab/shift-20261203-1515
+HEAD: ad94b708f2edc1a9724474ca6ee7cb71d9c9c9e4
+Python 3.12.14
+pytest 9.2.0
+Command: & 'E:/科研学术/AI4Math/.tools/binary-deletion-codes-py312/Scripts/python.exe' -B -m pytest -p no:cacheprovider -q '03-VERIFIER/original/DC/verifier/test_verifier.py'
+Output:
+.....                                                                    [100%]
+5 passed in 0.27s
+Exit code: 0
+End: 2026-12-03 16:07:10 +08:00 (Beijing)
