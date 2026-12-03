@@ -1,5 +1,4 @@
-import FrozenBD04Inputs
-import BinaryDeletionFormalization.FrozenBalls
+import FrozenBD04OrderWindows
 
 namespace BinaryDeletion.Frozen.BD04
 
@@ -18,13 +17,9 @@ private theorem increasing_of_steps {a : Nat → Nat} {n : Nat}
 
 /-- The indices of the actual frozen ball file strictly order distinct masks.
 The byte decoder preserves this index order, which also breaks degree ties in the graph. -/
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 0 in
 theorem frozenIndexOrder : StrictMono (fun i : Fin 9438 => ballAt i.val) := by
-  have checked : (List.range 9437).all (fun i => decide (ballAt i < ballAt (i + 1))) = true := by
-    decide +kernel
   have step (i : Nat) (hi : i + 1 < 9438) : ballAt i < ballAt (i + 1) :=
-    of_decide_eq_true (List.all_eq_true.mp checked i (List.mem_range.mpr (by omega)))
+    of_decide_eq_true (frozenOrderSteps i (Nat.zero_le i) (by omega))
   intro i j hij
   exact increasing_of_steps step i.val j.val j.isLt hij
 

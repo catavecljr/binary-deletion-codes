@@ -1,5 +1,5 @@
 import BinaryDeletionFormalization.FrozenBalls
-import FrozenBD04Inputs
+import FrozenInputOrder
 
 namespace BinaryDeletion.Frozen.BD04
 
@@ -84,14 +84,13 @@ theorem decode_frozen_ballBytes_of_index
 #check decode_frozen_ballBytes_of_index
 #print axioms decode_frozen_ballBytes_of_index
 
-/-- Check the 512-bit width on every index of this bound file. -/
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 0 in
-theorem frozenRowsFit : ∀ i < 9438, ballAt i < 256 ^ 64 := by
-  have allWidths : (List.range 9438).all (fun i => decide (ballAt i < 256 ^ 64)) = true := by
-    decide +kernel
-  intro i hi
-  exact of_decide_eq_true (List.all_eq_true.mp allWidths i (List.mem_range.mpr hi))
+/-- Strict input order bounds every row by the last 512-bit record. -/
+theorem frozenRowsFit (i : Nat) (hi : i < 9438) : ballAt i < 256 ^ 64 := by
+  have last : ballAt 9437 < 256 ^ 64 := by decide +kernel
+  have leIndex : (⟨i, hi⟩ : Fin 9438) ≤ ⟨9437, by decide⟩ := by
+    change i ≤ 9437
+    omega
+  exact lt_of_le_of_lt (frozenIndexOrder.monotone leIndex) last
 
 theorem decode_frozen_file : decodeBallRecords 64 ballBytes = some boundRows :=
   decode_frozen_ballBytes_of_index frozenRowsFit

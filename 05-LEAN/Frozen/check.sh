@@ -67,16 +67,24 @@ case "${2:?component}" in
   input-order)
     generated="$RUNNER_TEMP/bd04-inputs"
     run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
-    run basis lake build BinaryDeletionFormalization.FrozenBalls
-    project_path=$(lake env printenv LEAN_PATH)
-    run order timeout -k 15s 10m env "LEAN_PATH=$generated:$project_path" lean -s 131072 "$GITHUB_WORKSPACE/05-LEAN/Frozen/FrozenInputOrder.lean"
+    run basis lake build BinaryDeletionFormalization.FrozenCoverage
+    export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+    export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+    run order-decode timeout -k 20s 25m python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/check_input_order.py" "$generated"
     ;;
-  decode)
+  graph-full)
     generated="$RUNNER_TEMP/bd04-inputs"
     run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
-    run basis lake build BinaryDeletionFormalization.FrozenBalls
+    run basis lake build BinaryDeletionFormalization.FrozenIncidence
+    export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
     project_path=$(lake env printenv LEAN_PATH)
-    run inverse timeout -k 15s 10m env "LEAN_PATH=$generated:$project_path" lean -s 131072 "$GITHUB_WORKSPACE/05-LEAN/Frozen/FrozenDecodeBinding.lean"
+    export LEAN_PATH="$generated:$project_path"
+    checker="$GITHUB_WORKSPACE/05-LEAN/Frozen/check_full_graph.py"
+    run fixture python -B "$checker" "$RUNNER_TEMP/graph-fixture" "$out/fixture-shards" --fixture
+    run graph-inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/generate_graph_certificate.py" "$generated" --inputs-only
+    cd "$generated"
+    run graph-literals lean -o FrozenBD04GraphInputs.olean FrozenBD04GraphInputs.lean
+    run full-graph python -B "$checker" "$generated" "$out/graph-shards"
     ;;
   nodes)
     generated="$RUNNER_TEMP/bd04-inputs"

@@ -5,28 +5,30 @@ import subprocess
 import sys
 from pathlib import PurePosixPath
 
-all_jobs = "input tree balls graph bound replay coverage calibration kernel graph-cert nodes decode coverage-full input-order incidence".split()
+all_jobs = "input tree balls graph bound replay coverage calibration kernel graph-cert nodes coverage-full input-order incidence graph-full".split()
 deps = {
-    "bind_bd04": "input replay calibration graph-cert kernel nodes decode coverage-full input-order incidence",
-    "ExportBD04Inputs": "input replay calibration graph-cert kernel nodes decode coverage-full input-order incidence",
-    "FrozenBalls": "balls bound replay coverage calibration decode coverage-full input-order",
-    "FrozenGraph": "graph bound replay graph-cert incidence",
+    "bind_bd04": "input replay calibration graph-cert kernel nodes coverage-full input-order incidence graph-full",
+    "ExportBD04Inputs": "input replay calibration graph-cert kernel nodes coverage-full input-order incidence graph-full",
+    "FrozenBalls": "balls bound replay coverage calibration coverage-full input-order",
+    "FrozenGraph": "graph bound replay graph-cert incidence graph-full",
     "FrozenTree": "tree bound replay kernel nodes",
     "FrozenBound": "bound",
     "FrozenBoundAudit": "bound",
     "FrozenBD04Run": "replay",
-    "FrozenCoverage": "coverage calibration coverage-full",
-    "generate_coverage": "calibration coverage-full",
+    "FrozenCoverage": "coverage calibration coverage-full input-order",
+    "generate_coverage": "calibration coverage-full input-order",
     "check_coverage_shards": "coverage-full",
-    "FrozenGraphCertificate": "graph-cert bound incidence",
-    "generate_graph_certificate": "graph-cert kernel nodes incidence",
+    "FrozenGraphCertificate": "graph-cert bound incidence graph-full",
+    "generate_graph_certificate": "graph-cert kernel nodes incidence graph-full",
     "FrozenBD04KernelReplay": "kernel",
     "FrozenNodeChunks": "nodes",
-    "generate_incidence_sample": "incidence",
-    "FrozenIncidence": "incidence",
+    "generate_incidence_sample": "incidence graph-full",
+    "FrozenIncidence": "incidence graph-full",
     "FrozenIncidenceTests": "incidence",
+    "check_input_order": "input-order",
+    "check_full_graph": "graph-full",
     "FrozenInputOrder": "input-order",
-    "FrozenDecodeBinding": "decode",
+    "FrozenDecodeBinding": "input-order",
 }
 fixtures = {"FrozenTreeTests":"tree","FrozenBallsTests":"balls","FrozenGraphTests":"graph",
             "FrozenCoverageTests":"coverage","FrozenGraphCertificateTests":"graph-cert"}
