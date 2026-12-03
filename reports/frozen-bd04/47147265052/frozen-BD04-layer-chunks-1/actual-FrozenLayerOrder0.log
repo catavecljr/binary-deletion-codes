@@ -1,0 +1,267 @@
+FrozenLayerOrder0.lean:84:0: warning: Definition `chosenBinding4Tail67` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:85:0: warning: Definition `chosenBinding4Tail66` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:86:0: warning: Definition `chosenBinding4Tail65` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:87:0: warning: Definition `chosenBinding4Tail64` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:88:0: warning: Definition `chosenBinding4Tail63` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:89:0: warning: Definition `chosenBinding4Tail62` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:90:0: warning: Definition `chosenBinding4Tail61` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:91:0: warning: Definition `chosenBinding4Tail60` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:92:0: warning: Definition `chosenBinding4Tail59` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:93:0: warning: Definition `chosenBinding4Tail58` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:94:0: warning: Definition `chosenBinding4Tail57` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:95:0: warning: Definition `chosenBinding4Tail56` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:96:0: warning: Definition `chosenBinding4Tail55` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:97:0: warning: Definition `chosenBinding4Tail54` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:98:0: warning: Definition `chosenBinding4Tail53` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:99:0: warning: Definition `chosenBinding4Tail52` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:100:0: warning: Definition `chosenBinding4Tail51` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:101:0: warning: Definition `chosenBinding4Tail50` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:102:0: warning: Definition `chosenBinding4Tail49` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:103:0: warning: Definition `chosenBinding4Tail48` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:104:0: warning: Definition `chosenBinding4Tail47` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:105:0: warning: Definition `chosenBinding4Tail46` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:106:0: warning: Definition `chosenBinding4Tail45` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:107:0: warning: Definition `chosenBinding4Tail44` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:108:0: warning: Definition `chosenBinding4Tail43` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:109:0: warning: Definition `chosenBinding4Tail42` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:110:0: warning: Definition `chosenBinding4Tail41` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:111:0: warning: Definition `chosenBinding4Tail40` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:112:0: warning: Definition `chosenBinding4Tail39` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:113:0: warning: Definition `chosenBinding4Tail38` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:114:0: warning: Definition `chosenBinding4Tail37` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:115:0: warning: Definition `chosenBinding4Tail36` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:116:0: warning: Definition `chosenBinding4Tail35` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:117:0: warning: Definition `chosenBinding4Tail34` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:118:0: warning: Definition `chosenBinding4Tail33` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:119:0: warning: Definition `chosenBinding4Tail32` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:120:0: warning: Definition `chosenBinding4Tail31` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:121:0: warning: Definition `chosenBinding4Tail30` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:122:0: warning: Definition `chosenBinding4Tail29` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:123:0: warning: Definition `chosenBinding4Tail28` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:124:0: warning: Definition `chosenBinding4Tail27` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:125:0: warning: Definition `chosenBinding4Tail26` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:126:0: warning: Definition `chosenBinding4Tail25` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:127:0: warning: Definition `chosenBinding4Tail24` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:128:0: warning: Definition `chosenBinding4Tail23` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:129:0: warning: Definition `chosenBinding4Tail22` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:130:0: warning: Definition `chosenBinding4Tail21` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:131:0: warning: Definition `chosenBinding4Tail20` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:132:0: warning: Definition `chosenBinding4Tail19` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:133:0: warning: Definition `chosenBinding4Tail18` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:134:0: warning: Definition `chosenBinding4Tail17` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:135:0: warning: Definition `chosenBinding4Tail16` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:136:0: warning: Definition `chosenBinding4Tail15` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:137:0: warning: Definition `chosenBinding4Tail14` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:138:0: warning: Definition `chosenBinding4Tail13` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:139:0: warning: Definition `chosenBinding4Tail12` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:140:0: warning: Definition `chosenBinding4Tail11` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:141:0: warning: Definition `chosenBinding4Tail10` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:142:0: warning: Definition `chosenBinding4Tail9` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:143:0: warning: Definition `chosenBinding4Tail8` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:144:0: warning: Definition `chosenBinding4Tail7` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:145:0: warning: Definition `chosenBinding4Tail6` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:146:0: warning: Definition `chosenBinding4Tail5` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:147:0: warning: Definition `chosenBinding4Tail4` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:148:0: warning: Definition `chosenBinding4Tail3` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:149:0: warning: Definition `chosenBinding4Tail2` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:150:0: warning: Definition `chosenBinding4Tail1` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:151:0: warning: Definition `chosenBinding4Tail0` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:163:0: warning: Definition `chosenBinding5Tail7` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:164:0: warning: Definition `chosenBinding5Tail6` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:165:0: warning: Definition `chosenBinding5Tail5` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:166:0: warning: Definition `chosenBinding5Tail4` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:167:0: warning: Definition `chosenBinding5Tail3` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:168:0: warning: Definition `chosenBinding5Tail2` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:169:0: warning: Definition `chosenBinding5Tail1` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:170:0: warning: Definition `chosenBinding5Tail0` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:190:34: warning: This simp argument is unused:
+  List.length_range'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_range, List.length_append, List.length_cons, List.length_nil]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FrozenLayerOrder0.lean:190:54: warning: This simp argument is unused:
+  List.length_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_range, List.length_range', List.length_cons, List.length_nil]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FrozenLayerOrder0.lean:190:74: warning: This simp argument is unused:
+  List.length_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_range, List.length_range', List.length_append, List.length_nil]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FrozenLayerOrder0.lean:190:92: warning: This simp argument is unused:
+  List.length_nil
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_range, List.length_range', List.length_append, List.length_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FrozenLayerOrder0.lean:190:109: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FrozenLayerOrder0.lean:190:113: warning: Unused tactic linter: `decide` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FrozenLayerOrder0.lean:190:113: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'BinaryDeletion.Frozen.BD04.NodeChunks.LayerData.order0' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_seconds=1.78 max_rss_kb=1909148
