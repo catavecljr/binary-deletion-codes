@@ -16,14 +16,15 @@
 
 发布条款还要求在实际输入常量上取得无条件的 `NoBallClique 14 5 5`。运行时的 `some 48`、对任意图的健全性定理、给定前提的数学归约分别归档。仅当具体前提也获得内核证明后，才在此登记最终实例。
 
-## 接棒入口
+## 实际输入上的无条件定理
 
-| 托管作业 | 验收内容 |
+完整的两向候选覆盖已经通过，覆盖全部 16,384 个码字和 9,438 个候选。数学归约也已通过，图的边、度数、置换和树消费是这一定理的前提。抽样的 64 个顶点已取得边正确性的内核回执。[按受检提交核对的命令、类型、公理和退出码](../../reports/frozen-bd04/verified-components.md)
+
+| 剩余证据 | 现有 GitHub 作业 |
 | --- | --- |
-| [完整候选覆盖](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47089250269) | 404 个分片分别核对 16,384 个码字和 9,438 个球见证，再组合为集合相等定理。 |
-| [小端解码](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47088234853) · [原下标顺序](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47090791951) | 对冻结文件的每条记录核对 512 位宽度、实际解码等式与严格递增次序。 |
-| [图与整树](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47086456951) · [逐节点验证](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47086968414) | 在提供的图行上直接核对 48 字节，整树内核求值限时 20 分钟；逐节点路径分别测量单叶与根着色。图单元还要与删除球不相交逐项对应。 |
-| [按输出位列验证邻接表](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47091244114) | 用 64 个真实顶点、512 个输出位列和一行 9,438 位邻接数据校准优化方案。仅这 64 个顶点有该样本的列证明。 |
-| [数学归约](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47089839094) | 由候选、边、排序、消费等前提推出无团。上一作业在重写后余下常量布尔式，修订入 `f33b86c`。同一旧版本的排队试验 `47087227922` 已撤回。[原始编译错误](../../reports/frozen-bd04/47085107937/frozen-BD04-bound-1/bridge.log) |
+| 全图的边与置换 | `bc2f33b` 把 9,438 个顶点分成 148 块，目标为 `frozenCells`、`frozenRanks`。[全图作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47097790762/job/144223343582) |
+| 原始排序与球解码 | `bc2f33b` 的 148 个相邻比较窗口及 `frozenIndexOrder` 编译退出 0。后继解码引理在该次运行达到最大递归深度。`160b917` 先对抽象列表证明引理，再应用于冻结常量。[原始输出](../../reports/frozen-bd04/47097790762/frozen-BD04-input-order-1/order-decode.log) · [修订复验](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47098902622/job/144227223068) |
+| 冻结图的度数 | `7bc661c` 的通用数位计数引理未编译通过。`160b917` 修订函数外延证明与查表定义，先验证十行，再运行 9,438 行。[原始编译输出](../../reports/frozen-bd04/47098107926/frozen-BD04-degrees-1/basis.log) · [修订复验](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47098902622/job/144227223061) |
+| 实际树上的内核消费 | `7e2cc70` 的整树求值退出 143。`7bc661c` 分层核对着色、阻塞和剪枝，逐节点组合为 `NodeChunks.consumes`。[逐节点内核作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47098107926/job/144224537779) |
 
-接棒先用 `gh run view <运行号> --json headSha,status,conclusion,jobs` 查看已有任务。完成后用 `gh run download <运行号> -n frozen-BD04-<组件>-1 -D <仓库外目录>` 取附件，按 `head.log`、`commands.log` 的数字退出码和原始输出逐项归档。遇到局部失败先定位对应组件。阶段版的五项 Lean 和论文归档在 [PR #1](https://github.com/catavecljr/binary-deletion-codes/pull/1)。
+四项具体回执均通过后，在同一协作分支上用一次带有 Git trailer `Frozen-BD04-Final: verify` 的证据更新提交启动联合复验。该提交需改动工作流监听的路径，如本页。已有运行可先用 `gh run view <运行号> --json headSha,status,conclusion,jobs` 核对。联合复验在同一干净 runner 上依次生成并验证各模块，图常量只生成一次，再编译下列入口并检查原始公理。正式回执为附件 `frozen-BD04-final-replay-1` 内的 `head.log`、`commands.log`、`final.log` 和 `final-axioms.log`。[实例源码](FrozenBD04ExactReplay.lean) · [联合复验命令](check_final_replay.sh)
