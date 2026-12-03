@@ -46,6 +46,59 @@ theorem Scan.join {row : Nat → Nat} {a b c : Nat}
   ⟨joinSlices left.result left.boundary right.result, by
     rw [afterSlice_append, left.boundary, right.boundary]⟩
 
+/-- One mask is named once and restricted to the consecutive ranks of a proof.
+Joining two slices then compares only their interval boundaries. -/
+def vertexInterval (mask start count : Nat) : List Nat :=
+  (List.range' start count).filter mask.testBit
+
+theorem vertexInterval_add (mask start left right : Nat) :
+    vertexInterval mask start (left + right) =
+      vertexInterval mask start left ++ vertexInterval mask (start + left) right := by
+  unfold vertexInterval
+  rw [← List.range'_append_1, List.filter_append]
+
+theorem Scan.joinIntervals {row : Nat → Nat} {a b c x y z s m n : Nat}
+    (left : Scan row a b (vertexInterval x s m) (vertexInterval y s m) (vertexInterval z s m))
+    (right : Scan row b c (vertexInterval x (s+m) n) (vertexInterval y (s+m) n)
+      (vertexInterval z (s+m) n)) :
+    Scan row a c (vertexInterval x s (m+n)) (vertexInterval y s (m+n))
+      (vertexInterval z s (m+n)) := by
+  simpa only [vertexInterval_add x s m n, vertexInterval_add y s m n,
+    vertexInterval_add z s m n] using left.join right
+
+theorem interval_join_eq {mask s m n : Nat} {xs ys : List Nat}
+    (left : vertexInterval mask s m = xs)
+    (right : vertexInterval mask (s+m) n = ys) :
+    vertexInterval mask s (m+n) = xs ++ ys := by
+  rw [vertexInterval_add, left, right]
+
+theorem interval_ones {mask start count : Nat}
+    (h : (mask >>> start) % 2^count = 2^count - 1) :
+    vertexInterval mask start count = List.range' start count := by
+  apply List.filter_eq_self.mpr
+  intro v hv
+  obtain ⟨i, hi, rfl⟩ := List.mem_range'.mp hv
+  have hit := congrArg (fun x : Nat => x.testBit i) h
+  simpa [hi] using hit
+
+theorem interval_zeros {mask start count : Nat}
+    (h : (mask >>> start) % 2^count = 0) :
+    vertexInterval mask start count = [] := by
+  apply List.filter_eq_nil_iff.mpr
+  intro v hv
+  obtain ⟨i, hi, rfl⟩ := List.mem_range'.mp hv
+  have hit := congrArg (fun x : Nat => x.testBit i) h
+  have bit : mask.testBit (start+i) = false := by simpa [hi] using hit
+  simp [bit]
+
+theorem interval_nonempty {mask width i : Nat} (hi : i < width)
+    (hit : mask.testBit i = true) : vertexInterval mask 0 width ≠ [] := by
+  have hm : i ∈ vertexInterval mask 0 width := List.mem_filter.mpr
+    ⟨List.mem_range'.mpr ⟨i, hi, by simp⟩, hit⟩
+  intro h
+  rw [h] at hm
+  cases hm
+
 theorem prependLayer {row : Nat → Nat} {p a b : List Nat} {fuel : Nat}
     {cols : List (List Nat)} (ne : p ≠ []) (scan : layer row 0 p = (a, b))
     (tail : layers row fuel b = some cols) : layers row (fuel+1) p = some (a :: cols) := by
