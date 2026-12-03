@@ -18,11 +18,11 @@
 
 ## 实际输入上的无条件定理
 
-完整的两向候选覆盖已经通过，覆盖全部 16,384 个码字和 9,438 个候选。数学归约也已通过，图的边、度数、置换和树消费是这一定理的前提。抽样的 64 个顶点已取得边正确性的内核回执。[按受检提交核对的命令、类型、公理和退出码](../../reports/frozen-bd04/verified-components.md)
+完整的两向候选覆盖已经通过，覆盖全部 16,384 个码字和 9,438 个候选。数学归约也已通过，图的边、度数、置换和树消费是这一定理的前提。全图的边与置换已有内核回执。[按受检提交核对的命令、类型、公理和退出码](../../reports/frozen-bd04/verified-components.md)
 
 | 剩余证据 | 现有 GitHub 作业 |
 | --- | --- |
-| 全图的边与置换 | `bc2f33b` 把 9,438 个顶点分成 148 块，目标为 `frozenCells`、`frozenRanks`。[全图作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47097790762/job/144223343582) |
+| 全图的边与置换 | `bc2f33b` 的 148 个实际分块及汇总均通过，核对全部 9,438 个顶点。Lean 给出 `frozenCells`、`frozenRanks`，两项只有三项标准公理。[原始类型与公理](../../reports/frozen-bd04/47097790762/frozen-BD04-graph-full-1/graph-shards/FrozenBD04FullGraph.log) · [逐模块耗时与退出码](../../reports/frozen-bd04/47097790762/frozen-BD04-graph-full-1/full-graph.log) |
 | 原始排序与球解码 | `160b917` 上全部 9,437 个相邻比较、`frozenIndexOrder` 和无前提的 `decode_frozen_file` 均通过。真实小端字节解码为 `some boundRows`，最终公理为三项标准公理。[类型、原始公理及退出码](../../reports/frozen-bd04/47098902622/frozen-BD04-input-order-1/order-decode.log) |
 | 冻结图的度数 | `7bc661c` 的通用数位计数引理未编译通过。`160b917` 修订函数外延证明与查表定义，先验证十行，再运行 9,438 行。[原始编译输出](../../reports/frozen-bd04/47098107926/frozen-BD04-degrees-1/basis.log) · [修订复验](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47098902622/job/144227223061) |
 | 实际树上的内核消费 | `7e2cc70` 的整树求值退出 143。`7bc661c` 分层核对着色、阻塞和剪枝，逐节点组合为 `NodeChunks.consumes`。[逐节点内核作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47098107926/job/144224537779) |

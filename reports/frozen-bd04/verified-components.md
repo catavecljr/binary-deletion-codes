@@ -8,4 +8,6 @@
 | Graph and tree, `7e2cc70` | The separate graph sample passed. The direct kernel tree job ended with code 143 after compiling the graph literals. GitHub supplied runner diagnostics and no kernel artifact. [Graph sample](47086456951/frozen-BD04-graph-cert-1/graph-window.log) · [Runner excerpts](47086456951/failed-144183724231/runner-extract.log) |
 | Input order, `f0e5f89` | The runner exited 143 after preparing the inputs and base project. The recorded output gives no Lean elaboration error. [Runner excerpts](47090791951/failed-144212381078/runner-extract.log) |
 
+The full graph check at `bc2f33b` compiled 148 blocks, the generated shared inputs and the final combined module. All 150 commands exited 0. Both theorems use only the three standard axioms. [Raw types and axioms](47097790762/frozen-BD04-graph-full-1/graph-shards/FrozenBD04FullGraph.log) · [Hosted job and verified ZIP digest](47097790762/frozen-BD04-graph-full-1/receipt.json) · [Selected input identities at the subsequent PR head](retained-inputs-090a28b.log)
+
 Each component directory contains the checked commit and job URL. For jobs with artifacts, the ZIP digest was verified against the Actions artifact metadata. For the two interrupted jobs the receipt records the hash of the complete runner log accompanying the excerpt.
