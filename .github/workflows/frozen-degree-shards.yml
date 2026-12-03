@@ -2,6 +2,9 @@ name: Frozen degree kernel verification
 on:
   workflow_call:
     inputs:
+      reuse_degree_parts:
+        type: boolean
+        default: false
       joint:
         type: boolean
         required: true
@@ -10,6 +13,7 @@ permissions:
 
 jobs:
   calibrate:
+    if: ${{ !inputs.reuse_degree_parts }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -72,6 +76,14 @@ jobs:
 
   assemble:
     needs: shard
+    if: >-
+      ${{ !cancelled() && (needs.shard.result == 'success' ||
+          (inputs.reuse_degree_parts && !inputs.joint && needs.shard.result == 'skipped')) }}
+    permissions:
+      contents: read
+      actions: read
+    env:
+      BD04_DEGREE_PRODUCER_RUN: ${{ inputs.reuse_degree_parts && '47137281223' || github.run_id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     steps:
@@ -82,13 +94,19 @@ jobs:
       - uses: ./.github/actions/frozen-degree-env
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BD04_DEGREE_PRODUCER_RUN }}
           name: bd04-degree-graph-inputs
           path: ${{ runner.temp }}/degree-inputs
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BD04_DEGREE_PRODUCER_RUN }}
           pattern: bd04-degree-part-*
           path: ${{ runner.temp }}/downloaded-degree-parts
       - run: bash 05-LEAN/Frozen/degree_stage.sh assemble
+        env:
+          GH_TOKEN: ${{ inputs.reuse_degree_parts && github.token || '' }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

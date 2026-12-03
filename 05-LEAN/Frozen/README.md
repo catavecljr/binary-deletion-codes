@@ -27,6 +27,10 @@
 | 冻结图的度数 | `efebd1c` 上的校准和八个度数分片已通过，共 7,345 个行窗口与 295 个块，连续覆盖 [0,9438)。旧汇总在编译 `FrozenBD04Degrees` 时触发内存上限，Lean 退出 134。全图度数仍须以汇总定理 `frozenDegrees` 的类型和公理为准。[各区间及作业编号](../../reports/frozen-bd04/47137281223/block-coverage.tsv) · [汇总失败日志](../../reports/frozen-bd04/47137281223/frozen-BD04-degrees-1/assemble.log) |
 | 实际树上的内核消费 | `3631e39` 的真实根排序和剪枝的四个着色层均退出 0。随后 `FrozenLayerStop0.lean:164` 的池列表等式未能对齐，退出 1。`8456b88` 已调整区间长度与列表拼接的化简；复验先看 `actual-FrozenLayerStop0.log`，再核对 `actual-FrozenNodeChunksBD04All.log` 中的 `NodeChunks.consumes`。[各模块的原始回执](../../reports/frozen-bd04/47139504349/frozen-BD04-layer-chunks-1/module-status.tsv) · [Lean 诊断](../../reports/frozen-bd04/47139504349/frozen-BD04-layer-chunks-1/actual-FrozenLayerStop0.log) · [真实树复验](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47147265052/job/144398718320) |
 
+### 复用已通过的度数分片
+
+单独复验汇总时，在触及本页或验证源码的提交上加 Git trailer `Frozen-BD04-Degree-Assembly: 47137281223`。该作业直接取 `efebd1c` 的图对象、校准块和八个分片，核对托管附件身份、依赖源码、工具链和各对象哈希，并从本次检出的冻结文件重建图源码和行字节，逐一比对。295 个块经 42 个中间模块汇入 `FrozenBD04Degrees`。结果见 `frozen-BD04-degrees-1/assemble.log` 中的类型、公理及退出码；`head.log` 记录汇总提交，`shared-candidate` 命令记录生产者提交。联合复验仍在其候选 SHA 上生成分片。[已通过的分片与附件身份](../../reports/frozen-bd04/47137281223/object-artifact-index.json)
+
 ## 同一提交的联合复验
 
 度数和整树两项通过后，提交一项证据更新，触及本页等工作流监听路径，并加 Git trailer `Frozen-BD04-Final: verify`。可用 `gh run view <运行号> --json headSha,status,conclusion,jobs` 核实实际受检 SHA、运行的作业及退出状态。

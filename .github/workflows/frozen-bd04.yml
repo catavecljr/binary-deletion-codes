@@ -16,6 +16,7 @@ jobs:
     outputs:
       components: ${{ steps.affected.outputs.components }}
       regular: ${{ steps.affected.outputs.regular }}
+      reuse_degree_parts: ${{ steps.affected.outputs.reuse_degree_parts }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -29,12 +30,20 @@ jobs:
           echo "components=$components" >> "$GITHUB_OUTPUT"
           regular=$(jq -c 'map(select(. != "degrees" and . != "final-replay"))' <<< "$components")
           echo "regular=$regular" >> "$GITHUB_OUTPUT"
+          reuse=$(git show -s --format='%(trailers:key=Frozen-BD04-Degree-Assembly,valueonly)' "$GITHUB_SHA")
+          if [[ $reuse == 47137281223 ]] && ! jq -e 'index("final-replay") != null' <<< "$components" >/dev/null; then
+            echo 'reuse_degree_parts=true' >> "$GITHUB_OUTPUT"
+          fi
 
   degrees:
     needs: changes
-    if: contains(fromJSON(needs.changes.outputs.components), 'degrees') || contains(fromJSON(needs.changes.outputs.components), 'final-replay')
+    permissions:
+      contents: read
+      actions: read
+    if: needs.changes.outputs.reuse_degree_parts == 'true' || contains(fromJSON(needs.changes.outputs.components), 'degrees') || contains(fromJSON(needs.changes.outputs.components), 'final-replay')
     uses: ./.github/workflows/frozen-degree-shards.yml
     with:
+      reuse_degree_parts: ${{ needs.changes.outputs.reuse_degree_parts == 'true' }}
       joint: ${{ contains(fromJSON(needs.changes.outputs.components), 'final-replay') }}
   check:
     needs: changes

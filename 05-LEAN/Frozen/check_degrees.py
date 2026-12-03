@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import shutil
 import subprocess
@@ -14,6 +15,7 @@ from generate_coverage import ROOT, combine, emit
 SIZE = 9438
 STRIDE = (SIZE + 7) // 8
 BLOCK = 32
+JOIN_WIDTH = 8
 PREDICATE = "FrozenBD04DegreePredicate"
 PREFIX = "FrozenBD04Degree"
 FINAL = "FrozenBD04Degrees"
@@ -57,8 +59,28 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def join_memory_mb():
+    """Leave room for the runner, page tables and allocations outside Lean's allocator."""
+    mib = 1024 * 1024
+    meminfo = Path("/proc/meminfo").read_text().splitlines()
+    available = next(int(line.split()[1]) * 1024 for line in meminfo if line.startswith("MemAvailable:"))
+    # Hosted Ubuntu runners may also have a cgroup v2 limit. Inactive file cache
+    # (including the verified input artifacts) is reclaimable under pressure.
+    group = Path("/sys/fs/cgroup")
+    limit = group / "memory.max"
+    if limit.exists() and (maximum := limit.read_text().strip()) != "max":
+        usage = int((group / "memory.current").read_text())
+        stats = dict(line.split() for line in (group / "memory.stat").read_text().splitlines())
+        available = min(available, int(maximum) - usage + int(stats.get("inactive_file", 0)))
+    budget = min(8192, (available // mib) * 4 // 5)
+    if budget <= 0:
+        raise RuntimeError(f"no positive Lean join budget; available_bytes={available}")
+    print(f"join_available_bytes={available} join_lean_limit_mb={budget}", flush=True)
+    return str(budget)
+
+
 class Replay:
-    def __init__(self, folder, bundle, shards, emit_only):
+    def __init__(self, folder, bundle, shards, emit_only, proof_head=None):
         self.folder, self.bundle, self.shards = folder, bundle, shards
         self.emit_only = emit_only
         self.env = os.environ.copy()
@@ -71,17 +93,17 @@ class Replay:
             head = subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT, text=True).strip()
             if os.environ.get("GITHUB_SHA", head) != head:
                 raise ValueError("checked-out source differs from GITHUB_SHA")
-            self.identity = {"head": head, "shards": shards, "size": SIZE,
+            print(f"checkout={head} proof_producer={proof_head or head}", flush=True)
+            self.identity = {"head": proof_head or head, "shards": shards, "size": SIZE,
                              "graph_source": digest(folder/"FrozenBD04GraphInputs.lean"),
                              "graph_object": digest(folder/"FrozenBD04GraphInputs.olean"),
                              "row_bytes": digest(self.graph),
                              "toolchain": (ROOT/"05-LEAN/source/Lean-Formalization/lean-toolchain").read_text().strip()}
 
-    def compile(self, name, audit=None):
+    def compile(self, name, audit=None, assembly=False):
         if self.emit_only:
             return
-        # The combined theorem imports all degree blocks at once.
-        memory_limit = "8192" if name == FINAL else "3500"
+        memory_limit = join_memory_mb() if assembly else "3500"
         cmd = ["timeout", "-k", "10s", "5m", "/usr/bin/time", "-f", "elapsed_s=%e max_rss_kb=%M",
                "lean", "--threads=1", "-M", memory_limit, "-s", "32768", "-o", name+".olean", name+".lean"]
         print("$", shlex.join(cmd), flush=True)
@@ -118,7 +140,7 @@ theorem degree_singleton (i : Nat) (runs : List Nat)
   exact FrozenDegree.degree_of_runs (n := {SIZE}) (row := rowAtRank) (degree := degreeAtRank) ok""")
         self.compile(PREDICATE)
 
-    def join(self, name, span, parts, audit=False):
+    def join(self, name, span, parts, audit=False, assembly=False):
         imports = [mod for mod, _ in parts]
         joins, root = combine("degree", [leaf for _,leaf in parts])
         first, length, theorem = span
@@ -126,7 +148,7 @@ theorem degree_singleton (i : Nat) (runs : List Nat)
         if audit:
             joins += [f"#check {theorem}", f"#print axioms {theorem}"]
         emit(self.folder, name, imports, "\n\n".join(joins))
-        self.compile(name, theorem if audit else None)
+        self.compile(name, theorem if audit else None, assembly=assembly)
 
     def piece(self, start, witnesses, saved):
         # Each kernel reduction only addresses one row and its literal witness.
@@ -205,6 +227,7 @@ theorem degree_singleton (i : Nat) (runs : List Nat)
             expected.append(PREDICATE)
         if any(m+ext not in files for m in expected for ext in (".lean",".olean")):
             raise ValueError("missing required proof object in "+label)
+        object_bytes = 0
         for file,sha in files.items():
             if Path(file).name != file or not file.startswith(PREFIX) or not file.endswith(SUFFIXES):
                 raise ValueError("unexpected package member "+file)
@@ -214,8 +237,16 @@ theorem degree_singleton (i : Nat) (runs : List Nat)
             if digest(src) != sha or (dest.exists() and digest(dest) != sha):
                 raise ValueError("proof object differs: "+file)
             if not dest.exists():
-                shutil.copyfile(src,dest)
-        print(f"verified={label} blocks={len(starts)} predicate_only={predicate_only}",flush=True)
+                # Both directories normally live on RUNNER_TEMP's filesystem.
+                # These immutable inputs can share storage with the downloaded package.
+                try:
+                    os.link(src, dest)
+                except OSError:
+                    shutil.copyfile(src,dest)
+            if file.endswith(".olean"):
+                object_bytes += src.stat().st_size
+        print(f"verified={label} blocks={len(starts)} predicate_only={predicate_only} "
+              f"olean_bytes={object_bytes}",flush=True)
 
     def part(self, shard):
         calibration = shard is None
@@ -242,16 +273,35 @@ theorem degree_singleton (i : Nat) (runs : List Nat)
         starts = [i*BLOCK for i in ids]
         if starts != list(range(0,SIZE,BLOCK)):
             raise ValueError("degree shard coverage differs from the full interval")
-        joins,root = combine("degree",[block_span(i) for i in starts])
+        # All producer objects are legacy Lean modules. Intermediate processes
+        # elaborate at most JOIN_WIDTH direct proofs; the final import still
+        # contains the transitive leaf objects, included in its memory budget.
+        parts = [(block_name(i), block_span(i)) for i in starts]
+        while len(parts) > JOIN_WIDTH:
+            following = []
+            for offset in range(0, len(parts), JOIN_WIDTH):
+                group = parts[offset:offset + JOIN_WIDTH]
+                if len(group) == 1:
+                    following.extend(group)
+                    continue
+                first = group[0][1][0]
+                length = sum(leaf[1] for _, leaf in group)
+                name = f"{PREFIX}Join{first:05d}x{length}"
+                span = (first, length, f"degreeJoin{first:05d}x{length}")
+                self.join(name, span, group, assembly=True)
+                following.append((name, span))
+            parts = following
+        joins,root = combine("degree", [span for _, span in parts])
         joins += [f"""theorem frozenDegrees (i : Nat) (hi : i < {SIZE}) :
     FrozenGraphCertificate.checkDegree rowAtRank degreeAtRank {SIZE} i = true :=
   {root} i (Nat.zero_le _) hi
 
 #check frozenDegrees
 #print axioms frozenDegrees"""]
-        emit(self.folder,FINAL,[block_name(i) for i in starts],"\n\n".join(joins))
-        self.compile(FINAL,"frozenDegrees")
-        print(f"assembled {len(starts)} blocks covering [0,{SIZE})",flush=True)
+        emit(self.folder,FINAL,[name for name, _ in parts],"\n\n".join(joins))
+        self.compile(FINAL,"frozenDegrees",assembly=True)
+        action = "emitted sources for" if self.emit_only else "assembled"
+        print(f"{action} {len(starts)} blocks covering [0,{SIZE})",flush=True)
 
 
 def main():
@@ -261,8 +311,12 @@ def main():
     p.add_argument("--shards",type=int,default=8)
     p.add_argument("--shard",type=int)
     p.add_argument("--bundle",type=Path)
+    p.add_argument("--proof-head",help="assemble archived proofs from this full producer commit SHA")
     p.add_argument("--emit-only",action="store_true")
     args = p.parse_args()
+    if args.proof_head is not None and (args.mode != "assemble" or
+                                        not re.fullmatch(r"[0-9a-f]{40}", args.proof_head)):
+        p.error("--proof-head requires assemble mode and a full lowercase Git commit SHA")
     if not (1 <= args.shards <= (SIZE-1)//BLOCK):
         p.error("invalid shard count")
     if (args.mode=="shard") != (args.shard is not None) or (args.shard is not None and not 0<=args.shard<args.shards):
@@ -271,7 +325,7 @@ def main():
     bundle = (args.bundle or folder/"degree-parts").resolve()
     if any(path==ROOT or ROOT in path.parents for path in (folder,bundle)):
         p.error("use directories outside the checkout")
-    replay = Replay(folder,bundle,args.shards,args.emit_only)
+    replay = Replay(folder,bundle,args.shards,args.emit_only,args.proof_head)
     if args.mode == "sample":
         replay.predicate()
         with replay.graph.open("rb") as rows:
