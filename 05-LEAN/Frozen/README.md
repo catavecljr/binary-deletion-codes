@@ -18,8 +18,12 @@
 
 ## 接棒入口
 
-- [候选球与实际拒绝用例](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47085107937) 检查完整的小端记录、BD-04 全部真实输入及交换、重复、截断等变体，并试编译真实词/球的分块内核证明。
-- [图与整树内核试验](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47086456951) 对提供的图表单独执行 48 字节内核计算，并核对实际图单元；该计算有 20 分钟限时。提供的行与真实删除球的逐窗口对应仍须完整认证。
-- [分节点试验](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47086968414) 逐个验证子树和游标的组合，衡量单叶与根着色的内核开销。[数学归约作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47087227922) 核验已认证的行、度序及搜索前提如何导出无团结论。
+| 托管作业 | 验收内容 |
+| --- | --- |
+| [完整候选覆盖](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47089250269) | 404 个分片分别核对 16,384 个码字和 9,438 个球见证，再组合为集合相等定理。 |
+| [小端解码](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47088234853) · [原下标顺序](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47090791951) | 对冻结文件的每条记录核对 512 位宽度、实际解码等式与严格递增次序。 |
+| [图与整树](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47086456951) · [逐节点验证](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47086968414) | 在提供的图行上直接核对 48 字节，整树内核求值限时 20 分钟；逐节点路径分别测量单叶与根着色。图单元还要与删除球不相交逐项对应。 |
+| [按输出位列验证邻接表](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47091244114) | 用 64 个真实顶点、512 个输出位列和一行 9,438 位邻接数据校准优化方案。仅这 64 个顶点有该样本的列证明。 |
+| [数学归约](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47089839094) | 由候选、边、排序、消费等前提推出无团。上一作业在重写后余下常量布尔式，修订入 `f33b86c`。同一旧版本的排队试验 `47087227922` 已撤回。[原始编译错误](../../reports/frozen-bd04/47085107937/frozen-BD04-bound-1/bridge.log) |
 
-先用 `gh run view <运行号> --json headSha,status,conclusion,jobs` 检查已有作业。每个托管附件含受检 head、命令及数字退出码；同一运行中可有已通过和仍待修正的不同组件。构建与重放均在 GitHub 托管 runner 完成。阶段版的五项 Lean 和论文归档属于 [PR #1](https://github.com/catavecljr/binary-deletion-codes/pull/1)。
+接棒先用 `gh run view <运行号> --json headSha,status,conclusion,jobs` 查看已有任务。完成后用 `gh run download <运行号> -n frozen-BD04-<组件>-1 -D <仓库外目录>` 取附件，按 `head.log`、`commands.log` 的数字退出码和原始输出逐项归档。遇到局部失败先定位对应组件。阶段版的五项 Lean 和论文归档在 [PR #1](https://github.com/catavecljr/binary-deletion-codes/pull/1)。
