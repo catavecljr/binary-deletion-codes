@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Clean source: 53e64216c52e9c882ffbe3cf7955fe28b5990c0d. All project modules start with an empty cache.
+lean-version.log: exit=0
+python-replay.json: exit=0
+bd04-post-integration-53e6421: 84 modules to build, 2 workers
+10/84 BinaryDeletionFormalization.CliqueSearch 4.1s exit=0 BinaryDeletionFormalization.CliqueSearch.log
+20/84 BinaryDeletionFormalization.BD04Checks.Check00000 6.2s exit=0 BinaryDeletionFormalization.BD04Checks.Check00000.log
+30/84 BinaryDeletionFormalization.BD04Checks.Check02560 7.8s exit=0 BinaryDeletionFormalization.BD04Checks.Check02560.log
+40/84 BinaryDeletionFormalization.BD04Checks.Check05120 7.7s exit=0 BinaryDeletionFormalization.BD04Checks.Check05120.log
+50/84 BinaryDeletionFormalization.BD04Checks.Check07680 7.7s exit=0 BinaryDeletionFormalization.BD04Checks.Check07680.log
+60/84 BinaryDeletionFormalization.BD04Checks.Check10240 7.6s exit=0 BinaryDeletionFormalization.BD04Checks.Check10240.log
+70/84 BinaryDeletionFormalization.BD04Checks.Check12800 8.1s exit=0 BinaryDeletionFormalization.BD04Checks.Check12800.log
+80/84 BinaryDeletionFormalization.BD04Checks.Check15360 7.7s exit=0 BinaryDeletionFormalization.BD04Checks.Check15360.log
+84/84 BinaryDeletionFormalization.BD04Exact 4.2s exit=0 BinaryDeletionFormalization.BD04Exact.log
+bd04-post-integration-53e6421: 84 passed, 0 failed, 0 blocked
+build exit=0; 64 fresh weight shards
+axioms.log: exit=0
+BD-04: maxCodeSize 14 5 = 6; approved logical axiom set only

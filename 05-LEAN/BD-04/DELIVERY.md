@@ -52,3 +52,9 @@ python "$GITHUB_WORKSPACE/.github/scripts/check-lean-audit.py" "$TARGET" "$RUNNE
 The build log lists all 64 distinct BD04Checks modules and `BD04Exact`. The audit prints the theorem type and all four axiom lists. Both files below are byte-for-byte copies of the hosted artifact `lean-BD04-1` (ID 15701503563). The downloaded ZIP matched GitHub's SHA-256 `a74a7e4bca65f56dd82ac64dbef0484d2899fb80adebd6ebaab4a6b693b5e487`. [Raw build output](../../reports/shift-20261203-1515/bd04/build.log) · [Raw type and axiom output](../../reports/shift-20261203-1515/bd04/axioms.log) · [Hosted artifact](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47070661659/artifacts/15701503563)
 
 Python consumed the 48-node frozen byte tree. Lean established the bound with its integer weights and 64 structured checks. This is the verification path for `v0.5.0`. Kernel validation of the frozen bytes is a `v1.0.0` requirement. [Release criteria](../RELEASE-ACCEPTANCE.md)
+
+## Post-merge and candidate receipts
+
+After the collaboration evidence and release criteria were merged, the Windows replay on clean checkout `53e64216c52e9c882ffbe3cf7955fe28b5990c0d` built 84 project modules from an empty project cache with the pinned Lean 4.36.0 dependencies. All 64 weight shards, the final type check, the axiom audit, and the independent 48-node Python replay passed. [Build receipt](post-merge-build.log) · [Type and axioms](axioms.log) · [Python output](post-merge-python.json)
+
+The separate candidate Linux job at `12650d7` succeeded. The archived ZIP SHA-256 was `a62fd9c00702aee4d4e991186f09d671e67a2ac10a585df50bd00b0d9e21abd0`. The outer GitHub digest, inner manifest and compared raw log bytes matched. Lean build, audit and type-probe commands each recorded exit 0. [Candidate job](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47078529747/job/144156032247) · [Raw receipts](../../reports/shift-20261203-1515/candidate-lean/12650d7/BD04)
