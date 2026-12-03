@@ -1,0 +1,25 @@
+# Licensing for Binary Deletion Codes
+
+## Project code (MIT)
+
+The [MIT License](LICENSES/MIT.txt) applies to project-authored source and tooling in
+`reproduce.py`, `03-VERIFIER/independent/`, `05-LEAN/source/Lean-Formalization/`,
+and `scripts/`.
+
+## Generated datasets and certificates (CC BY 4.0)
+
+The [Creative Commons Attribution 4.0 International license](LICENSES/CC-BY-4.0.txt)
+applies to the project-generated codebook in `02-CONSTRUCTIONS/CODEWORDS.json`
+and the five sets of `balls_*.bin`, `no_clique_tree_*.bin`, and `proof_tree_*.json`
+in `03-VERIFIER/original/DC/certificate/`.
+
+For attribution, cite Haoqin Zhang and Yifei Xiang, *Binary Deletion Codes:
+Reproduction Code and Certificates*, <https://github.com/catavecljr/binary-deletion-codes>,
+and give the release or commit used. Indicate changes as required by CC BY 4.0.
+
+## Other material
+
+Third-party code and configuration, including vendored dependency configuration
+in `.bootstrap/`, retain their existing terms. Manuscripts, literature, and other
+items outside the scope above are subject to their respective rights and notices.
+The historical release and its checksum manifest retain their original contents.

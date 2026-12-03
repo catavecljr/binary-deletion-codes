@@ -10,16 +10,22 @@ Research integration branch. Each instance includes an explicit codebook and a r
 | BD-04 | 14 | 5 | 6 | 5 |
 | BD-05 | 15 | 5 | 7 | 6 |
 
-A code corrects up to *t* arbitrary deletions when every possible received subsequence determines at most one transmitted word. For words of a fixed length *n*, this is equivalent to requiring disjoint sets of length *n − t* subsequences. Under this definition, the five optima above have independently replayed finite computation certificates. For all five instances, the research candidate also has an unconditional Lean optimum theorem with a type and axiom audit. The [delivery status](DELIVERY-STATUS.md) records the separate frozen-byte replay work.
+A code corrects up to *t* arbitrary deletions when every possible received subsequence determines at most one transmitted word. For words of a fixed length *n*, this is equivalent to requiring disjoint sets of length *n − t* subsequences. Under this definition, the five optima above have independently replayed finite computation certificates. For all five instances, the research candidate also has an unconditional Lean optimum theorem with a type and axiom audit. The [Lean evidence summary](05-LEAN/LEAN-STATUS.md) and [delivery status](DELIVERY-STATUS.md) distinguish the structured Lean proofs, independent Python replay of the original files, and BD-04 Lean receipts.
 
 ## Reproduce the certificates
 
 Use Python 3.12 or later from the repository root. The verifier uses only the standard library.
 
 ```sh
-python -B 00-FREEZE/verify_sha256.py
 python -B 03-VERIFIER/independent/audit.py
 python -B 03-VERIFIER/independent/audit.py --case 12 3
+```
+
+To verify the 173-file manifest, use a clean checkout of the initial computation snapshot:
+
+```sh
+git worktree add --detach ../binary-deletion-codes-v0.1.0 v0.1.0
+python -B ../binary-deletion-codes-v0.1.0/00-FREEZE/verify_sha256.py
 ```
 
 The independent checker verifies the codebooks, reconstructs the entire reduced graph for each case and replays the archived proof tree to rule out the target clique. The original recurrence-based verifier is also available.
@@ -44,3 +50,6 @@ The initial literature review confirms published intervals for all five paramete
 
 This snapshot is derived from the December 3, 2026 research freeze. It contains the research evidence, project source, pinned dependency metadata and logs with local paths removed. The Lean installer, expanded dependencies and machine-specific archival records are kept in the original local freeze. [Publication record](PUBLICATION.md)
 
+## License and citation
+
+See the [license scope](LICENSE) for code and generated certificate data, and [CITATION.cff](CITATION.cff) for the project citation.

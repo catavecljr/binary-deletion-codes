@@ -103,6 +103,9 @@ the certificates.
 \textbf{Keywords:} deletion-correcting codes; binary codes;
 subsequences; maximum clique; exact computation; reproducible proof.
 
+\textbf{2020 Mathematics Subject Classification.} Primary 94B65.
+Secondary 94B50.
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{1. Introduction}\label{introduction}
@@ -595,23 +598,25 @@ for direct comparison. The paper makes no claim of historical priority.
 \subsubsection{9.1. Reproduction and proof
 scope}\label{reproduction-and-proof-scope}
 
-\textbf{Data and code availability.} The
-\href{https://github.com/catavecljr/binary-deletion-codes}{Binary
-Deletion Codes repository} holds the
+\textbf{Data and code availability.} Source code, codebooks and
+certificates are available at
+\url{https://github.com/catavecljr/binary-deletion-codes}. Use the
 \href{https://github.com/catavecljr/binary-deletion-codes/tree/9770b9dc6e9997779b1559b3f43a67f058894902}{pinned
-reproduction checkout}. The witnesses are in
+reproduction checkout} for the commands below. The
+\href{https://github.com/catavecljr/binary-deletion-codes/releases/tag/v0.1.0}{v0.1.0
+release} is the initial computation snapshot. The pinned checkout
+supplies the later reproduction entry point. The
+\href{https://github.com/catavecljr/binary-deletion-codes/releases/tag/review-artifact-2026-12-04}{review
+artifact release} bundles the reproduction code, codebooks, certificates
+and their checksums. The witnesses are in
 \texttt{02-CONSTRUCTIONS/CODEWORDS.json}. The
 \texttt{03-VERIFIER/original/DC/certificate/} directory contains the
-\texttt{balls\_N\_T.bin}, \texttt{no\_clique\_tree\_N\_T.bin}, and
-\texttt{proof\_tree\_N\_T.json} files. The latter record candidate-ball,
-adjacency and tree digests. The original data are also available in the
-\href{https://github.com/catavecljr/binary-deletion-codes/releases/tag/v0.1.0}{v0.1.0
-release with checksum}. The
+binary candidate-ball and proof-tree files and the JSON files recording
+the candidate-ball, adjacency and tree digests. The
 \href{https://github.com/catavecljr/binary-deletion-codes/actions/runs/47084728435}{audited
 candidate run} and
 \href{https://github.com/catavecljr/binary-deletion-codes/blob/0b55ec83baeda23c377b3d4c923d8583c6bf0c0c/reports/shift-20261203-1515/REPRODUCE.md}{archived
-reproduction guide} identify the corresponding toolchain, source and
-evidence.
+reproduction guide} identify the toolchain, source and proof receipts.
 
 Use Git and CPython 3.12 on a clean checkout. The commands below work
 from a shell in Ubuntu 24.04 with Git and Python installed. Both modes
@@ -638,31 +643,38 @@ Windows 11 (build 26200) run with CPython 3.12.10, an Intel Core Ultra 9
 were 108.4 and 253.7 MiB. These measurements are for those Python
 invocations.
 
-\textbf{Lean theorem and byte audit.} The five unconditional Lean
-declarations in the
-\href{https://github.com/catavecljr/binary-deletion-codes/tree/0b55ec83baeda23c377b3d4c923d8583c6bf0c0c/reports/shift-20261203-1515/candidate-lean/9d44813}{archived
-type and axiom receipts} prove the five mathematical equalities in
-Theorem 8.1 through theorem-specific structured certificates. The checks
-use Lean 4.36.0, Lake, and the pinned Mathlib revisions in the
-repository. BD-02 and BD-04 use integer weights on deletion outputs.
-BD-03 and BD-05 use branching and colouring, and BD-01 uses its own
-structured search certificates. The independent Python replay checks the
-original on-disk format in all five cases.
+\textbf{1. Lean proofs from structured certificates.} The Lean kernel
+checked five unconditional declarations proving the equalities in
+Theorem 8.1. Each proof uses theorem-specific structured certificates.
+The
+\href{https://github.com/catavecljr/binary-deletion-codes/tree/0b55ec83baeda23c377b3d4c923d8583c6bf0c0c/reports/shift-20261203-1515/candidate-lean/9d44813}{type
+and axiom receipts for commit \texttt{9d44813}} list only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The
+checks use Lean 4.36.0, Lake and the pinned Mathlib revision. BD-02 and
+BD-04 use integer weights on deletion outputs. BD-03 and BD-05 use
+branching and colouring, and BD-01 uses a structured search certificate.
 
-For the original BD-04 bytes, the
-\href{https://github.com/catavecljr/binary-deletion-codes/actions/runs/47158177434}{hosted
-tree build} compiled \texttt{NodeChunks.consumes}, which evaluates
-\texttt{treeBytes.data} to \texttt{some\ 48} under the frozen ranked
-graph. The Lean inputs were exported back to bytes and compared to the
-original Git blobs. Separate
-\href{https://github.com/catavecljr/binary-deletion-codes/pull/4}{component
-receipts} cover decoding, candidate coverage, graph edges, rank and
-degrees. The fresh
+\textbf{2. Independent replay of the original files.} The Python checker
+regenerates the candidate balls and replays the original on-disk byte
+streams in all five cases. Its checks cover the original files
+distributed with the paper.
+
+\textbf{3. Lean checks on the original BD-04 files.}
+\href{https://github.com/catavecljr/binary-deletion-codes/pull/4}{Component
+receipts} cover input binding, decoding, candidate coverage, graph
+edges, rank and degrees. The
+\href{https://github.com/catavecljr/binary-deletion-codes/blob/91c88fba552ae7121fde5b394a99b3566918df62/reports/frozen-bd04/47158177434/combined-tree.log}{tree
+receipt} records that the Lean kernel checked
+\texttt{NodeChunks.consumes}: replay of the original tree under the
+frozen ranked graph consumed all 48 bytes. The successful build uses
+local normalization at the root cutoff to align the two representations.
+On 4 December 2026 the
 \href{https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012}{joint
-kernel run} was launched to obtain a single receipt for the closed
-no-clique conclusion on the original bytes. The preceding component and
-tree receipts are the checked results reported here. The other four
-original byte trees are covered by the Python replay described above.
+kernel run} for the closed BD-04 no-clique conclusion on the original
+bytes was still in progress. At this revision the original-byte Lean
+evidence is limited to these BD-04 receipts. The coverage of the five
+optimum statements in Lean comes from the structured certificates in
+item 1.
 
 \subsection{References}\label{references}
 
@@ -694,9 +706,11 @@ original byte trees are covered by the Python replay described above.
   pp.~20 and 24}.
 \item
   K. Landjev, \emph{Codes Correcting Deletions}, MSc thesis, Sofia
-  University, 2015 (in Bulgarian). Bibliographic identification from
-  \href{https://www.math.bas.bg/serdica/2016/2016-277-286.pdf\#page=11}{Kolev's
-  reference list, p.~286}.
+  University, 2015 (in Bulgarian). Cited as reference 10 on p.~138 of
+  the conference paper {[}2{]} and as reference 4 on p.~286 of E. Kolev,
+  \href{https://www.math.bas.bg/serdica/2016/2016-277-286.pdf\#page=11}{``Deletion-Correcting
+  Codes and Dominant Vectors''}, \emph{Serdica Mathematical Journal} 42
+  (2016), 277--286.
 \end{enumerate}
 
 \clearpage

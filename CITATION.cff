@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this research artifact and identify the release or Git commit used."
+type: software
+title: "Binary Deletion Codes: Reproduction Code and Certificates"
+authors:
+  - family-names: Zhang
+    given-names: Haoqin
+  - family-names: Xiang
+    given-names: Yifei
+repository-code: "https://github.com/catavecljr/binary-deletion-codes"
+abstract: "Reproduction code, explicit codebooks and proof-tree certificates for five short binary deletion-correcting code optima."
+keywords:
+  - deletion-correcting codes
+  - computational certificates
+  - exact computation
