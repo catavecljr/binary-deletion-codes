@@ -14,7 +14,7 @@
 
 ## 仍待完成
 
-- 继续现有候选 `732812b` 的作业，归档同一 SHA 的五项 Lean 类型及公理审计、Python 复验、论文 PDF 和归档清单。[候选运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47076898463)
+- 候选 `12650d7` 修复了初稿的 PDF 指纹列重叠。BD-02/04、五棵 Python 冻结树、五个测试、173 项文件哈希以及论文 PDF 均已通过；其余 Lean 回执和归档见[当前运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47078529747)及[班次交接](../HANDOFF_20261203_1515.md)
 - 另开冻结字节重放 PR。先交付 BD-04 的绑定与健全性样板，逐组完成后在最终发布候选验收。阶段版和 `v1.0.0` 按[发布验收口径](RELEASE-ACCEPTANCE.md)推进。
 - 完成论文源稿、PDF、引用与复现说明的版本核对，保留已有文献覆盖边界。核对发布归档的文件清单和 SHA-256，把 CI、审计、论文和 `v1.0.0` 绑定到同一提交。
 
