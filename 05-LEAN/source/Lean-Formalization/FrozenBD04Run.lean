@@ -18,3 +18,11 @@ def main : IO Unit := do
   let count := FrozenTree.replay graph 5 Frozen.BD04.treeBytes.data
   IO.println s!"vertices={graph.size} target=5 input_bytes={Frozen.BD04.treeBytes.size} replay={repr count}"
   unless count == some 48 do throw (IO.userError "Expected exactly 48 consumed bytes")
+
+  let tree := Frozen.BD04.treeBytes.data
+  let bad := [("truncated", tree.pop), ("trailing", tree.push 1),
+              ("illegal root tag", tree.set! 0 2), ("missing required child", tree.set! 1 0)]
+  for (label, input) in bad do
+    let result := FrozenTree.replay graph 5 input
+    IO.println s!"{label}: {repr result}"
+    unless result.isNone do throw (IO.userError s!"accepted malformed input: {label}")

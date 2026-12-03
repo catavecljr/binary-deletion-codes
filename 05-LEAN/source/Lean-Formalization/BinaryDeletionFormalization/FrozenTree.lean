@@ -50,7 +50,7 @@ def node (row : Nat → Nat) (bytes : Array UInt8) : Nat → List Nat → Nat �
       if tag == 0 then some (pos + 1) else none
     else if tag == 1 && k != 0 then
       let cols ← layers row pool.length pool
-      let branches := ((cols.drop k).flatMap id).reverse
+      let branches := (cols.drop k).flatten.reverse
       visits row (node row bytes k) (cutoff row k) branches pool (pos + 1)
     else none
 
@@ -203,7 +203,7 @@ private theorem node_sound (row : Nat → Nat) (bytes : Array UInt8) (k : Nat)
           simp [node, htag, hlen, hs] at h
           exact visits_sound row (node row bytes k) (cutoff row k) k ih
             (fun pool D => cutoff_sound row k pool D)
-            ((cols.drop k).flatMap id).reverse p (i+1) j C h.2 hp hc
+            (cols.drop k).flatten.reverse p (i+1) j C h.2 hp hc
 
 /-- Soundness uses the accepted subtree at every required vertex and the
 independent classes that cover the remaining pool at the colour cutoff. -/
