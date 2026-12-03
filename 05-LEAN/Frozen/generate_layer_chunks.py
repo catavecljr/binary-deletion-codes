@@ -102,8 +102,16 @@ def render_boundary(body, label, mask, width):
         size = min(width-pos, (value & -value).bit_length()-1) if value else width-pos
         nm = f"{label}Run{pos}"
         out = f"List.range' {pos} {size}" if v else "[]"
+        certificate = f"interval_{'ones' if v else 'zeros'} (by decide +kernel)"
+        if v and size < 5 and mask != (1 << width) - 1:
+            # pool_expr renders runs of at most four vertices as list literals.
+            # Convert just this short run, leaving all long ranges symbolic.
+            out = literal(range(pos, pos + size))
+            certificate = (f"(interval_ones (mask := {hex(mask)}) (start := {pos}) "
+                           f"(count := {size}) (by decide +kernel)).trans "
+                           f"(show List.range' {pos} {size} = {out} by decide +kernel)")
         body.append(f"private theorem {nm} : vertexInterval {hex(mask)} {pos} {size} = {out} := "
-                    f"interval_{'ones' if v else 'zeros'} (by decide +kernel)")
+                    f"{certificate}")
         segs.append((nm, v))
         pos += size
     proof = segs[-1][0]
@@ -113,7 +121,7 @@ def render_boundary(body, label, mask, width):
         proof = nm
     # Source range and append terms have exactly the same long runs on both sides.
     body.append(f"private theorem {label} : {iv(mask,width)} = {ls(mask,width)} := by")
-    body.append(f"  simpa only [List.nil_append, List.append_nil, List.range_eq_range'] using {proof}")
+    body.append(f"  simpa only [List.cons_append, List.nil_append, List.append_nil, List.range_eq_range'] using {proof}")
 
 
 def split_pass(directory, name, rows, pool, basis, theorem, modules, root_slice, block_slices):
