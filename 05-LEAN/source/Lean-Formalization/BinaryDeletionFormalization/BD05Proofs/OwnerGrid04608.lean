@@ -1,0 +1,24 @@
+module
+
+public import BinaryDeletionFormalization.BD05Grid
+
+public section
+namespace BinaryDeletion.BD05
+
+set_option maxRecDepth 24000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 65536
+
+private theorem slice04608 : BD01.scan tile 8 4608 = true := by decide +kernel
+private theorem slice04616 : BD01.scan tile 8 4616 = true := by decide +kernel
+private theorem slice04624 : BD01.scan tile 8 4624 = true := by decide +kernel
+private theorem slice04632 : BD01.scan tile 8 4632 = true := by decide +kernel
+private theorem slice04640 : BD01.scan tile 8 4640 = true := by decide +kernel
+private theorem slice04648 : BD01.scan tile 8 4648 = true := by decide +kernel
+private theorem slice04656 : BD01.scan tile 8 4656 = true := by decide +kernel
+private theorem slice04664 : BD01.scan tile 8 4664 = true := by decide +kernel
+
+theorem checkOwnerGrid04608 : BD01.scan tile 64 4608 = true :=
+  (@BD01.combine tile 32 32 4608 (@BD01.combine tile 16 16 4608 (@BD01.combine tile 8 8 4608 slice04608 slice04616) (@BD01.combine tile 8 8 4624 slice04624 slice04632)) (@BD01.combine tile 16 16 4640 (@BD01.combine tile 8 8 4640 slice04640 slice04648) (@BD01.combine tile 8 8 4656 slice04656 slice04664)))
+
+end BinaryDeletion.BD05
