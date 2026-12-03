@@ -1,0 +1,6 @@
+(12,3) optimum=12 witness=12 nodes=1990243 OK
+(12,4) optimum=6 witness=6 nodes=75 OK
+(13,4) optimum=7 witness=7 nodes=9548 OK
+(14,5) optimum=6 witness=6 nodes=48 OK
+(15,5) optimum=7 witness=7 nodes=2668 OK
+PDF: all ten digests and all five appendix witness groups match the replay

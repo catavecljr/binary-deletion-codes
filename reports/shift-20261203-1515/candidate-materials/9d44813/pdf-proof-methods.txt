@@ -1,0 +1,1 @@
+BD-02 and BD-04 use integer weights on deletion outputs to bound disjoint packings. BD-03 and BD-05 use branching and colouring certificates for the residual graph.
