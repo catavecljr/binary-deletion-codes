@@ -1,0 +1,103 @@
+Branch: collab/shift-20261203-1515
+HEAD: 931a6b1a9a9f72f2ac3d7bb6c066ec48b400f4cb
+Working directory: E:\科研学术\AI4Math\二元删除码\binary-deletion-codes
+Python: 3.12.14
+
+Argument check
+Start (Beijing): 2026-12-03T16:13:01+08:00
+Command: E:\科研学术\AI4Math\.tools\binary-deletion-codes-py312\Scripts\python.exe -B 03-VERIFIER/independent/audit.py --help
+usage: audit.py [-h] [--case CASE CASE]
+
+Independently verify the five witnesses and archived no-clique certificates.
+
+options:
+  -h, --help        show this help message and exit
+  --case CASE CASE
+Exit code: 0
+End (Beijing): 2026-12-03T16:13:01+08:00
+
+Replay (13,4)
+Start (Beijing): 2026-12-03T16:13:01+08:00
+Command: E:\科研学术\AI4Math\.tools\binary-deletion-codes-py312\Scripts\python.exe -B 03-VERIFIER/independent/audit.py --case 13 4
+[
+  {
+    "n": 13,
+    "t": 4,
+    "exact_computational_optimum": 7,
+    "witness": {
+      "words": [
+        "0000000000000",
+        "1111111111111",
+        "0000000011111",
+        "1111100000000",
+        "0001111111100",
+        "1110001010111",
+        "0101010101000"
+      ],
+      "position_combinations_per_word": 715,
+      "ball_sizes": [
+        1,
+        1,
+        5,
+        5,
+        11,
+        57,
+        137
+      ],
+      "max_pairwise_lcs": 8
+    },
+    "vertices": 6006,
+    "edges": 2207322,
+    "forbidden_clique": 6,
+    "proof_nodes": 9548,
+    "candidate_sha256": "c693a7b1f439099022352e645ccffea5e4ea366d9479d7a6e9ba5d01795127e9",
+    "adjacency_sha256": "5f3f6ca262f3ff0bee90f2a7e649e918567325d701f90a4583e800a341e66a77",
+    "tree_sha256": "46d379231dcb27bde6a76d4ee080ab6d581512742d15f08f764bee4cabf11825",
+    "elapsed_seconds": 7.095
+  }
+]
+Exit code: 0
+End (Beijing): 2026-12-03T16:13:09+08:00
+Case and expected proof-node count (9548) match: True
+
+Replay (14,5)
+Start (Beijing): 2026-12-03T16:13:01+08:00
+Command: E:\科研学术\AI4Math\.tools\binary-deletion-codes-py312\Scripts\python.exe -B 03-VERIFIER/independent/audit.py --case 14 5
+[
+  {
+    "n": 14,
+    "t": 5,
+    "exact_computational_optimum": 6,
+    "witness": {
+      "words": [
+        "00000000000000",
+        "11111111111111",
+        "11000000001111",
+        "11111111000000",
+        "00001111110011",
+        "10101010101010"
+      ],
+      "position_combinations_per_word": 2002,
+      "ball_sizes": [
+        1,
+        1,
+        14,
+        6,
+        30,
+        382
+      ],
+      "max_pairwise_lcs": 8
+    },
+    "vertices": 9438,
+    "edges": 1200868,
+    "forbidden_clique": 5,
+    "proof_nodes": 48,
+    "candidate_sha256": "577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223",
+    "adjacency_sha256": "62212d4a279ec1d1fb282883ca0cab762933f40020b79bfebe5a0e1dc71df106",
+    "tree_sha256": "5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e",
+    "elapsed_seconds": 10.114
+  }
+]
+Exit code: 0
+End (Beijing): 2026-12-03T16:13:12+08:00
+Case and expected proof-node count (48) match: True
