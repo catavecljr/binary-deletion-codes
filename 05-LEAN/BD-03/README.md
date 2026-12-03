@@ -12,7 +12,7 @@ python -B 03-VERIFIER/independent/audit.py --case 13 4
 
 ## Linux build and final audit
 
-The independent PR #3 job uses the following commands in `05-LEAN/source/Lean-Formalization`. Its audit input queries the axioms of four declarations. The candidate run below supplies the additional `#check BinaryDeletion.BD03.maxCodeSize_13_4` on the delivery source. [PR #3 audit input](https://github.com/catavecljr/binary-deletion-codes/blob/e600f7414d9520f6ba5720daf53ccf398845d3dd/05-LEAN/source/Lean-Formalization/BD03FinalAxiomAudit.lean)
+The independent PR #3 job uses the following commands in `05-LEAN/source/Lean-Formalization`. Its audit input queries the axioms of four declarations. The later candidate job also checks the inferred theorem type. [PR #3 audit input](https://github.com/catavecljr/binary-deletion-codes/blob/e600f7414d9520f6ba5720daf53ccf398845d3dd/05-LEAN/source/Lean-Formalization/BD03FinalAxiomAudit.lean)
 
 ```sh
 lake build BinaryDeletionFormalization.BD03Exact
@@ -23,14 +23,6 @@ At 17:31 Beijing time on 3 December 2026, the job completed successfully with Le
 
 The job checked out test merge `e600f7414d9520f6ba5720daf53ccf398845d3dd` (PR head `e98a8f6`). Its entire Lean project directory has the same tree ID as PR #1 commit `732812b09f76a863953085f00a31fa0383edd52f`. Original artifact `lean-BD03-1` had ZIP SHA-256 `52e004f907ab569de789f956e226681e6e37bba8eadc0b043c856fcb62cd6cd3`; the two archived files preserve the uncompressed bytes. [Source comparison, hashes and exit evidence](../../reports/shift-20261203-1515/bd03-pr3/verification.log) · [Original artifact](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47070661659/artifacts/15702964056)
 
-## Candidate theorem type and command receipts
+## Release-candidate audit
 
-On 3 December 2026 at 18:14:13 Beijing time, the clean Ubuntu job on candidate `12650d7c729e6e164ac32cf7dff0a2c94c4f7e50` completed successfully. Lean printed the following type. [Raw type output](../../reports/shift-20261203-1515/candidate-lean/12650d7/BD03/type.log) · [Checked declaration and type driver](../../reports/shift-20261203-1515/candidate-lean/12650d7/BD03/driver.lean)
-
-```text
-BinaryDeletion.BD03.maxCodeSize_13_4 : BinaryDeletion.maxCodeSize 13 4 = 7
-```
-
-The runner recorded numeric exit code 0 for `lake --fail-fast build BinaryDeletionFormalization.BD03Exact`, `lake env lean BD03FinalAxiomAudit.lean`, and the separate type driver. The final theorem and all three supporting declarations list `propext`, `Classical.choice`, and `Quot.sound`. [Command and exit-code log](../../reports/shift-20261203-1515/candidate-lean/12650d7/BD03/commands.log) · [Original axiom output](../../reports/shift-20261203-1515/candidate-lean/12650d7/BD03/axioms.log) · [Build log](../../reports/shift-20261203-1515/candidate-lean/12650d7/BD03/build.log)
-
-The artifact `candidate-BD03` has ID 15708002389 and verified ZIP SHA-256 `8bc55dcda68b2301256c532ba2aed0158f599d4f14cd989caed5239490af8d48`. The candidate Lean project tree `cf5eaccb64e95c8a80959c67fd24843f3b7bab18` matches the earlier independent PR #3 build. [Source tree](../../reports/shift-20261203-1515/candidate-lean/12650d7/BD03/lean-tree.txt) · [Artifact receipts](../../reports/shift-20261203-1515/candidate-lean/12650d7/BD03/github.json) · [Hosted job](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47078529747/job/144156032258)
+The Linux audit on candidate `12650d7c729e6e164ac32cf7dff0a2c94c4f7e50` checked `BinaryDeletion.BD03.maxCodeSize_13_4 : BinaryDeletion.maxCodeSize 13 4 = 7`. Build, axiom audit and type probe each recorded exit 0. The four declarations used only `propext`, `Classical.choice`, and `Quot.sound`. The downloaded ZIP matched GitHub's SHA-256 `8bc55dcda68b2301256c532ba2aed0158f599d4f14cd989caed5239490af8d48`, and every internal hash matched the archived files. [Linux job](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47078529747/job/144156032258) · [Raw candidate receipts](../../reports/shift-20261203-1515/candidate-lean/12650d7/BD03)
