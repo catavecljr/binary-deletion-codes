@@ -1,0 +1,204 @@
+UTC 2026-12-03T05:52:43.302215+00:00
+$ git ls-remote --symref origin HEAD refs/heads/* refs/tags/*
+ref: refs/heads/main	HEAD
+13f2aa36b5cafde4ed13be43c37e7df21061eb8e	HEAD
+13f2aa36b5cafde4ed13be43c37e7df21061eb8e	refs/heads/main
+a8583d35cad71de54bc1438665b5e2db3cd7520a	refs/heads/research/BD-01
+f5fb7fa6c887f5251e475c5cf1e97917db64cbb8	refs/heads/research/progress
+49a89b72a910e061a78e5a94e9ef94de2e49a071	refs/tags/v0.1.0
+13f2aa36b5cafde4ed13be43c37e7df21061eb8e	refs/tags/v0.1.0^{}
+[exit 0]
+
+$ git branch -a
+* collab/shift-20261203-1515
+  research/progress
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/origin/research/BD-01
+  remotes/origin/research/progress
+[exit 0]
+
+$ git log --all --date-order -12 "--format=%h %cI %s"
+f5fb7fa 2026-12-03T11:43:36+08:00 Record BD-05 certificate sources and kernel checking targets
+68c47d3 2026-12-03T11:43:36+08:00 Record BD-03 certificate sources and kernel checking targets
+704818e 2026-12-03T11:37:39+08:00 Record kernel verification progress between releases
+015c9ea 2026-12-03T11:36:54+08:00 Prove the BD-04 exact optimum with weighted deletion outputs
+89fd6d7 2026-12-03T11:36:54+08:00 Prove the BD-02 exact optimum with an integer-weighted cover
+a8583d3 2026-12-03T10:52:44+08:00 Replay BD-01 kernel certificates in independently checked modules
+fda8cee 2026-12-03T10:36:25+08:00 Formalize BD-01 reduction and compressed certificate checker
+13f2aa3 2026-12-03T09:26:30+08:00 Publish the binary deletion code research snapshot
+[exit 0]
+
+$ git rev-parse HEAD origin/research/progress v0.1.0^{}
+f5fb7fa6c887f5251e475c5cf1e97917db64cbb8
+f5fb7fa6c887f5251e475c5cf1e97917db64cbb8
+13f2aa36b5cafde4ed13be43c37e7df21061eb8e
+[exit 0]
+
+$ git diff --shortstat v0.1.0..origin/research/progress
+ 793 files changed, 149859 insertions(+), 51 deletions(-)
+[exit 0]
+
+$ git diff --exit-code v0.1.0..origin/research/progress -- 00-FREEZE 03-VERIFIER
+
+[exit 0]
+
+$ git ls-tree --name-only HEAD
+.gitattributes
+.github
+00-FREEZE
+01-THEOREMS
+02-CONSTRUCTIONS
+03-VERIFIER
+04-LITERATURE
+05-LEAN
+06-ARCHIVE
+CHANGELOG.md
+PUBLICATION.md
+README.md
+[exit 0]
+
+$ git ls-tree --name-only HEAD:03-VERIFIER
+ALGORITHM-AUDIT.md
+independent
+original
+verification-logs
+[exit 0]
+
+$ git ls-tree --name-only HEAD:03-VERIFIER/original/DC
+certificate
+lean
+paper
+reports
+source
+verifier
+[exit 0]
+
+$ git ls-tree --name-only HEAD:05-LEAN
+BD-01
+BD-02
+BD-03
+BD-04
+BD-05
+DEPENDENCY-AUDIT-PLAN.md
+LEAN-STATUS.md
+NEXT-STEPS.md
+PROGRESS.md
+Residual
+build-logs
+restore_sources.py
+source
+[exit 0]
+
+$ git ls-files *reproduce_all.ps1 *FinalAxiomAudit.lean *axioms.log *.olean */.lake/*
+05-LEAN/BD-02/axioms.log
+05-LEAN/BD-04/axioms.log
+05-LEAN/source/Lean-Formalization/BD01FinalAxiomAudit.lean
+05-LEAN/source/Lean-Formalization/BD02FinalAxiomAudit.lean
+05-LEAN/source/Lean-Formalization/BD03FinalAxiomAudit.lean
+05-LEAN/source/Lean-Formalization/BD04FinalAxiomAudit.lean
+05-LEAN/source/Lean-Formalization/BD05FinalAxiomAudit.lean
+[exit 0]
+
+Active Lean project and toolchain files
+05-LEAN/source/Lean-Formalization/lean-toolchain leanprover/lean4:v4.36.0
+03-VERIFIER/original/DC/lean/lean-toolchain leanprover/lean4:v4.36.0
+05-LEAN/source/Lean-Formalization/lakefile.lean import Lake
+open Lake DSL
+
+package binaryDeletionFormalization where
+  version := v!"0.1.0"
+
+require mathlib from ".lake/packages/mathlib"
+
+@[default_target]
+lean_lib BinaryDeletionFormalization
+05-LEAN\source\Lean-Formalization\.bootstrap\upstream-config\root-git-manifest.json {'url': 'https://github.com/leanprover-community/mathlib4', 'type': 'git', 'subDir': None, 'scope': 'leanprover-community', 'rev': 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842', 'name': 'mathlib', 'manifestFile': 'lake-manifest.json', 'inputRev': 'v4.36.0', 'inherited': False, 'configFile': 'lakefile.lean'}
+05-LEAN\source\Lean-Formalization\lake-manifest.json {'type': 'path', 'scope': '', 'name': 'mathlib', 'manifestFile': 'lake-manifest.json', 'inherited': False, 'dir': '.lake/packages/mathlib', 'copy': False, 'configFile': 'lakefile.lean'}
+BD03Proofs/*.lean: 209
+BD05Proofs/*.lean: 423
+SHA-256 6803b6d8ef04ff2d5cf2772ca679ed7f5a28277a58f0fe705647f9a71419715b 03-VERIFIER/original/DC/certificate/FINAL_MANIFEST.json
+SHA-256 aa6ec66b45b1ca8234a61ee42c213ac9a98df7bc019cc2d0faf1bb33202597fa 00-FREEZE/SHA256SUMS.txt
+Core environment, before provisioning
+which python D:\Python\python.EXE
+which pytest None
+which lean None
+which lake None
+which elan None
+$ D:\Python\python.exe -V
+Python 3.14.9
+[exit 0]
+
+$ D:\Python\python.exe -m pytest --version
+D:\Python\python.exe: No module named pytest
+[exit 1]
+
+project .lake exists False project .olean files 0
+Frozen export verification
+$ git archive --format=tar -o <temp>/freeze.tar v0.1.0
+
+[exit 0]
+
+$ python -B 00-FREEZE/verify_sha256.py (isolated v0.1.0 export)
+PASS 173 payload files, SHA-256
+[exit 0]
+
+Authenticated GitHub read-only queries
+$ gh api repos/catavecljr/binary-deletion-codes --jq {default_branch,permissions}
+{"default_branch":"main","permissions":{"admin":false,"maintain":false,"pull":true,"push":true,"triage":true}}
+[exit 0]
+
+$ gh api repos/catavecljr/binary-deletion-codes/collaborators?per_page=100 --jq ".[] | {login,role_name}"
+{"login":"StellarMind-sci","role_name":"write"}
+{"login":"catavecljr","role_name":"admin"}
+[exit 0]
+
+$ gh api repos/catavecljr/binary-deletion-codes/pulls?state=all&per_page=100 --jq length
+0
+[exit 0]
+
+$ gh api repos/catavecljr/binary-deletion-codes/issues?state=all&per_page=100 --jq length
+0
+[exit 0]
+
+$ gh api repos/catavecljr/binary-deletion-codes/releases --jq ".[] | {tag_name,published_at}"
+{"published_at":"2026-12-03T01:26:52Z","tag_name":"v0.1.0"}
+[exit 0]
+
+$ E:\科研学术\AI4Math\.tools\binary-deletion-codes-py312\Scripts\python.exe -V
+Python 3.12.14
+[exit 0]
+
+$ E:\科研学术\AI4Math\.tools\binary-deletion-codes-py312\Scripts\python.exe -m pytest --version
+pytest 9.2.0
+[exit 0]
+
+$ git check-ignore .serena/project.yml 05-LEAN/source/Lean-Formalization/.lake/build/lib/lean/Mathlib.olean
+.serena/project.yml
+05-LEAN/source/Lean-Formalization/.lake/build/lib/lean/Mathlib.olean
+[exit 0]
+
+$ gh api repos/catavecljr/binary-deletion-codes/actions/jobs/144036604040/logs (filtered to final theorem)
+Get "https://api.github.com/repos/catavecljr/binary-deletion-codes/actions/jobs/144036604040/logs": EOF
+[gh exit 1, matches 0]
+
+05-LEAN/BD-02/axioms.log (final theorem lines)
+'BinaryDeletion.BD02.maxCodeSize_12_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+05-LEAN/BD-04/axioms.log (final theorem lines)
+'BinaryDeletion.BD04.maxCodeSize_14_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ git merge-base --is-ancestor origin/research/BD-01 origin/research/progress
+[exit 0]
+
+GitHub connector fetch_workflow_job_logs job=144036604040 (filtered to final theorem)
+2026-12-03T05:33:42.4308681Z 'BinaryDeletion.BD01.maxCodeSize_12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Tool provisioning snapshot UTC 2026-12-03T05:58:16.173494+00:00
+Official Lean Windows archive bytes on disk: 313090048
+Source of diagnostics: .tools/shift-20261203-mathlib.log
+urllib.error.URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>
+restore exit 1
+2026-12-03T05:55:13.646541+00:00 curl secure transport recovery for pinned archives
+mathlib 35 curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed
+2026-12-03T05:57:18.182772+00:00 attempt 3: Git smart HTTPS, check out and verify each locked commit
