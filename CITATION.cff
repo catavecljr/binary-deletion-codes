@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite this research artifact and identify the release or Git commit used."
 type: software
+doi: 10.5281/zenodo.24794763
+version: review-artifact-2026-12-04
 title: "Binary Deletion Codes: Reproduction Code and Certificates"
 authors:
   - family-names: Zhang

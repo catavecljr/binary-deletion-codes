@@ -52,4 +52,4 @@ This snapshot is derived from the December 3, 2026 research freeze. It contains 
 
 ## License and citation
 
-See the [license scope](LICENSE) for code and generated certificate data, and [CITATION.cff](CITATION.cff) for the project citation.
+See the [license scope](LICENSE) for code and generated certificate data, and [CITATION.cff](CITATION.cff) for the project citation. The reproduction bundle is archived on Zenodo at [`10.5281/zenodo.24794763`](https://doi.org/10.5281/zenodo.24794763).

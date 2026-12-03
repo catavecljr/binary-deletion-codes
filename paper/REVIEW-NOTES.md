@@ -24,7 +24,7 @@
 
 复现提交为 `9770b9dc6e9997779b1559b3f43a67f058894902`。本机两个入口分别为 7.14 秒 / 108.4 MiB 和 124.79 秒 / 253.7 MiB。数值和原始日志分别见 `paper/evidence/`。BD-04 的 48 字节 Lean 回放已通过。新的联合审计从相同源码提交重建度数、候选、全图和整树并检查最终结论。 [受检整树](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47158177434) · [新联合审计](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012)
 
-GitHub 固定提交、冻结发布和可校验附件可用于复核。当前没有该稿自己的 Zenodo 记录。
+GitHub 固定提交、冻结发布和可校验附件可用于复核。复现附件已获得可公开解析的版本 DOI。 [Zenodo 归档](https://doi.org/10.5281/zenodo.24794763)
 
 
 ## 第二轮审阅
@@ -35,7 +35,7 @@ GitHub 固定提交、冻结发布和可校验附件可用于复核。当前没�
 | 2 | 将 Lean 状态页的「零项」结论明确归到初始快照的历史探测，并链接五项现行定理及三层证据。 |
 | 3 | 题名页保留作者姓名，加入 MSC2020 主分类 94B65 和次分类 94B50。单位、通讯作者及公开邮箱、可选 ORCID、资助和利益冲突等待作者确认。 |
 | 4 | 以 MIT 发布所列项目代码，以 CC BY 4.0 发布指定码本和证书。保留上游文件原许可，新增两人署名的 CITATION.cff。 |
-| 5 | 准备独立复现归档包并对齐 GitHub 审阅版发布。稿件目前引用公开 GitHub 资产和固定检出。Zenodo DOI 需在账号归档后补入。 |
+| 5 | 将 GitHub 审阅版的复现 ZIP 原样归档至 Zenodo，核对附件校验值，并在论文 §9.1 与 GitHub 引用文件中补入版本 DOI。 [Zenodo 归档](https://doi.org/10.5281/zenodo.24794763) |
 | 6 | 文献 [5] 明确区分会议论文第 138 页条目 10 与 *Serdica Mathematical Journal* 文章第 286 页条目 4。 |
 | 7 | §9.1 明确 v0.1.0 是初始计算快照，复现命令以 9770b9d 固定检出为准。 |
 | 8 | Data Availability 正文写出仓库完整 URL、审阅版附件和复现提交链接。 |

@@ -1,6 +1,6 @@
 # Delivery status
 
-The revised paper is available as [PDF](paper/manuscript.pdf) and [editable source](paper/manuscript.md). See the [review notes](paper/REVIEW-NOTES.md) and [reproduction entry point](reproduce.py). The original 9d44813 evidence is retained below.
+The revised paper is available as [PDF](paper/manuscript.pdf) and [editable source](paper/manuscript.md). See the [review notes](paper/REVIEW-NOTES.md) and [reproduction entry point](reproduce.py). The published reproduction bundle has [Zenodo version DOI `10.5281/zenodo.24794763`](https://doi.org/10.5281/zenodo.24794763). The original 9d44813 evidence is retained below.
 
 The audited research candidate is [`9d44813b46f8a043afc9858f045692a8ceb630f4`](https://github.com/catavecljr/binary-deletion-codes/commit/9d44813b46f8a043afc9858f045692a8ceb630f4). Its paper, five optimum receipts, and reproduction tooling were integrated in [PR #1](https://github.com/catavecljr/binary-deletion-codes/pull/1). [PR #3](https://github.com/catavecljr/binary-deletion-codes/pull/3) adds an independent BD-03/BD-04 audit workflow. The original public computation snapshot uses the `v0.1.0` tag.
 
