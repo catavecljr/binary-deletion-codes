@@ -80,8 +80,10 @@ class Replay:
     def compile(self, name, audit=None):
         if self.emit_only:
             return
+        # The combined theorem imports all degree blocks at once.
+        memory_limit = "8192" if name == FINAL else "3500"
         cmd = ["timeout", "-k", "10s", "5m", "/usr/bin/time", "-f", "elapsed_s=%e max_rss_kb=%M",
-               "lean", "--threads=1", "-M", "3500", "-s", "32768", "-o", name+".olean", name+".lean"]
+               "lean", "--threads=1", "-M", memory_limit, "-s", "32768", "-o", name+".olean", name+".lean"]
         print("$", shlex.join(cmd), flush=True)
         start = time.monotonic()
         if audit:

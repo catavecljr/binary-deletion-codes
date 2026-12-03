@@ -25,5 +25,4 @@ cd "$generated"
 export LEAN_PATH="$generated:$project_path"
 run literals lean --threads=1 -o FrozenBD04GraphInputs.olean FrozenBD04GraphInputs.lean
 run generate-real python -B "$scripts/generate_layer_chunks.py" "$generated" --mode all --slice 64
-run save-stop-boundary cp FrozenLayerStop0Boundary.lean layer-modules.txt "$out/"
 compile_modules "$generated" actual
