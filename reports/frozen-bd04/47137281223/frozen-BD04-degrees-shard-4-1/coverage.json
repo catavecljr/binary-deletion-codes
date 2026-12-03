@@ -1,0 +1,11 @@
+{
+  "shard": 4,
+  "rows_begin": 4736,
+  "rows_end_exclusive": 5888,
+  "verified_rows": 1152,
+  "block_modules": 36,
+  "row_window_modules": 1144,
+  "all_observed_module_exit_codes": [
+    0
+  ]
+}
