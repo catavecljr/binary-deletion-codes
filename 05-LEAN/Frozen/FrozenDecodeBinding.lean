@@ -56,21 +56,24 @@ private theorem values_of_records (width : Nat) (rows : List Nat)
     have hs : ∀ v ∈ bs, v < 256 ^ width := fun v hv => bounded v (by simp [hv])
     simp only [List.map_cons, hb, ih hs]
 
-/-- Full-file decoding theorem for the very ByteArray produced by the exporter.
-The row bound ensures that serializing a numeral into 64 bytes loses no high bits. -/
-theorem decode_frozen_ballBytes (bounded : ∀ b ∈ boundRows, b < 256 ^ 64) :
-    decodeBallRecords 64 ballBytes = some boundRows := by
-  have bytes : ballBytes.data.toList = (boundRows.map (digits 64)).flatten := by
-    calc
-      _ = ByteArray.empty.data.toList ++ (boundRows.map (digits 64)).flatten :=
-        bytes_fold 64 boundRows ByteArray.empty
-      _ = _ := rfl
-  have widths : ∀ r ∈ boundRows.map (digits 64), r.length = 64 := by
+/-- Decode an arbitrary list of bounded rows. Proving this with symbolic rows keeps
+the kernel from normalizing the concrete file during elaboration. -/
+private theorem decode_packed_rows (rows : List Nat) (bounded : ∀ b ∈ rows, b < 256 ^ 64) :
+    decodeBallRecords 64 (rows.foldl (fun acc word => appendLE 64 word acc) ByteArray.empty) =
+      some rows := by
+  have bytes : (rows.foldl (fun acc word => appendLE 64 word acc) ByteArray.empty).data.toList =
+      (rows.map (digits 64)).flatten := by
+    exact (bytes_fold 64 rows ByteArray.empty).trans (by rfl)
+  have widths : ∀ r ∈ rows.map (digits 64), r.length = 64 := by
     intro r hr
     obtain ⟨v, _, rfl⟩ := List.mem_map.mp hr
     exact digits_length 64 v
   rw [decodeBallRecords, bytes, decodeFixed_flatten 64 (by decide) _ widths,
-    values_of_records 64 boundRows bounded]
+    values_of_records 64 rows bounded]
+
+theorem decode_frozen_ballBytes (bounded : ∀ b ∈ boundRows, b < 256 ^ 64) :
+    decodeBallRecords 64 ballBytes = some boundRows :=
+  decode_packed_rows boundRows bounded
 
 /-- Equivalent indexed premise, suitable for checking the 9,438 concrete rows in chunks. -/
 theorem decode_frozen_ballBytes_of_index
@@ -84,13 +87,19 @@ theorem decode_frozen_ballBytes_of_index
 #check decode_frozen_ballBytes_of_index
 #print axioms decode_frozen_ballBytes_of_index
 
-/-- Strict input order bounds every row by the last 512-bit record. -/
-theorem frozenRowsFit (i : Nat) (hi : i < 9438) : ballAt i < 256 ^ 64 := by
-  have last : ballAt 9437 < 256 ^ 64 := by decide +kernel
-  have leIndex : (⟨i, hi⟩ : Fin 9438) ≤ ⟨9437, by decide⟩ := by
-    change i ≤ 9437
+private theorem bounded_by_last (f : Fin 9438 → Nat) (order : StrictMono f)
+    (last : f ⟨9437, by decide⟩ < 256 ^ 64) (i : Fin 9438) : f i < 256 ^ 64 := by
+  have leIndex : i ≤ ⟨9437, by decide⟩ := by
+    change i.val ≤ 9437
+    have := i.isLt
     omega
-  exact lt_of_le_of_lt (frozenIndexOrder.monotone leIndex) last
+  exact Nat.lt_of_le_of_lt (order.monotone leIndex) last
+
+/-- The greatest of the 9,438 strictly ordered masks fits the record width. -/
+private theorem lastRowFits : ballAt 9437 < 256 ^ 64 := by decide +kernel
+
+theorem frozenRowsFit (i : Nat) (hi : i < 9438) : ballAt i < 256 ^ 64 :=
+  bounded_by_last (fun k : Fin 9438 => ballAt k.val) frozenIndexOrder lastRowFits ⟨i, hi⟩
 
 theorem decode_frozen_file : decodeBallRecords 64 ballBytes = some boundRows :=
   decode_frozen_ballBytes_of_index frozenRowsFit
