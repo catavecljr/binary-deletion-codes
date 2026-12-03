@@ -15,5 +15,12 @@ run() {
 cd 05-LEAN/source/Lean-Formalization
 run head git rev-parse HEAD
 run version lean --version
-run tree-build lake build BinaryDeletionFormalization.FrozenTree
-run tree-fixtures lake env lean FrozenTreeTests.lean
+case "${2:?component}" in
+  input) run input-binding python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$RUNNER_TEMP/bd04-inputs" ;;
+  tree|balls|graph)
+    module="Frozen${2^}"
+    run build lake build "BinaryDeletionFormalization.$module"
+    run fixtures lake env lean "${module}Tests.lean"
+    ;;
+  *) exit 2 ;;
+esac

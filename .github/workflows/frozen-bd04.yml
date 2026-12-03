@@ -10,6 +10,11 @@ permissions:
   contents: read
 jobs:
   check:
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [input, tree, balls, graph]
+
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -31,11 +36,11 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card Mathlib.Data.Finset.Image Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Pi Mathlib.Data.List.OfFn
       - name: Build and check frozen format fixtures
-        run: bash 05-LEAN/Frozen/check.sh "$RUNNER_TEMP/frozen"
+        run: bash 05-LEAN/Frozen/check.sh "$RUNNER_TEMP/frozen" ${{ matrix.component }}
       - name: Save outputs and numeric exits
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: frozen-BD04-${{ github.run_attempt }}
+          name: frozen-BD04-${{ matrix.component }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/frozen
           if-no-files-found: warn
