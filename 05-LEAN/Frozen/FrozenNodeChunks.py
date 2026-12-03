@@ -104,7 +104,7 @@ def pool_expr(mask, width):
     return " ++ ".join(terms) or "[]"
 
 
-def emit(f, nodes, width, count, mode, fixture):
+def emit(f, nodes, width, count, mode, fixture, checked_layers=False, single=None):
     def line(s=""):
         print(s, file=f)
 
@@ -123,7 +123,7 @@ def emit(f, nodes, width, count, mode, fixture):
     else:
         line("private abbrev frozenBytes := treeBytes.data")
     root = nodes[-1]
-    selected = nodes
+    selected = nodes if single is None else [single]
     if mode == "leaf":
         selected = [min((n for n in nodes if not n.children), key=lambda n: n.pool.bit_count())]
     if mode == "root-order":
@@ -132,11 +132,13 @@ def emit(f, nodes, width, count, mode, fixture):
     for n in selected:
         ix = n.start
         pool = f"p{ix}"
-        line(f"private def {pool} : List Nat := {pool_expr(n.pool, width)}")
+        visibility = "" if single is not None else "private "
+        line(f"{visibility}def {pool} : List Nat := {pool_expr(n.pool, width)}")
         ids = [v for v, _, _ in n.children]
         k = n.need - 1
         if n.tag == 1:
-            line(f"theorem order{ix} : branchOrder rowAtRank {k} {pool} = some {literal(ids)} := by decide +kernel")
+            proof = f"LayerData.order{ix}" if checked_layers else "by decide +kernel"
+            line(f"theorem order{ix} : branchOrder rowAtRank {k} {pool} = some {literal(ids)} := {proof}")
         if mode == "root-order":
             line(f"#print axioms order{ix}")
             break
@@ -150,7 +152,7 @@ def emit(f, nodes, width, count, mode, fixture):
             vis = f"visits rowAtRank (node rowAtRank frozenBytes {k}) (cutoff rowAtRank {k})"
             line(f"private theorem vs{ix}_{total} : {vis} [] {parents[-1]} {n.finish} = some {n.finish} := by")
             line("  apply endVisits")
-            line("  decide +kernel")
+            line(f"  exact LayerData.stop{ix}" if checked_layers else "  decide +kernel")
             for i in reversed(range(total)):
                 _, child, _ = n.children[i]
                 line(f"private theorem vs{ix}_{i} : {vis} {literal(ids[i:])} {parents[i]} {child.start} = some {n.finish} := by")
@@ -172,7 +174,7 @@ def emit(f, nodes, width, count, mode, fixture):
         if mode == "leaf":
             line(f"#check node{ix}")
             line(f"#print axioms node{ix}")
-    if mode == "all":
+    if mode == "all" and (single is None or single.start == root.start):
         original = "frozenBytes" if fixture else "treeBytes.data"
         line(f"theorem consumes : replayIndexed rowAtRank {width} {root.need} {original} = some {count} := by")
         line(f"  apply complete node{root.start}")
