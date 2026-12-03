@@ -1,0 +1,107 @@
+Evidence collected 2026-12-03T17:26:42+08:00 (Asia/Shanghai).
+$ git rev-parse HEAD
+b0fa3d5e40438f94dead7d377679ffded0d2c409
+exit=0
+$ git show -s --format=%H %P e600f7414d9520f6ba5720daf53ccf398845d3dd
+e600f7414d9520f6ba5720daf53ccf398845d3dd 2566f3cccfc8da7bb3014fc8ad14db018993f504 e98a8f62f71a0f61530933871a2235b8e2812892
+exit=0
+$ git rev-parse e600f7414d9520f6ba5720daf53ccf398845d3dd:05-LEAN/source/Lean-Formalization
+cf5eaccb64e95c8a80959c67fd24843f3b7bab18
+exit=0
+$ git rev-parse 2566f3cccfc8da7bb3014fc8ad14db018993f504:05-LEAN/source/Lean-Formalization
+cf5eaccb64e95c8a80959c67fd24843f3b7bab18
+exit=0
+$ git rev-parse b0fa3d5e40438f94dead7d377679ffded0d2c409:05-LEAN/source/Lean-Formalization
+cf5eaccb64e95c8a80959c67fd24843f3b7bab18
+exit=0
+$ git diff --exit-code e600f7414d9520f6ba5720daf53ccf398845d3dd b0fa3d5e40438f94dead7d377679ffded0d2c409 -- 05-LEAN/source/Lean-Formalization
+
+exit=0
+$ git diff --exit-code 931a6b1a9a9f72f2ac3d7bb6c066ec48b400f4cb b0fa3d5e40438f94dead7d377679ffded0d2c409 -- 03-VERIFIER 02-CONSTRUCTIONS
+
+exit=0
+$ gh api repos/catavecljr/binary-deletion-codes/actions/artifacts/15701503563/zip > artifact.zip
+exit=0
+SHA-256 of downloaded archive: a74a7e4bca65f56dd82ac64dbef0484d2899fb80adebd6ebaab4a6b693b5e487
+build.log uncompressed SHA-256: 2f1af5d4ede58aaf053776626a2e791528ae30f5d52e010f011708603904359d
+axioms.log uncompressed SHA-256: a5bcd56a4a23e2da4b8212d8f5944127c8cfc907fd0aebbb577f43b94da8ab07
+$ git ls-tree --name-only b0fa3d5e40438f94dead7d377679ffded0d2c409 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check00000.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check00256.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check00512.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check00768.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check01024.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check01280.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check01536.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check01792.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check02048.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check02304.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check02560.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check02816.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check03072.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check03328.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check03584.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check03840.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check04096.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check04352.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check04608.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check04864.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check05120.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check05376.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check05632.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check05888.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check06144.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check06400.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check06656.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check06912.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check07168.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check07424.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check07680.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check07936.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check08192.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check08448.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check08704.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check08960.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check09216.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check09472.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check09728.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check09984.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check10240.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check10496.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check10752.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check11008.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check11264.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check11520.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check11776.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check12032.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check12288.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check12544.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check12800.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check13056.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check13312.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check13568.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check13824.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check14080.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check14336.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check14592.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check14848.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check15104.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check15360.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check15616.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check15872.lean
+05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD04Checks/Check16128.lean
+exit=0
+build.log names 64 distinct BD04Checks modules matching the 64 source entries exactly.
+$ gh api repos/catavecljr/binary-deletion-codes/actions/jobs/144128930093/logs
+exit=0
+Selected lines from the original job log:
+2026-12-03T08:53:32.7962525Z HEAD is now at e600f74 Merge e98a8f62f71a0f61530933871a2235b8e2812892 into 2566f3cccfc8da7bb3014fc8ad14db018993f504
+2026-12-03T08:53:32.8074562Z e600f7414d9520f6ba5720daf53ccf398845d3dd
+2026-12-03T08:53:32.9267578Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T08:53:44.0809343Z leanprover/lean4:v4.36.0 installed - Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-03T08:53:44.1761982Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-03T08:53:44.2215933Z Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+2026-12-03T08:54:20.6652131Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T08:57:45.8494004Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T08:57:47.4579595Z All four BD04 axiom reports passed.
+2026-12-03T08:57:47.9590483Z SHA256 digest of uploaded artifact zip is a74a7e4bca65f56dd82ac64dbef0484d2899fb80adebd6ebaab4a6b693b5e487
