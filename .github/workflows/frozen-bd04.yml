@@ -9,11 +9,28 @@ on:
 permissions:
   contents: read
 jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      components: ${{ steps.affected.outputs.components }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: affected
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          components=$(python -B 05-LEAN/Frozen/affected.py "$BEFORE" "$GITHUB_SHA")
+          echo "components=$components" >> "$GITHUB_OUTPUT"
   check:
+    needs: changes
+    if: needs.changes.outputs.components != '[]'
     strategy:
       fail-fast: false
       matrix:
-        component: [input, tree, balls, graph, bound, replay, coverage, calibration, kernel, graph-cert]
+        component: ${{ fromJSON(needs.changes.outputs.components) }}
 
     runs-on: ubuntu-24.04
     timeout-minutes: 150

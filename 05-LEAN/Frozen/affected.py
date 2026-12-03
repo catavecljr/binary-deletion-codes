@@ -1,0 +1,70 @@
+"""Select hosted jobs affected by changed proof inputs and runner commands."""
+import json
+import re
+import subprocess
+import sys
+from pathlib import PurePosixPath
+
+all_jobs = "input tree balls graph bound replay coverage calibration kernel graph-cert nodes".split()
+deps = {
+    "bind_bd04": "input replay calibration graph-cert kernel nodes",
+    "ExportBD04Inputs": "input replay calibration graph-cert kernel nodes",
+    "FrozenBalls": "balls bound replay coverage calibration",
+    "FrozenGraph": "graph bound replay graph-cert",
+    "FrozenTree": "tree bound replay kernel nodes",
+    "FrozenBound": "bound",
+    "FrozenBoundAudit": "bound",
+    "FrozenBD04Run": "replay",
+    "FrozenCoverage": "coverage calibration",
+    "generate_coverage": "calibration",
+    "FrozenGraphCertificate": "graph-cert",
+    "generate_graph_certificate": "graph-cert kernel nodes",
+    "FrozenBD04KernelReplay": "kernel",
+    "FrozenNodeChunks": "nodes",
+}
+fixtures = {"FrozenTreeTests":"tree","FrozenBallsTests":"balls","FrozenGraphTests":"graph",
+            "FrozenCoverageTests":"coverage","FrozenGraphCertificateTests":"graph-cert"}
+
+
+def show(ref, path):
+    return subprocess.run(["git", "show", f"{ref}:{path}"], stdout=subprocess.PIPE,
+                          stderr=subprocess.DEVNULL).stdout.decode()
+
+
+def commands(source):
+    common, marker, rest = source.partition('case "${2:?component}" in\n')
+    arms = re.findall(r"^  ([a-z|\-]+)\)(.*?);;", rest, flags=re.M | re.S)
+    per_job = {job:body for names,body in arms for job in names.split("|")}
+    return common if marker else source, per_job
+
+
+def affected(before, after):
+    if not before or set(before) == {"0"}:
+        return all_jobs
+    names = subprocess.check_output(["git","diff","--name-only","-z",before,after]).decode().split("\0")
+    jobs = set()
+    for path in filter(None, names):
+        file = PurePosixPath(path)
+        if path == ".github/workflows/frozen-bd04.yml":
+            # Changes to toolchain installation, job environment or execution steps
+            # invalidate every result. Matrix routing is tested by the changes job.
+            old, new = (show(ref,path).partition("    timeout-minutes:")[2] for ref in (before,after))
+            if not old or old != new:
+                jobs.update(all_jobs)
+        elif path == "05-LEAN/Frozen/check.sh":
+            (old, a), (new, b) = (commands(show(ref,path)) for ref in (before,after))
+            if old != new or not a or not b:
+                jobs.update(all_jobs)
+            else:
+                jobs.update(j for j in all_jobs if a.get(j) != b.get(j))
+        elif path == "05-LEAN/Frozen/affected.py":
+            # A standalone routing edit gets an entire integration run.
+            if names == [path, ""]:
+                jobs.update(all_jobs)
+        elif path.startswith(("05-LEAN/source/","05-LEAN/Frozen/")) and file.suffix not in (".md",".log"):
+            jobs.update(fixtures.get(file.stem, deps.get(file.stem, " ".join(all_jobs))).split())
+    return [j for j in all_jobs if j in jobs]
+
+
+if __name__ == "__main__":
+    print(json.dumps(affected(*sys.argv[1:3])))

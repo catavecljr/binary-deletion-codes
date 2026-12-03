@@ -46,6 +46,23 @@ case "${2:?component}" in
       run graph-window lean FrozenBD04GraphWindow_0_1_64.lean
     fi
     ;;
+  nodes)
+    generated="$RUNNER_TEMP/bd04-inputs"
+    run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
+    run basis lake build BinaryDeletionFormalization.FrozenNodeChunks
+    project_path=$(lake env printenv LEAN_PATH)
+    run fixture-source python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/FrozenNodeChunks.py" "$generated" --fixture
+    run fixture lake env lean "$generated/FrozenNodeChunksFixtureAll.lean"
+    run graph-inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/generate_graph_certificate.py" "$generated" --inputs-only
+    export LEAN_PATH="$generated:$project_path"
+    export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+    cd "$generated"
+    run literals lean -o FrozenBD04GraphInputs.olean FrozenBD04GraphInputs.lean
+    run leaf-source python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/FrozenNodeChunks.py" "$generated" --mode leaf
+    run leaf timeout -k 15s 10m lean -s 131072 FrozenNodeChunksBD04Leaf.lean
+    run root-source python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/FrozenNodeChunks.py" "$generated" --mode root-order
+    run root-order timeout -k 15s 15m lean -s 131072 FrozenNodeChunksBD04RootOrder.lean
+    ;;
   calibration)
     generated="$RUNNER_TEMP/bd04-inputs"
     run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
