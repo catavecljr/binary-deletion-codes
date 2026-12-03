@@ -1,0 +1,238 @@
+{
+  "run": 47084728435,
+  "candidate": "9d44813b46f8a043afc9858f045692a8ceb630f4",
+  "frozen": "13f2aa36b5cafde4ed13be43c37e7df21061eb8e",
+  "prior_receipts_commit": "8f35bc92bc2bf5002cc2cc5c5395d442b7557265",
+  "unchanged_input_paths_at_prior_receipts_commit": [
+    ".github/workflows",
+    "ci",
+    "scripts/release",
+    "00-FREEZE",
+    "01-THEOREMS",
+    "02-CONSTRUCTIONS",
+    "03-VERIFIER",
+    "05-LEAN/source",
+    "05-LEAN/BD-01",
+    "paper"
+  ],
+  "artifacts": {
+    "candidate-BD01": {
+      "job_id": 144250804439,
+      "job_url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47084728435/job/144250804439",
+      "artifact_id": 15720670290,
+      "ZIP_sha256": "03d43d575c2e6dcc4165286e1d15ac79085e479edf410fb2882760603fe08cd8",
+      "ZIP_bytes": 2902,
+      "member_count": 10,
+      "manifested_payload_count": 9,
+      "successful_commands": 6,
+      "prior_tracked_files_byte_equal": [],
+      "type": "BinaryDeletion.BD01.maxCodeSize_12_3 : BinaryDeletion.maxCodeSize 12 3 = 12",
+      "Lean_tree": "cf5eaccb64e95c8a80959c67fd24843f3b7bab18",
+      "final_axioms": "propext, Classical.choice, Quot.sound",
+      "audited_names": [
+        "BinaryDeletion.lower_12_3",
+        "BinaryDeletion.isDeletionCode_iff_atMost",
+        "BinaryDeletion.BD01.checkTree_sound",
+        "BinaryDeletion.BD01.TableProofs.modelValid",
+        "BinaryDeletion.BD01.rootBound",
+        "BinaryDeletion.BD01.exactOptimum",
+        "BinaryDeletion.BD01.maxCodeSize_12_3"
+      ]
+    },
+    "candidate-BD02": {
+      "job_id": 144177612342,
+      "job_url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47084728435/job/144177612342",
+      "artifact_id": 15708260884,
+      "ZIP_sha256": "da333d573af3cd28b72bb305c52965a57ceded71fcf55ace97569edf2fe2fcaf",
+      "ZIP_bytes": 2841,
+      "member_count": 10,
+      "manifested_payload_count": 9,
+      "successful_commands": 7,
+      "prior_tracked_files_byte_equal": [
+        "SHA256SUMS",
+        "axioms.log",
+        "build.log",
+        "commands.log",
+        "driver.lean",
+        "head.txt",
+        "lake-version.txt",
+        "lean-tree.txt",
+        "lean-version.txt",
+        "type.log"
+      ],
+      "type": "BinaryDeletion.BD02.maxCodeSize_12_4 : BinaryDeletion.maxCodeSize 12 4 = 6",
+      "Lean_tree": "cf5eaccb64e95c8a80959c67fd24843f3b7bab18",
+      "final_axioms": "propext, Classical.choice, Quot.sound",
+      "audited_names": [
+        "BinaryDeletion.BD02.lowerBound",
+        "BinaryDeletion.BD02.noClique",
+        "BinaryDeletion.BD02.exactOptimum",
+        "BinaryDeletion.BD02.maxCodeSize_12_4"
+      ]
+    },
+    "candidate-BD03": {
+      "job_id": 144177611908,
+      "job_url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47084728435/job/144177611908",
+      "artifact_id": 15710148795,
+      "ZIP_sha256": "35030703e18fd3b61374d54849239a1496f08e5280f22433907be78ae159ca64",
+      "ZIP_bytes": 4618,
+      "member_count": 10,
+      "manifested_payload_count": 9,
+      "successful_commands": 7,
+      "prior_tracked_files_byte_equal": [
+        "SHA256SUMS",
+        "axioms.log",
+        "build.log",
+        "commands.log",
+        "driver.lean",
+        "head.txt",
+        "lake-version.txt",
+        "lean-tree.txt",
+        "lean-version.txt",
+        "type.log"
+      ],
+      "type": "BinaryDeletion.BD03.maxCodeSize_13_4 : BinaryDeletion.maxCodeSize 13 4 = 7",
+      "Lean_tree": "cf5eaccb64e95c8a80959c67fd24843f3b7bab18",
+      "final_axioms": "propext, Classical.choice, Quot.sound",
+      "audited_names": [
+        "BinaryDeletion.BD03.lowerBound",
+        "BinaryDeletion.BD03.noClique",
+        "BinaryDeletion.BD03.exactOptimum",
+        "BinaryDeletion.BD03.maxCodeSize_13_4"
+      ]
+    },
+    "candidate-BD04": {
+      "job_id": 144177612447,
+      "job_url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47084728435/job/144177612447",
+      "artifact_id": 15708462513,
+      "ZIP_sha256": "72a7dc567997c209c9f847c265f9298ac378859735922e39d84d2b4bd885cddb",
+      "ZIP_bytes": 3261,
+      "member_count": 10,
+      "manifested_payload_count": 9,
+      "successful_commands": 7,
+      "prior_tracked_files_byte_equal": [
+        "SHA256SUMS",
+        "axioms.log",
+        "build.log",
+        "commands.log",
+        "driver.lean",
+        "head.txt",
+        "lake-version.txt",
+        "lean-tree.txt",
+        "lean-version.txt",
+        "type.log"
+      ],
+      "type": "BinaryDeletion.BD04.maxCodeSize_14_5 : BinaryDeletion.maxCodeSize 14 5 = 6",
+      "Lean_tree": "cf5eaccb64e95c8a80959c67fd24843f3b7bab18",
+      "final_axioms": "propext, Classical.choice, Quot.sound",
+      "audited_names": [
+        "BinaryDeletion.BD04.lowerBound",
+        "BinaryDeletion.BD04.noClique",
+        "BinaryDeletion.BD04.exactOptimum",
+        "BinaryDeletion.BD04.maxCodeSize_14_5"
+      ]
+    },
+    "candidate-BD05": {
+      "job_id": 144177612333,
+      "job_url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47084728435/job/144177612333",
+      "artifact_id": 15710219631,
+      "ZIP_sha256": "3e473e7035f46de3335dd808c8eb2505be0417c8d1c80bea8e83c8128b326192",
+      "ZIP_bytes": 7581,
+      "member_count": 11,
+      "manifested_payload_count": 10,
+      "successful_commands": 7,
+      "prior_tracked_files_byte_equal": [
+        "SHA256SUMS",
+        "axioms.log",
+        "bd05-coverage.log",
+        "build.log",
+        "commands.log",
+        "driver.lean",
+        "head.txt",
+        "lake-version.txt",
+        "lean-tree.txt",
+        "lean-version.txt",
+        "type.log"
+      ],
+      "type": "BinaryDeletion.BD05.maxCodeSize_15_5 : BinaryDeletion.maxCodeSize 15 5 = 7",
+      "Lean_tree": "cf5eaccb64e95c8a80959c67fd24843f3b7bab18",
+      "final_axioms": "propext, Classical.choice, Quot.sound",
+      "audited_names": [
+        "BinaryDeletion.BD05.lowerBound",
+        "BinaryDeletion.BD05.noClique",
+        "BinaryDeletion.BD05.exactOptimum",
+        "BinaryDeletion.BD05.maxCodeSize_15_5"
+      ]
+    },
+    "candidate-materials": {
+      "job_id": 144177612515,
+      "job_url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47084728435/job/144177612515",
+      "artifact_id": 15709340065,
+      "ZIP_sha256": "dcdbf207597d1049ce13eaaa4f2c5f5df53ff6596502d1805435aa916af3a6e6",
+      "ZIP_bytes": 244499,
+      "member_count": 44,
+      "manifested_payload_count": 43,
+      "successful_commands": 19,
+      "prior_tracked_files_byte_equal": [
+        "artifact.SHA256SUMS",
+        "commands.log",
+        "freeze-verify.stdout",
+        "head.txt",
+        "manuscript-check.stdout",
+        "manuscript.pdf",
+        "pandoc-version.stdout",
+        "pdf-check.stdout",
+        "pdf-info.stdout",
+        "pytest.stdout",
+        "python-version.stdout",
+        "replay.stdout",
+        "tex-version.stdout"
+      ],
+      "frozen_blobs_hashed": 173,
+      "unit_tests_passed_in_CI": 5,
+      "cases": [
+        [
+          12,
+          3,
+          12,
+          1990243
+        ],
+        [
+          12,
+          4,
+          6,
+          75
+        ],
+        [
+          13,
+          4,
+          7,
+          9548
+        ],
+        [
+          14,
+          5,
+          6,
+          48
+        ],
+        [
+          15,
+          5,
+          7,
+          2668
+        ]
+      ],
+      "PDF_pages": 6,
+      "PDF_sha256": "994cede3563e6d3a0575b6a0603113b55015b74f1611fb5ce41bbeb79e248e81",
+      "manuscript_sha256": "98efed2cef18ebde4e84ccce96d89ea1d6092cea8ef3a2dd6442de7a2b3c7e2b",
+      "rendered_PDF_recheck": [
+        "(12,3) optimum=12 witness=12 nodes=1990243 OK",
+        "(12,4) optimum=6 witness=6 nodes=75 OK",
+        "(13,4) optimum=7 witness=7 nodes=9548 OK",
+        "(14,5) optimum=6 witness=6 nodes=48 OK",
+        "(15,5) optimum=7 witness=7 nodes=2668 OK",
+        "PDF: all ten digests and all five appendix witness groups match the replay"
+      ]
+    }
+  }
+}
