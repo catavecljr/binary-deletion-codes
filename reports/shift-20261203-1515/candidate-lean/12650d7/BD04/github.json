@@ -1,0 +1,13 @@
+{
+  "run_id": 47078529747,
+  "head_sha": "12650d7c729e6e164ac32cf7dff0a2c94c4f7e50",
+  "job": "Kernel and axioms / BD04",
+  "job_id": 144156032247,
+  "job_url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47078529747/job/144156032247",
+  "job_conclusion": "success",
+  "job_completed_at_utc": "2026-12-03T09:45:25Z",
+  "artifact_name": "candidate-BD04",
+  "artifact_id": 15705256934,
+  "artifact_sha256": "a62fd9c00702aee4d4e991186f09d671e67a2ac10a585df50bd00b0d9e21abd0",
+  "artifact_size_bytes": 3269
+}
