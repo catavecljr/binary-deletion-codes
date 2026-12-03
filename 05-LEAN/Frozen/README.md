@@ -24,7 +24,7 @@
 | --- | --- |
 | 全图的边与置换 | `bc2f33b` 的 148 个实际分块及汇总均通过，核对全部 9,438 个顶点。Lean 给出 `frozenCells`、`frozenRanks`，两项只有三项标准公理。[原始类型与公理](../../reports/frozen-bd04/47097790762/frozen-BD04-graph-full-1/graph-shards/FrozenBD04FullGraph.log) · [逐模块耗时与退出码](../../reports/frozen-bd04/47097790762/frozen-BD04-graph-full-1/full-graph.log) |
 | 原始排序与球解码 | `160b917` 上全部 9,437 个相邻比较、`frozenIndexOrder` 和无前提的 `decode_frozen_file` 均通过。真实小端字节解码为 `some boundRows`，最终公理为三项标准公理。[类型、原始公理及退出码](../../reports/frozen-bd04/47098902622/frozen-BD04-input-order-1/order-decode.log) |
-| 冻结图的度数 | `efebd1c` 上的校准和八个度数分片已通过，共 7,345 个行窗口与 295 个块，连续覆盖 [0,9438)。旧汇总在编译 `FrozenBD04Degrees` 时触发内存上限，Lean 退出 134。全图度数仍须以汇总定理 `frozenDegrees` 的类型和公理为准。[各区间及作业编号](../../reports/frozen-bd04/47137281223/block-coverage.tsv) · [汇总失败日志](../../reports/frozen-bd04/47137281223/frozen-BD04-degrees-1/assemble.log) |
+| 冻结图的度数 | `921b881` 分级合成 `efebd1c` 的 295 个已验证分块。内核定理 `frozenDegrees` 覆盖全部 9,438 个顶点，最终模块退出 0，仅依赖 `propext`、`Classical.choice`、`Quot.sound`。[原始类型、公理和逐模块退出码](../../reports/frozen-bd04/47148950301/frozen-BD04-degrees-1/assemble.log) · [附件 15748122766 的校验回执](../../reports/frozen-bd04/47148950301/frozen-BD04-degrees-1/receipt.json) |
 | 实际树上的内核消费 | `3631e39` 的真实根排序和剪枝的四个着色层均退出 0。随后 `FrozenLayerStop0.lean:164` 的池列表等式未能对齐，退出 1。`8456b88` 已调整区间长度与列表拼接的化简；复验先看 `actual-FrozenLayerStop0.log`，再核对 `actual-FrozenNodeChunksBD04All.log` 中的 `NodeChunks.consumes`。[各模块的原始回执](../../reports/frozen-bd04/47139504349/frozen-BD04-layer-chunks-1/module-status.tsv) · [Lean 诊断](../../reports/frozen-bd04/47139504349/frozen-BD04-layer-chunks-1/actual-FrozenLayerStop0.log) · [真实树复验](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47147265052/job/144398718320) |
 
 ### 复用已通过的度数分片
