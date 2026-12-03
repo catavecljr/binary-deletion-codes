@@ -1,4 +1,9 @@
-import Mathlib
+module
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.List.OfFn
+
+@[expose] public section
 
 namespace BinaryDeletion
 
@@ -31,6 +36,49 @@ def IsDeletionCode (n t : Nat) (C : Finset (Word n)) : Prop :=
     ∀ ⦃v⦄, v ∈ C →
       u ≠ v →
         Disjoint (deletionBall n t u) (deletionBall n t v)
+
+/-- Finite-list form of deletion-correcting: every pair of distinct
+    list entries has disjoint exact-t deletion balls. -/
+def IsDeletionCodeList (n t : Nat) (L : List (Word n)) : Prop :=
+  L.Pairwise (fun u v => Disjoint (deletionBall n t u) (deletionBall n t v))
+
+/-- Pairwise on a list gives the relation for every two distinct members
+    whenever the relation is symmetric. -/
+theorem listPairwise_forall_mem_of_symmetric
+    {α : Type} {r : α → α → Prop}
+    (hsymm : ∀ a b, r a b → r b a) :
+    ∀ {l : List α}, l.Pairwise r →
+      ∀ {a b}, a ∈ l → b ∈ l → a ≠ b → r a b := by
+  intro l
+  induction l with
+  | nil =>
+      intro hp a b ha hb hab
+      simp at ha
+  | cons x xs ih =>
+      intro hp a b ha hb hab
+      rcases List.pairwise_cons.mp hp with ⟨hhead, htail⟩
+      rcases List.mem_cons.mp ha with ha | ha
+      · subst a
+        rcases List.mem_cons.mp hb with hb | hb
+        · subst b
+          exact False.elim (hab rfl)
+        · exact hhead b hb
+      · rcases List.mem_cons.mp hb with hb | hb
+        · subst b
+          exact hsymm x a (hhead a ha)
+        · exact ih htail ha hb hab
+
+/-- A list certificate of pairwise-disjoint deletion balls yields the
+    original finite-set definition after conversion to a finset. -/
+theorem isDeletionCode_of_listPairwise
+    {n t : Nat} {L : List (Word n)}
+    (h : IsDeletionCodeList n t L) :
+    IsDeletionCode n t L.toFinset := by
+  intro u hu v hv huv
+  have huL : u ∈ L := (List.mem_toFinset).mp hu
+  have hvL : v ∈ L := (List.mem_toFinset).mp hv
+  exact listPairwise_forall_mem_of_symmetric
+    (fun a b hdisj => (disjoint_comm).mp hdisj) h huL hvL huv
 
 /-- The two constant outputs of length n-t. -/
 def zeroOutput (n t : Nat) : List Bool := List.replicate (n - t) false

@@ -1,0 +1,5 @@
+/.lake/
+/BinaryDeletionFormalization/SearchProofs/
+/BinaryDeletionFormalization/TableProofs/
+/BinaryDeletionFormalization/BD01SearchChecked.lean
+/BinaryDeletionFormalization/BD01ModelChecked.lean

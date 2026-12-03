@@ -1,3 +1,4 @@
+
 import Lake
 open Lake DSL
 
@@ -6,4 +7,5 @@ package binaryDeletionFormalization where
 
 require mathlib from ".lake/packages/mathlib"
 
+@[default_target]
 lean_lib BinaryDeletionFormalization

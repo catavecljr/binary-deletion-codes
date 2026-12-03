@@ -1,3 +1,1 @@
-import BinaryDeletionFormalization.Definitions
-import BinaryDeletionFormalization.Constructions
-import BinaryDeletionFormalization.LowerBounds
+import BinaryDeletionFormalization.BD01
