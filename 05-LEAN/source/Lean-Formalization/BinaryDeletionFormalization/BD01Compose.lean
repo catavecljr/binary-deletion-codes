@@ -1,6 +1,10 @@
+module
 
-import BinaryDeletionFormalization.BD01Certificate
-import BinaryDeletionFormalization.CliqueSplit
+
+public import BinaryDeletionFormalization.BD01Certificate
+public import BinaryDeletionFormalization.CliqueSplit
+
+@[expose] public section
 
 namespace BinaryDeletion.BD01
 

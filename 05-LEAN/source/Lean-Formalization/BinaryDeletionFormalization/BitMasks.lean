@@ -1,6 +1,10 @@
+module
 
-import BinaryDeletionFormalization.Reduction
-import BinaryDeletionFormalization.CliqueSearch
+
+public import BinaryDeletionFormalization.Reduction
+public import BinaryDeletionFormalization.CliqueSearch
+
+@[expose] public section
 
 namespace BinaryDeletion
 

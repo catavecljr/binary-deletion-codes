@@ -1,7 +1,11 @@
+module
 
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Image
-import Init.Data.Nat.Bitwise.Lemmas
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Image
+public import Init.Data.Nat.Bitwise.Lemmas
+
+@[expose] public section
 
 namespace BinaryDeletion.CliqueSearch
 

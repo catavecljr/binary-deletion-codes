@@ -12,8 +12,11 @@ MODULES = opts.output
 output = MODULES / "TableProofs"
 output.mkdir(parents=True, exist_ok=True)
 
-prefix="""import BinaryDeletionFormalization.BallDP
+prefix="""module
 
+public import BinaryDeletionFormalization.BallDP
+
+public section
 namespace BinaryDeletion.BD01.TableProofs
 open BinaryDeletion.BD01
 set_option maxRecDepth 24000
@@ -30,11 +33,15 @@ specs=[
 ]
 combined={}
 
-def fold(names):
-    if len(names)==1:
-        return names[0]
-    mid=len(names)//2
-    return f"(combine {fold(names[:mid])} {fold(names[mid:])})"
+def fold(pred, checks):
+    if len(checks) == 1:
+        return checks[0][2]
+    mid = len(checks) // 2
+    left, right = checks[:mid], checks[mid:]
+    start, split = left[0][0], right[0][0]
+    end = right[-1][1]
+    return (f"(@combine ({pred} model) {split-start} {end-split} {start} "
+            f"{fold(pred, left)} {fold(pred, right)})")
 
 for kind, pred, bound, size, limit in specs:
     groups=[]
@@ -46,30 +53,41 @@ for kind, pred, bound, size, limit in specs:
         for chunk in range(start,end,size):
             length=min(size,end-chunk)
             name=f"slice_{kind}_{chunk}"
-            names.append(name)
+            names.append((chunk, chunk + length, name))
             steps.append(f"private theorem {name} : scan ({pred} model) {length} {chunk} = true := by decide +kernel")
         text=(prefix+"\n".join(steps)+
-              f"\n\ntheorem check{label} : scan ({pred} model) {end-start} {start} = true :=\n  {fold(names)}\n\n"
+              f"\n\ntheorem check{label} : scan ({pred} model) {end-start} {start} = true :=\n  {fold(pred, names)}\n\n"
               "end BinaryDeletion.BD01.TableProofs\n")
         path=output/(label+".lean")
         path.write_text(text,encoding="utf-8",newline="\n")
         jobs.append(path)
-        groups.append(f"check{label}")
+        groups.append((start, end, f"check{label}"))
     combined[kind]=(pred,bound,groups)
-proofs="\n".join(f"import BinaryDeletionFormalization.TableProofs.{p.stem}" for p in jobs)
-proofs+="\n\nnamespace BinaryDeletion.BD01.TableProofs\n"
+proofs = "module\n\n" + "\n".join(
+    f"import BinaryDeletionFormalization.TableProofs.{p.stem}" for p in jobs
+)
+proofs += """
+public import BinaryDeletionFormalization.BallDP
+
+public section
+set_option maxRecDepth 24000
+set_option maxHeartbeats 0
+
+namespace BinaryDeletion.BD01.TableProofs
+"""
 for kind,(p,b,groups) in combined.items():
-    proofs+=f"theorem verified{kind} : scan ({p} model) {b} 0 = true :=\n  {fold(groups)}\n\n"
+    proofs+=f"theorem verified{kind} : scan ({p} model) {b} 0 = true :=\n  {fold(p, groups)}\n\n"
 proofs+="""
 theorem modelValid : Valid model where
   words i hi := by
-    rw [← wordsFastOK_eq]
-    exact scan_at verifiedWords (Nat.zero_le _) (by simpa [model] using hi)
+    change i < 3498 at hi
+    exact (wordsFastOK_eq model i) ▸ scan_at verifiedWords (Nat.zero_le i) (by omega)
   routes i hi := by
-    rw [← routeFastOK_eq]
-    exact scan_at verifiedRoutes (Nat.zero_le _) (by simpa using hi)
-  owners i hi := scan_at verifiedOwners (Nat.zero_le _) (by simpa using hi)
-  edges i hi := scan_at verifiedRows (Nat.zero_le _) (by simpa [model] using hi)
+    exact (routeFastOK_eq model i) ▸ scan_at verifiedRoutes (Nat.zero_le i) (by omega)
+  owners i hi := scan_at verifiedOwners (Nat.zero_le i) (by omega)
+  edges i hi := by
+    change i < 3498 at hi
+    exact scan_at verifiedRows (Nat.zero_le i) (by omega)
 
 end BinaryDeletion.BD01.TableProofs
 """

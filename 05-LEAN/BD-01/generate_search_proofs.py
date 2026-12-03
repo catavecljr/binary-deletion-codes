@@ -5,6 +5,7 @@ from itertools import combinations
 from pathlib import Path
 
 from generate_tables import MODULES, input_tables, root_todo
+from search_fragments import FIRST_IMPORTS, OPTIONS, write_search_group
 
 GROUP_SIZE = 4
 MAX_TREE_TEXT = 100_000
@@ -161,15 +162,12 @@ class Builder:
         checks = "checksNil model 10 (allVertices model) rootTodo"
         for v in reversed(vertices):
             checks = f"checksCons linkRoot{v} ({checks})"
-        prefix = """import BinaryDeletionFormalization.BD01Compose
-import BinaryDeletionFormalization.BD01Data
+        prefix = f"""{FIRST_IMPORTS}
 
 namespace BinaryDeletion.BD01
 
 open CliqueSearch
-set_option maxRecDepth 24000
-set_option maxHeartbeats 0
-set_option exponentiation.threshold 8192
+{OPTIONS}
 
 """
         return (prefix + "\n".join(defs) +
@@ -181,7 +179,9 @@ set_option exponentiation.threshold 8192
 
 
 def summary(builder, groups):
-    blocks = "\n".join(f"import BinaryDeletionFormalization.SearchProofs.Block{g}" for g in groups)
+    blocks = "module\n\n" + FIRST_IMPORTS + "\n" + "\n".join(
+        f"import BinaryDeletionFormalization.SearchProofs.Block{g}" for g in groups
+    )
     classes = []
     todo = builder.top
     for group in fixed_cover(builder.rows, builder.top, 10):
@@ -190,31 +190,32 @@ def summary(builder, groups):
         todo &= ~group
     assert todo == builder.todo
     payload = """
+public section
 namespace BinaryDeletion.BD01
 open CliqueSearch
 set_option maxRecDepth 24000
 set_option maxHeartbeats 0
 set_option exponentiation.threshold 8192
 
-def rootClasses : List Colour := COLOURS
+private def rootClasses : List Colour := COLOURS
 
-def CheckedGroup := {vs : List Nat // Checks model 10 (allVertices model) rootTodo vs}
+private def CheckedGroup := {vs : List Nat // Checks model 10 (allVertices model) rootTodo vs}
 
-def combineGroups (x y : CheckedGroup) : CheckedGroup :=
+private def combineGroups (x y : CheckedGroup) : CheckedGroup :=
   ⟨x.val ++ y.val, checksAppend x.property y.property⟩
 
-def groupedRoot (hm : Valid model) : CheckedGroup :=
+private def groupedRoot (hm : Valid model) : CheckedGroup :=
   PROOF_TERM
 
-def closedVertices : List Nat := VERTICES
+private def closedVertices : List Nat := VERTICES
 
-theorem rootClassLength : rootClasses.length ≤ 10 := by decide +kernel
-theorem rootClassesValid : rootClasses.all (colourOK model) = true := by decide +kernel
-theorem rootClassCoverage :
+private theorem rootClassLength : rootClasses.length ≤ 10 := by decide +kernel
+private theorem rootClassesValid : rootClasses.all (colourOK model) = true := by decide +kernel
+private theorem rootClassCoverage :
     diff (diff (allVertices model) rootTodo) (coloursMask model rootClasses) = 0 := by decide +kernel
-theorem closedVerticesMask : verticesMask closedVertices = rootTodo := by decide +kernel
+private theorem closedVerticesMask : verticesMask closedVertices = rootTodo := by decide +kernel
 
-theorem checkedRoot (hm : Valid model) :
+private theorem checkedRoot (hm : Valid model) :
     Checks model 10 (allVertices model) rootTodo closedVertices :=
   (groupedRoot hm).property
 
@@ -236,30 +237,40 @@ end BinaryDeletion.BD01
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--block",type=int,help="Generate a single block for profiling")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--block", type=int, help="Generate a single block for profiling")
+    selection.add_argument("--shard", type=int, help="Generate one modulo partition of the blocks")
+    selection.add_argument("--index", action="store_true", help="Generate just the index for assembly")
+    parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--output",type=Path,default=MODULES)
     options=parser.parse_args()
     builder=Builder(input_tables())
     dest=options.output/"SearchProofs"
     dest.mkdir(parents=True,exist_ok=True)
     starts=range(0,len(builder.root_slots),GROUP_SIZE)
+    if options.block is not None and not 0 <= options.block < len(starts):
+        parser.error("Block is out of range")
+    if options.shard is not None and not 0 <= options.shard < options.shards:
+        parser.error("Shard must be in [0, shards)")
     groups=[]
     for b,start in enumerate(starts):
-        if options.block is not None and b!=options.block:
-            continue
         label=f"{b:04d}"
         groups.append(label)
+        if options.index:
+            continue
+        if options.block is not None and b!=options.block:
+            continue
+        if options.shard is not None and b % options.shards != options.shard:
+            continue
         vs=builder.root_slots[start:start+GROUP_SIZE]
         source=builder.build_module(label,vs)
         final = dest / f"Block{label}.lean"
-        staging = final.with_suffix(".lean.tmp")
-        staging.write_text(source, encoding="utf-8", newline="\n")
-        staging.replace(final)
+        fragments = write_search_group(final, source)
         if b%20==0 or options.block is not None:
-            print(f"Block {label}: {len(source):,} source bytes",flush=True)
-    if options.block is None:
+            print(f"Block {label}: {len(source):,} source bytes in {fragments} modules",flush=True)
+    if options.block is None and options.shard is None:
         (options.output/"BD01SearchChecked.lean").write_text(summary(builder,groups),encoding="utf-8",newline="\n")
-        print(f"Generated {len(groups)} blocks for {len(builder.root_slots)} root branches.",flush=True)
+        print(f"Indexed {len(groups)} blocks for {len(builder.root_slots)} root branches.",flush=True)
 
 
 if __name__=="__main__":

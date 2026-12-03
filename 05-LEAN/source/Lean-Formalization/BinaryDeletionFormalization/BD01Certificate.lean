@@ -1,5 +1,9 @@
+module
 
-import BinaryDeletionFormalization.BD01Model
+
+public import BinaryDeletionFormalization.BD01Model
+
+@[expose] public section
 
 namespace BinaryDeletion.BD01
 

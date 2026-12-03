@@ -1,6 +1,10 @@
+module
 
-import BinaryDeletionFormalization.CliqueSearch
-import Mathlib.Data.Finset.Max
+
+public import BinaryDeletionFormalization.CliqueSearch
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 namespace BinaryDeletion.CliqueSearch
 

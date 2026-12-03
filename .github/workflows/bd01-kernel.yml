@@ -1,0 +1,152 @@
+name: BD-01 Lean kernel replay
+
+on:
+  push:
+    branches: [research/BD-01]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LEAN_PROJECT: 05-LEAN/source/Lean-Formalization
+  BD01: 05-LEAN/BD-01
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: lean-cache
+        with:
+          path: |
+            ~/.elan
+            05-LEAN/source/Lean-Formalization/.lake/packages
+          key: bd01-ubuntu24-lean4.36.0-mathlib-fc4f59e-1
+      - name: Prepare locked Lean dependencies
+        working-directory: 05-LEAN/source/Lean-Formalization
+        run: |
+          cp .bootstrap/upstream-config/root-lakefile.lean lakefile.lean
+          cp .bootstrap/upstream-config/root-git-manifest.json lake-manifest.json
+          if [ '${{ steps.lean-cache.outputs.cache-hit }}' != true ]; then
+            curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+            export PATH="$HOME/.elan/bin:$PATH"
+            elan toolchain install leanprover/lean4:v4.36.0
+            lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Finset.Image \
+              Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Finset.Max \
+              Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Pi Mathlib.Data.List.OfFn
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+          lake build BinaryDeletionFormalization.BallDP BinaryDeletionFormalization.BD01Compose \
+            BinaryDeletionFormalization.Maximum BinaryDeletionFormalization.M3_12
+      - name: Check regeneration of the input tables
+        run: python -B "$BD01/generate_tables.py"
+
+  replay:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kind: search, shard: 0, shards: 16 }
+          - { kind: search, shard: 1, shards: 16 }
+          - { kind: search, shard: 2, shards: 16 }
+          - { kind: search, shard: 3, shards: 16 }
+          - { kind: search, shard: 4, shards: 16 }
+          - { kind: search, shard: 5, shards: 16 }
+          - { kind: search, shard: 6, shards: 16 }
+          - { kind: search, shard: 7, shards: 16 }
+          - { kind: search, shard: 8, shards: 16 }
+          - { kind: search, shard: 9, shards: 16 }
+          - { kind: search, shard: 10, shards: 16 }
+          - { kind: search, shard: 11, shards: 16 }
+          - { kind: search, shard: 12, shards: 16 }
+          - { kind: search, shard: 13, shards: 16 }
+          - { kind: search, shard: 14, shards: 16 }
+          - { kind: search, shard: 15, shards: 16 }
+          - { kind: tables, shard: 0, shards: 4 }
+          - { kind: tables, shard: 1, shards: 4 }
+          - { kind: tables, shard: 2, shards: 4 }
+          - { kind: tables, shard: 3, shards: 4 }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.elan
+            05-LEAN/source/Lean-Formalization/.lake/packages
+          key: bd01-ubuntu24-lean4.36.0-mathlib-fc4f59e-1
+          fail-on-cache-miss: true
+      - name: Generate and replay proof shard
+        env:
+          KIND: ${{ matrix.kind }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ matrix.shards }}
+        run: |
+          if [ "$KIND" = search ]; then
+            python -B -u "$BD01/generate_search_proofs.py" --shard "$SHARD" --shards "$SHARDS"
+          else
+            python -B "$BD01/generate_table_proofs.py"
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$LEAN_PROJECT"
+          cp .bootstrap/upstream-config/root-lakefile.lean lakefile.lean
+          cp .bootstrap/upstream-config/root-git-manifest.json lake-manifest.json
+          lake build BinaryDeletionFormalization.BallDP BinaryDeletionFormalization.BD01Compose \
+            BinaryDeletionFormalization.Maximum BinaryDeletionFormalization.M3_12
+          lake env python -B -u "$GITHUB_WORKSPACE/$BD01/replay.py" "$KIND" \
+            --shard "$SHARD" --shards "$SHARDS" --bundle "$RUNNER_TEMP/verified"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bd01-${{ matrix.kind }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/verified
+          if-no-files-found: error
+          retention-days: 7
+
+  audit:
+    needs: replay
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.elan
+            05-LEAN/source/Lean-Formalization/.lake/packages
+          key: bd01-ubuntu24-lean4.36.0-mathlib-fc4f59e-1
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: bd01-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/verified
+      - name: Assemble and audit the unconditional exact theorem
+        run: |
+          set -o pipefail
+          python -B "$BD01/generate_table_proofs.py"
+          python -B "$BD01/generate_search_proofs.py" --index
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$LEAN_PROJECT"
+          cp .bootstrap/upstream-config/root-lakefile.lean lakefile.lean
+          cp .bootstrap/upstream-config/root-git-manifest.json lake-manifest.json
+          lake build BinaryDeletionFormalization.BallDP BinaryDeletionFormalization.BD01Compose \
+            BinaryDeletionFormalization.Maximum BinaryDeletionFormalization.M3_12
+          lake env python -B -u "$GITHUB_WORKSPACE/$BD01/replay.py" audit \
+            --bundle "$RUNNER_TEMP/verified" 2>&1 | tee "$RUNNER_TEMP/bd01-axioms.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bd01-axioms
+          path: ${{ runner.temp }}/bd01-axioms.log
+          if-no-files-found: error

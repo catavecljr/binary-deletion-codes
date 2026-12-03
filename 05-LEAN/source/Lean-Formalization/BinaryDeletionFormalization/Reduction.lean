@@ -1,5 +1,9 @@
+module
 
-import BinaryDeletionFormalization.Definitions
+
+public import BinaryDeletionFormalization.Definitions
+
+@[expose] public section
 
 namespace BinaryDeletion
 

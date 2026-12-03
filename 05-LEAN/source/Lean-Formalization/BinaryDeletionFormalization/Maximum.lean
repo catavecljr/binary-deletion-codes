@@ -1,7 +1,11 @@
+module
 
-import BinaryDeletionFormalization.Reduction
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Lattice.Fold
+
+public import BinaryDeletionFormalization.Reduction
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Finset.Lattice.Fold
+
+@[expose] public section
 
 namespace BinaryDeletion
 

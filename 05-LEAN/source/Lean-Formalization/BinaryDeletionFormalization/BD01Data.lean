@@ -1,11 +1,15 @@
+module
 
-import BinaryDeletionFormalization.BD01Model
-import BinaryDeletionFormalization.CliqueSplit
-import BinaryDeletionFormalization.WordTable
-import BinaryDeletionFormalization.RankTable
-import BinaryDeletionFormalization.BallTable
-import BinaryDeletionFormalization.OwnerTable
-import BinaryDeletionFormalization.EdgeTable
+
+public import BinaryDeletionFormalization.BD01Model
+public import BinaryDeletionFormalization.CliqueSplit
+public import BinaryDeletionFormalization.WordTable
+public import BinaryDeletionFormalization.RankTable
+public import BinaryDeletionFormalization.BallTable
+public import BinaryDeletionFormalization.OwnerTable
+public import BinaryDeletionFormalization.EdgeTable
+
+@[expose] public section
 
 namespace BinaryDeletion.BD01
 

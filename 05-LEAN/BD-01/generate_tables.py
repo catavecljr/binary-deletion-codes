@@ -46,8 +46,10 @@ def tree(values):
 
 def lean_source(name, values):
     return (
-        "import BinaryDeletionFormalization.NatTable\n\n"
+        "module\n\n"
+        "public import BinaryDeletionFormalization.NatTable\n\n"
         "set_option maxRecDepth 65536\nset_option maxHeartbeats 0\n\n"
+        "@[expose] public section\n\n"
         "namespace BinaryDeletion.BD01\n\n"
         "/-- Generated BD-01 data. Correctness is checked separately. -/\n"
         f"def {name} : NatTable :=\n{tree(values)}\n\n"

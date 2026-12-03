@@ -1,5 +1,9 @@
+module
 
-import BinaryDeletionFormalization.BitMasks
+
+public import BinaryDeletionFormalization.BitMasks
+
+@[expose] public section
 
 namespace BinaryDeletion.BD01
 
