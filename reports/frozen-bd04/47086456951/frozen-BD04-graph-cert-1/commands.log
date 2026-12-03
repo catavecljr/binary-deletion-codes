@@ -1,0 +1,18 @@
+git rev-parse HEAD 
+exit=0 log=head.log
+lean --version 
+exit=0 log=version.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/bind_bd04.py /home/runner/work/_temp/bd04-inputs 
+exit=0 log=inputs.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/generate_graph_certificate.py /home/runner/work/_temp/bd04-inputs --inputs-only 
+exit=0 log=graph-inputs.log
+lake build BinaryDeletionFormalization.FrozenGraphCertificate 
+exit=0 log=basis.log
+lake env lean FrozenGraphCertificateTests.lean 
+exit=0 log=graph-fixtures.log
+lean -o FrozenBD04GraphInputs.olean FrozenBD04GraphInputs.lean 
+exit=0 log=graph-literals.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/generate_graph_certificate.py /home/runner/work/_temp/bd04-inputs --skip-inputs --first-row 0 --rows 1 --columns 64 
+exit=0 log=graph-window-source.log
+lean FrozenBD04GraphWindow_0_1_64.lean 
+exit=0 log=graph-window.log

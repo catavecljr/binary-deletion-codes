@@ -1,0 +1,33 @@
+BinaryDeletion.Frozen.bd04_noBallClique_of_rowMembership {raw : List ℕ} {bytes : Array UInt8} {used : ℕ}
+  (hrows :
+    ∀ (b : ℕ),
+      b ∈ raw ↔ (∃ w, BinaryDeletion.wordBallMask 14 5 w = b) ∧ BinaryDeletion.Frozen.retainedMask 14 5 b = true)
+  (htree :
+    BinaryDeletion.FrozenTree.replay
+        (BinaryDeletion.FrozenGraph.rows (BinaryDeletion.FrozenGraph.orderedMasks raw.toArray)) 5 bytes =
+      some used) :
+  BinaryDeletion.NoBallClique 14 5 5
+'BinaryDeletion.Frozen.bd04_noBallClique_of_rowMembership' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryDeletion.Frozen.bd04_noBallClique_of_replay {raw : List ℕ} {bytes : Array UInt8} {used : ℕ}
+  (hrows : BinaryDeletion.Frozen.checkBallRows 14 5 raw = true)
+  (htree :
+    BinaryDeletion.FrozenTree.replay
+        (BinaryDeletion.FrozenGraph.rows (BinaryDeletion.FrozenGraph.orderedMasks raw.toArray)) 5 bytes =
+      some used) :
+  BinaryDeletion.NoBallClique 14 5 5
+'BinaryDeletion.Frozen.bd04_noBallClique_of_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryDeletion.Frozen.bd04_of_graph_certificate {size used : ℕ} {mask order inverse degree row : ℕ → ℕ}
+  {bytes : Array UInt8}
+  (loc :
+    ∀ (b : ℕ),
+      (∃ w, BinaryDeletion.wordBallMask 14 5 w = b) ∧ BinaryDeletion.Frozen.retainedMask 14 5 b = true →
+        ∃ j < size, mask j = b)
+  (ranks : ∀ i < size, BinaryDeletion.FrozenGraphCertificate.checkRank order inverse degree size i = true)
+  (degrees : ∀ i < size, BinaryDeletion.FrozenGraphCertificate.checkDegree row degree size i = true)
+  (cells : ∀ i < size, ∀ j < size, (row i).testBit j = BinaryDeletion.FrozenGraphCertificate.edge mask order i j)
+  (htree : BinaryDeletion.FrozenTree.replayIndexed row size 5 bytes = some used) :
+  BinaryDeletion.NoBallClique 14 5 5 ∧
+    ∀ i < size,
+      degree i = List.countP (BinaryDeletion.FrozenGraphCertificate.edge mask order i) (List.range size) ∧
+        (i + 1 < size → BinaryDeletion.FrozenGraphCertificate.Earlier order degree i (i + 1))
+'BinaryDeletion.Frozen.bd04_of_graph_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

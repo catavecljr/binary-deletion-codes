@@ -1,0 +1,8 @@
+2026-12-03T11:25:07.2844079Z exit=0 log=head.log
+2026-12-03T11:25:07.3383416Z exit=0 log=version.log
+2026-12-03T11:25:13.8002669Z exit=0 log=inputs.log
+2026-12-03T11:25:36.8368828Z exit=0 log=basis.log
+2026-12-03T11:27:34.6037517Z ##[error]Process completed with exit code 143.
+2026-12-03T11:27:34.6041225Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-12-03T11:27:34.7934911Z Cleaning up orphan processes
+2026-12-03T11:27:35.0992950Z Terminate orphan process: pid (3616) (timeout)

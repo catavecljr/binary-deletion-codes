@@ -1,0 +1,28 @@
+✔ [1465/1545] Built BinaryDeletionFormalization.Definitions (598ms)
+✔ [1467/1545] Built BinaryDeletionFormalization.CliqueSearch (661ms)
+✔ [1523/1549] Built BinaryDeletionFormalization.NatTable (165ms)
+✔ [1525/1549] Built BinaryDeletionFormalization.Reduction (626ms)
+✔ [1526/1549] Built BinaryDeletionFormalization.RankTable (1.7s)
+✔ [1530/1559] Built BinaryDeletionFormalization.WordTable (1.6s)
+✔ [1533/1559] Built BinaryDeletionFormalization.OwnerTable (1.0s)
+✔ [1535/1559] Built BinaryDeletionFormalization.BitMasks (655ms)
+✔ [1540/1567] Built BinaryDeletionFormalization.BallTable (3.4s)
+✔ [1542/1567] Built BinaryDeletionFormalization.BD01Model (1.8s)
+✔ [1543/1567] Built BinaryDeletionFormalization.PackedBallTable (644ms)
+✔ [1548/1567] Built BinaryDeletionFormalization.FrozenGraph (518ms)
+✔ [1550/1567] Built BinaryDeletionFormalization.FrozenTree (692ms)
+✔ [1552/1567] Built BinaryDeletionFormalization.FrozenGraphCertificate (534ms)
+✔ [1553/1567] Built BinaryDeletionFormalization.CliqueSplit (531ms)
+✔ [1556/1567] Built BinaryDeletionFormalization.EdgeTable (8.1s)
+✔ [1558/1567] Built BinaryDeletionFormalization.BD01Data (477ms)
+✔ [1560/1567] Built BinaryDeletionFormalization.BallDP (583ms)
+✔ [1562/1567] Built BinaryDeletionFormalization.ResidualModel (579ms)
+✔ [1564/1567] Built BinaryDeletionFormalization.FrozenBalls (554ms)
+⚠ [1566/1567] Built BinaryDeletionFormalization.FrozenBound (5.1s)
+warning: BinaryDeletionFormalization/FrozenBound.lean:18:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hs]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Build completed successfully (1567 jobs).
