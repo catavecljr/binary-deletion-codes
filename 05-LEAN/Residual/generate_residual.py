@@ -111,6 +111,9 @@ class Search:
         self.balls, self.owners, self.rows = balls, owners, rows
         self.nodes = 0
 
+    def colour(self, group, remaining):
+        return colour_data(group, remaining, self.balls, self.owners)
+
     def prefix(self, pool, count):
         remaining = pool
         colours = []
@@ -124,7 +127,7 @@ class Search:
                 bit = 1 << v
                 group |= bit
                 choices &= ~(bit | self.rows[v])
-            colour, covered = colour_data(group, remaining, self.balls, self.owners)
+            colour, covered = self.colour(group, remaining)
             colours.append(colour)
             remaining &= ~covered
         return colours, remaining
@@ -353,5 +356,10 @@ if __name__ == "__main__":
     print(f"{label}: {len(balls):,} representative masks, {len(ranks):,} words, {len(owners)} outputs", flush=True)
     generate_data(dest, label, ns, n, t, balls, owners, ranks)
     generate_validity(dest, label, ns, n, t)
-    generate_search(dest, label, ns, n, t, target, balls, owners, rows)
+    if args.case == 5:
+        from generate_bd05_cover import generate_covered_search
+
+        generate_covered_search(dest, balls, owners, rows)
+    else:
+        generate_search(dest, label, ns, n, t, target, balls, owners, rows)
     generate_exact(dest, label, ns, n, t, target)
