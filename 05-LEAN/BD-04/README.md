@@ -12,3 +12,7 @@ lake env lean BD04FinalAxiomAudit.lean
 ```
 
 The [audit output](axioms.log) lists only `propext`, `Classical.choice`, and `Quot.sound` for the optimum theorem.
+
+On 3 December 2026, the independent Windows recheck rebuilt all 64 BD-04 weight-check shards
+and the exact theorem with Lean 4.36.0. The [frozen Python verifier](../../03-VERIFIER/independent/audit.py)
+separately replayed 48 nodes. Its tree SHA-256 matches the collaborator's replay.
