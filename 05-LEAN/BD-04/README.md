@@ -1,16 +1,14 @@
-# BD-04 · M_5(14) = 6
+# BD-04 · M₅(14) = 6
 
-| 交付项 | 冻结状态 |
-|---|---|
-| 定义 | 共享 Lean 草稿，编译探针停在 Mathlib 依赖 |
-| 构造与下界 | Python 已通过，Lean 下界未获编译确认 |
-| 上界与证书 | 层级 L4，已排除剩余图 5 阶团 |
-| Lean 证书正确性 | 待实现和审计 |
-| 无条件精确值 | 待闭合 |
-| lake build | 无本项通过记录 |
-| #print axioms | 无最终定理审计 |
-| 编译日志 | 参见共享冻结探针 |
-| 独立交付 | 待本项上述要求完成 |
+Lean proves `BinaryDeletion.BD04.maxCodeSize_14_5` for correction of up to five arbitrary deletions. The six-word witness is in `BinaryDeletionFormalization.Constructions`. `BinaryDeletionFormalization.BD04Exact` checks the witness with the verified deletion-ball bitmask recurrence and proves the matching upper bound.
 
-原命题见 [总表](../../01-THEOREMS/FIVE-EXACT-OPTIMA.md)，证据见[算法审计](../../03-VERIFIER/ALGORITHM-AUDIT.md)。后续分支 `research/BD-04`。
+The integer certificate assigns weights to 166 length-nine outputs. Every length-14 word whose deletion ball avoids both constant outputs has score at least `10003`. Disjoint balls count each output's weight at most once. The total weight is `47900`, which is below `5 × 10003`, so at most four balls can avoid both constant outputs. At most one codeword can reach each constant output, giving the bound of six.
 
+From the Lean project directory with the pinned dependencies installed, run the following.
+
+```sh
+lake build BinaryDeletionFormalization.BD04Exact
+lake env lean BD04FinalAxiomAudit.lean
+```
+
+The [audit output](axioms.log) lists only `propext`, `Classical.choice`, and `Quot.sound` for the optimum theorem.
