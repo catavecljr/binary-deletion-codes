@@ -202,3 +202,27 @@ restore exit 1
 2026-12-03T05:55:13.646541+00:00 curl secure transport recovery for pinned archives
 mathlib 35 curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed
 2026-12-03T05:57:18.182772+00:00 attempt 3: Git smart HTTPS, check out and verify each locked commit
+
+Completed dependency source recovery (local install log)
+importGraph 0 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+LeanSearchClient 0 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+plausible 0 054b228ce0ac61d767c6e71ba73a24728f191b72
+aesop 0 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+proofwidgets 0 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+Qq 0 ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries 0 b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 0 50810f72af7618bee62fe9800dc26e806c188703
+mathlib 0 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+PASS: nine exact commit IDs; build sandbox has pristine upstream dependency manifests
+
+Independent read-back from isolated dependency repositories
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a exit 0
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458 exit 0
+Cli 50810f72af7618bee62fe9800dc26e806c188703 exit 0
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0 exit 0
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9 exit 0
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 exit 0
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72 exit 0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203 exit 0
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b exit 0
+Mathlib.olean present in the recovered package at this checkpoint: False
