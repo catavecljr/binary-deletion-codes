@@ -269,6 +269,33 @@ def prove_colours(directory, rows, node, residual, size, basis, tag, modules, ro
     return name
 
 
+def prove_root_visits(directory, rows, node, basis, modules):
+    """Keep the wide root's filter and removal equalities out of the final join."""
+    width = len(rows)
+    parent = node.pool
+    dependencies = []
+    for i, (v, child, rest) in enumerate(node.children):
+        name = f"FrozenLayerRootVisit{i}"
+        body = []
+        render_boundary(body, "parentEncoding", parent, width)
+        render_boundary(body, "childEncoding", child.pool, width)
+        render_boundary(body, "restEncoding", rest, width)
+        body += [
+            f"theorem rootVisit{i}Filter : {ls(parent,width)}.filter "
+            f"(fun j => (rowAtRank {v}).testBit j) = {ls(child.pool,width)} := by",
+            f"  have row : rowAtRank {v} = {hex(rows[v])} := by decide +kernel",
+            "  rw [← parentEncoding, ← childEncoding, row, vertexInterval_filter_mask] <;> rfl",
+            f"theorem rootVisit{i}Erase : {ls(parent,width)}.filter (fun j => j != {v}) = {ls(rest,width)} := by",
+            f"  rw [← parentEncoding, ← restEncoding, vertexInterval_erase _ {v} _ _ "
+            "(by decide +kernel)] <;> rfl",
+        ]
+        source(directory, name, [basis], body)
+        modules.append(name)
+        dependencies.append(name)
+        parent = rest
+    return dependencies
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory",type=Path)
@@ -309,6 +336,9 @@ def main():
             dependencies.append(prove_colours(directory,rows,n,n.pool,args.slice,"FrozenLayerBasis","Order",modules,args.root_slice,args.block_slices))
             rest = n.children[-1][2] if n.children else n.pool
             dependencies.append(prove_colours(directory,rows,n,rest,args.slice,"FrozenLayerBasis","Stop",modules,args.root_slice,args.block_slices))
+        checked_root_visits = n is root and n.tag == 1 and args.mode == "all"
+        if checked_root_visits:
+            dependencies.extend(prove_root_visits(directory,rows,n,"FrozenLayerBasis",modules))
         if n is root:
             root_modules = modules[start:]
             del modules[start:]
@@ -317,7 +347,8 @@ def main():
             with (directory/(name+".lean")).open("w",encoding="utf8",newline="\n") as out:
                 for module in dependencies:
                     print("import " + module,file=out)
-                emit(out,nodes,len(rows),len(data),"all",args.fixture,checked_layers=True,single=n)
+                emit(out,nodes,len(rows),len(data),"all",args.fixture,checked_layers=True,single=n,
+                     checked_root_visits=checked_root_visits)
             modules.append(name)
     modules[1:1] = root_modules
     (directory/"layer-modules.txt").write_text("\n".join(modules)+"\n",encoding="utf8",newline="\n")

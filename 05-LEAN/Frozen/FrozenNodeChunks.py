@@ -104,7 +104,8 @@ def pool_expr(mask, width):
     return " ++ ".join(terms) or "[]"
 
 
-def emit(f, nodes, width, count, mode, fixture, checked_layers=False, single=None):
+def emit(f, nodes, width, count, mode, fixture, checked_layers=False, single=None,
+         checked_root_visits=False):
     def line(s=""):
         print(s, file=f)
 
@@ -157,9 +158,15 @@ def emit(f, nodes, width, count, mode, fixture, checked_layers=False, single=Non
                 _, child, _ = n.children[i]
                 line(f"private theorem vs{ix}_{i} : {vis} {literal(ids[i:])} {parents[i]} {child.start} = some {n.finish} := by")
                 line(f"  apply stepVisit (childPool := p{child.start}) (restPool := {parents[i+1]}) (next := {child.finish})")
-                line("  · decide +kernel")
+                if checked_root_visits and n.start == 0:
+                    line(f"  · exact LayerData.rootVisit{i}Filter")
+                else:
+                    line("  · decide +kernel")
                 line(f"  · exact node{child.start}")
-                line("  · decide +kernel")
+                if checked_root_visits and n.start == 0:
+                    line(f"  · exact LayerData.rootVisit{i}Erase")
+                else:
+                    line("  · decide +kernel")
                 line(f"  · exact vs{ix}_{i+1}")
         line(f"theorem node{ix} : node rowAtRank frozenBytes {n.need} {pool} {ix} = some {n.finish} := by")
         if n.tag == 0:

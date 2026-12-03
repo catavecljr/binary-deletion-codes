@@ -57,6 +57,27 @@ theorem vertexInterval_add (mask start left right : Nat) :
   unfold vertexInterval
   rw [← List.range'_append_1, List.filter_append]
 
+/-- Filtering an encoded pool by a graph-row mask intersects the two masks. -/
+theorem vertexInterval_filter_mask (mask keep start count : Nat) :
+    (vertexInterval mask start count).filter keep.testBit =
+    vertexInterval (mask &&& keep) start count := by
+  simp only [vertexInterval, List.filter_filter]
+  apply List.filter_congr
+  intro i _
+  simp [Nat.testBit_and, Bool.and_comm]
+
+/-- Clearing one present rank is exactly the removal used by the search. -/
+theorem vertexInterval_erase (mask v start count : Nat) (hv : mask.testBit v = true) :
+    (vertexInterval mask start count).filter (fun i => i != v) =
+    vertexInterval (mask ^^^ (2 ^ v)) start count := by
+  simp only [vertexInterval, List.filter_filter]
+  apply List.filter_congr
+  intro i _
+  by_cases h : i = v
+  · subst i
+    simp [Nat.testBit_xor, hv]
+  · simp [Nat.testBit_xor, h, Ne.symm h]
+
 theorem Scan.joinIntervals {row : Nat → Nat} {a b c x y z s m n : Nat}
     (left : Scan row a b (vertexInterval x s m) (vertexInterval y s m) (vertexInterval z s m))
     (right : Scan row b c (vertexInterval x (s+m) n) (vertexInterval y (s+m) n)
