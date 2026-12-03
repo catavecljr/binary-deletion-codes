@@ -225,7 +225,7 @@ python3 -B 03-VERIFIER/independent/audit.py
 python3 -B -m pytest -q 03-VERIFIER/original/DC/verifier/test_verifier.py
 ```
 
-The first command processes all five archived byte trees. The Lean job separately builds the exact-theorem modules and records their types and axiom dependencies. It uses structured certificates, including weighted deletion-ball bounds for BD-03 and BD-04 and a factored no-clique search for BD-05. The archive binds each job's evidence to the Git commit in its receipt. A Lean decoder and replay theorem for the original byte streams would constitute additional evidence. The reproducibility guide in the distribution describes the input files, commands, package contents and digest checks.
+The first command processes all five archived byte trees. The Lean job separately builds the exact-theorem modules and records their types and axiom dependencies. It uses structured certificates. BD-02 and BD-04 use integer weights on deletion outputs to bound disjoint packings. BD-03 and BD-05 use branching and colouring certificates for the residual graph. The archive binds each job's evidence to the Git commit in its receipt. The v1.0.0 acceptance decision also requires Lean to bind and consume each original byte stream and derive its no-clique result, either by direct decoding or by a kernel-checked conversion. The reproducibility guide in the distribution describes the input files, commands, package contents and digest checks.
 
 ## References
 

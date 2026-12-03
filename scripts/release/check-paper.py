@@ -4,7 +4,21 @@ from pathlib import Path
 import re
 import sys
 
+def check_proof_scope(text, label):
+    normalized = " ".join(text.split())
+    normalized = re.sub(r"BD[-‐‑] *(\d{2})", r"BD-\1", normalized)
+    required = (
+        "structured certificates",
+        "BD-02 and BD-04 use integer weights",
+        "BD-03 and BD-05 use branching and colouring",
+    )
+    for statement in required:
+        if statement not in normalized:
+            sys.exit(f"{label} missing proof attribution: {statement}")
+
+
 paper = Path("paper/manuscript.md").read_text(encoding="utf-8")
+check_proof_scope(paper, "Manuscript")
 rows = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 cases = [(12, 3, 12), (12, 4, 6), (13, 4, 7), (14, 5, 6), (15, 5, 7)]
 if [(r["n"], r["t"], r["exact_computational_optimum"]) for r in rows] != cases:
@@ -47,6 +61,5 @@ if len(sys.argv) > 2:
         words = re.findall(rf"\b[01]{{{row['n']}}}\b", section)
         if sorted(words) != sorted(row["witness"]["words"]):
             sys.exit(f"PDF appendix mismatch for ({row['n']},{row['t']})")
-    if "structured certificates" not in " ".join(rendered.split()):
-        sys.exit("Missing PDF proof scope")
+    check_proof_scope(rendered, "PDF")
     print("PDF: all ten digests and all five appendix witness groups match the replay")
