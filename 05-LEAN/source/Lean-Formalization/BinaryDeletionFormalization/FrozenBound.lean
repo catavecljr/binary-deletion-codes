@@ -47,7 +47,10 @@ private theorem locate {size : Nat} {mask : Nat → Nat} (loc : ∀ b,
     rw [← oneIndex]
     exact Bool.eq_false_iff.mpr (fun h => ho ((output_bit (by simp [oneOutput])).mp h))
   obtain ⟨i, hi, he⟩ := loc (wordBallMask 14 5 w)
-    ⟨⟨w, rfl⟩, by unfold retainedMask; rw [hz', ho']⟩
+    ⟨⟨w, rfl⟩, by
+      unfold retainedMask
+      rw [hz', ho']
+      decide⟩
   exact ⟨w, i, rfl, hi, he⟩
 
 /-- Coverage and disjoint-mask adjacency transport mathematical cliques to the checked graph. -/
