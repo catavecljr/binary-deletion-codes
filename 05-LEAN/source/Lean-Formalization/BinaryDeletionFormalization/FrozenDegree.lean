@@ -6,7 +6,7 @@ public import BinaryDeletionFormalization.FrozenGraphCertificate
 
 namespace BinaryDeletion.FrozenDegree
 
-/-- Reference sum of the low `width` bits used by the frozen graph checker. -/
+/-- The exact bit count used in the frozen graph's degree predicate. -/
 def bitCount (width value : Nat) : Nat := (List.range width).countP value.testBit
 
 private theorem bitCount_split (lo hi value : Nat) :
@@ -24,70 +24,73 @@ private theorem bitCount_mod (width value : Nat) :
   intro j hj
   simp [Nat.testBit_mod_two_pow, List.mem_range.mp hj]
 
-/-- Count low bits in blocks. Entirely zero suffixes contribute nothing. -/
-def chunkCount (width : Nat) (lookup : Nat → Nat) (tail : Nat) : Nat → Nat → Nat
-  | 0, value => bitCount tail value
-  | blocks + 1, value =>
-    if value = 0 then 0 else
-      lookup (value % 2 ^ width) + chunkCount width lookup tail blocks (value >>> width)
+private theorem bitCount_join (w z low high : Nat) (lt : low < 2 ^ w) :
+    bitCount (w + z) (low + 2 ^ w * high) = bitCount w low + bitCount z high := by
+  rw [bitCount_split, ← bitCount_mod w (low + 2 ^ w * high),
+    Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt lt,
+    Nat.shiftRight_eq_div_pow, Nat.add_mul_div_left _ _ (Nat.two_pow_pos _),
+    Nat.div_eq_of_lt lt, Nat.zero_add]
 
-theorem chunkCount_correct (width : Nat) (lookup : Nat → Nat)
-    (valid : ∀ v < 2 ^ width, lookup v = bitCount width v) (tail blocks value : Nat) :
-    chunkCount width lookup tail blocks value = bitCount (width * blocks + tail) value := by
-  induction blocks generalizing value with
-  | zero => simp [chunkCount]
-  | succ k ih =>
-    by_cases hv : value = 0
-    · have zeroBits : (0 : Nat).testBit = fun _ => false := by
-        funext j
-        simp
-      simp [chunkCount, hv, bitCount, zeroBits]
-    · rw [chunkCount, if_neg hv, valid _ (Nat.mod_lt _ (Nat.pow_pos (by decide))),
-        bitCount_mod, ih, ← bitCount_split]
-      rw [Nat.mul_succ]
-      congr 1 <;> omega
+/-- The least-significant run contains zeros, then zeros and ones alternate. -/
+def fill (ones : Bool) (n : Nat) : Nat := if ones then 2 ^ n - 1 else 0
 
-def byteLookup (v : Nat) : Nat := (#[
-  0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  4, 5, 5, 6, 5, 6, 6, 7, 5, 6, 6, 7, 6, 7, 7, 8] : Array Nat)[v]?.getD 0
+private theorem fill_lt (b : Bool) (n : Nat) : fill b n < 2 ^ n := by
+  have positive := Nat.two_pow_pos n
+  cases b <;> simp only [fill, Bool.false_eq_true, if_false, if_true] <;> omega
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 4096 in
-private theorem byteLookup_correct (v : Nat) (h : v < 256) :
-    byteLookup v = bitCount 8 v := by
-  have bytes : ∀ i : Fin 256, byteLookup i.val = bitCount 8 i.val := by decide +kernel
-  exact bytes ⟨v, h⟩
+private theorem fill_count (ones : Bool) (n : Nat) :
+    bitCount n (fill ones n) = (if ones then n else 0) := by
+  cases ones with
+  | false =>
+    have z : (0 : Nat).testBit = fun _ => false := by funext i; simp
+    simp [bitCount, fill, z]
+  | true =>
+    have allOnes : (List.range n).countP (2 ^ n - 1 : Nat).testBit =
+        (List.range n).countP (fun _ => true) := by
+      apply List.countP_congr
+      intro i hi
+      simp [Nat.testBit_two_pow_sub_one, List.mem_range.mp hi]
+    simpa [bitCount, fill] using allOnes
 
-def wordCount := chunkCount 8 byteLookup 0 8
+structure RunSummary where
+  width : Nat
+  value : Nat
+  count : Nat
 
-private theorem wordCount_correct (v : Nat) : wordCount v = bitCount 64 v :=
-  chunkCount_correct 8 byteLookup byteLookup_correct 0 8 v
+def summarize (ones : Bool) : List Nat → RunSummary
+  | [] => ⟨0, 0, 0⟩
+  | n :: ns =>
+    let rest := summarize (!ones) ns
+    ⟨n + rest.width, fill ones n + 2 ^ n * rest.value,
+      (if ones then n else 0) + rest.count⟩
 
-/-- A frozen BD-04 row contains 147 full 64-bit words and a 30-bit suffix. -/
-def count9438 := chunkCount 64 wordCount 30 147
+theorem summarize_correct (ones : Bool) (runs : List Nat) :
+    bitCount (summarize ones runs).width (summarize ones runs).value =
+      (summarize ones runs).count := by
+  induction runs generalizing ones with
+  | nil => rfl
+  | cons n ns ih =>
+    change bitCount (n + (summarize (!ones) ns).width)
+      (fill ones n + 2 ^ n * (summarize (!ones) ns).value) =
+      (if ones then n else 0) + (summarize (!ones) ns).count
+    rw [bitCount_join _ _ _ _ (fill_lt ones n), fill_count, ih]
 
-theorem count9438_correct (v : Nat) : count9438 v = bitCount 9438 v :=
-  chunkCount_correct 64 wordCount (fun v _ => wordCount_correct v) 30 147 v
+def accepts (width bits count : Nat) (runs : List Nat) : Bool :=
+  let s := summarize false runs
+  decide (s.width = width ∧ s.value = bits ∧ s.count = count)
 
-theorem checkDegree_of_count {row degree : Nat → Nat} {i : Nat}
-    (h : degree i = count9438 (row i)) :
-    FrozenGraphCertificate.checkDegree row degree 9438 i = true := by
-  unfold FrozenGraphCertificate.checkDegree
-  apply decide_eq_true
-  exact h.trans (count9438_correct _)
+theorem degree_of_runs {n i : Nat} {row degree : Nat → Nat} {runs : List Nat}
+    (checked : accepts n (row i) (degree i) runs = true) :
+    FrozenGraphCertificate.checkDegree row degree n i = true := by
+  have h : (summarize false runs).width = n ∧ (summarize false runs).value = row i ∧
+      (summarize false runs).count = degree i := of_decide_eq_true checked
+  have count := summarize_correct false runs
+  rw [h.1, h.2.1, h.2.2] at count
+  exact decide_eq_true count.symm
+
+example : accepts 6 14 3 [1, 3, 2] = true := by decide +kernel
+example : accepts 6 14 4 [1, 3, 2] = false := by decide +kernel
+example : accepts 6 15 3 [1, 3, 2] = false := by decide +kernel
+example : accepts 5 14 3 [1, 3, 2] = false := by decide +kernel
 
 end BinaryDeletion.FrozenDegree

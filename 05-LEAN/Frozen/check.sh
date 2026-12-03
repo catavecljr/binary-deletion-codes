@@ -107,6 +107,7 @@ case "${2:?component}" in
     source "$GITHUB_WORKSPACE/05-LEAN/Frozen/check_layer_chunks.sh"
     ;;
   degrees)
+    source "$GITHUB_WORKSPACE/05-LEAN/Frozen/hosted_receipt.sh"
     generated="$RUNNER_TEMP/bd04-degrees"
     run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
     run basis lake build BinaryDeletionFormalization.FrozenCoverage BinaryDeletionFormalization.FrozenDegree
