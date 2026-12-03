@@ -1,0 +1,17 @@
+2026-12-03T17:29:45+08:00 Asia/Shanghai
+gh api repos/catavecljr/binary-deletion-codes/actions/jobs/144128929700 --jq {status,conclusion,head_sha,started_at,steps:[.steps[]|[.name,.status,.conclusion]]}
+{"conclusion":null,"head_sha":"e98a8f62f71a0f61530933871a2235b8e2812892","started_at":"2026-12-03T08:53:28Z","status":"in_progress","steps":[["Set up job","completed","success"],["Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262","completed","success"],["Prepare pinned Lean and Mathlib inputs","completed","success"],["Build exact theorem","in_progress",null],["Check the final theorem and its supporting theorems","pending",null],["Save Lean output","pending",null],["Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262","pending",null]]}
+exit=0
+gh api repos/catavecljr/binary-deletion-codes/actions/runs/47070661659/artifacts --jq ".artifacts[] | {name,id,digest}"
+{"digest":"sha256:a74a7e4bca65f56dd82ac64dbef0484d2899fb80adebd6ebaab4a6b693b5e487","id":15701503563,"name":"lean-BD04-1"}
+exit=0
+git show e600f7414d9520f6ba5720daf53ccf398845d3dd:05-LEAN/source/Lean-Formalization/BD03FinalAxiomAudit.lean
+module
+
+import BinaryDeletionFormalization.BD03Exact
+
+#print axioms BinaryDeletion.BD03.lowerBound
+#print axioms BinaryDeletion.BD03.noClique
+#print axioms BinaryDeletion.BD03.exactOptimum
+#print axioms BinaryDeletion.BD03.maxCodeSize_13_4
+exit=0
