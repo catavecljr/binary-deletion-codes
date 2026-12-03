@@ -1,0 +1,2 @@
+PASS (12,3) balls=3498 tree_nodes=1990243 bytes=1990243
+CHECK_RESULTS_WRITTEN <local path>

@@ -1,0 +1,5 @@
+import BinaryDeletionCodes.Core
+
+#print axioms BinaryDeletionCodes.constantWord_is_subsequence
+#print axioms BinaryDeletionCodes.common_constant_output_impossible
+#print axioms BinaryDeletionCodes.twice_remaining_gt

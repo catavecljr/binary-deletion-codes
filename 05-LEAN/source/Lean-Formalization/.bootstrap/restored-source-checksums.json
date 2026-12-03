@@ -1,0 +1,65 @@
+[
+  {
+    "package": "mathlib",
+    "repository": "https://github.com/leanprover-community/mathlib4",
+    "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "archive": "Lean-Formalization/.bootstrap/archives/mathlib-fc4f59e577fe.tar.gz",
+    "archive_sha256": "0fe05bcc667f0b0dbcd7e7e10f4614a474eb6715bac250182d0281bb7c9c876f"
+  },
+  {
+    "package": "plausible",
+    "repository": "https://github.com/leanprover-community/plausible",
+    "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "archive": "Lean-Formalization/.bootstrap/archives/plausible-054b228ce0ac.tar.gz",
+    "archive_sha256": "b4603df64709d628172b32bfa3fe96524eeb3a62ab4042d58ffb258693c4d816"
+  },
+  {
+    "package": "LeanSearchClient",
+    "repository": "https://github.com/leanprover-community/LeanSearchClient",
+    "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "archive": "Lean-Formalization/.bootstrap/archives/LeanSearchClient-4fb58e749ef3.tar.gz",
+    "archive_sha256": "a0ab7e0b3ec259e0f218a7433097fb0a1c64729792155645eb4f7ee659d005ac"
+  },
+  {
+    "package": "importGraph",
+    "repository": "https://github.com/leanprover-community/import-graph",
+    "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "archive": "Lean-Formalization/.bootstrap/archives/importGraph-8370c640afcd.tar.gz",
+    "archive_sha256": "87d8eeb924c53b2bc4d35e9e706fd15608fad4da880efda9bf2267f08e8ce88b"
+  },
+  {
+    "package": "proofwidgets",
+    "repository": "https://github.com/leanprover-community/ProofWidgets4",
+    "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "archive": "Lean-Formalization/.bootstrap/archives/proofwidgets-2f0f3520daea.tar.gz",
+    "archive_sha256": "eb4dd3d135c6f87d4525e730ec4a3c52683cbc06dbceb3166ae6be9cd963fdec"
+  },
+  {
+    "package": "aesop",
+    "repository": "https://github.com/leanprover-community/aesop",
+    "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "archive": "Lean-Formalization/.bootstrap/archives/aesop-66ff77cf0c4c.tar.gz",
+    "archive_sha256": "124d88dd049f354e09ccee1e99cf7488f42e986f1c00a40ca39e46647d26c3dd"
+  },
+  {
+    "package": "Qq",
+    "repository": "https://github.com/leanprover-community/quote4",
+    "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "archive": "Lean-Formalization/.bootstrap/archives/Qq-ff055a2fcc83.tar.gz",
+    "archive_sha256": "2ff3d91e60a43bdd111f0274a1446c6e501d0a4c04d1b4636be91d1ed2cfa35f"
+  },
+  {
+    "package": "batteries",
+    "repository": "https://github.com/leanprover-community/batteries",
+    "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "archive": "Lean-Formalization/.bootstrap/archives/batteries-b4b25a3886a1.tar.gz",
+    "archive_sha256": "dfb91e30d8a0f7665d3b7c1ca7ffcae70e973d35a6a6cea09a913589a64fd016"
+  },
+  {
+    "package": "Cli",
+    "repository": "https://github.com/leanprover/lean4-cli",
+    "revision": "50810f72af7618bee62fe9800dc26e806c188703",
+    "archive": "Lean-Formalization/.bootstrap/archives/Cli-50810f72af76.tar.gz",
+    "archive_sha256": "b6f215885669e6dc829decb0282d9a67163a9da6c14503136fc6ec4493d412b2"
+  }
+]

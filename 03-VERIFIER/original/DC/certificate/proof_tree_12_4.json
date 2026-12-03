@@ -1,0 +1,50 @@
+{
+  "schema": "binary-deletion-code-proof-tree-v1",
+  "parameters": {
+    "n": 12,
+    "t": 4,
+    "kept": 8
+  },
+  "claimed_optimum": 6,
+  "target_clique_size": 5,
+  "witness": [
+    "000000000000",
+    "111111111111",
+    "000000011111",
+    "111110000000",
+    "001110111100",
+    "101001010101"
+  ],
+  "witness_check": {
+    "code_size": 6,
+    "minimum_deletion_output_length": 8,
+    "distinct_outputs_total": 184,
+    "witness_sha256": "4c1977074767d085b29b8f163d309324e86d978cc41c792b41460430c924f13c"
+  },
+  "graph": {
+    "vertices": 2508,
+    "edges": 206666,
+    "balls_sha256": "faa0130a7fd1ffaac267eeaaf0da6557b4b05ea414980ef6580a282fe5c79d7a",
+    "adjacency_sha256": "5fa192a5b1a52e5d04e06c1b342232b9430512b95ab423f1b95678c0626b944e",
+    "ball_encoding": "32-byte little-endian bitset per ball",
+    "adjacency_encoding": "314-byte little-endian bitset per row"
+  },
+  "proof_tree": {
+    "encoding": "prefix tree: 0=cardinality-prune; 1=branch; child count is recomputed from deterministic reverse greedy-colour schedule",
+    "nodes": 75,
+    "cardinality_prunes": 0,
+    "branch_nodes": 75,
+    "bytes": 75,
+    "sha256": "d67717c08947c9234faf18674a322d0ef4328bb90d6b2ef54933fd2cafb08d7c"
+  },
+  "candidate_balls": {
+    "encoding": "32-byte little-endian bitset per sorted distinct ball",
+    "bytes": 80256,
+    "sha256": "faa0130a7fd1ffaac267eeaaf0da6557b4b05ea414980ef6580a282fe5c79d7a"
+  },
+  "files": {
+    "candidate_balls": "balls_12_4.bin",
+    "proof_tree": "no_clique_tree_12_4.bin"
+  },
+  "status": "EXPORTED; Lean kernel checking is a separate pending step"
+}

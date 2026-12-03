@@ -1,0 +1,1 @@
+M_5(15) = 7; 22880 distinct residual balls; 2668 recursive calls; 9.60 s

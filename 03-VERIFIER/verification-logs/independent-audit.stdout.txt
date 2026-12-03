@@ -1,0 +1,183 @@
+[
+  {
+    "n": 12,
+    "t": 3,
+    "exact_computational_optimum": 12,
+    "witness": {
+      "words": [
+        "000000000000",
+        "111111111111",
+        "000000001111",
+        "000011111111",
+        "111100000000",
+        "111111110000",
+        "000011110000",
+        "111100001111",
+        "001100001100",
+        "100010010101",
+        "110011110011",
+        "010101101110"
+      ],
+      "position_combinations_per_word": 220,
+      "ball_sizes": [
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        10,
+        10,
+        29,
+        67,
+        29,
+        67
+      ],
+      "max_pairwise_lcs": 8
+    },
+    "vertices": 3498,
+    "edges": 2378777,
+    "forbidden_clique": 11,
+    "proof_nodes": 1990243,
+    "candidate_sha256": "322311812246b942f57167f7623339214521f185539aed358ff08ef80f8a4222",
+    "adjacency_sha256": "d7648fa683533f31344cd7e464404d578ee92f9f6a3479939531c10989fab851",
+    "tree_sha256": "9413e72ddf4bf5a0f8e9a0bcbbde3a5ce75dbfd91c390423ab6b4fc5afa74100",
+    "elapsed_seconds": 114.097
+  },
+  {
+    "n": 12,
+    "t": 4,
+    "exact_computational_optimum": 6,
+    "witness": {
+      "words": [
+        "000000000000",
+        "111111111111",
+        "000000011111",
+        "111110000000",
+        "001110111100",
+        "101001010101"
+      ],
+      "position_combinations_per_word": 495,
+      "ball_sizes": [
+        1,
+        1,
+        5,
+        5,
+        33,
+        139
+      ],
+      "max_pairwise_lcs": 7
+    },
+    "vertices": 2508,
+    "edges": 206666,
+    "forbidden_clique": 5,
+    "proof_nodes": 75,
+    "candidate_sha256": "faa0130a7fd1ffaac267eeaaf0da6557b4b05ea414980ef6580a282fe5c79d7a",
+    "adjacency_sha256": "5fa192a5b1a52e5d04e06c1b342232b9430512b95ab423f1b95678c0626b944e",
+    "tree_sha256": "d67717c08947c9234faf18674a322d0ef4328bb90d6b2ef54933fd2cafb08d7c",
+    "elapsed_seconds": 0.148
+  },
+  {
+    "n": 13,
+    "t": 4,
+    "exact_computational_optimum": 7,
+    "witness": {
+      "words": [
+        "0000000000000",
+        "1111111111111",
+        "0000000011111",
+        "1111100000000",
+        "0001111111100",
+        "1110001010111",
+        "0101010101000"
+      ],
+      "position_combinations_per_word": 715,
+      "ball_sizes": [
+        1,
+        1,
+        5,
+        5,
+        11,
+        57,
+        137
+      ],
+      "max_pairwise_lcs": 8
+    },
+    "vertices": 6006,
+    "edges": 2207322,
+    "forbidden_clique": 6,
+    "proof_nodes": 9548,
+    "candidate_sha256": "c693a7b1f439099022352e645ccffea5e4ea366d9479d7a6e9ba5d01795127e9",
+    "adjacency_sha256": "5f3f6ca262f3ff0bee90f2a7e649e918567325d701f90a4583e800a341e66a77",
+    "tree_sha256": "46d379231dcb27bde6a76d4ee080ab6d581512742d15f08f764bee4cabf11825",
+    "elapsed_seconds": 1.486
+  },
+  {
+    "n": 14,
+    "t": 5,
+    "exact_computational_optimum": 6,
+    "witness": {
+      "words": [
+        "00000000000000",
+        "11111111111111",
+        "11000000001111",
+        "11111111000000",
+        "00001111110011",
+        "10101010101010"
+      ],
+      "position_combinations_per_word": 2002,
+      "ball_sizes": [
+        1,
+        1,
+        14,
+        6,
+        30,
+        382
+      ],
+      "max_pairwise_lcs": 8
+    },
+    "vertices": 9438,
+    "edges": 1200868,
+    "forbidden_clique": 5,
+    "proof_nodes": 48,
+    "candidate_sha256": "577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223",
+    "adjacency_sha256": "62212d4a279ec1d1fb282883ca0cab762933f40020b79bfebe5a0e1dc71df106",
+    "tree_sha256": "5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e",
+    "elapsed_seconds": 2.209
+  },
+  {
+    "n": 15,
+    "t": 5,
+    "exact_computational_optimum": 7,
+    "witness": {
+      "words": [
+        "000000000000000",
+        "111111111111111",
+        "000000000111111",
+        "111111000000000",
+        "000111111111000",
+        "111000111000111",
+        "010101010101010"
+      ],
+      "position_combinations_per_word": 3003,
+      "ball_sizes": [
+        1,
+        1,
+        6,
+        6,
+        15,
+        89,
+        638
+      ],
+      "max_pairwise_lcs": 9
+    },
+    "vertices": 22880,
+    "edges": 14073711,
+    "forbidden_clique": 6,
+    "proof_nodes": 2668,
+    "candidate_sha256": "5660c9a8dd55c4c5dc73ea7799bfbd747fc426afdb5da3c93d353d188c67dd34",
+    "adjacency_sha256": "26a7b04adc2fd5466123171f188574449c244708907ad7ac4bac46a5b98dc609",
+    "tree_sha256": "560f88b2baea2afdac882fedc0b7626277f7cd6b5a92b1d4b85846779e24616d",
+    "elapsed_seconds": 14.405
+  }
+]

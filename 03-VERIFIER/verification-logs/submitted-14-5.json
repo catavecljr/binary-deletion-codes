@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python.exe",
+    "-B",
+    "submitted_verify_deletion_optima.py",
+    "--case",
+    "14",
+    "5"
+  ],
+  "working_directory_relative_to_freeze": "03-VERIFIER/original/DC/source",
+  "started": "2026-12-03T02:09:03.473821+08:00",
+  "finished": "2026-12-03T02:09:04.824765+08:00",
+  "elapsed_seconds": 1.344,
+  "timeout_seconds": 1800,
+  "state": "exited",
+  "exit_code": 0,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "os": "Windows-11-10.0.26200-SP0",
+  "stdout": "submitted-14-5.stdout.txt",
+  "stderr": "submitted-14-5.stderr.txt"
+}

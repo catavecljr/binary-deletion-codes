@@ -1,0 +1,71 @@
+{
+  "schema": "binary-deletion-code-proof-tree-check-results-v1",
+  "all_five_passed": true,
+  "cases": [
+    {
+      "n": 12,
+      "t": 3,
+      "claimed_optimum": 12,
+      "candidate_vertices": 3498,
+      "candidate_edges": 2378777,
+      "proof_tree_nodes": 1990243,
+      "proof_tree_bytes": 1990243,
+      "proof_tree_sha256": "9413e72ddf4bf5a0f8e9a0bcbbde3a5ce75dbfd91c390423ab6b4fc5afa74100",
+      "candidate_balls_sha256": "322311812246b942f57167f7623339214521f185539aed358ff08ef80f8a4222",
+      "adjacency_sha256": "d7648fa683533f31344cd7e464404d578ee92f9f6a3479939531c10989fab851",
+      "python_checker": "PASS"
+    },
+    {
+      "n": 12,
+      "t": 4,
+      "claimed_optimum": 6,
+      "candidate_vertices": 2508,
+      "candidate_edges": 206666,
+      "proof_tree_nodes": 75,
+      "proof_tree_bytes": 75,
+      "proof_tree_sha256": "d67717c08947c9234faf18674a322d0ef4328bb90d6b2ef54933fd2cafb08d7c",
+      "candidate_balls_sha256": "faa0130a7fd1ffaac267eeaaf0da6557b4b05ea414980ef6580a282fe5c79d7a",
+      "adjacency_sha256": "5fa192a5b1a52e5d04e06c1b342232b9430512b95ab423f1b95678c0626b944e",
+      "python_checker": "PASS"
+    },
+    {
+      "n": 13,
+      "t": 4,
+      "claimed_optimum": 7,
+      "candidate_vertices": 6006,
+      "candidate_edges": 2207322,
+      "proof_tree_nodes": 9548,
+      "proof_tree_bytes": 9548,
+      "proof_tree_sha256": "46d379231dcb27bde6a76d4ee080ab6d581512742d15f08f764bee4cabf11825",
+      "candidate_balls_sha256": "c693a7b1f439099022352e645ccffea5e4ea366d9479d7a6e9ba5d01795127e9",
+      "adjacency_sha256": "5f3f6ca262f3ff0bee90f2a7e649e918567325d701f90a4583e800a341e66a77",
+      "python_checker": "PASS"
+    },
+    {
+      "n": 14,
+      "t": 5,
+      "claimed_optimum": 6,
+      "candidate_vertices": 9438,
+      "candidate_edges": 1200868,
+      "proof_tree_nodes": 48,
+      "proof_tree_bytes": 48,
+      "proof_tree_sha256": "5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e",
+      "candidate_balls_sha256": "577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223",
+      "adjacency_sha256": "62212d4a279ec1d1fb282883ca0cab762933f40020b79bfebe5a0e1dc71df106",
+      "python_checker": "PASS"
+    },
+    {
+      "n": 15,
+      "t": 5,
+      "claimed_optimum": 7,
+      "candidate_vertices": 22880,
+      "candidate_edges": 14073711,
+      "proof_tree_nodes": 2668,
+      "proof_tree_bytes": 2668,
+      "proof_tree_sha256": "560f88b2baea2afdac882fedc0b7626277f7cd6b5a92b1d4b85846779e24616d",
+      "candidate_balls_sha256": "5660c9a8dd55c4c5dc73ea7799bfbd747fc426afdb5da3c93d353d188c67dd34",
+      "adjacency_sha256": "26a7b04adc2fd5466123171f188574449c244708907ad7ac4bac46a5b98dc609",
+      "python_checker": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "binary-deletion-code-computation-certificate-v1",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "method": "direct kept-position combinations + exact compatibility-graph clique search",
+  "cases": [
+    {
+      "parameters": {
+        "n": 15,
+        "deletions": 5,
+        "kept": 10
+      },
+      "claimed_optimum": 7,
+      "witness": [
+        "000000000000000",
+        "111111111111111",
+        "000000000111111",
+        "111111000000000",
+        "000111111111000",
+        "111000111000111",
+        "010101010101010"
+      ],
+      "witness_check": {
+        "code_size": 7,
+        "minimum_deletion_output_length": 10,
+        "distinct_outputs_total": 756,
+        "witness_sha256": "d0caddbb2d7a3596b455a8c5a8fb8f0c9b021c305a6b133bf1ba4ea5b67c944c"
+      },
+      "candidate_graph": {
+        "vertices": 22880,
+        "edges": 14073711,
+        "balls_sha256": "5660c9a8dd55c4c5dc73ea7799bfbd747fc426afdb5da3c93d353d188c67dd34",
+        "adjacency_sha256": "26a7b04adc2fd5466123171f188574449c244708907ad7ac4bac46a5b98dc609",
+        "ball_encoding": "128-byte little-endian bitset per ball",
+        "adjacency_encoding": "2860-byte little-endian bitset per row"
+      },
+      "upper_bound_search": {
+        "target_clique_size": 6,
+        "clique_found": false,
+        "recursive_calls": 2668,
+        "cardinality_prunes": 0,
+        "coloring_prunes": 2668,
+        "maximum_recursion_depth": 3,
+        "search": "reverse greedy-color schedule; exact branch on each possible last vertex"
+      },
+      "elapsed_seconds": 85.045878,
+      "verdict": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+BinaryDeletionFormalization/Definitions.lean:1:0: error: unknown module prefix 'Mathlib'
+
+No directory 'Mathlib' or file 'Mathlib.olean' in the search path entries:
+<local checkout or toolchain path>
+<local checkout or toolchain path>
+<local checkout or toolchain path>
+<local checkout or toolchain path>
+<local checkout or toolchain path>
+<local checkout or toolchain path>
+<local checkout or toolchain path>
+<local checkout or toolchain path>
+<local checkout or toolchain path>
+<local checkout or toolchain path>
+<local checkout or toolchain path>
+<local checkout or toolchain path>

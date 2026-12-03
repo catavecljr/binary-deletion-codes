@@ -1,0 +1,5 @@
+M_3(12) = 12; 3498 distinct residual balls; 1990243 recursive calls; 105.92 s
+M_4(12) = 6; 2508 distinct residual balls; 75 recursive calls; 0.09 s
+M_4(13) = 7; 6006 distinct residual balls; 9548 recursive calls; 1.20 s
+M_5(14) = 6; 9438 distinct residual balls; 48 recursive calls; 1.30 s
+M_5(15) = 7; 22880 distinct residual balls; 2668 recursive calls; 8.55 s

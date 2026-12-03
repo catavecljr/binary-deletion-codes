@@ -1,0 +1,11 @@
+{
+  "command": [
+    "lean.exe",
+    "--version"
+  ],
+  "cwd": "<disposable Lean checkout>",
+  "started": "2026-12-03T02:10:48.022911+08:00",
+  "finished": "2026-12-03T02:10:48.089914+08:00",
+  "elapsed_seconds": 0.062,
+  "exit_code": 0
+}

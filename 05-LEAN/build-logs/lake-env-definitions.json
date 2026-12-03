@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake.exe",
+    "env",
+    "lean",
+    "BinaryDeletionFormalization/Definitions.lean"
+  ],
+  "cwd": "<disposable Lean checkout>",
+  "started": "2026-12-03T02:10:48.160704+08:00",
+  "finished": "2026-12-03T02:10:54.742473+08:00",
+  "elapsed_seconds": 6.594,
+  "exit_code": 1
+}

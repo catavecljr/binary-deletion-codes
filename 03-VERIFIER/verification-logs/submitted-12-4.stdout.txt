@@ -1,0 +1,1 @@
+M_4(12) = 6; 2508 distinct residual balls; 75 recursive calls; 0.09 s

@@ -1,0 +1,341 @@
+{
+  "schema": "binary-deletion-code-research-delivery-v1",
+  "date": "2026-12-03",
+  "claim": "M_3(12)=12; M_4(12)=6; M_4(13)=7; M_5(14)=6; M_5(15)=7",
+  "python_environment": "Python 3.12.10 on Windows 11",
+  "unit_tests": "5 passed",
+  "generator_crosscheck": "PASS for all five candidate-ball lists and adjacency lists",
+  "proof_tree_check": "PASS for all five exported trees",
+  "submitted_source_runs": {
+    "12,3": "M_3(12) = 12; 3498 distinct residual balls; 1990243 recursive calls; 117.31 s",
+    "12,4": "M_4(12) = 6; 2508 distinct residual balls; 75 recursive calls; 0.09 s",
+    "13,4": "M_4(13) = 7; 6006 distinct residual balls; 9548 recursive calls; 1.16 s",
+    "14,5": "M_5(14) = 6; 9438 distinct residual balls; 48 recursive calls; 1.26 s",
+    "15,5": "M_5(15) = 7; 22880 distinct residual balls; 2668 recursive calls; 9.21 s"
+  },
+  "lean_status": "Core source drafted; not compiled; exact optimum theorems not yet formally closed because Lean/Lake/Elan are not installed",
+  "cases": [
+    {
+      "n": 12,
+      "t": 3,
+      "optimum": 12,
+      "witness_check": {
+        "code_size": 12,
+        "minimum_deletion_output_length": 9,
+        "distinct_outputs_total": 230,
+        "witness_sha256": "19afc6dc020bcad8ed7a9446a9af2ac28714fab2da1176e2f00ccec843861097"
+      },
+      "candidate_graph": {
+        "vertices": 3498,
+        "edges": 2378777,
+        "balls_sha256": "322311812246b942f57167f7623339214521f185539aed358ff08ef80f8a4222",
+        "adjacency_sha256": "d7648fa683533f31344cd7e464404d578ee92f9f6a3479939531c10989fab851",
+        "ball_encoding": "64-byte little-endian bitset per ball",
+        "adjacency_encoding": "438-byte little-endian bitset per row"
+      },
+      "upper_bound_search": {
+        "target_clique_size": 11,
+        "clique_found": false,
+        "recursive_calls": 1990243,
+        "cardinality_prunes": 0,
+        "coloring_prunes": 1990243,
+        "maximum_recursion_depth": 8,
+        "search": "reverse greedy-color schedule; exact branch on each possible last vertex"
+      },
+      "elapsed_seconds": 122.798353,
+      "proof_tree": {
+        "encoding": "prefix tree: 0=cardinality-prune; 1=branch; child count is recomputed from deterministic reverse greedy-colour schedule",
+        "nodes": 1990243,
+        "cardinality_prunes": 0,
+        "branch_nodes": 1990243,
+        "bytes": 1990243,
+        "sha256": "9413e72ddf4bf5a0f8e9a0bcbbde3a5ce75dbfd91c390423ab6b4fc5afa74100"
+      },
+      "candidate_ball_file": {
+        "name": "balls_12_3.bin",
+        "bytes": 223872,
+        "sha256": "322311812246b942f57167f7623339214521f185539aed358ff08ef80f8a4222"
+      },
+      "proof_tree_file": {
+        "name": "no_clique_tree_12_3.bin",
+        "bytes": 1990243,
+        "sha256": "9413e72ddf4bf5a0f8e9a0bcbbde3a5ce75dbfd91c390423ab6b4fc5afa74100"
+      },
+      "python_proof_tree_checker": "PASS"
+    },
+    {
+      "n": 12,
+      "t": 4,
+      "optimum": 6,
+      "witness_check": {
+        "code_size": 6,
+        "minimum_deletion_output_length": 8,
+        "distinct_outputs_total": 184,
+        "witness_sha256": "4c1977074767d085b29b8f163d309324e86d978cc41c792b41460430c924f13c"
+      },
+      "candidate_graph": {
+        "vertices": 2508,
+        "edges": 206666,
+        "balls_sha256": "faa0130a7fd1ffaac267eeaaf0da6557b4b05ea414980ef6580a282fe5c79d7a",
+        "adjacency_sha256": "5fa192a5b1a52e5d04e06c1b342232b9430512b95ab423f1b95678c0626b944e",
+        "ball_encoding": "32-byte little-endian bitset per ball",
+        "adjacency_encoding": "314-byte little-endian bitset per row"
+      },
+      "upper_bound_search": {
+        "target_clique_size": 5,
+        "clique_found": false,
+        "recursive_calls": 75,
+        "cardinality_prunes": 0,
+        "coloring_prunes": 75,
+        "maximum_recursion_depth": 2,
+        "search": "reverse greedy-color schedule; exact branch on each possible last vertex"
+      },
+      "elapsed_seconds": 0.789656,
+      "proof_tree": {
+        "encoding": "prefix tree: 0=cardinality-prune; 1=branch; child count is recomputed from deterministic reverse greedy-colour schedule",
+        "nodes": 75,
+        "cardinality_prunes": 0,
+        "branch_nodes": 75,
+        "bytes": 75,
+        "sha256": "d67717c08947c9234faf18674a322d0ef4328bb90d6b2ef54933fd2cafb08d7c"
+      },
+      "candidate_ball_file": {
+        "name": "balls_12_4.bin",
+        "bytes": 80256,
+        "sha256": "faa0130a7fd1ffaac267eeaaf0da6557b4b05ea414980ef6580a282fe5c79d7a"
+      },
+      "proof_tree_file": {
+        "name": "no_clique_tree_12_4.bin",
+        "bytes": 75,
+        "sha256": "d67717c08947c9234faf18674a322d0ef4328bb90d6b2ef54933fd2cafb08d7c"
+      },
+      "python_proof_tree_checker": "PASS"
+    },
+    {
+      "n": 13,
+      "t": 4,
+      "optimum": 7,
+      "witness_check": {
+        "code_size": 7,
+        "minimum_deletion_output_length": 9,
+        "distinct_outputs_total": 217,
+        "witness_sha256": "b597dc065d704bc2c01a016d8acdae1052fae58d31487b21521fb5e03efccd06"
+      },
+      "candidate_graph": {
+        "vertices": 6006,
+        "edges": 2207322,
+        "balls_sha256": "c693a7b1f439099022352e645ccffea5e4ea366d9479d7a6e9ba5d01795127e9",
+        "adjacency_sha256": "5f3f6ca262f3ff0bee90f2a7e649e918567325d701f90a4583e800a341e66a77",
+        "ball_encoding": "64-byte little-endian bitset per ball",
+        "adjacency_encoding": "751-byte little-endian bitset per row"
+      },
+      "upper_bound_search": {
+        "target_clique_size": 6,
+        "clique_found": false,
+        "recursive_calls": 9548,
+        "cardinality_prunes": 0,
+        "coloring_prunes": 9548,
+        "maximum_recursion_depth": 4,
+        "search": "reverse greedy-color schedule; exact branch on each possible last vertex"
+      },
+      "elapsed_seconds": 6.469161,
+      "proof_tree": {
+        "encoding": "prefix tree: 0=cardinality-prune; 1=branch; child count is recomputed from deterministic reverse greedy-colour schedule",
+        "nodes": 9548,
+        "cardinality_prunes": 0,
+        "branch_nodes": 9548,
+        "bytes": 9548,
+        "sha256": "46d379231dcb27bde6a76d4ee080ab6d581512742d15f08f764bee4cabf11825"
+      },
+      "candidate_ball_file": {
+        "name": "balls_13_4.bin",
+        "bytes": 384384,
+        "sha256": "c693a7b1f439099022352e645ccffea5e4ea366d9479d7a6e9ba5d01795127e9"
+      },
+      "proof_tree_file": {
+        "name": "no_clique_tree_13_4.bin",
+        "bytes": 9548,
+        "sha256": "46d379231dcb27bde6a76d4ee080ab6d581512742d15f08f764bee4cabf11825"
+      },
+      "python_proof_tree_checker": "PASS"
+    },
+    {
+      "n": 14,
+      "t": 5,
+      "optimum": 6,
+      "witness_check": {
+        "code_size": 6,
+        "minimum_deletion_output_length": 9,
+        "distinct_outputs_total": 434,
+        "witness_sha256": "0feef403ad860d16638a3cb41867a1cd9fcf2ae7e072c3800176365f55b43669"
+      },
+      "candidate_graph": {
+        "vertices": 9438,
+        "edges": 1200868,
+        "balls_sha256": "577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223",
+        "adjacency_sha256": "62212d4a279ec1d1fb282883ca0cab762933f40020b79bfebe5a0e1dc71df106",
+        "ball_encoding": "64-byte little-endian bitset per ball",
+        "adjacency_encoding": "1180-byte little-endian bitset per row"
+      },
+      "upper_bound_search": {
+        "target_clique_size": 5,
+        "clique_found": false,
+        "recursive_calls": 48,
+        "cardinality_prunes": 0,
+        "coloring_prunes": 48,
+        "maximum_recursion_depth": 2,
+        "search": "reverse greedy-color schedule; exact branch on each possible last vertex"
+      },
+      "elapsed_seconds": 14.84814,
+      "proof_tree": {
+        "encoding": "prefix tree: 0=cardinality-prune; 1=branch; child count is recomputed from deterministic reverse greedy-colour schedule",
+        "nodes": 48,
+        "cardinality_prunes": 0,
+        "branch_nodes": 48,
+        "bytes": 48,
+        "sha256": "5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e"
+      },
+      "candidate_ball_file": {
+        "name": "balls_14_5.bin",
+        "bytes": 604032,
+        "sha256": "577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223"
+      },
+      "proof_tree_file": {
+        "name": "no_clique_tree_14_5.bin",
+        "bytes": 48,
+        "sha256": "5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e"
+      },
+      "python_proof_tree_checker": "PASS"
+    },
+    {
+      "n": 15,
+      "t": 5,
+      "optimum": 7,
+      "witness_check": {
+        "code_size": 7,
+        "minimum_deletion_output_length": 10,
+        "distinct_outputs_total": 756,
+        "witness_sha256": "d0caddbb2d7a3596b455a8c5a8fb8f0c9b021c305a6b133bf1ba4ea5b67c944c"
+      },
+      "candidate_graph": {
+        "vertices": 22880,
+        "edges": 14073711,
+        "balls_sha256": "5660c9a8dd55c4c5dc73ea7799bfbd747fc426afdb5da3c93d353d188c67dd34",
+        "adjacency_sha256": "26a7b04adc2fd5466123171f188574449c244708907ad7ac4bac46a5b98dc609",
+        "ball_encoding": "128-byte little-endian bitset per ball",
+        "adjacency_encoding": "2860-byte little-endian bitset per row"
+      },
+      "upper_bound_search": {
+        "target_clique_size": 6,
+        "clique_found": false,
+        "recursive_calls": 2668,
+        "cardinality_prunes": 0,
+        "coloring_prunes": 2668,
+        "maximum_recursion_depth": 3,
+        "search": "reverse greedy-color schedule; exact branch on each possible last vertex"
+      },
+      "elapsed_seconds": 85.045878,
+      "proof_tree": {
+        "encoding": "prefix tree: 0=cardinality-prune; 1=branch; child count is recomputed from deterministic reverse greedy-colour schedule",
+        "nodes": 2668,
+        "cardinality_prunes": 0,
+        "branch_nodes": 2668,
+        "bytes": 2668,
+        "sha256": "560f88b2baea2afdac882fedc0b7626277f7cd6b5a92b1d4b85846779e24616d"
+      },
+      "candidate_ball_file": {
+        "name": "balls_15_5.bin",
+        "bytes": 2928640,
+        "sha256": "5660c9a8dd55c4c5dc73ea7799bfbd747fc426afdb5da3c93d353d188c67dd34"
+      },
+      "proof_tree_file": {
+        "name": "no_clique_tree_15_5.bin",
+        "bytes": 2668,
+        "sha256": "560f88b2baea2afdac882fedc0b7626277f7cd6b5a92b1d4b85846779e24616d"
+      },
+      "python_proof_tree_checker": "PASS"
+    }
+  ],
+  "key_file_hashes": {
+    "README.md": {
+      "bytes": 2876,
+      "sha256": "f5d62b54d70a3082ddcd5d2e67cbfa4d2a8c65a3b498037ad20ea2e42e516842"
+    },
+    "reproduce_all.ps1": {
+      "bytes": 556,
+      "sha256": "3c56f020b38d966c9e948f719e6699a738d58005b2dfe089d15aef7124ee2362"
+    },
+    "paper/manuscript.md": {
+      "bytes": 17990,
+      "sha256": "3dcad6d2ee385c442e1a05e89081b3e730e2b49b56b9fb03f55141511d5728a5"
+    },
+    "reports/VERIFICATION_REPORT.md": {
+      "bytes": 4889,
+      "sha256": "50095206e091b4982ab16e7be9c8bdb19401afa673de60c7b46bb7f467e232b4"
+    },
+    "certificate/README.md": {
+      "bytes": 2543,
+      "sha256": "381dee5a17a30509cc5ed8a5afa410955adef210b9a3228648dd91df673d3fbd"
+    },
+    "source/original_binary-deletion-codes.md": {
+      "bytes": 6061,
+      "sha256": "bfc6dafd9977d377683feb4954566cf6bd90f055a443164fd5f06778e55feff3"
+    },
+    "source/submitted_verify_deletion_optima.py": {
+      "bytes": 6014,
+      "sha256": "e8817043971e40a7b0bbf29ec04e7a0054a74b7cad9ce5d75d489c565ae14831"
+    },
+    "verifier/verify_deletion_optima.py": {
+      "bytes": 11041,
+      "sha256": "dd69e3ae1f2fb2ef1baf5b8606f366c62b1052284bc5256669bcc1f765e3495c"
+    },
+    "verifier/submitted_verifier_reference.py": {
+      "bytes": 5050,
+      "sha256": "968826da85018c130eb4e93e332d69c0d15ee8479141b57f2f756e8d86c2ea2b"
+    },
+    "verifier/cross_check_generators.py": {
+      "bytes": 1663,
+      "sha256": "895569602474e938fce6fc61cec30b353e90d2352113b4cb9470619757128aa3"
+    },
+    "verifier/export_search_certificates.py": {
+      "bytes": 4671,
+      "sha256": "dd7ec4e78879e179e0dd9986895a38074566e30241726242b5f50ffb14e789e1"
+    },
+    "verifier/check_search_certificate.py": {
+      "bytes": 5272,
+      "sha256": "4f1402b4f626eb8a9a531c86658f1c4bc1865209de6843630435e427efb74175"
+    },
+    "verifier/test_verifier.py": {
+      "bytes": 2601,
+      "sha256": "6cfab5b336e0de8379d49e3ca5beceb3446b9c0bf9d7baddb25435c07f9144e8"
+    },
+    "lean/lean-toolchain": {
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "lean/lakefile.lean": {
+      "bytes": 205,
+      "sha256": "f9966ccccdf008361e475afea1954ad77d8de1dfe7f9715e8a1b5a8002be2a9c"
+    },
+    "lean/README.md": {
+      "bytes": 1572,
+      "sha256": "05485971ea00bc03373efacc43e18069edd0386a0d8423cf5ba95e022c07f0ce"
+    },
+    "lean/FORMALIZATION_PLAN.md": {
+      "bytes": 2632,
+      "sha256": "f9085aab8356675172508323928c3a62b42b4be8abf442c9497457bea88b55e9"
+    },
+    "lean/setup_lean_local.ps1": {
+      "bytes": 1563,
+      "sha256": "ff4e5b4295de6cf9ef19a114d082e12a1e3f9c6dbda1a74dda6f62c2716dc3eb"
+    },
+    "lean/BinaryDeletionCodes/Core.lean": {
+      "bytes": 2435,
+      "sha256": "ad6171c7c86da1e429705e0cdccb4a59a24c1feae9ae0f2a175483266d85333f"
+    },
+    "lean/AxiomAudit.lean": {
+      "bytes": 216,
+      "sha256": "fcf2fa70bf7a6ee1acc5f5b261778154351793e9e53dcbd4c78ff90ac8271f41"
+    }
+  }
+}

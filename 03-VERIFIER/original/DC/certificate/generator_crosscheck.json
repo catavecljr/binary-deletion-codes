@@ -1,0 +1,62 @@
+[
+  {
+    "n": 12,
+    "t": 3,
+    "candidate_balls_equal": true,
+    "adjacency_equal": true,
+    "vertices": 3498,
+    "edges": 2378777,
+    "balls_sha256": "322311812246b942f57167f7623339214521f185539aed358ff08ef80f8a4222",
+    "adjacency_sha256": "d7648fa683533f31344cd7e464404d578ee92f9f6a3479939531c10989fab851",
+    "ball_encoding": "64-byte little-endian bitset per ball",
+    "adjacency_encoding": "438-byte little-endian bitset per row"
+  },
+  {
+    "n": 12,
+    "t": 4,
+    "candidate_balls_equal": true,
+    "adjacency_equal": true,
+    "vertices": 2508,
+    "edges": 206666,
+    "balls_sha256": "faa0130a7fd1ffaac267eeaaf0da6557b4b05ea414980ef6580a282fe5c79d7a",
+    "adjacency_sha256": "5fa192a5b1a52e5d04e06c1b342232b9430512b95ab423f1b95678c0626b944e",
+    "ball_encoding": "32-byte little-endian bitset per ball",
+    "adjacency_encoding": "314-byte little-endian bitset per row"
+  },
+  {
+    "n": 13,
+    "t": 4,
+    "candidate_balls_equal": true,
+    "adjacency_equal": true,
+    "vertices": 6006,
+    "edges": 2207322,
+    "balls_sha256": "c693a7b1f439099022352e645ccffea5e4ea366d9479d7a6e9ba5d01795127e9",
+    "adjacency_sha256": "5f3f6ca262f3ff0bee90f2a7e649e918567325d701f90a4583e800a341e66a77",
+    "ball_encoding": "64-byte little-endian bitset per ball",
+    "adjacency_encoding": "751-byte little-endian bitset per row"
+  },
+  {
+    "n": 14,
+    "t": 5,
+    "candidate_balls_equal": true,
+    "adjacency_equal": true,
+    "vertices": 9438,
+    "edges": 1200868,
+    "balls_sha256": "577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223",
+    "adjacency_sha256": "62212d4a279ec1d1fb282883ca0cab762933f40020b79bfebe5a0e1dc71df106",
+    "ball_encoding": "64-byte little-endian bitset per ball",
+    "adjacency_encoding": "1180-byte little-endian bitset per row"
+  },
+  {
+    "n": 15,
+    "t": 5,
+    "candidate_balls_equal": true,
+    "adjacency_equal": true,
+    "vertices": 22880,
+    "edges": 14073711,
+    "balls_sha256": "5660c9a8dd55c4c5dc73ea7799bfbd747fc426afdb5da3c93d353d188c67dd34",
+    "adjacency_sha256": "26a7b04adc2fd5466123171f188574449c244708907ad7ac4bac46a5b98dc609",
+    "ball_encoding": "128-byte little-endian bitset per ball",
+    "adjacency_encoding": "2860-byte little-endian bitset per row"
+  }
+]
