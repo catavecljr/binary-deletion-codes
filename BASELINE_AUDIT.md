@@ -42,7 +42,7 @@
 
 - Git 2.54.0.windows.1，GitHub CLI 2.96.0。默认 Python 3.14.9 可用，起初该解释器运行 `-m pytest --version` 返回 1。已在仓库外的 E 盘创建 Python 3.12.14 专用虚拟环境，实际运行 `-m pytest --version` 返回 `pytest 9.2.0`。
 - 新检出时 PATH 没有 Lean、Lake 或 Elan，主工程没有 `.lake/` 或 `.olean`。两个工具链文件均锁为 Lean 4.36.0。主工程使用路径依赖，原始 Git manifest 锁 Mathlib 为 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。
-- 14:58 日本时间，官方 Lean 压缩包仍在下载。Mathlib 经 Python HTTPS 与 curl 访问 codeload 均在 TLS 握手失败，已转用 Git 协议通过 HTTPS 按提交取回依赖。实际恢复进度见本机安装日志。环境安装目录为本机 `E:\科研学术\AI4Math\.tools`。Lean 使用官方 Windows 发行包，Mathlib 源码恢复按仓库的九份归档锁校验。只在实际产出可执行版本或编译产物后标记可用。
+- 已在仓库外恢复 Mathlib 和另外八个依赖，逐个核对 Git 提交号与锁文件相同。原始归档下载在 codeload 的 TLS 握手失败，第三种取回方法（Git smart HTTPS、指定提交）成功。15:01 日本时间，Lean 官方 Windows 压缩包仍在传输，尚无本地 Lean 版本输出或 Mathlib 编译缓存。安装日志和隔离工程位于本机 `E:\科研学术\AI4Math\.tools`。
 - 此检出的 Git 本地排除规则覆盖 `.serena/`、`.lake/`、`.pytest_cache/`、`__pycache__/` 和 Lean 编译文件。P0 不改变项目依赖锁或证明源码。
 
 ## 15:05 前的执行计划（待协作者确认）
