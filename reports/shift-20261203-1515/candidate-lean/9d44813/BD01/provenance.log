@@ -1,0 +1,25 @@
+Candidate 9d44813b46f8a043afc9858f045692a8ceb630f4, workflow run 47084728435
+$ gh api repos/catavecljr/binary-deletion-codes/actions/runs/47084728435
+exit=0 run_attempt=1 conclusion=success
+$ gh api 'repos/catavecljr/binary-deletion-codes/actions/runs/47084728435/jobs?filter=all&per_page=100'
+exit=0 total_jobs=30 final_BD01_audits=1 job=144250804439 job_attempt=1 successful_replay_shards=20
+$ gh api 'repos/catavecljr/binary-deletion-codes/actions/runs/47084728435/artifacts?per_page=100'
+exit=0
+candidate-BD01 artifact 15720670290 created 2026-12-03T12:29:19Z UTC SHA-256 03d43d575c2e6dcc4165286e1d15ac79085e479edf410fb2882760603fe08cd8
+reviewed-inputs artifact 15718502075 created 2026-12-03T12:29:38Z UTC SHA-256 8192257c4dc7e77fa1159967b7510c77e8610ac4b5a7f686043712ac8aec313a
+The final audit job appears once across all attempts. Artifact IDs are opaque. The BD-01 receipt was uploaded before the distribution.
+distribution member candidate-9d44813b46f8a043afc9858f045692a8ceb630f4.tar.gz SHA-256 1ee3518772e11c06acd325ec76a5e401c0d3d4433cf1252bcc3446d90379d586
+Verified all 10 independent ZIP members against the local receipt and the tarball's evidence/candidate-BD01/ bytes, including its SHA256SUMS.
+byte_equal=true SHA256SUMS size=724 SHA-256=e382f6c4da49280790cd3a8510b198c02c00e4e8dad60b2af768188091089adb
+byte_equal=true axioms.log size=731 SHA-256=d330f73087f00f47bce369200d69b6d2dedbe0220283dbd55df38c2139f55994
+byte_equal=true build.log size=1404 SHA-256=b6306d7ccabac01e9cbdf797671f74333d2353db7f0044d1cd2163a2b15ecd01
+byte_equal=true commands.log size=570 SHA-256=48079f6f7f6ea4ac03ec2f68c1a1927aa7638f58a4f50f91015dc473eb224446
+byte_equal=true driver.lean size=636 SHA-256=1b82541710fa9a31543653e44f39707ca41ac1af575345b6b2b410cabec6a023
+byte_equal=true head.txt size=41 SHA-256=4a6a150a0b8572176a80b9ae65bd7860614670dc2535a3c3941f217ecfbcf1d4
+byte_equal=true lake-version.txt size=53 SHA-256=8c62ce15e83418b092c8f6a95b63dda816652ca483a9052d458cf85fbd21023d
+byte_equal=true lean-tree.txt size=41 SHA-256=84b2419326e4e81405657351dea806b08478caeeb72ced69fcb04d1756984aa4
+byte_equal=true lean-version.txt size=106 SHA-256=01f8629898949bce2261924a9749745e5434241a5957e710f418ad7aff6dc7a2
+byte_equal=true type.log size=76 SHA-256=8430ccc491a7a59b2e326cef3473b57ff24bf28557e798256d38c3301d11f90f
+commands.log captures actual subprocess return codes for the preliminary Lake build and the replay.py audit wrapper.
+replay.py validates bundled olean hashes, builds BD01ModelChecked, BD01SearchChecked and BD01Exact, then runs lean --setup <temporary audit.json> BD01FinalAxiomAudit.lean. It forwards Lean stdout/stderr and calls check_returncode(). No separate numeric inner Lean exit or full temporary path was printed. Wrapper exit=0 entails that the inner final Lean command succeeded.
+type.log is the #check line extracted from the same successful audit output; ci/candidate-lean.py saved the augmented input as driver.lean. No separate type-only invocation occurred.
