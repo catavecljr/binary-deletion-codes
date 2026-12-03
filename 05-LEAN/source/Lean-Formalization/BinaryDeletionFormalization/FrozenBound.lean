@@ -32,7 +32,8 @@ private theorem output_bit {n t : Nat} {w : Word n} {xs : List Bool}
     exact (ballMask_spec _ _ _).mpr ⟨xs, hx, rfl⟩
 
 /-- The candidate table provides an exact mask for every admissible deletion ball. -/
-private theorem locate {raw : List Nat} (hrows : checkBallRows 14 5 raw = true)
+private theorem locate {raw : List Nat} (hrows : ∀ b, b ∈ raw ↔
+    (∃ w : Word 14, wordBallMask 14 5 w = b) ∧ retainedMask 14 5 b = true)
     {B : Finset (List Bool)} (hB : B ∈ admissibleBalls 14 5) :
     ∃ (w : Word 14) (i : Nat), B = deletionBall 14 5 w ∧
       i < (orderedMasks raw.toArray).size ∧ (orderedMasks raw.toArray)[i]! = wordBallMask 14 5 w := by
@@ -46,15 +47,15 @@ private theorem locate {raw : List Nat} (hrows : checkBallRows 14 5 raw = true)
   have ho' : (wordBallMask 14 5 w).testBit (2 ^ (14 - 5) - 1) = false := by
     rw [← oneIndex]
     exact Bool.eq_false_iff.mpr (fun h => ho ((output_bit (by simp [oneOutput])).mp h))
-  have hin := (mem_iff_of_checkBallRows hrows (wordBallMask 14 5 w)).mpr
-    ⟨⟨w, rfl⟩, by simp [retainedMask, hz', ho']⟩
+  have hin := (hrows (wordBallMask 14 5 w)).mpr
+    ⟨⟨w, rfl⟩, by unfold retainedMask; rw [hz', ho']⟩
   have hm := (mem_ordered raw.toArray (wordBallMask 14 5 w)).mpr (by simpa using hin)
   obtain ⟨i, hi, he⟩ := Array.getElem_of_mem hm
   exact ⟨w, i, rfl, hi, by simpa [hi] using he⟩
 
 /-- Links decoded candidate identity and the byte-driven check to the mathematical bound. -/
-theorem bd04_noBallClique_of_replay {raw : List Nat} {bytes : Array UInt8} {used : Nat}
-    (hrows : checkBallRows 14 5 raw = true)
+theorem bd04_noBallClique_of_rowMembership {raw : List Nat} {bytes : Array UInt8} {used : Nat}
+    (hrows : ∀ b, b ∈ raw ↔ (∃ w : Word 14, wordBallMask 14 5 w = b) ∧ retainedMask 14 5 b = true)
     (htree : FrozenTree.replay (rows (orderedMasks raw.toArray)) 5 bytes = some used) :
     NoBallClique 14 5 5 := by
   classical
@@ -91,5 +92,11 @@ theorem bd04_noBallClique_of_replay {raw : List Nat} {bytes : Array UInt8} {used
     obtain ⟨y, _, rfl⟩ := Finset.mem_image.mp hj
     apply (has_row a ⟨f x, hi x⟩ (f y)).mpr
     exact ⟨hi y, by simp [adjacent, hne, hd x y (fun eq => hne (congrArg f eq))]⟩
+
+theorem bd04_noBallClique_of_replay {raw : List Nat} {bytes : Array UInt8} {used : Nat}
+    (hrows : checkBallRows 14 5 raw = true)
+    (htree : FrozenTree.replay (rows (orderedMasks raw.toArray)) 5 bytes = some used) :
+    NoBallClique 14 5 5 :=
+  bd04_noBallClique_of_rowMembership (mem_iff_of_checkBallRows hrows) htree
 
 end BinaryDeletion.Frozen

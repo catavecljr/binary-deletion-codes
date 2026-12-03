@@ -24,10 +24,11 @@ INPUTS = (
 NAMESPACE = "BinaryDeletion.Frozen.BD04"
 HEADER = """-- Generated from immutable Git blobs by bind_bd04.py.
 import Init
+import Init.Data.List.OfFn
 
 namespace BinaryDeletion.Frozen.BD04
 
-private def appendLE : Nat → Nat → ByteArray → ByteArray
+def appendLE : Nat → Nat → ByteArray → ByteArray
   | 0, _, bytes => bytes
   | remaining + 1, value, bytes =>
       appendLE remaining (value / 256) (bytes.push value.toUInt8)
@@ -70,7 +71,27 @@ def literal_chunks(name, width, data):
         literals = ",\n  ".join(f"0x{word:x}" for word in words)
         lines.append(f"private def {chunk} : Array Nat := #[\n  {literals}]")
     chunks = ",\n  ".join(names)
-    lines.append(f"def {name} : ByteArray := unpack {width} #[\n  {chunks}]")
+    if name == "ballBytes":
+        lines.append(f"def ballChunks : Array (Array Nat) := #[\n  {chunks}]")
+        lines.append("""def ballAt (i : Nat) : Nat :=
+  let chunk := ballChunks[i / 64]?.getD #[]
+  chunk[i % 64]?.getD 0""")
+        count = len(data) // width
+        lines.append(f"def boundRows : List Nat := List.ofFn (fun i : Fin {count} => ballAt i.val)")
+        lines.append(f"def ballBytes : ByteArray := boundRows.foldl (fun acc word => appendLE {width} word acc) ByteArray.empty")
+        lines.append(f"""theorem boundRows_index (b : Nat) :
+    b ∈ boundRows ↔ ∃ i < {count}, ballAt i = b := by
+  unfold boundRows
+  rw [List.mem_ofFn]
+  constructor
+  · intro ex
+    obtain ⟨i, h⟩ := ex
+    exact ⟨i.val, i.isLt, h⟩
+  · intro ex
+    obtain ⟨i, hi, h⟩ := ex
+    exact ⟨⟨i, hi⟩, h⟩""")
+    else:
+        lines.append(f"def {name} : ByteArray := unpack {width} #[\n  {chunks}]")
     return "\n\n".join(lines)
 
 
