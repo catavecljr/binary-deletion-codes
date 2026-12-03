@@ -46,6 +46,24 @@ case "${2:?component}" in
       run graph-window lean FrozenBD04GraphWindow_0_1_64.lean
     fi
     ;;
+  incidence)
+    generated="$RUNNER_TEMP/bd04-inputs"
+    run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"
+    run basis lake build BinaryDeletionFormalization.FrozenIncidence
+    run fixtures lake env lean FrozenIncidenceTests.lean
+    run graph-inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/generate_graph_certificate.py" "$generated" --inputs-only
+    run sample python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/generate_incidence_sample.py" "$generated" --first 0 --row 0
+    project_path=$(lake env printenv LEAN_PATH)
+    export LEAN_PATH="$generated:$project_path"
+    export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+    cd "$generated"
+    run graph-literals lean -o FrozenBD04GraphInputs.olean FrozenBD04GraphInputs.lean
+    for component in Inputs Block Row; do
+      module="FrozenIncidenceSample$component"
+      run "sample-$component" /usr/bin/time -f 'elapsed_seconds=%e max_rss_kb=%M' timeout -k 15s 12m lean -s 131072 -o "$module.olean" "$module.lean"
+    done
+    run soundness lean FrozenIncidenceSample.lean
+    ;;
   input-order)
     generated="$RUNNER_TEMP/bd04-inputs"
     run inputs python -B "$GITHUB_WORKSPACE/05-LEAN/Frozen/bind_bd04.py" "$generated"

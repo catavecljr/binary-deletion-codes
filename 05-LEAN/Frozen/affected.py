@@ -5,12 +5,12 @@ import subprocess
 import sys
 from pathlib import PurePosixPath
 
-all_jobs = "input tree balls graph bound replay coverage calibration kernel graph-cert nodes decode coverage-full input-order".split()
+all_jobs = "input tree balls graph bound replay coverage calibration kernel graph-cert nodes decode coverage-full input-order incidence".split()
 deps = {
-    "bind_bd04": "input replay calibration graph-cert kernel nodes decode coverage-full input-order",
-    "ExportBD04Inputs": "input replay calibration graph-cert kernel nodes input-order",
+    "bind_bd04": "input replay calibration graph-cert kernel nodes decode coverage-full input-order incidence",
+    "ExportBD04Inputs": "input replay calibration graph-cert kernel nodes decode coverage-full input-order incidence",
     "FrozenBalls": "balls bound replay coverage calibration decode coverage-full input-order",
-    "FrozenGraph": "graph bound replay graph-cert",
+    "FrozenGraph": "graph bound replay graph-cert incidence",
     "FrozenTree": "tree bound replay kernel nodes",
     "FrozenBound": "bound",
     "FrozenBoundAudit": "bound",
@@ -18,10 +18,13 @@ deps = {
     "FrozenCoverage": "coverage calibration coverage-full",
     "generate_coverage": "calibration coverage-full",
     "check_coverage_shards": "coverage-full",
-    "FrozenGraphCertificate": "graph-cert",
-    "generate_graph_certificate": "graph-cert kernel nodes",
+    "FrozenGraphCertificate": "graph-cert bound incidence",
+    "generate_graph_certificate": "graph-cert kernel nodes incidence",
     "FrozenBD04KernelReplay": "kernel",
     "FrozenNodeChunks": "nodes",
+    "generate_incidence_sample": "incidence",
+    "FrozenIncidence": "incidence",
+    "FrozenIncidenceTests": "incidence",
     "FrozenInputOrder": "input-order",
     "FrozenDecodeBinding": "decode",
 }
