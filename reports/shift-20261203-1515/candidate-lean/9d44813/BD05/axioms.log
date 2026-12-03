@@ -1,0 +1,5 @@
+BinaryDeletion.BD05.maxCodeSize_15_5 : BinaryDeletion.maxCodeSize 15 5 = 7
+'BinaryDeletion.BD05.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.BD05.noClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.BD05.exactOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.BD05.maxCodeSize_15_5' depends on axioms: [propext, Classical.choice, Quot.sound]
