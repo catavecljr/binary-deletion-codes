@@ -1,0 +1,34 @@
+2026-12-03T17:31:53+08:00 Asia/Shanghai
+$ gh api repos/catavecljr/binary-deletion-codes/actions/jobs/144128929700
+exit=0, job conclusion=success, run=47070661659, PR head=e98a8f62f71a0f61530933871a2235b8e2812892
+step 1 Set up job: success
+step 2 Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262: success
+step 3 Prepare pinned Lean and Mathlib inputs: success
+step 4 Build exact theorem: success
+step 5 Check the final theorem and its supporting theorems: success
+step 6 Save Lean output: success
+step 12 Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262: success
+step 13 Complete job: success
+$ gh api repos/catavecljr/binary-deletion-codes/actions/jobs/144128929700/logs
+exit=0
+$ gh api repos/catavecljr/binary-deletion-codes/actions/artifacts/15702964056/zip
+exit=0, artifact=lean-BD03-1, ZIP SHA-256=52e004f907ab569de789f956e226681e6e37bba8eadc0b043c856fcb62cd6cd3
+axioms.log 374 bytes SHA-256 f4c0955091531178a4ef856969f86e19d060b4027a9ca44da58d1080cd6a72c0
+build.log 19106 bytes SHA-256 ec822745adf3cec2bcda3aba578798c07f7ad2afc73e5b12728196af840b5b32
+$ git rev-parse e600f7414d9520f6ba5720daf53ccf398845d3dd:05-LEAN/source/Lean-Formalization
+cf5eaccb64e95c8a80959c67fd24843f3b7bab18
+exit=0
+$ git rev-parse 732812b09f76a863953085f00a31fa0383edd52f:05-LEAN/source/Lean-Formalization
+cf5eaccb64e95c8a80959c67fd24843f3b7bab18
+exit=0
+Job log excerpts:
+2026-12-03T08:53:37.7140660Z HEAD is now at e600f74 Merge e98a8f62f71a0f61530933871a2235b8e2812892 into 2566f3cccfc8da7bb3014fc8ad14db018993f504
+2026-12-03T08:53:37.7224463Z e600f7414d9520f6ba5720daf53ccf398845d3dd
+2026-12-03T08:53:38.5130388Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T08:53:48.9140193Z leanprover/lean4:v4.36.0 installed - Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-03T08:53:49.0171109Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-03T08:53:49.0518837Z Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+2026-12-03T08:54:19.9043519Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:30:56.8396593Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:30:58.4967700Z All four BD03 axiom reports passed.
+2026-12-03T09:30:59.0130480Z SHA256 digest of uploaded artifact zip is 52e004f907ab569de789f956e226681e6e37bba8eadc0b043c856fcb62cd6cd3
