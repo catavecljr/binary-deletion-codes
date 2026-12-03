@@ -23,7 +23,7 @@
 | 剩余证据 | 现有 GitHub 作业 |
 | --- | --- |
 | 全图的边与置换 | `bc2f33b` 把 9,438 个顶点分成 148 块，目标为 `frozenCells`、`frozenRanks`。[全图作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47097790762/job/144223343582) |
-| 原始排序与球解码 | `bc2f33b` 的 148 个相邻比较窗口及 `frozenIndexOrder` 编译退出 0。后继解码引理在该次运行达到最大递归深度。`160b917` 先对抽象列表证明引理，再应用于冻结常量。[原始输出](../../reports/frozen-bd04/47097790762/frozen-BD04-input-order-1/order-decode.log) · [修订复验](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47098902622/job/144227223068) |
+| 原始排序与球解码 | `160b917` 上全部 9,437 个相邻比较、`frozenIndexOrder` 和无前提的 `decode_frozen_file` 均通过。真实小端字节解码为 `some boundRows`，最终公理为三项标准公理。[类型、原始公理及退出码](../../reports/frozen-bd04/47098902622/frozen-BD04-input-order-1/order-decode.log) |
 | 冻结图的度数 | `7bc661c` 的通用数位计数引理未编译通过。`160b917` 修订函数外延证明与查表定义，先验证十行，再运行 9,438 行。[原始编译输出](../../reports/frozen-bd04/47098107926/frozen-BD04-degrees-1/basis.log) · [修订复验](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47098902622/job/144227223061) |
 | 实际树上的内核消费 | `7e2cc70` 的整树求值退出 143。`7bc661c` 分层核对着色、阻塞和剪枝，逐节点组合为 `NodeChunks.consumes`。[逐节点内核作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47098107926/job/144224537779) |
 
