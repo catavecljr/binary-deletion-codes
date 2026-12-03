@@ -6,17 +6,16 @@
 | --- | --- | --- |
 | BD-01 · M₃(12) = 12 | GitHub 完整内核作业及最终公理审计通过。 | 将通过记录与发布提交对照。[CI 记录](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47023554284) |
 | BD-02 · M₄(12) = 6 | 无条件定理和公理输出已归档。 | 纳入发布提交的干净复验。[审计](BD-02/axioms.log) |
-| BD-03 · M₄(13) = 7 | 协作者独立重放 9,548 个 Python 证书节点。最终 Lean 定理已在源码中。 | 沿用协作者的构建，在 PR #1 补齐最终定理类型、原始公理日志和退出码。[协作 PR](https://github.com/catavecljr/binary-deletion-codes/pull/1) |
-| BD-04 · M₅(14) = 6 | 进度发布后，从空的实例缓存重建 64 个 Lean 权重分片，最终定理及公理审计通过。两次独立 Python 回放均检查了 48 个节点。 | 纳入发布提交的干净复验。[本轮审计](BD-04/axioms.log) |
+| BD-03 · M₄(13) = 7 | 协作者独立重放 9,548 个 Python 节点。Linux 的最终 Lean 构建及四项公理审计通过，已核对原始作业附件。 | 在同一发布候选上归档类型和数字退出码。[BD-03 证据](BD-03/README.md) |
+| BD-04 · M₅(14) = 6 | Windows 和独立 Linux 运行均构建了 64 个权重分片，类型与公理审计通过。两次独立 Python 回放均检查了 48 个节点。 | 归档到同一发布候选。[独立 Linux 证据](BD-04/DELIVERY.md) |
 | BD-05 · M₅(15) = 7 | 本机 Lean 4.36.0 重放 159 个搜索分片，最终定理及公理审计通过。Python 独立重放 2,668 个节点。 | 在干净检出独立复核新的颜色覆盖证书、根分支和最终定理。[本轮审计](BD-05/axioms.log) |
 
-`StellarMind-sci` 的四个协作提交核对了冻结版 173 项文件哈希、九项 Lean 依赖版本、五项 Python 单元测试，以及 BD-03、BD-04 的独立证书。最新已读回的提交为 [`a933cf7`](https://github.com/catavecljr/binary-deletion-codes/commit/a933cf7302e87da94d71e474e0111cb905781e2d)。
+`StellarMind-sci` 的记录涵盖冻结版 173 项文件哈希、九项 Lean 依赖、Python 单元测试及 BD-03、BD-04 的独立证书与 Linux 审计。此次合入的证据来自 [`ec8024f`](https://github.com/catavecljr/binary-deletion-codes/commit/ec8024fb37712cc1ec36ea64b3e0dfeb4dfe3fcc) 及其前序证据提交。[协作 PR](https://github.com/catavecljr/binary-deletion-codes/pull/1)
 
 ## 仍待完成
 
-- 将 BD-03 的最终类型输出和公理审计接入 PR #1。其余审计随所用提交保留，独立复核由干净检出补齐。
-- 在统一的发布提交上跑完 Python 证书复验、五项 Lean 审计和 Linux CI。发布入口应覆盖五项定理，并保存版本、命令、退出码和审计产物。现有 BD-01 工作流可以用作复验依据。
-- 在论文和复现说明中记录两条检查路径。冻结的五棵字节树由 Python 独立回放。Lean 检查结构化证书和最终定理。最初交接另列的五份冻结树的 Lean 字节解析与重放入口仍待补齐或由项目负责人确认验收口径。
+- 继续现有候选 `732812b` 的作业，归档同一 SHA 的五项 Lean 类型及公理审计、Python 复验、论文 PDF 和归档清单。[候选运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47076898463)
+- 另开冻结字节重放 PR。先交付 BD-04 的绑定与健全性样板，逐组完成后在最终发布候选验收。阶段版和 `v1.0.0` 按[发布验收口径](RELEASE-ACCEPTANCE.md)推进。
 - 完成论文源稿、PDF、引用与复现说明的版本核对，保留已有文献覆盖边界。核对发布归档的文件清单和 SHA-256，把 CI、审计、论文和 `v1.0.0` 绑定到同一提交。
 
 协作回报应包含实际基线 SHA、通过的步骤、失败日志以及仍需接手的工作。最终审计用三项标准公理核对，分别为 `propext`、`Classical.choice` 和 `Quot.sound`。
