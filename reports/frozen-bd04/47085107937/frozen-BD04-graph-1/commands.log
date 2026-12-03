@@ -1,0 +1,8 @@
+git rev-parse HEAD 
+exit=0 log=head.log
+lean --version 
+exit=0 log=version.log
+lake build BinaryDeletionFormalization.FrozenGraph 
+exit=0 log=build.log
+lake env lean FrozenGraphTests.lean 
+exit=0 log=fixtures.log
