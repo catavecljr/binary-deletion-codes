@@ -36,3 +36,5 @@
 度数和整树两项通过后，提交一项证据更新，触及本页等工作流监听路径，并加 Git trailer `Frozen-BD04-Final: verify`。可用 `gh run view <运行号> --json headSha,status,conclusion,jobs` 核实实际受检 SHA、运行的作业及退出状态。
 
 联合运行先在同一 SHA 校准度数首块、验证八个分片。汇总作业在干净检出中校验同一次运行的输入、工具链、对象哈希和区间覆盖，再编译 `frozenDegrees`。随后这个 runner 逐字节绑定两个冻结文件，验证候选、顺序、全图及整树，检查 48 字节消费，编译最终定理并核对公理。归档附件 `frozen-BD04-degrees-1` 和 `frozen-BD04-final-replay-1`；后者的 `head.log`、`inputs.log`、`commands.log`、`final.log`、`final-axioms.log` 记录受检 SHA、冻结输入、逐命令退出码、类型与原始公理。重试时附件末尾数字取实际 run attempt。[实例源码](FrozenBD04ExactReplay.lean) · [联合复验命令](check_final_replay.sh)
+
+The complete-tree component passed in run 47158177434. This update requests a fresh same-commit joint replay and final axiom audit.
