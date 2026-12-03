@@ -11,7 +11,11 @@ def bitCount (width value : Nat) : Nat := (List.range width).countP value.testBi
 
 private theorem bitCount_split (lo hi value : Nat) :
     bitCount (lo + hi) value = bitCount lo value + bitCount hi (value >>> lo) := by
-  simp [bitCount, List.range_add, Function.comp_def, Nat.testBit_shiftRight]
+  have shifted : (value >>> lo).testBit = fun j => value.testBit (lo + j) := by
+    funext j
+    exact Nat.testBit_shiftRight value
+  simp only [bitCount, List.range_add, List.countP_append, List.countP_map,
+    Function.comp_def, shifted]
 
 private theorem bitCount_mod (width value : Nat) :
     bitCount width (value % 2 ^ width) = bitCount width value := by
@@ -34,13 +38,16 @@ theorem chunkCount_correct (width : Nat) (lookup : Nat → Nat)
   | zero => simp [chunkCount]
   | succ k ih =>
     by_cases hv : value = 0
-    · simp [chunkCount, hv, bitCount]
+    · have zeroBits : (0 : Nat).testBit = fun _ => false := by
+        funext j
+        simp
+      simp [chunkCount, hv, bitCount, zeroBits]
     · rw [chunkCount, if_neg hv, valid _ (Nat.mod_lt _ (Nat.pow_pos (by decide))),
         bitCount_mod, ih, ← bitCount_split]
       rw [Nat.mul_succ]
       congr 1 <;> omega
 
-private def byteLookup (v : Nat) : Nat := (#[
+def byteLookup (v : Nat) : Nat := (#[
   0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4,
   1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
   1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
@@ -65,7 +72,7 @@ private theorem byteLookup_correct (v : Nat) (h : v < 256) :
   have bytes : ∀ i : Fin 256, byteLookup i.val = bitCount 8 i.val := by decide +kernel
   exact bytes ⟨v, h⟩
 
-private def wordCount := chunkCount 8 byteLookup 0 8
+def wordCount := chunkCount 8 byteLookup 0 8
 
 private theorem wordCount_correct (v : Nat) : wordCount v = bitCount 64 v :=
   chunkCount_correct 8 byteLookup byteLookup_correct 0 8 v

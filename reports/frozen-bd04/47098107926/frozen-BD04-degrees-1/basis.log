@@ -1,0 +1,58 @@
+✔ [1471/1545] Built BinaryDeletionFormalization.Definitions (966ms)
+✔ [1473/1545] Built BinaryDeletionFormalization.CliqueSearch (1.0s)
+✔ [1526/1549] Built BinaryDeletionFormalization.NatTable (259ms)
+✔ [1528/1561] Built BinaryDeletionFormalization.Reduction (942ms)
+✔ [1529/1561] Built BinaryDeletionFormalization.RankTable (2.8s)
+✔ [1532/1561] Built BinaryDeletionFormalization.WordTable (2.6s)
+✔ [1535/1561] Built BinaryDeletionFormalization.BallTable (6.0s)
+✔ [1538/1561] Built BinaryDeletionFormalization.OwnerTable (1.5s)
+✔ [1540/1567] Built BinaryDeletionFormalization.BitMasks (990ms)
+✔ [1544/1567] Built BinaryDeletionFormalization.CliqueSplit (751ms)
+✔ [1545/1567] Built BinaryDeletionFormalization.FrozenGraph (782ms)
+✔ [1546/1567] Built BinaryDeletionFormalization.BD01Model (3.1s)
+✔ [1547/1567] Built BinaryDeletionFormalization.PackedBallTable (864ms)
+✔ [1552/1567] Built BinaryDeletionFormalization.FrozenGraphCertificate (775ms)
+✔ [1554/1567] Built BinaryDeletionFormalization.EdgeTable (11s)
+✖ [1556/1567] Building BinaryDeletionFormalization.FrozenDegree (3.4s)
+trace: .> LEAN_PATH=/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenDegree.lean -o /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean/BinaryDeletionFormalization/FrozenDegree.olean -i /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean/BinaryDeletionFormalization/FrozenDegree.ilean -c /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/ir/BinaryDeletionFormalization/FrozenDegree.c --setup /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/ir/BinaryDeletionFormalization/FrozenDegree.setup.json --json
+error: BinaryDeletionFormalization/FrozenDegree.lean:13:81: unsolved goals
+lo hi value : ℕ
+⊢ List.countP (fun x => value.testBit (lo + x)) (List.range hi) = List.countP (value >>> lo).testBit (List.range hi)
+warning: BinaryDeletionFormalization/FrozenDegree.lean:14:53: This simp argument is unused:
+  Nat.testBit_shiftRight
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitCount, List.range_add, Function.comp_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: BinaryDeletionFormalization/FrozenDegree.lean:37:4: unsolved goals
+case pos
+width : ℕ
+lookup : ℕ → ℕ
+valid : ∀ v < 2 ^ width, lookup v = bitCount width v
+tail k : ℕ
+ih : ∀ (value : ℕ), chunkCount width lookup tail k value = bitCount (width * k + tail) value
+value : ℕ
+hv : value = 0
+⊢ 0 = List.countP (Nat.testBit 0) (List.range (width * (k + 1) + tail))
+warning: BinaryDeletionFormalization/FrozenDegree.lean:38:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+error: BinaryDeletionFormalization/FrozenDegree.lean:74:31: Unknown identifier `wordCount`
+
+Note: A private declaration `wordCount` (from the current module) exists but would need to be public to access here.
+error: BinaryDeletionFormalization/FrozenDegree.lean:77:2: Type mismatch
+  chunkCount_correct 64 wordCount (fun v x => wordCount_correct v) 30 147 v
+has type
+  chunkCount 64 wordCount 30 147 v = bitCount (64 * 147 + 30) v
+but is expected to have type
+  count9438 v = bitCount 9438 v
+✔ [1558/1567] Built BinaryDeletionFormalization.BD01Data (759ms)
+✔ [1560/1567] Built BinaryDeletionFormalization.BallDP (910ms)
+✔ [1562/1567] Built BinaryDeletionFormalization.ResidualModel (949ms)
+✔ [1564/1567] Built BinaryDeletionFormalization.FrozenBalls (899ms)
+✔ [1566/1567] Built BinaryDeletionFormalization.FrozenCoverage (794ms)
+Some required targets logged failures:
+- BinaryDeletionFormalization.FrozenDegree
+error: build failed
