@@ -1,0 +1,9 @@
+git rev-parse 12650d7c729e6e164ac32cf7dff0a2c94c4f7e50:05-LEAN/source/Lean-Formalization
+cf5eaccb64e95c8a80959c67fd24843f3b7bab18
+exit=0
+git ls-tree -r --name-only 12650d7c729e6e164ac32cf7dff0a2c94c4f7e50 -- 05-LEAN/source/Lean-Formalization | count paths ending in .lean
+files=787 git_exit=0
+git grep -Iln -E '(^|[^[:alnum:]_])(sorry|admit|sorryAx|axiom|native_decide)([^[:alnum:]_]|$)' 12650d7c729e6e164ac32cf7dff0a2c94c4f7e50 -- '05-LEAN/source/Lean-Formalization/*.lean'
+exit=1
+Git grep exit 1 means zero matches. This scope covers tracked Lean source files only.
+Generated BD-01 shards and imported dependencies require the separate hosted kernel and axiom checks.
