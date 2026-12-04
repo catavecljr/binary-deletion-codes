@@ -1,0 +1,186 @@
+checkout=91c88fba552ae7121fde5b394a99b3566918df62 proof_producer=91c88fba552ae7121fde5b394a99b3566918df62
+verified=calibration blocks=1 predicate_only=False olean_bytes=139684448
+verified=shard-00 blocks=36 predicate_only=False olean_bytes=2182002768
+verified=shard-01 blocks=37 predicate_only=False olean_bytes=1054813992
+verified=shard-02 blocks=37 predicate_only=False olean_bytes=667143552
+verified=shard-03 blocks=37 predicate_only=False olean_bytes=448430008
+verified=shard-04 blocks=36 predicate_only=False olean_bytes=295393400
+verified=shard-05 blocks=37 predicate_only=False olean_bytes=192574992
+verified=shard-06 blocks=37 predicate_only=False olean_bytes=111976440
+verified=shard-07 blocks=37 predicate_only=False olean_bytes=47740896
+join_available_bytes=15255126016 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin00000x256.olean FrozenBD04DegreeJoin00000x256.lean
+elapsed_s=0.74 max_rss_kb=1994748
+module=FrozenBD04DegreeJoin00000x256 exit=0 elapsed_s=0.751
+join_available_bytes=15247790080 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin00256x256.olean FrozenBD04DegreeJoin00256x256.lean
+elapsed_s=0.70 max_rss_kb=1964512
+module=FrozenBD04DegreeJoin00256x256 exit=0 elapsed_s=0.709
+join_available_bytes=15110856704 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin00512x256.olean FrozenBD04DegreeJoin00512x256.lean
+elapsed_s=0.68 max_rss_kb=1947788
+module=FrozenBD04DegreeJoin00512x256 exit=0 elapsed_s=0.691
+join_available_bytes=15267667968 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin00768x256.olean FrozenBD04DegreeJoin00768x256.lean
+elapsed_s=0.69 max_rss_kb=1940000
+module=FrozenBD04DegreeJoin00768x256 exit=0 elapsed_s=0.701
+join_available_bytes=15273852928 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin01024x256.olean FrozenBD04DegreeJoin01024x256.lean
+elapsed_s=0.70 max_rss_kb=1925848
+module=FrozenBD04DegreeJoin01024x256 exit=0 elapsed_s=0.709
+join_available_bytes=15191121920 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin01280x256.olean FrozenBD04DegreeJoin01280x256.lean
+elapsed_s=0.68 max_rss_kb=1915280
+module=FrozenBD04DegreeJoin01280x256 exit=0 elapsed_s=0.691
+join_available_bytes=15191650304 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin01536x256.olean FrozenBD04DegreeJoin01536x256.lean
+elapsed_s=0.67 max_rss_kb=1910948
+module=FrozenBD04DegreeJoin01536x256 exit=0 elapsed_s=0.678
+join_available_bytes=15170826240 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin01792x256.olean FrozenBD04DegreeJoin01792x256.lean
+elapsed_s=0.68 max_rss_kb=1908472
+module=FrozenBD04DegreeJoin01792x256 exit=0 elapsed_s=0.688
+join_available_bytes=15178162176 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin02048x256.olean FrozenBD04DegreeJoin02048x256.lean
+elapsed_s=0.67 max_rss_kb=1910688
+module=FrozenBD04DegreeJoin02048x256 exit=0 elapsed_s=0.675
+join_available_bytes=15072755712 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin02304x256.olean FrozenBD04DegreeJoin02304x256.lean
+elapsed_s=0.65 max_rss_kb=1896736
+module=FrozenBD04DegreeJoin02304x256 exit=0 elapsed_s=0.659
+join_available_bytes=15075282944 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin02560x256.olean FrozenBD04DegreeJoin02560x256.lean
+elapsed_s=0.66 max_rss_kb=1890156
+module=FrozenBD04DegreeJoin02560x256 exit=0 elapsed_s=0.663
+join_available_bytes=15147216896 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin02816x256.olean FrozenBD04DegreeJoin02816x256.lean
+elapsed_s=0.65 max_rss_kb=1886012
+module=FrozenBD04DegreeJoin02816x256 exit=0 elapsed_s=0.659
+join_available_bytes=15083155456 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin03072x256.olean FrozenBD04DegreeJoin03072x256.lean
+elapsed_s=0.65 max_rss_kb=1882596
+module=FrozenBD04DegreeJoin03072x256 exit=0 elapsed_s=0.654
+join_available_bytes=15132266496 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin03328x256.olean FrozenBD04DegreeJoin03328x256.lean
+elapsed_s=0.64 max_rss_kb=1881164
+module=FrozenBD04DegreeJoin03328x256 exit=0 elapsed_s=0.648
+join_available_bytes=15135952896 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin03584x256.olean FrozenBD04DegreeJoin03584x256.lean
+elapsed_s=0.64 max_rss_kb=1879488
+module=FrozenBD04DegreeJoin03584x256 exit=0 elapsed_s=0.648
+join_available_bytes=15166599168 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin03840x256.olean FrozenBD04DegreeJoin03840x256.lean
+elapsed_s=0.65 max_rss_kb=1878364
+module=FrozenBD04DegreeJoin03840x256 exit=0 elapsed_s=0.654
+join_available_bytes=15055728640 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin04096x256.olean FrozenBD04DegreeJoin04096x256.lean
+elapsed_s=0.63 max_rss_kb=1877012
+module=FrozenBD04DegreeJoin04096x256 exit=0 elapsed_s=0.641
+join_available_bytes=15098003456 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin04352x256.olean FrozenBD04DegreeJoin04352x256.lean
+elapsed_s=0.65 max_rss_kb=1872104
+module=FrozenBD04DegreeJoin04352x256 exit=0 elapsed_s=0.657
+join_available_bytes=15181275136 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin04608x256.olean FrozenBD04DegreeJoin04608x256.lean
+elapsed_s=0.63 max_rss_kb=1869480
+module=FrozenBD04DegreeJoin04608x256 exit=0 elapsed_s=0.636
+join_available_bytes=15094587392 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin04864x256.olean FrozenBD04DegreeJoin04864x256.lean
+elapsed_s=0.63 max_rss_kb=1863520
+module=FrozenBD04DegreeJoin04864x256 exit=0 elapsed_s=0.633
+join_available_bytes=15098302464 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin05120x256.olean FrozenBD04DegreeJoin05120x256.lean
+elapsed_s=0.64 max_rss_kb=1860456
+module=FrozenBD04DegreeJoin05120x256 exit=0 elapsed_s=0.646
+join_available_bytes=15049240576 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin05376x256.olean FrozenBD04DegreeJoin05376x256.lean
+elapsed_s=0.64 max_rss_kb=1861488
+module=FrozenBD04DegreeJoin05376x256 exit=0 elapsed_s=0.651
+join_available_bytes=15131238400 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin05632x256.olean FrozenBD04DegreeJoin05632x256.lean
+elapsed_s=0.65 max_rss_kb=1859080
+module=FrozenBD04DegreeJoin05632x256 exit=0 elapsed_s=0.653
+join_available_bytes=15144517632 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin05888x256.olean FrozenBD04DegreeJoin05888x256.lean
+elapsed_s=0.65 max_rss_kb=1852980
+module=FrozenBD04DegreeJoin05888x256 exit=0 elapsed_s=0.657
+join_available_bytes=15167315968 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin06144x256.olean FrozenBD04DegreeJoin06144x256.lean
+elapsed_s=0.64 max_rss_kb=1848284
+module=FrozenBD04DegreeJoin06144x256 exit=0 elapsed_s=0.643
+join_available_bytes=15184588800 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin06400x256.olean FrozenBD04DegreeJoin06400x256.lean
+elapsed_s=0.62 max_rss_kb=1843684
+module=FrozenBD04DegreeJoin06400x256 exit=0 elapsed_s=0.624
+join_available_bytes=15085518848 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin06656x256.olean FrozenBD04DegreeJoin06656x256.lean
+elapsed_s=0.64 max_rss_kb=1839296
+module=FrozenBD04DegreeJoin06656x256 exit=0 elapsed_s=0.648
+join_available_bytes=15165423616 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin06912x256.olean FrozenBD04DegreeJoin06912x256.lean
+elapsed_s=0.62 max_rss_kb=1837388
+module=FrozenBD04DegreeJoin06912x256 exit=0 elapsed_s=0.626
+join_available_bytes=15159730176 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin07168x256.olean FrozenBD04DegreeJoin07168x256.lean
+elapsed_s=0.62 max_rss_kb=1832712
+module=FrozenBD04DegreeJoin07168x256 exit=0 elapsed_s=0.628
+join_available_bytes=15239778304 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin07424x256.olean FrozenBD04DegreeJoin07424x256.lean
+elapsed_s=0.63 max_rss_kb=1831524
+module=FrozenBD04DegreeJoin07424x256 exit=0 elapsed_s=0.632
+join_available_bytes=15239991296 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin07680x256.olean FrozenBD04DegreeJoin07680x256.lean
+elapsed_s=0.62 max_rss_kb=1831688
+module=FrozenBD04DegreeJoin07680x256 exit=0 elapsed_s=0.625
+join_available_bytes=15195168768 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin07936x256.olean FrozenBD04DegreeJoin07936x256.lean
+elapsed_s=0.63 max_rss_kb=1825848
+module=FrozenBD04DegreeJoin07936x256 exit=0 elapsed_s=0.638
+join_available_bytes=15170703360 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin08192x256.olean FrozenBD04DegreeJoin08192x256.lean
+elapsed_s=0.62 max_rss_kb=1827224
+module=FrozenBD04DegreeJoin08192x256 exit=0 elapsed_s=0.628
+join_available_bytes=15137415168 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin08448x256.olean FrozenBD04DegreeJoin08448x256.lean
+elapsed_s=0.61 max_rss_kb=1824316
+module=FrozenBD04DegreeJoin08448x256 exit=0 elapsed_s=0.620
+join_available_bytes=15132946432 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin08704x256.olean FrozenBD04DegreeJoin08704x256.lean
+elapsed_s=0.64 max_rss_kb=1823732
+module=FrozenBD04DegreeJoin08704x256 exit=0 elapsed_s=0.648
+join_available_bytes=15128272896 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin08960x256.olean FrozenBD04DegreeJoin08960x256.lean
+elapsed_s=0.63 max_rss_kb=1822972
+module=FrozenBD04DegreeJoin08960x256 exit=0 elapsed_s=0.640
+join_available_bytes=15112519680 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin09216x222.olean FrozenBD04DegreeJoin09216x222.lean
+elapsed_s=0.64 max_rss_kb=1815128
+module=FrozenBD04DegreeJoin09216x222 exit=0 elapsed_s=0.647
+join_available_bytes=15138643968 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin00000x2048.olean FrozenBD04DegreeJoin00000x2048.lean
+elapsed_s=1.20 max_rss_kb=2785224
+module=FrozenBD04DegreeJoin00000x2048 exit=0 elapsed_s=1.210
+join_available_bytes=15092613120 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin02048x2048.olean FrozenBD04DegreeJoin02048x2048.lean
+elapsed_s=0.90 max_rss_kb=2411356
+module=FrozenBD04DegreeJoin02048x2048 exit=0 elapsed_s=0.910
+join_available_bytes=15150137344 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin04096x2048.olean FrozenBD04DegreeJoin04096x2048.lean
+elapsed_s=0.83 max_rss_kb=2228112
+module=FrozenBD04DegreeJoin04096x2048 exit=0 elapsed_s=0.842
+join_available_bytes=15077330944 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin06144x2048.olean FrozenBD04DegreeJoin06144x2048.lean
+elapsed_s=0.72 max_rss_kb=1994624
+module=FrozenBD04DegreeJoin06144x2048 exit=0 elapsed_s=0.726
+join_available_bytes=15095185408 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04DegreeJoin08192x1246.olean FrozenBD04DegreeJoin08192x1246.lean
+elapsed_s=0.63 max_rss_kb=1858596
+module=FrozenBD04DegreeJoin08192x1246 exit=0 elapsed_s=0.641
+join_available_bytes=15016804352 join_lean_limit_mb=8192
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 8192 -s 32768 -o FrozenBD04Degrees.olean FrozenBD04Degrees.lean
+BinaryDeletion.Frozen.BD04.frozenDegrees (i : ℕ) (hi : i < 9438) :
+  FrozenGraphCertificate.checkDegree rowAtRank degreeAtRank 9438 i = true
+'BinaryDeletion.Frozen.BD04.frozenDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.99 max_rss_kb=4036940
+module=FrozenBD04Degrees exit=0 elapsed_s=1.998
+assembled 295 blocks covering [0,9438)

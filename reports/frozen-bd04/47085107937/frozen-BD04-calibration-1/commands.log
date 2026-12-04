@@ -1,0 +1,16 @@
+git rev-parse HEAD 
+exit=0 log=head.log
+lean --version 
+exit=0 log=version.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/bind_bd04.py /home/runner/work/_temp/bd04-inputs 
+exit=0 log=inputs.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/generate_coverage.py /home/runner/work/_temp/bd04-inputs --calibration 
+exit=0 log=generate.log
+lake build BinaryDeletionFormalization.FrozenCoverage 
+exit=0 log=basis.log
+lean -o FrozenBD04Routes.olean FrozenBD04Routes.lean 
+exit=0 log=routes.log
+lean FrozenBD04Word00112.lean 
+exit=0 log=words.log
+lean FrozenBD04Row00000.lean 
+exit=0 log=masks.log

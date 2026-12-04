@@ -1,0 +1,16 @@
+$ python -B pr4-degree-lightcheck.py (small run-length inputs and interval partition)
+validated toy rows=1023; real index partition=[0,9438), blocks=295, windows=2360
+exit=0
+$ python -B 05-LEAN/Frozen/generate_layer_chunks.py <temp> --fixture --mode all --slice 2 --root-slice 1 --block-slices 2
+mode=all slice=2 nodes=3 modules=30
+exit=0
+$ bash probe-hosted-receipts.sh (one success and one deliberate exit 17)
+$ bash -c echo\ good 
+good
+exit=0 log=success.log
+$ bash -c echo\ failure-fixture\ \>\&2\;\ exit\ 17 
+failure-fixture
+exit=17 log=fail.log
+exit=17 log=fail.log
+failure-fixture
+fixture_exit=0

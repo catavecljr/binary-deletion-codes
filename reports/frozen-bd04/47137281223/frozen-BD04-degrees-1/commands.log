@@ -1,0 +1,16 @@
+$ git rev-parse HEAD 
+exit=0 log=head.log
+$ test efebd1c368d9913309a861a5ca4aa26df6379a98 = efebd1c368d9913309a861a5ca4aa26df6379a98 
+exit=0 log=candidate.log
+$ lean --version 
+exit=0 log=version.log
+$ lake build BinaryDeletionFormalization.FrozenCoverage BinaryDeletionFormalization.FrozenDegree 
+exit=0 log=basis.log
+$ sha256sum --check --strict SHA256SUMS 
+exit=0 log=shared-hashes.log
+$ cmp /home/runner/work/_temp/degree-inputs/candidate /home/runner/work/_temp/degree-receipt/head.log 
+exit=0 log=shared-candidate.log
+$ cmp /home/runner/work/_temp/degree-inputs/lean-version.txt /home/runner/work/_temp/degree-receipt/version.log 
+exit=0 log=shared-toolchain.log
+$ python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_degrees.py /home/runner/work/_temp/bd04-final --mode assemble --shards 8 --bundle /home/runner/work/_temp/degree-parts 
+exit=1 log=assemble.log

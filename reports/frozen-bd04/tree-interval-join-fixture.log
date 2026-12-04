@@ -1,0 +1,3 @@
+> python -B 05-LEAN/Frozen/generate_layer_chunks.py <temp> --fixture --mode all --slice 2 --root-slice 1 --block-slices 2
+mode=all slice=2 nodes=3 modules=49
+exit=0

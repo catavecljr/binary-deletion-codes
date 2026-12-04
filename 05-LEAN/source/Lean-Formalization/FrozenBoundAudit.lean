@@ -1,0 +1,9 @@
+import BinaryDeletionFormalization.FrozenBound
+
+#check BinaryDeletion.Frozen.bd04_noBallClique_of_rowMembership
+#print axioms BinaryDeletion.Frozen.bd04_noBallClique_of_rowMembership
+#check BinaryDeletion.Frozen.bd04_noBallClique_of_replay
+#print axioms BinaryDeletion.Frozen.bd04_noBallClique_of_replay
+
+#check BinaryDeletion.Frozen.bd04_of_graph_certificate
+#print axioms BinaryDeletion.Frozen.bd04_of_graph_certificate

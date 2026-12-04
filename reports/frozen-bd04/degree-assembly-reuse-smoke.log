@@ -1,0 +1,13 @@
+> python -B 'E:\科研学术\AI4Math\.tools\pr4-assembly-reuse-smoke.py'
+Workflow checks passed for assembly-only reuse and same-commit joint verification.
+Verified 10 unexpired producer artifacts against GitHub by ID, name, size, digest and SHA.
+D:\Python\python.exe -B 05-LEAN/Frozen/check_degrees.py C:\Users\ADMINI~1\AppData\Local\Temp\tmpfdc2hkt5 --mode assemble --shards 8 --emit-only
+emitted sources for 295 blocks covering [0,9438)
+295 distinct block leaves, 42 intermediate joins, five final imports; generated source only.
+exit=0
+
+> & 'E:\Git\Git\bin\bash.exe' -n 05-LEAN/Frozen/degree_stage.sh
+exit=0
+
+> git diff --check
+exit=0

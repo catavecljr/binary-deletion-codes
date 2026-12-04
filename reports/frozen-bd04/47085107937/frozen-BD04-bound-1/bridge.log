@@ -1,0 +1,44 @@
+✔ [1465/1481] Built BinaryDeletionFormalization.Definitions (565ms)
+✔ [1467/1545] Built BinaryDeletionFormalization.CliqueSearch (641ms)
+✔ [1523/1549] Built BinaryDeletionFormalization.NatTable (160ms)
+✔ [1525/1549] Built BinaryDeletionFormalization.Reduction (595ms)
+✔ [1526/1549] Built BinaryDeletionFormalization.RankTable (1.6s)
+✔ [1528/1549] Built BinaryDeletionFormalization.WordTable (1.5s)
+✔ [1533/1561] Built BinaryDeletionFormalization.OwnerTable (957ms)
+✔ [1535/1561] Built BinaryDeletionFormalization.BitMasks (601ms)
+✔ [1540/1565] Built BinaryDeletionFormalization.BallTable (3.2s)
+✔ [1542/1565] Built BinaryDeletionFormalization.FrozenGraph (474ms)
+✔ [1543/1565] Built BinaryDeletionFormalization.BD01Model (1.8s)
+✔ [1544/1565] Built BinaryDeletionFormalization.PackedBallTable (549ms)
+✔ [1550/1565] Built BinaryDeletionFormalization.FrozenTree (679ms)
+✔ [1552/1565] Built BinaryDeletionFormalization.CliqueSplit (498ms)
+✔ [1554/1565] Built BinaryDeletionFormalization.EdgeTable (7.8s)
+✔ [1556/1565] Built BinaryDeletionFormalization.BD01Data (458ms)
+✔ [1558/1565] Built BinaryDeletionFormalization.BallDP (555ms)
+✔ [1560/1565] Built BinaryDeletionFormalization.ResidualModel (558ms)
+✔ [1562/1565] Built BinaryDeletionFormalization.FrozenBalls (527ms)
+✖ [1564/1565] Building BinaryDeletionFormalization.FrozenBound (4.0s)
+trace: .> LEAN_PATH=/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenBound.lean -o /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean/BinaryDeletionFormalization/FrozenBound.olean -i /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean/BinaryDeletionFormalization/FrozenBound.ilean -c /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/ir/BinaryDeletionFormalization/FrozenBound.c --setup /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/ir/BinaryDeletionFormalization/FrozenBound.setup.json --json
+warning: BinaryDeletionFormalization/FrozenBound.lean:18:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hs]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: BinaryDeletionFormalization/FrozenBound.lean:51:15: unsolved goals
+raw : List ℕ
+hrows : ∀ (b : ℕ), b ∈ raw ↔ (∃ w, wordBallMask 14 5 w = b) ∧ retainedMask 14 5 b = true
+w : Word 14
+left✝ : w ∈ Finset.univ
+hB : deletionBall 14 5 w ∈ admissibleBalls 14 5
+hx : deletionBall 14 5 w ∈ Finset.image (deletionBall 14 5) Finset.univ
+hz : zeroOutput 14 5 ∉ deletionBall 14 5 w
+ho : oneOutput 14 5 ∉ deletionBall 14 5 w
+zeroIndex : binIndex (zeroOutput 14 5) = 0
+oneIndex : binIndex (oneOutput 14 5) = 2 ^ (14 - 5) - 1
+hz' : (wordBallMask 14 5 w).testBit 0 = false
+ho' : (wordBallMask 14 5 w).testBit (2 ^ (14 - 5) - 1) = false
+⊢ (!(false || false)) = true
+Some required targets logged failures:
+- BinaryDeletionFormalization.FrozenBound
+error: build failed

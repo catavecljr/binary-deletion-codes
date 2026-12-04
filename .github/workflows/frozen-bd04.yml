@@ -1,0 +1,84 @@
+name: Frozen BD-04 verification
+on:
+  push:
+    branches: [collab/frozen-tree-bd04]
+    paths:
+      - '05-LEAN/Frozen/**'
+      - '05-LEAN/source/**'
+      - '.github/workflows/frozen-bd04.yml'
+      - '.github/workflows/frozen-degree-shards.yml'
+      - '.github/actions/frozen-degree-env/**'
+permissions:
+  contents: read
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      components: ${{ steps.affected.outputs.components }}
+      regular: ${{ steps.affected.outputs.regular }}
+      reuse_degree_parts: ${{ steps.affected.outputs.reuse_degree_parts }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: affected
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          components=$(python -B 05-LEAN/Frozen/affected.py "$BEFORE" "$GITHUB_SHA")
+          echo "components=$components" >> "$GITHUB_OUTPUT"
+          regular=$(jq -c 'map(select(. != "degrees" and . != "final-replay"))' <<< "$components")
+          echo "regular=$regular" >> "$GITHUB_OUTPUT"
+          reuse=$(git show -s --format='%(trailers:key=Frozen-BD04-Degree-Assembly,valueonly)' "$GITHUB_SHA")
+          if [[ $reuse == 47137281223 ]] && ! jq -e 'index("final-replay") != null' <<< "$components" >/dev/null; then
+            echo 'reuse_degree_parts=true' >> "$GITHUB_OUTPUT"
+          fi
+
+  degrees:
+    needs: changes
+    permissions:
+      contents: read
+      actions: read
+    if: needs.changes.outputs.reuse_degree_parts == 'true' || contains(fromJSON(needs.changes.outputs.components), 'degrees') || contains(fromJSON(needs.changes.outputs.components), 'final-replay')
+    uses: ./.github/workflows/frozen-degree-shards.yml
+    with:
+      reuse_degree_parts: ${{ needs.changes.outputs.reuse_degree_parts == 'true' }}
+      joint: ${{ contains(fromJSON(needs.changes.outputs.components), 'final-replay') }}
+  check:
+    needs: changes
+    if: needs.changes.outputs.regular != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        component: ${{ fromJSON(needs.changes.outputs.regular) }}
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the pinned project environment
+        working-directory: 05-LEAN/source/Lean-Formalization
+        run: |
+          cp .bootstrap/upstream-config/root-lakefile.lean lakefile.lean
+          cp .bootstrap/upstream-config/root-git-manifest.json lake-manifest.json
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan.sh"
+          sh "$RUNNER_TEMP/elan.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card Mathlib.Data.Finset.Image Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Pi Mathlib.Data.List.OfFn Mathlib.Data.List.Sort
+      - name: Build and check frozen format fixtures
+        run: bash 05-LEAN/Frozen/check.sh "$RUNNER_TEMP/frozen" ${{ matrix.component }}
+      - name: Save outputs and numeric exits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: frozen-BD04-${{ matrix.component }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/frozen
+          if-no-files-found: warn

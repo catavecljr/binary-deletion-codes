@@ -1,0 +1,54 @@
+git rev-parse HEAD 
+exit=0 log=head.log
+lean --version 
+exit=0 log=version.log
+$ lake build BinaryDeletionFormalization.FrozenLayerChunks 
+exit=0 log=basis.log
+$ python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/generate_layer_chunks.py /home/runner/work/_temp/bd04-layer-fixture --fixture --mode all --slice 2 --root-slice 1 --block-slices 2 
+exit=0 log=generate-fixture.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerBasis.olean FrozenLayerBasis.lean 
+exit=0 log=fixture-FrozenLayerBasis.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass0Masks.olean FrozenLayerOrder0Pass0Masks.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass0Masks.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass0Block0.olean FrozenLayerOrder0Pass0Block0.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass0Block0.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass0Block2.olean FrozenLayerOrder0Pass0Block2.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass0Block2.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass0Block4.olean FrozenLayerOrder0Pass0Block4.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass0Block4.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass0Block6.olean FrozenLayerOrder0Pass0Block6.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass0Block6.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass0Join0At0.olean FrozenLayerOrder0Pass0Join0At0.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass0Join0At0.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass0.olean FrozenLayerOrder0Pass0.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass0.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass1Masks.olean FrozenLayerOrder0Pass1Masks.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass1Masks.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass1Block0.olean FrozenLayerOrder0Pass1Block0.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass1Block0.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass1Block2.olean FrozenLayerOrder0Pass1Block2.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass1Block2.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass1Block4.olean FrozenLayerOrder0Pass1Block4.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass1Block4.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass1Block6.olean FrozenLayerOrder0Pass1Block6.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass1Block6.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass1Join0At0.olean FrozenLayerOrder0Pass1Join0At0.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass1Join0At0.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass1.olean FrozenLayerOrder0Pass1.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass1.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass2Masks.olean FrozenLayerOrder0Pass2Masks.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass2Masks.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass2Block0.olean FrozenLayerOrder0Pass2Block0.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass2Block0.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass2Block2.olean FrozenLayerOrder0Pass2Block2.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass2Block2.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass2Block4.olean FrozenLayerOrder0Pass2Block4.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass2Block4.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass2Block6.olean FrozenLayerOrder0Pass2Block6.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass2Block6.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass2Join0At0.olean FrozenLayerOrder0Pass2Join0At0.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass2Join0At0.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0Pass2.olean FrozenLayerOrder0Pass2.lean 
+exit=0 log=fixture-FrozenLayerOrder0Pass2.log
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenLayerOrder0.olean FrozenLayerOrder0.lean 
+exit=1 log=fixture-FrozenLayerOrder0.log

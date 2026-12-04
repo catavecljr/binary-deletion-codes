@@ -1,0 +1,61 @@
+Frozen adjacent comparisons=9437 windows=148 block_modules=19
+$ lean --threads=1 -o FrozenBD04OrderPredicate.olean FrozenBD04OrderPredicate.lean
+exit=0 elapsed_s=0.64
+$ lean --threads=1 -o FrozenBD04OrderBlock00000.olean FrozenBD04OrderBlock00000.lean
+exit=0 elapsed_s=2.38
+$ lean --threads=1 -o FrozenBD04OrderBlock00512.olean FrozenBD04OrderBlock00512.lean
+exit=0 elapsed_s=2.83
+$ lean --threads=1 -o FrozenBD04OrderBlock01024.olean FrozenBD04OrderBlock01024.lean
+exit=0 elapsed_s=3.18
+$ lean --threads=1 -o FrozenBD04OrderBlock01536.olean FrozenBD04OrderBlock01536.lean
+exit=0 elapsed_s=3.57
+$ lean --threads=1 -o FrozenBD04OrderBlock02048.olean FrozenBD04OrderBlock02048.lean
+exit=0 elapsed_s=3.98
+$ lean --threads=1 -o FrozenBD04OrderBlock02560.olean FrozenBD04OrderBlock02560.lean
+exit=0 elapsed_s=4.41
+$ lean --threads=1 -o FrozenBD04OrderBlock03072.olean FrozenBD04OrderBlock03072.lean
+exit=0 elapsed_s=4.89
+$ lean --threads=1 -o FrozenBD04OrderBlock03584.olean FrozenBD04OrderBlock03584.lean
+exit=0 elapsed_s=5.40
+$ lean --threads=1 -o FrozenBD04OrderBlock04096.olean FrozenBD04OrderBlock04096.lean
+exit=0 elapsed_s=5.88
+$ lean --threads=1 -o FrozenBD04OrderBlock04608.olean FrozenBD04OrderBlock04608.lean
+exit=0 elapsed_s=6.31
+$ lean --threads=1 -o FrozenBD04OrderBlock05120.olean FrozenBD04OrderBlock05120.lean
+exit=0 elapsed_s=6.75
+$ lean --threads=1 -o FrozenBD04OrderBlock05632.olean FrozenBD04OrderBlock05632.lean
+exit=0 elapsed_s=7.06
+$ lean --threads=1 -o FrozenBD04OrderBlock06144.olean FrozenBD04OrderBlock06144.lean
+exit=0 elapsed_s=7.57
+$ lean --threads=1 -o FrozenBD04OrderBlock06656.olean FrozenBD04OrderBlock06656.lean
+exit=0 elapsed_s=8.17
+$ lean --threads=1 -o FrozenBD04OrderBlock07168.olean FrozenBD04OrderBlock07168.lean
+exit=0 elapsed_s=8.51
+$ lean --threads=1 -o FrozenBD04OrderBlock07680.olean FrozenBD04OrderBlock07680.lean
+exit=0 elapsed_s=8.86
+$ lean --threads=1 -o FrozenBD04OrderBlock08192.olean FrozenBD04OrderBlock08192.lean
+exit=0 elapsed_s=9.31
+$ lean --threads=1 -o FrozenBD04OrderBlock08704.olean FrozenBD04OrderBlock08704.lean
+exit=0 elapsed_s=9.75
+$ lean --threads=1 -o FrozenBD04OrderBlock09216.olean FrozenBD04OrderBlock09216.lean
+exit=0 elapsed_s=4.61
+$ lean --threads=1 -o FrozenBD04OrderWindows.olean FrozenBD04OrderWindows.lean
+exit=0 elapsed_s=0.93
+$ lean --threads=1 -o FrozenInputOrder.olean FrozenInputOrder.lean
+BinaryDeletion.Frozen.BD04.frozenIndexOrder : StrictMono fun i => ballAt ↑i
+'BinaryDeletion.Frozen.BD04.frozenIndexOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 elapsed_s=0.68
+$ lean --threads=1 -o FrozenDecodeBinding.olean FrozenDecodeBinding.lean
+FrozenDecodeBinding.lean:39:10: warning: This simp argument is unused:
+  push
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [digits, List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BinaryDeletion.Frozen.BD04.decode_frozen_ballBytes_of_index (bounded : ∀ i < 9438, ballAt i < 256 ^ 64) :
+  decodeBallRecords 64 ballBytes = some boundRows
+'BinaryDeletion.Frozen.BD04.decode_frozen_ballBytes_of_index' depends on axioms: [propext, Quot.sound]
+BinaryDeletion.Frozen.BD04.decode_frozen_file : decodeBallRecords 64 ballBytes = some boundRows
+'BinaryDeletion.Frozen.BD04.decode_frozen_file' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 elapsed_s=0.81

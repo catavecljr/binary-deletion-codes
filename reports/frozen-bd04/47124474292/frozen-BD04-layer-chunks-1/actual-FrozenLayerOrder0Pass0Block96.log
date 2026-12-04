@@ -1,0 +1,22 @@
+FrozenLayerOrder0Pass0Block96.lean:23:0: warning: Definition `join96_98` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0Pass0Block96.lean:24:0: warning: Definition `join98_100` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0Pass0Block96.lean:25:0: warning: Definition `join100_102` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0Pass0Block96.lean:26:0: warning: Definition `join102_104` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0Pass0Block96.lean:27:0: warning: Definition `join96_100` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0Pass0Block96.lean:28:0: warning: Definition `join100_104` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0Pass0Block96.lean:29:0: warning: Definition `join96_104` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+elapsed_seconds=1.30 max_rss_kb=1751232

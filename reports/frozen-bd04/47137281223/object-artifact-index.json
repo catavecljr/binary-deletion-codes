@@ -1,0 +1,152 @@
+[
+  {
+    "id": 15745106847,
+    "name": "bd04-degree-part-shard-03",
+    "size_in_bytes": 108086710,
+    "expired": false,
+    "expires_at": "2027-03-03T15:20:05Z",
+    "digest": "sha256:cb7da9a85aab236f3d9172fc1fab6bdbe7097e630ef8d62912995e28a12ab418",
+    "workflow_run": {
+      "id": 47137281223,
+      "repository_id": 1481499932,
+      "head_repository_id": 1481499932,
+      "head_branch": "collab/frozen-tree-bd04",
+      "head_sha": "efebd1c368d9913309a861a5ca4aa26df6379a98"
+    }
+  },
+  {
+    "id": 15744727528,
+    "name": "bd04-degree-part-shard-04",
+    "size_in_bytes": 72389159,
+    "expired": false,
+    "expires_at": "2027-03-03T15:20:05Z",
+    "digest": "sha256:017154319211273b2cde12d86045291ae84cd4cc71a1dcdc4af986154b49dd1e",
+    "workflow_run": {
+      "id": 47137281223,
+      "repository_id": 1481499932,
+      "head_repository_id": 1481499932,
+      "head_branch": "collab/frozen-tree-bd04",
+      "head_sha": "efebd1c368d9913309a861a5ca4aa26df6379a98"
+    }
+  },
+  {
+    "id": 15744523795,
+    "name": "bd04-degree-part-shard-00",
+    "size_in_bytes": 498439293,
+    "expired": false,
+    "expires_at": "2027-03-03T15:20:05Z",
+    "digest": "sha256:64ffd863bdc8e2bba8b60b546debbe297e832396248657eb1b24775769df91ea",
+    "workflow_run": {
+      "id": 47137281223,
+      "repository_id": 1481499932,
+      "head_repository_id": 1481499932,
+      "head_branch": "collab/frozen-tree-bd04",
+      "head_sha": "efebd1c368d9913309a861a5ca4aa26df6379a98"
+    }
+  },
+  {
+    "id": 15744352247,
+    "name": "bd04-degree-part-shard-02",
+    "size_in_bytes": 158022171,
+    "expired": false,
+    "expires_at": "2027-03-03T15:20:05Z",
+    "digest": "sha256:66953be1e0d8eb05c7af43b4ac0d08af8d471839c4d6ba38010dec5a4335577a",
+    "workflow_run": {
+      "id": 47137281223,
+      "repository_id": 1481499932,
+      "head_repository_id": 1481499932,
+      "head_branch": "collab/frozen-tree-bd04",
+      "head_sha": "efebd1c368d9913309a861a5ca4aa26df6379a98"
+    }
+  },
+  {
+    "id": 15743575769,
+    "name": "bd04-degree-part-shard-06",
+    "size_in_bytes": 26976988,
+    "expired": false,
+    "expires_at": "2027-03-03T15:20:05Z",
+    "digest": "sha256:a05c50b58b50f10696fcb464df65d791a56d4ab4ff9dc099628b84ae1f174cce",
+    "workflow_run": {
+      "id": 47137281223,
+      "repository_id": 1481499932,
+      "head_repository_id": 1481499932,
+      "head_branch": "collab/frozen-tree-bd04",
+      "head_sha": "efebd1c368d9913309a861a5ca4aa26df6379a98"
+    }
+  },
+  {
+    "id": 15743530741,
+    "name": "bd04-degree-part-shard-07",
+    "size_in_bytes": 11752818,
+    "expired": false,
+    "expires_at": "2027-03-03T15:20:05Z",
+    "digest": "sha256:657c7ec11ab237e262869ebc11932239668453bc30719940089a8575e79d0a3d",
+    "workflow_run": {
+      "id": 47137281223,
+      "repository_id": 1481499932,
+      "head_repository_id": 1481499932,
+      "head_branch": "collab/frozen-tree-bd04",
+      "head_sha": "efebd1c368d9913309a861a5ca4aa26df6379a98"
+    }
+  },
+  {
+    "id": 15743239507,
+    "name": "bd04-degree-part-shard-01",
+    "size_in_bytes": 246357728,
+    "expired": false,
+    "expires_at": "2027-03-03T15:20:05Z",
+    "digest": "sha256:b8c9670a0f4af83b5048487312e9ea864f2c98be6f9ac8db06ad59a07ac1e020",
+    "workflow_run": {
+      "id": 47137281223,
+      "repository_id": 1481499932,
+      "head_repository_id": 1481499932,
+      "head_branch": "collab/frozen-tree-bd04",
+      "head_sha": "efebd1c368d9913309a861a5ca4aa26df6379a98"
+    }
+  },
+  {
+    "id": 15743121388,
+    "name": "bd04-degree-part-shard-05",
+    "size_in_bytes": 46825171,
+    "expired": false,
+    "expires_at": "2027-03-03T15:20:05Z",
+    "digest": "sha256:fc611fda8958b080c3a1708663acf7c2aee82a3e09cccd43397f96e57b7855d2",
+    "workflow_run": {
+      "id": 47137281223,
+      "repository_id": 1481499932,
+      "head_repository_id": 1481499932,
+      "head_branch": "collab/frozen-tree-bd04",
+      "head_sha": "efebd1c368d9913309a861a5ca4aa26df6379a98"
+    }
+  },
+  {
+    "id": 15740731536,
+    "name": "bd04-degree-graph-inputs",
+    "size_in_bytes": 11266489,
+    "expired": false,
+    "expires_at": "2027-03-03T15:20:05Z",
+    "digest": "sha256:91640e3f68b55977bd6a5f1ac595c71f3a1f6ff8ad55534f3a00b882a89aae4c",
+    "workflow_run": {
+      "id": 47137281223,
+      "repository_id": 1481499932,
+      "head_repository_id": 1481499932,
+      "head_branch": "collab/frozen-tree-bd04",
+      "head_sha": "efebd1c368d9913309a861a5ca4aa26df6379a98"
+    }
+  },
+  {
+    "id": 15740581578,
+    "name": "bd04-degree-part-calibration",
+    "size_in_bytes": 31367658,
+    "expired": false,
+    "expires_at": "2027-03-03T15:20:05Z",
+    "digest": "sha256:ae1cfd90c33a0bb4e1d844cc297d78c57f556b7aecf2867ec672726a16e7b767",
+    "workflow_run": {
+      "id": 47137281223,
+      "repository_id": 1481499932,
+      "head_repository_id": 1481499932,
+      "head_branch": "collab/frozen-tree-bd04",
+      "head_sha": "efebd1c368d9913309a861a5ca4aa26df6379a98"
+    }
+  }
+]

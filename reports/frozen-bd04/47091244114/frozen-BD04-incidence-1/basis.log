@@ -1,0 +1,23 @@
+✔ [1465/1485] Built BinaryDeletionFormalization.Definitions (563ms)
+✔ [1472/1543] Built BinaryDeletionFormalization.CliqueSearch (632ms)
+✔ [1530/1543] Built BinaryDeletionFormalization.Reduction (590ms)
+✔ [1532/1543] Built BinaryDeletionFormalization.CliqueSplit (512ms)
+✔ [1534/1543] Built BinaryDeletionFormalization.BitMasks (575ms)
+✔ [1536/1543] Built BinaryDeletionFormalization.FrozenGraph (534ms)
+✔ [1538/1543] Built BinaryDeletionFormalization.PackedBallTable (595ms)
+✔ [1540/1543] Built BinaryDeletionFormalization.FrozenGraphCertificate (469ms)
+⚠ [1542/1543] Built BinaryDeletionFormalization.FrozenIncidence (515ms)
+warning: BinaryDeletionFormalization/FrozenIncidence.lean:24:39: This simp argument is unused:
+  Nat.add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Has, Nat.testBit_shiftRight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: BinaryDeletionFormalization/FrozenIncidence.lean:56:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz, Has] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Build completed successfully (1543 jobs).

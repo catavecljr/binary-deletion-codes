@@ -1,0 +1,21 @@
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreePredicate.olean FrozenBD04DegreePredicate.lean
+elapsed_s=0.91 max_rss_kb=1812952
+module=FrozenBD04DegreePredicate exit=0 elapsed_s=0.928
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeSample00000.olean FrozenBD04DegreeSample00000.lean
+BinaryDeletion.Frozen.BD04.checkedDegreeAt0 : FrozenGraphCertificate.checkDegree rowAtRank degreeAtRank 9438 0 = true
+'BinaryDeletion.Frozen.BD04.checkedDegreeAt0' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=3.33 max_rss_kb=1978352
+module=FrozenBD04DegreeSample00000 exit=0 elapsed_s=3.335
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeSample04719.olean FrozenBD04DegreeSample04719.lean
+BinaryDeletion.Frozen.BD04.checkedDegreeAt4719 :
+  FrozenGraphCertificate.checkDegree rowAtRank degreeAtRank 9438 4719 = true
+'BinaryDeletion.Frozen.BD04.checkedDegreeAt4719' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.08 max_rss_kb=1834480
+module=FrozenBD04DegreeSample04719 exit=0 elapsed_s=1.092
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeSample09437.olean FrozenBD04DegreeSample09437.lean
+BinaryDeletion.Frozen.BD04.checkedDegreeAt9437 :
+  FrozenGraphCertificate.checkDegree rowAtRank degreeAtRank 9438 9437 = true
+'BinaryDeletion.Frozen.BD04.checkedDegreeAt9437' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.00 max_rss_kb=1832112
+module=FrozenBD04DegreeSample09437 exit=0 elapsed_s=1.012
+mode=sample rows=3 blocks=3
