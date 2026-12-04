@@ -14,18 +14,16 @@
 | `ad03bcb` | 实际 48 字节再次返回 `some 48`。候选记录交换、重复或截断均被拒绝；树的错误根叶、非法标签、缺支、截断及尾随均返回 `none`。[逐项结果](../../reports/frozen-bd04/47085107937/frozen-BD04-replay-1/full-replay.log) |
 | `ad03bcb` | 实际码字与候选行各取 16 个，两个样本分片的 Lean 命令均退出 0。[逐命令回执](../../reports/frozen-bd04/47085107937/frozen-BD04-calibration-1/commands.log) · [全部 404 个分片的独立作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47089250269) |
 
-发布条款还要求在实际输入常量上取得无条件的 `NoBallClique 14 5 5`。运行时的 `some 48`、对任意图的健全性定理、给定前提的数学归约分别归档。仅当具体前提也获得内核证明后，才在此登记最终实例。
-
 ## 实际输入上的无条件定理
 
-完整的两向候选覆盖已经通过，覆盖全部 16,384 个码字和 9,438 个候选。数学归约也已通过，图的边、度数、置换和树消费是这一定理的前提。全图的边与置换已有内核回执。[按受检提交核对的命令、类型、公理和退出码](../../reports/frozen-bd04/verified-components.md)
+受检提交 `91c88fba552ae7121fde5b394a99b3566918df62` 的联合验收已通过。Lean 从冻结字节导出 `BinaryDeletion.Frozen.BD04.noBallCliqueFromFrozenBytes : BinaryDeletion.NoBallClique 14 5 5`。原始 `#print axioms` 仅列出 `propext`、`Classical.choice`、`Quot.sound`。整树汇总、最终模块和公理核查均退出 0。[最终类型与原始公理](../../reports/frozen-bd04/47175183012/frozen-BD04-final-replay-1/final.log) · [实际命令与退出码](../../reports/frozen-bd04/47175183012/frozen-BD04-final-replay-1/commands.log) · [证据索引](../../reports/frozen-bd04/verified-components.md)
 
-| 剩余证据 | 现有 GitHub 作业 |
+| 证明环节 | 托管结果 |
 | --- | --- |
 | 全图的边与置换 | `bc2f33b` 的 148 个实际分块及汇总均通过，核对全部 9,438 个顶点。Lean 给出 `frozenCells`、`frozenRanks`，两项只有三项标准公理。[原始类型与公理](../../reports/frozen-bd04/47097790762/frozen-BD04-graph-full-1/graph-shards/FrozenBD04FullGraph.log) · [逐模块耗时与退出码](../../reports/frozen-bd04/47097790762/frozen-BD04-graph-full-1/full-graph.log) |
 | 原始排序与球解码 | `160b917` 上全部 9,437 个相邻比较、`frozenIndexOrder` 和无前提的 `decode_frozen_file` 均通过。真实小端字节解码为 `some boundRows`，最终公理为三项标准公理。[类型、原始公理及退出码](../../reports/frozen-bd04/47098902622/frozen-BD04-input-order-1/order-decode.log) |
 | 冻结图的度数 | `921b881` 分级合成 `efebd1c` 的 295 个已验证分块。内核定理 `frozenDegrees` 覆盖全部 9,438 个顶点，最终模块退出 0，仅依赖 `propext`、`Classical.choice`、`Quot.sound`。[原始类型、公理和逐模块退出码](../../reports/frozen-bd04/47148950301/frozen-BD04-degrees-1/assemble.log) · [附件 15748122766 的校验回执](../../reports/frozen-bd04/47148950301/frozen-BD04-degrees-1/receipt.json) |
-| 实际树上的内核消费 | `8456b88` 的真实根排序、根剪枝及 47 个非根节点均编译通过。最后成功模块是 `FrozenNodeChunksBD0447`。只有汇总模块 `FrozenNodeChunksBD04All` 超时，720.06 秒后退出 124。`9779de33` 把每个根分支的筛选与移除等式分别交给 Lean 检查，再由根模块引用。整树验收须取得 `NodeChunks.consumes` 对真实 48 字节的回执。[逐模块实测](../../reports/frozen-bd04/47147265052/frozen-BD04-layer-chunks-1/module-status.tsv) · [根剪枝公理](../../reports/frozen-bd04/47147265052/frozen-BD04-layer-chunks-1/actual-FrozenLayerStop0.log) · [拆分后的整树作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47158177434/job/144437998289) |
+| 实际树上的内核消费 | `9779de33` 的独立整树作业和 `91c88fba` 的联合作业均给出 `NodeChunks.consumes : replayIndexed rowAtRank 9438 5 treeBytes.data = some 48`。Lean 导出的树与冻结 Git blob 逐字节相等，长度为 48。[独立整树](../../reports/frozen-bd04/47158177434/combined-tree.log) · [联合输入比对](../../reports/frozen-bd04/47175183012/frozen-BD04-final-replay-1/inputs.log) · [联合整树类型与公理](../../reports/frozen-bd04/47175183012/frozen-BD04-final-replay-1/FrozenNodeChunksBD04All.log) |
 
 ### 复用已通过的度数分片
 
@@ -37,4 +35,4 @@
 
 联合运行先在同一 SHA 校准度数首块、验证八个分片。汇总作业在干净检出中校验同一次运行的输入、工具链、对象哈希和区间覆盖，再编译 `frozenDegrees`。随后这个 runner 逐字节绑定两个冻结文件，验证候选、顺序、全图及整树，检查 48 字节消费，编译最终定理并核对公理。归档附件 `frozen-BD04-degrees-1` 和 `frozen-BD04-final-replay-1`；后者的 `head.log`、`inputs.log`、`commands.log`、`final.log`、`final-axioms.log` 记录受检 SHA、冻结输入、逐命令退出码、类型与原始公理。重试时附件末尾数字取实际 run attempt。[实例源码](FrozenBD04ExactReplay.lean) · [联合复验命令](check_final_replay.sh)
 
-The complete-tree component passed in run 47158177434. This update requests a fresh same-commit joint replay and final axiom audit.
+本次联合验收由 `degrees / assemble` 作业执行。第 6 步汇总覆盖全部 9,438 行的 295 个度数块，第 8 步核对冻结输入并完成联合证明。常规 `check` 作业为 skipped。[托管执行步骤](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012/job/144523806824) · [度数汇总原文](../../reports/frozen-bd04/47175183012/frozen-BD04-degrees-1/assemble.log)

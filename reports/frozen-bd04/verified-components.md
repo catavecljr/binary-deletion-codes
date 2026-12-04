@@ -1,5 +1,16 @@
 # BD-04 hosted kernel results
 
+## Joint frozen-byte proof
+
+At `91c88fba552ae7121fde5b394a99b3566918df62`, step 6 of `degrees / assemble` checked 295 degree blocks covering [0,9438). Step 8 compared the 604,032-byte ball file and the 48-byte tree exported from Lean with the blobs at `13f2aa36b5cafde4ed13be43c37e7df21061eb8e`. The kernel proved full consumption (`some 48`) and `BinaryDeletion.Frozen.BD04.noBallCliqueFromFrozenBytes : BinaryDeletion.NoBallClique 14 5 5`. The tree build, final module and axiom check each exited 0. The raw axiom list is `[propext, Classical.choice, Quot.sound]`. [Hosted job](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012/job/144523806824) · [Byte comparison](47175183012/frozen-BD04-final-replay-1/inputs.log) · [Tree](47175183012/frozen-BD04-final-replay-1/FrozenNodeChunksBD04All.log) · [Final Lean output](47175183012/frozen-BD04-final-replay-1/final.log) · [Commands and exits](47175183012/frozen-BD04-final-replay-1/commands.log)
+
+| Original artifact | Archived ZIP and verified SHA-256 | Raw outputs |
+| --- | --- | --- |
+| [15769630361, final replay](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012/artifacts/15769630361) | [Full ZIP](47175183012/frozen-BD04-final-replay-1.zip) · `d31f073afe09ac237c86ba0546a0eeb6f6420605a18043ae8780dbb4d09208a4` | [Checked SHA](47175183012/frozen-BD04-final-replay-1/head.log) · [Axiom checker](47175183012/frozen-BD04-final-replay-1/final-axioms.log) · [Metadata](47175183012/frozen-BD04-final-replay-1/receipt.json) |
+| [15764790386, degrees](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012/artifacts/15764790386) | [Full ZIP](47175183012/frozen-BD04-degrees-1.zip) · `bad3b1febd248ea541a0efc80b2050b885c6b7d63cb47a1ac675c87705b32074` | [Coverage and theorem](47175183012/frozen-BD04-degrees-1/assemble.log) · [Commands](47175183012/frozen-BD04-degrees-1/commands.log) · [Metadata](47175183012/frozen-BD04-degrees-1/receipt.json) |
+
+## Component history
+
 | Component and source | Result |
 | --- | --- |
 | Mathematical bound, `f33b86c` | The bridge builds and its axiom audit exits 0. This resolves the earlier Boolean goal seen at `7e2cc70`. The theorem requires certified rank, degree, cell and tree premises. [Raw Lean output](47089839094/frozen-BD04-bound-1/axioms.log) |
