@@ -1,0 +1,5 @@
+BinaryDeletion.Frozen.BD02.frozenCells (i : ℕ) :
+  i < 2508 → ∀ j < 2508, (rowAtRank i).testBit j = edge ballAt rankToIndex i j
+'BinaryDeletion.Frozen.BD02.frozenCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryDeletion.Frozen.BD02.frozenRanks (i : ℕ) : i < 2508 → checkRank rankToIndex indexToRank degreeAtRank 2508 i = true
+'BinaryDeletion.Frozen.BD02.frozenRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
