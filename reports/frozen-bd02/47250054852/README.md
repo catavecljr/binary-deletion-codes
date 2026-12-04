@@ -13,8 +13,11 @@
 | [graph-0 · success](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47250054852/job/144764018876) | [bd02-receipts-graph-0-1.zip](bd02-receipts-graph-0-1.zip) · [GitHub 工件 15802380154](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47250054852/artifacts/15802380154) | `62056151ccfcc0cbdd95de983b2dc1a6dd21b6327a3dffe7e3b43ae96709e172` |
 | [graph-1 · success](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47250054852/job/144764018892) | [bd02-receipts-graph-1-1.zip](bd02-receipts-graph-1-1.zip) · [GitHub 工件 15802460036](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47250054852/artifacts/15802460036) | `09a6a1ba6889c31fd60037cb0c6e5157ac4d8f75004731ab8a383155754af4d0` |
 | [graph-4 · success](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47250054852/job/144764018840) | [bd02-receipts-graph-4-1.zip](bd02-receipts-graph-4-1.zip) · [GitHub 工件 15802730012](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47250054852/artifacts/15802730012) | `08029b75fcd66c37b534ac17eb5145bf759c45b609bea63a92cdca83d85fd6cf` |
+| [graph-2 · success](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47250054852/job/144764018952) | [bd02-receipts-graph-2-1.zip](bd02-receipts-graph-2-1.zip) · [GitHub 工件 15803240034](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47250054852/artifacts/15803240034) | `f0ae12181f0e25f722a13a6b175654dda52bf912703c7d9685882f1d033b4875` |
 
 `identity.log` 记录检出 SHA。`commands.log` 记录基础 Lean 构建、通用重放测试、输入绑定和图输入模块编译均退出 0。`inputs.log` 记录 Lean 导出的 80,256 字节候选球和 75 字节树逐字节等于冻结 Git blob。`fixture.log` 保留通用重放健全性的类型、公理以及正负样例的实际输出。该工件覆盖基础作业，BD-02 的整树等式与最终定理分别由树作业和联合作业验收。
 
 
 候选覆盖作业在同一 SHA 上编译了 4,096 个码字和 2,508 行候选的双向成员资格、严格行序及冻结文件解码定理。三项原始公理输出均为 `[propext, Classical.choice, Quot.sound]`。实际球流正控通过，截断、交换前两行和重复末行均遭拒绝，见 ZIP 内的 `input/reject-ball.log`。
+
+八个图分片的 `commands.log` 与 `objects.txt` 共记录 40 个邻接块、1,524 个度数块，每个模块仅出现一次，编译均退出 0。基础工件的 `graph-generate.log` 记录 2,508 个顶点及 206,666 条边；分片的联合定理在最终作业中编译。
