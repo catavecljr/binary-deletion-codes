@@ -1,0 +1,127 @@
+name: BD-01 graph recovery and final closure
+
+on:
+  push:
+    branches: [ci/bd01-frozen-recovery]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PROOF: 05-LEAN/Frozen/BD01Hosted
+  SOURCE_RUN: '47391517971'
+  PROOF_HEAD: 2160185de245da94f697e7a6cc08377f41b0ddce
+  CACHE_KEY: bd01-recovery-ubuntu24-lean436-2160185
+
+jobs:
+  repaired-graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify the exact proof sources
+        run: |
+          git diff --exit-code "$PROOF_HEAD" HEAD -- . \
+            ':(exclude).github/workflows/frozen-bd01-recovery.yml' \
+            ':(exclude)05-LEAN/Frozen/BD01Hosted/hosted.sh' \
+            ':(exclude)05-LEAN/Frozen/BD01Hosted/wait-hosted-shards.py'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: lean-cache
+        with:
+          path: |
+            ~/.elan
+            05-LEAN/source/Lean-Formalization/.lake
+          key: ${{ env.CACHE_KEY }}
+      - name: Restore Lean dependencies
+        if: steps.lean-cache.outputs.cache-hit != 'true'
+        run: bash "$PROOF/hosted.sh" dependencies
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: bd01-prepared
+          path: ${{ runner.temp }}/prepared
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ env.SOURCE_RUN }}
+      - name: Check the graph and frozen snapshot
+        run: |
+          tar --zstd -xf "$RUNNER_TEMP/prepared/prepared.tar.zst" -C "$PROOF" --exclude=wide-bd01
+          bash "$PROOF/hosted.sh" restore
+          bash "$PROOF/hosted.sh" graph "$RUNNER_TEMP/graph.tar.zst"
+          printf '%s\n' "$PROOF_HEAD" > "$RUNNER_TEMP/proof-head.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/recovery-head.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bd01-recovered-graph
+          path: |
+            ${{ runner.temp }}/graph.tar.zst
+            ${{ runner.temp }}/proof-head.txt
+            ${{ runner.temp }}/recovery-head.txt
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  await-shards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Wait for all 96 proof shards from the original run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -B -u "$PROOF/wait-hosted-shards.py"
+
+  close:
+    needs: [repaired-graph, await-shards]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.PROOF_HEAD }}
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: lean-cache
+        with:
+          path: |
+            ~/.elan
+            05-LEAN/source/Lean-Formalization/.lake
+          key: ${{ env.CACHE_KEY }}
+      - name: Restore Lean dependencies on cache miss
+        if: steps.lean-cache.outputs.cache-hit != 'true'
+        run: bash "$PROOF/hosted.sh" dependencies
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: bd01-recovered-graph
+          path: ${{ runner.temp }}/recovered
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: bd01-*
+          path: ${{ runner.temp }}/verified
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ env.SOURCE_RUN }}
+      - name: Close the original 1,990,243 bytes and audit the axioms
+        run: |
+          test "$(git rev-parse HEAD)" = "$PROOF_HEAD"
+          test "$(cat "$RUNNER_TEMP/recovered/proof-head.txt")" = "$PROOF_HEAD"
+          tar --zstd -xf "$RUNNER_TEMP/verified/bd01-prepared/prepared.tar.zst" -C "$PROOF"
+          tar --zstd -xf "$RUNNER_TEMP/recovered/graph.tar.zst" -C "$PROOF"
+          python3 -B "$PROOF/collect-hosted.py" "$RUNNER_TEMP/verified"
+          bash "$PROOF/hosted.sh" restore
+          bash "$PROOF/hosted.sh" final "$RUNNER_TEMP/BD01FrozenExact.log"
+          git rev-parse HEAD > "$RUNNER_TEMP/head.txt"
+          cp "$RUNNER_TEMP/recovered/recovery-head.txt" "$RUNNER_TEMP/recovery-head.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bd01-frozen-exact
+          path: |
+            ${{ runner.temp }}/BD01FrozenExact.log
+            ${{ runner.temp }}/head.txt
+            ${{ runner.temp }}/recovery-head.txt
+          retention-days: 14
+          if-no-files-found: error

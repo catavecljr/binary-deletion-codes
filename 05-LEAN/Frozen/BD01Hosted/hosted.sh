@@ -4,6 +4,7 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 proof="$repo/05-LEAN/Frozen/BD01Hosted"
 project="$repo/05-LEAN/source/Lean-Formalization"
 frozen="$repo/03-VERIFIER/original/DC/certificate"
+baseline=13f2aa36b5cafde4ed13be43c37e7df21061eb8e
 export PATH="$HOME/.elan/bin:$PATH"
 
 lake_python() {
@@ -76,7 +77,17 @@ case "$1" in
     cmp "$out/balls_12_3.bin" "$frozen/balls_12_3.bin"
     cmp "$out/no_clique_tree_12_3.bin" "$frozen/no_clique_tree_12_3.bin"
     sha256sum "$out/balls_12_3.bin" "$out/no_clique_tree_12_3.bin"
-    (cd "$repo"; python3 -B 00-FREEZE/verify_sha256.py; python3 -B -u reproduce.py --full)
+    # The freeze manifest covers the exact frozen tree, including its path set.
+    # Keep later proof sources and Lake's dependency symlinks outside this check.
+    snapshot="$(mktemp -d "$RUNNER_TEMP/bd01-freeze.XXXXXX")"
+    curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+      --connect-timeout 15 --max-time 180 \
+      "https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$baseline" \
+      -o "$snapshot/frozen.tar.gz"
+    mkdir "$snapshot/tree"
+    tar -xzf "$snapshot/frozen.tar.gz" --strip-components=1 -C "$snapshot/tree"
+    python3 -B "$snapshot/tree/00-FREEZE/verify_sha256.py"
+    (cd "$repo"; python3 -B -u reproduce.py --full)
     cd "$proof"
     tar --zstd -cf "$2" FrozenBD01*.olean
     ;;
