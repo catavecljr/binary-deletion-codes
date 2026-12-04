@@ -1,0 +1,40 @@
+name: BD-01 frozen root interval index (Python)
+
+on:
+  push:
+    branches: [collab/frozen-tree-bd01]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Replay frozen inputs and record each root child
+        shell: bash
+        run: |
+          mkdir receipts
+          git rev-parse HEAD > receipts/source.sha
+          python3 --version > receipts/python-version.txt
+          cmd=(python3 -B 05-LEAN/BD-01/index_frozen_tree.py receipts/root-branches.csv)
+          printf '%q ' "${cmd[@]}" > receipts/command.txt
+          printf '\n' >> receipts/command.txt
+          status=0
+          "${cmd[@]}" > receipts/stdout.txt 2> receipts/stderr.txt || status=$?
+          echo "$status" > receipts/exit-code.txt
+          cat receipts/stdout.txt receipts/stderr.txt
+          exit "$status"
+      - name: Archive interval index and raw diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bd01-frozen-index-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipts/
+          if-no-files-found: error
