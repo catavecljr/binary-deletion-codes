@@ -14,6 +14,8 @@
 | `ad03bcb` | 实际 48 字节再次返回 `some 48`。候选记录交换、重复或截断均被拒绝；树的错误根叶、非法标签、缺支、截断及尾随均返回 `none`。[逐项结果](../../reports/frozen-bd04/47085107937/frozen-BD04-replay-1/full-replay.log) |
 | `ad03bcb` | 实际码字与候选行各取 16 个，两个样本分片的 Lean 命令均退出 0。[逐命令回执](../../reports/frozen-bd04/47085107937/frozen-BD04-calibration-1/commands.log) · [全部 404 个分片的独立作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47089250269) |
 
+运行 `47086456951` 在 `7e2cc705` 上复验了真实树的截断、尾随、非法标签和必需子分支被错误剪枝，四项均返回 `none`。独立夹具直接删去必需子标签也被拒绝。真实树驱动及夹具各自退出 0。[变异、逐项原文与适用性比对](../../reports/frozen-bd04/rejection-acceptance.md)
+
 ## 实际输入上的无条件定理
 
 受检提交 `91c88fba552ae7121fde5b394a99b3566918df62` 的联合验收已通过。Lean 从冻结字节导出 `BinaryDeletion.Frozen.BD04.noBallCliqueFromFrozenBytes : BinaryDeletion.NoBallClique 14 5 5`。原始 `#print axioms` 仅列出 `propext`、`Classical.choice`、`Quot.sound`。整树汇总、最终模块和公理核查均退出 0。[最终类型与原始公理](../../reports/frozen-bd04/47175183012/frozen-BD04-final-replay-1/final.log) · [实际命令与退出码](../../reports/frozen-bd04/47175183012/frozen-BD04-final-replay-1/commands.log) · [证据索引](../../reports/frozen-bd04/verified-components.md)

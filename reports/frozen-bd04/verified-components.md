@@ -9,6 +9,10 @@ At `91c88fba552ae7121fde5b394a99b3566918df62`, step 6 of `degrees / assemble` ch
 | [15769630361, final replay](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012/artifacts/15769630361) | [Full ZIP](47175183012/frozen-BD04-final-replay-1.zip) · `d31f073afe09ac237c86ba0546a0eeb6f6420605a18043ae8780dbb4d09208a4` | [Checked SHA](47175183012/frozen-BD04-final-replay-1/head.log) · [Axiom checker](47175183012/frozen-BD04-final-replay-1/final-axioms.log) · [Metadata](47175183012/frozen-BD04-final-replay-1/receipt.json) |
 | [15764790386, degrees](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012/artifacts/15764790386) | [Full ZIP](47175183012/frozen-BD04-degrees-1.zip) · `bad3b1febd248ea541a0efc80b2050b885c6b7d63cb47a1ac675c87705b32074` | [Coverage and theorem](47175183012/frozen-BD04-degrees-1/assemble.log) · [Commands](47175183012/frozen-BD04-degrees-1/commands.log) · [Metadata](47175183012/frozen-BD04-degrees-1/receipt.json) |
 
+## Rejection cases
+
+On `7e2cc70593ef42ae965bd8040e273b34bea34c2c` the original tree consumed 48 bytes. Truncation, a trailing byte, an illegal tag and a premature prune at a required child each returned `none`. A separate fixture removed a required child label and also returned `none`. The replay and fixture commands each exited 0. [Mutations, raw results, job identities and source comparison](rejection-acceptance.md)
+
 ## Component history
 
 | Component and source | Result |
