@@ -1,0 +1,6 @@
+Collecting lmdb==3.0.0
+  Using cached lmdb-3.0.0-cp314-cp314-win_amd64.whl.metadata (1.2 kB)
+Using cached lmdb-3.0.0-cp314-cp314-win_amd64.whl (191 kB)
+Installing collected packages: lmdb
+Successfully installed lmdb-3.0.0
+exit=0

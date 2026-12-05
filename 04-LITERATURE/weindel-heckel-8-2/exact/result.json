@@ -1,0 +1,210 @@
+{
+  "vertex_id": "0 through 255 in ascending order; format(id, '08b')",
+  "vertices": 256,
+  "unordered_pairs_checked_with_both_criteria": 32640,
+  "criteria_disagreements": 0,
+  "conflict_edges": 17183,
+  "edge_encoding": "ASCII, sorted u<TAB>v<LF>, u < v, no header",
+  "edges_sha256": "5b2a17b5bacb9f0fb3552a33e24cbaab8261515bc2e9463e5a8294442844b850",
+  "independent_sets_by_size_0_through_8": [
+    1,
+    256,
+    15457,
+    259558,
+    1174597,
+    1246576,
+    189898,
+    1404,
+    0
+  ],
+  "independent_sets_of_size_above_8": 0,
+  "maximum": 7,
+  "witness_ids": [
+    0,
+    7,
+    42,
+    63,
+    188,
+    211,
+    224
+  ],
+  "witness_words": [
+    "00000000",
+    "00000111",
+    "00101010",
+    "00111111",
+    "10111100",
+    "11010011",
+    "11100000"
+  ],
+  "witness_pair_checks": [
+    {
+      "pair": [
+        0,
+        7
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        0,
+        42
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        0,
+        63
+      ],
+      "lcs": 2,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        0,
+        188
+      ],
+      "lcs": 3,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        0,
+        211
+      ],
+      "lcs": 3,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        0,
+        224
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        7,
+        42
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        7,
+        63
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        7,
+        188
+      ],
+      "lcs": 4,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        7,
+        211
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        7,
+        224
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        42,
+        63
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        42,
+        188
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        42,
+        211
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        42,
+        224
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        63,
+        188
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        63,
+        211
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        63,
+        224
+      ],
+      "lcs": 3,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        188,
+        211
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        188,
+        224
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    },
+    {
+      "pair": [
+        211,
+        224
+      ],
+      "lcs": 5,
+      "shared_outputs": 0
+    }
+  ]
+}

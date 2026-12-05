@@ -1,0 +1,7 @@
+/source/
+/_deps/
+/__pycache__/
+/graph_d_s2_n8_q2.mapping
+/graph_d_s2_n8_q2.metis
+/verified.graph
+/lmdb_edges.tsv

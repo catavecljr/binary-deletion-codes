@@ -1,0 +1,29 @@
+{
+  "ortools": "9.15.6755",
+  "metis_sha256": "ae928bbf3ec0cd38d914016494dd7f079b890edc68b699a87e50d6fc3f7a33e3",
+  "binary_variables": 256,
+  "edge_constraints": 17183,
+  "status": "OPTIMAL",
+  "wall_time": 2.1049288,
+  "max_primal": 7.0,
+  "max_dual": 7.0,
+  "selected_zero_based": [
+    0,
+    31,
+    35,
+    173,
+    194,
+    248,
+    255
+  ],
+  "selected_binary": [
+    "00000000",
+    "00011111",
+    "00100011",
+    "10101101",
+    "11000010",
+    "11111000",
+    "11111111"
+  ],
+  "valid_in_upstream_parser": true
+}

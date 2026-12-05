@@ -1,0 +1,12 @@
+{
+  "working_directory": "04-LITERATURE/weindel-heckel-8-2",
+  "version_command": "python --version",
+  "python": "Python 3.14.9",
+  "version_exit": 0,
+  "command": "python exact/verify.py 1>exact/result.json 2>exact/stderr.log",
+  "exit_code": 0,
+  "script_sha256": "a0f25818d75f96c7b47663be942eaab08dc70a40468768e1bb2813a32863f6dc",
+  "stdout_sha256": "05a044c768c6c379c669b75addef3e088cd49d01728d158b37e3f2b443492c88",
+  "stderr_bytes": 0,
+  "edges_sha256": "5b2a17b5bacb9f0fb3552a33e24cbaab8261515bc2e9463e5a8294442844b850"
+}

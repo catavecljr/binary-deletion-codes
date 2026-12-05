@@ -1,0 +1,203 @@
+[
+  {
+    "argv": [
+      "curl.exe",
+      "-fLsS",
+      "--max-time",
+      "90",
+      "https://arxiv.org/pdf/2504.00613v1"
+    ],
+    "exit_code": 0,
+    "bytes": 2191185,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "curl.exe",
+      "-fLsS",
+      "--max-time",
+      "90",
+      "https://openreview.net/pdf/3877b05d22c2dc202b1750b4a1ecf7b3aaafbf50.pdf"
+    ],
+    "exit_code": 22,
+    "bytes": 0,
+    "stderr": "curl: (22) The requested URL returned error: 403"
+  },
+  {
+    "argv": [
+      "curl.exe",
+      "-LfSs",
+      "--max-time",
+      "50",
+      "-o",
+      "arxiv-v2.tar",
+      "https://arxiv.org/src/2504.00613v2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "curl.exe",
+      "-LfSs",
+      "--max-time",
+      "50",
+      "-o",
+      "arxiv-v2.pdf",
+      "https://arxiv.org/pdf/2504.00613v2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": "curl.exe --fail-with-body -sSL --max-time 30 -o tmlr-published.pdf.response -w '%{http_code} %{content_type} %{size_download}' https://openreview.net/pdf/3877b05d22c2dc202b1750b4a1ecf7b3aaafbf50.pdf",
+    "exit_code": 22,
+    "response": "HTTP 403 text/html 12692"
+  },
+  {
+    "command": "curl.exe --fail-with-body -sSL --max-time 30 -o tmlr-submitted.pdf.response -w '%{http_code} %{content_type} %{size_download}' https://openreview.net/pdf/fc33f565559c14809d73e3d34147e9c1038dcfdc.pdf",
+    "exit_code": 22,
+    "response": "HTTP 403 text/html 12692"
+  },
+  {
+    "command": "curl.exe --fail-with-body -sSL --max-time 30 -o iclr-submitted.pdf.response -w '%{http_code} %{content_type} %{size_download}' https://openreview.net/pdf/3acf53c56d6bed9d1199787af5b72aba15d764e4.pdf",
+    "exit_code": 22,
+    "response": "HTTP 403 text/html 12692"
+  },
+  {
+    "command": "curl.exe --fail-with-body -sSL --max-time 30 -o iclr-supplement.zip.response -w '%{http_code} %{content_type} %{size_download}' https://openreview.net/attachment/adee150cb6271a3ef3b5592f8a3189a70d5b1216.zip",
+    "exit_code": 22,
+    "response": "HTTP 404 text/html 11910"
+  },
+  {
+    "command": "curl.exe --fail-with-body -sSL --max-time 30 -o iclr-supplement-by-id.zip.response -w '%{http_code} %{content_type} %{size_download}' https://openreview.net/attachment?id=Tyqty7Wa8k&name=supplementary_material",
+    "exit_code": 22,
+    "response": "HTTP 403 text/html 12692"
+  },
+  {
+    "command": "curl.exe --fail-with-body -sSL --max-time 30 -o iclr-edits.json.response -w '%{http_code} %{content_type} %{size_download}' https://api2.openreview.net/notes/edits?note.id=Tyqty7Wa8k&limit=100",
+    "exit_code": 22,
+    "response": "HTTP 403 application/json; charset=utf-8 298"
+  },
+  {
+    "command": "curl.exe --fail-with-body -sSL --max-time 30 -o tmlr-edits.json.response -w '%{http_code} %{content_type} %{size_download}' https://api2.openreview.net/notes/edits?note.id=qZ69Ozpo6v&limit=100",
+    "exit_code": 22,
+    "response": "HTTP 403 application/json; charset=utf-8 298"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=author-history.git",
+      "for-each-ref",
+      "--format=%(objectname) %(refname)"
+    ],
+    "stdout_sha256": "60e0a6a9738526178846890123a890128ef390880c5b8d447fc92fa231f63ae4",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=author-history.git",
+      "log",
+      "--all",
+      "--name-only",
+      "--pretty=format:"
+    ],
+    "stdout_sha256": "10b15ad4d83cd1d03168b116b2b186209d14455d98c8a01ffced714bd0d2e9d9",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=author-history.git",
+      "ls-tree",
+      "-r",
+      "--name-only",
+      "885945f7f6747fca0e887d74fe1cde5ac23543b7"
+    ],
+    "stdout_sha256": "bd34e651a0af24e894afc092dc7a6d880b38b8b34d9736c6b4cab6541540b86d",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=author-history.git",
+      "show",
+      "885945f7f6747fca0e887d74fe1cde5ac23543b7:analysis/utils/best_known.py"
+    ],
+    "stdout_sha256": "9a2a9b3a0578203409dadf7dc01979a1869bf2c58b3cb8f7c3b5801d84fbf2d1",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=author-history.git",
+      "show",
+      "8419275:analysis/successful_functions/codebooks.json"
+    ],
+    "stdout_sha256": "c73947698a6d4a6307698e9d092e23f21dcda95b14d4921b738400c0403347e7",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=author-history.git",
+      "cat-file",
+      "blob",
+      "f5f3ecd8f3eb1300f0394d15ab4bdd99f5af896e"
+    ],
+    "stdout_sha256": "d85a72e1957737145b8bb2f724b39537be4467fb94c3508c3f856f6e348ccc4b",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=author-history.git",
+      "rev-list",
+      "--count",
+      "--all"
+    ],
+    "stdout_sha256": "82d20bdb3ec683c1f2c3429814e7ef9b85ea76d7695c16651ac3b114c6f7839c",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=author-history.git",
+      "rev-parse",
+      "8419275"
+    ],
+    "stdout_sha256": "d9719d0abe5a3e506f9fa39289bea88e1266cd8f391b90281eb366cddf08fb98",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "python",
+      "-u",
+      "read_mirror.py",
+      "tmlr",
+      "7927"
+    ],
+    "mirror_url": "https://huggingface.co/datasets/latkes/ai-research-index-iclr-openreview/resolve/4c9e09931a7814d7500630ffd064b74f1c01bcf3/raw/tmlr.jsonl",
+    "exit_code": 0,
+    "selected_record": "FOUND (7927, 253661191, 253696161) bytes 34970 sha256 42a62fb76283b6435446182a15319c6f61ab1a4523e32ac0eac226046b9f0d16"
+  },
+  {
+    "argv": [
+      "python",
+      "-u",
+      "read_mirror.py",
+      "iclr-2026",
+      "16734"
+    ],
+    "mirror_url": "https://huggingface.co/datasets/latkes/ai-research-index-iclr-openreview/resolve/4c9e09931a7814d7500630ffd064b74f1c01bcf3/raw/iclr2026.jsonl",
+    "exit_code": 0,
+    "selected_record": "FOUND (16734, 733989990, 734036375) bytes 46385 sha256 babbc1c986d29d170ff3cc1e5fb79f31cfc93850f92c8b8afe0ccefbac663789"
+  }
+]

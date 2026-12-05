@@ -1,0 +1,18 @@
+[
+  {
+    "command": "python solver/crosscheck_cpsat.py",
+    "exit_code": 0
+  },
+  {
+    "command": "python solver/crosscheck_highs.py",
+    "exit_code": 0
+  },
+  {
+    "command": "python graph/source/analysis/baselines/upper_bounds/upper_bound_LP.py --n 8 --s 2 --q 2 --solver scipy --json",
+    "exit_code": 0
+  },
+  {
+    "command": "python graph/source/analysis/baselines/lower_bounds/gurobi_mis.py --metis-file graph/verified.graph --threads 1 --timeout 30 --mip-gap 0 --output solver/generated/gurobi_results --log-dir solver/generated/gurobi_logs",
+    "exit_code": 0
+  }
+]
