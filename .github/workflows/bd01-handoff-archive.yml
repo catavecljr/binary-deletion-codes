@@ -1,0 +1,86 @@
+name: Preserve BD-01 handoff artifacts
+
+on:
+  push:
+    branches: [handoff/v1-2026-12-05]
+    paths: [.github/workflows/bd01-handoff-archive.yml]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Download and verify the original GitHub ZIPs
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from hashlib import file_digest
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          output = Path(os.environ["RUNNER_TEMP"]) / "bd01-handoff"
+          sources = {
+              "47391517971": (
+                  "2160185de245da94f697e7a6cc08377f41b0ddce",
+                  {"bd01-prepared", *(f"bd01-objects-{i}" for i in range(96))},
+              ),
+              "47402545150": (
+                  "817f34faeaaee435a253363d924f1d2dd0163065",
+                  {"bd01-recovered-graph"},
+              ),
+          }
+
+          def get(endpoint, *flags):
+              return subprocess.check_output(["gh", "api", *flags, endpoint])
+
+          def archive(item):
+              run_id, asset = item
+              target = output / run_id / (asset["name"] + ".zip")
+              for attempt in range(3):
+                  with target.open("wb") as stream:
+                      result = subprocess.run(
+                          ["gh", "api", f"repos/{repo}/actions/artifacts/{asset['id']}/zip"],
+                          stdout=stream, check=False,
+                      )
+                  if result.returncode == 0:
+                      with target.open("rb") as stream:
+                          checksum = "sha256:" + file_digest(stream, "sha256").hexdigest()
+                      if checksum == asset["digest"]:
+                          print(f"Verified {run_id}/{target.name}", flush=True)
+                          return
+              raise RuntimeError(f"Unable to verify {run_id}/{target.name}")
+
+          pending = []
+          for run_id, (commit, expected) in sources.items():
+              endpoint = f"repos/{repo}/actions/runs/{run_id}"
+              if json.loads(get(endpoint))["head_sha"] != commit:
+                  raise ValueError(f"Proof run {run_id} has the wrong source commit")
+              pages = json.loads(get(f"{endpoint}/artifacts?per_page=100", "--paginate", "--slurp"))
+              assets = [asset for page in pages for asset in page["artifacts"] if asset["name"] in expected]
+              if len(assets) != len(expected) or {asset["name"] for asset in assets} != expected:
+                  raise ValueError(f"Incomplete source artifacts for {run_id}")
+              if any(asset["expired"] or not asset.get("digest") for asset in assets):
+                  raise ValueError(f"Expired or unverifiable source artifacts for {run_id}")
+              (output / run_id).mkdir(parents=True)
+              pending.extend((run_id, asset) for asset in assets)
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              list(pool.map(archive, pending))
+          (output / "index.json").write_text(json.dumps(pending, indent=2) + "\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bd01-handoff-verified-inputs
+          path: ${{ runner.temp }}/bd01-handoff/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
