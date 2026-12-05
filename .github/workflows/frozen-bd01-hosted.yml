@@ -2,7 +2,7 @@ name: BD-01 original-byte Lean replay
 
 on:
   push:
-    branches: [ci/bd01-frozen-hosted-replay]
+    branches: [ci/bd01-frozen-hosted-replay, collab/v1-frozen-candidate]
   workflow_dispatch:
 
 permissions:
@@ -106,14 +106,56 @@ jobs:
       - name: Bind the original files, graph, ranking, and independent replay
         run: |
           tar --zstd -xf "$RUNNER_TEMP/prepared/prepared.tar.zst" -C "$PROOF" --exclude=wide-bd01
-          bash "$PROOF/hosted.sh" restore
-          bash "$PROOF/hosted.sh" graph "$RUNNER_TEMP/graph.tar.zst"
+          bash "$PROOF/candidate-check.sh" graph
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: candidate-bd01-graph-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt/
+          retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: bd01-exact-graph
           path: ${{ runner.temp }}/graph.tar.zst
           retention-days: 2
           compression-level: 0
+          if-no-files-found: error
+
+  mutations:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [original, truncated, trailing, early]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.elan
+            05-LEAN/source/Lean-Formalization/.lake
+          key: ${{ env.CACHE_KEY }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: bd01-prepared
+          path: ${{ runner.temp }}/prepared
+      - name: Replay candidate bytes and check the expected result
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          tar --zstd -xf "$RUNNER_TEMP/prepared/prepared.tar.zst" -C "$PROOF" --exclude=wide-bd01
+          bash "$PROOF/candidate-check.sh" mutations "$GROUP"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: candidate-bd01-mutations-${{ matrix.group }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt/
+          retention-days: 14
           if-no-files-found: error
 
   replay:
@@ -145,8 +187,14 @@ jobs:
           SHARD: ${{ matrix.shard }}
         run: |
           tar --zstd -xf "$RUNNER_TEMP/prepared/prepared.tar.zst" -C "$PROOF"
-          bash "$PROOF/hosted.sh" restore
-          time bash "$PROOF/hosted.sh" shard "$SHARD" "$RUNNER_TEMP/objects.tar.zst"
+          bash "$PROOF/candidate-check.sh" shard "$SHARD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: candidate-bd01-shard-${{ matrix.shard }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt/
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: bd01-objects-${{ matrix.shard }}
@@ -156,9 +204,9 @@ jobs:
           if-no-files-found: error
 
   close:
-    needs: [prepare, graph, replay]
+    needs: [prepare, graph, replay, mutations]
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -178,15 +226,21 @@ jobs:
         run: |
           tar --zstd -xf "$RUNNER_TEMP/verified/bd01-prepared/prepared.tar.zst" -C "$PROOF"
           tar --zstd -xf "$RUNNER_TEMP/verified/bd01-exact-graph/graph.tar.zst" -C "$PROOF"
-          python3 -B "$PROOF/collect-hosted.py" "$RUNNER_TEMP/verified"
-          bash "$PROOF/hosted.sh" restore
-          bash "$PROOF/hosted.sh" final "$RUNNER_TEMP/BD01FrozenExact.log"
-          git rev-parse HEAD > "$RUNNER_TEMP/head.txt"
+          bash "$PROOF/candidate-check.sh" close
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: candidate-bd01-close-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt/
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: bd01-frozen-exact
           path: |
-            ${{ runner.temp }}/BD01FrozenExact.log
-            ${{ runner.temp }}/head.txt
+            ${{ runner.temp }}/receipt/BD01FrozenExact.log
+            ${{ runner.temp }}/receipt/BD01FrozenExact.json
+            ${{ runner.temp }}/receipt/tested-sha.txt
+            ${{ runner.temp }}/receipt/axioms.log
           retention-days: 14
           if-no-files-found: error

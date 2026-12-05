@@ -87,6 +87,12 @@ case "$1" in
     mkdir "$snapshot/tree"
     tar -xzf "$snapshot/frozen.tar.gz" --strip-components=1 -C "$snapshot/tree"
     python3 -B "$snapshot/tree/00-FREEZE/verify_sha256.py"
+    for input in balls_12_3.bin no_clique_tree_12_3.bin; do
+      original="$snapshot/tree/03-VERIFIER/original/DC/certificate/$input"
+      cmp "$out/$input" "$original"
+      printf 'freeze=%s Lean export matches %s bytes=%s sha256=' "$baseline" "$input" "$(wc -c < "$original")"
+      sha256sum "$original"
+    done
     (cd "$repo"; python3 -B -u reproduce.py --full)
     cd "$proof"
     tar --zstd -cf "$2" FrozenBD01*.olean
