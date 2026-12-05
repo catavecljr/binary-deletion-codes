@@ -1,0 +1,88 @@
+Loading graph from graph\verified.graph...
+  Nodes: 256, Edges: 17,183
+  Loaded 17,183 edges in 0.0s
+Running HiGHS 1.12.0 (git hash: 4f96ee8): Copyright (c) 2025 HiGHS under MIT licence terms
+MIP has 64 rows; 256 cols; 2368 nonzeros; 256 integer variables (256 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+00]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+64 rows, 256 cols, 2368 nonzeros  0s
+62 rows, 130 cols, 1575 nonzeros  0s
+Presolve reductions: rows 62(-2); columns 130(-126); nonzeros 1575(-793) 
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   62 rows
+   130 cols (130 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   1575 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ z       0       0         0   0.00%   -inf            -2                 Large        0      0      0         0     0.0s
+ J       0       0         0   0.00%   -inf            -3                 Large        0      0      0         0     0.0s
+         0       0         0   0.00%   -8.161993769    -3               172.07%        0      0      1        99     0.0s
+ L       0       0         0   0.00%   -7.897442062    -7                12.82%     2942     22      2       551     0.5s
+         1       0         1 100.00%   -7.715909091    -7                10.23%     2942     22      2       676     0.5s
+
+Solving report
+  Status            Optimal
+  Primal bound      -7
+  Dual bound        -7
+  Gap               0%
+  P-D integral      0.712857982181
+  Solution status   feasible
+                    -7 (objective)
+                    0 (bound viol.)
+                    1.23604830075e-14 (int. viol.)
+                    0 (row viol.)
+  Timing            0.46
+  Max sub-MIP depth 2
+  Nodes             1
+  Repair LPs        0
+  LP iterations     676
+                    0 (strong br.)
+                    452 (separation)
+                    93 (heuristics)
+{
+  "python": "3.14.9",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "metis_sha256": "ae928bbf3ec0cd38d914016494dd7f079b890edc68b699a87e50d6fc3f7a33e3",
+  "vertices": 256,
+  "parsed_unique_edges": 17183,
+  "packing_rows": 64,
+  "packing_implied_edge_symmetric_difference": 0,
+  "status": 0,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "max_primal": 7.000000000000022,
+  "max_dual": 7.000000000000022,
+  "gap": 0.0,
+  "valid_in_upstream_parser": true,
+  "selected_zero_based": [
+    0,
+    31,
+    42,
+    188,
+    211,
+    224,
+    255
+  ],
+  "selected_binary": [
+    "00000000",
+    "00011111",
+    "00101010",
+    "10111100",
+    "11010011",
+    "11100000",
+    "11111111"
+  ]
+}

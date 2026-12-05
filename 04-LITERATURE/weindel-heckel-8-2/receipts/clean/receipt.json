@@ -1,0 +1,123 @@
+{
+  "start_beijing": "2026-12-05T18:36:04.013164+08:00",
+  "python": "3.14.9",
+  "versions": {
+    "lmdb": "3.0.0",
+    "numpy": "2.4.4",
+    "ortools": "9.15.6755",
+    "scipy": "1.17.1",
+    "gurobipy": "13.0.3"
+  },
+  "steps": [
+    {
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "-u",
+        "exact/verify.py"
+      ],
+      "exit": 0,
+      "log": "01-exact.log",
+      "sha256": "3e907b9492104890de75f9a7de4536c92ddb2d873b45745db427ab9ca18cbbc6"
+    },
+    {
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "-u",
+        "graph/replay.py"
+      ],
+      "exit": 0,
+      "log": "02-graph.log",
+      "sha256": "3541416e10b11768c97f32288b41bb2ee8ad32da8c31137f98d2d79ed117bf89"
+    },
+    {
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "-u",
+        "solver/crosscheck_cpsat.py"
+      ],
+      "exit": 0,
+      "log": "03-cpsat.log",
+      "sha256": "801824a7d2829d95735357009fc9d5882f3ec0b7572c5362307bb651a67e139f"
+    },
+    {
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "-u",
+        "solver/crosscheck_highs.py"
+      ],
+      "exit": 0,
+      "log": "04-highs.log",
+      "sha256": "c484b2cf2975c77677f8c9e35dd8878a2a446e275cbd62bd760218294e4cd511"
+    },
+    {
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "-u",
+        "graph/source/analysis/baselines/upper_bounds/upper_bound_LP.py",
+        "--n",
+        "8",
+        "--s",
+        "2",
+        "--q",
+        "2",
+        "--solver",
+        "scipy",
+        "--json"
+      ],
+      "exit": 0,
+      "log": "05-lp.log",
+      "sha256": "7f1a45652e7890f3195c210a72da459c80584d8155eb0ea876fe1a666c5a892f"
+    },
+    {
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "-u",
+        "graph/source/analysis/baselines/lower_bounds/gurobi_mis.py",
+        "--metis-file",
+        "graph/verified.graph",
+        "--threads",
+        "1",
+        "--timeout",
+        "30",
+        "--mip-gap",
+        "0",
+        "--output",
+        "run/gurobi_results",
+        "--log-dir",
+        "run/gurobi_logs"
+      ],
+      "exit": 0,
+      "log": "06-gurobi.log",
+      "sha256": "00c9584a3d3d8404ac23cc984dc5c38fb8be47c02210276c573c05cba12c21f8",
+      "sha256_before_public_redaction": "6bd0d64286b6b015d7f0c9efc917fee6348d5ad28f23fe19bd93fc4a3d8365d3"
+    }
+  ],
+  "verified": true,
+  "sha256_inputs": {
+    "graph/source/src/graphs/deletion/binary/s2/graph_d_s2_n8_q2.lmdb/data.mdb": "d8bb461156ef19012c0a744e6897fd504594b13d0fbe5075049f734156e1256c",
+    "graph/graph_d_s2_n8_q2.mapping": "4b0819e1003b5d0ff04e2ea3afe5cb5e7c7a14e31e390e0f58bd07012d21d963",
+    "graph/verified.graph": "ae928bbf3ec0cd38d914016494dd7f079b890edc68b699a87e50d6fc3f7a33e3",
+    "exact/edges.tsv": "5b2a17b5bacb9f0fb3552a33e24cbaab8261515bc2e9463e5a8294442844b850"
+  },
+  "gurobi_run": {
+    "label": "custom",
+    "file": "graph/verified.graph",
+    "error": "Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information"
+  },
+  "gurobi_outcome": "license_limit_no_bounds",
+  "tested_commit": "bf096ef169e0be889f2c92df3afa0864a548c0ee",
+  "command": "python -X utf8 replay.py --gurobi",
+  "exit": 0
+}

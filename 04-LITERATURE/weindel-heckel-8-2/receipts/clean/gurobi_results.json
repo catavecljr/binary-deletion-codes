@@ -1,0 +1,14 @@
+{
+  "solver": "gurobi",
+  "timeout": 30.0,
+  "threads": 1,
+  "mip_gap": 0.0,
+  "timestamp": "2026-12-05T19:36:41.061807",
+  "runs": [
+    {
+      "label": "custom",
+      "file": "graph/verified.graph",
+      "error": "Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information"
+    }
+  ]
+}

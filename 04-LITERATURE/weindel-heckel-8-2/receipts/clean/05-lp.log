@@ -1,0 +1,8 @@
+{
+  "n": 8,
+  "s": 2,
+  "q": 2,
+  "mode": "deletion",
+  "lp_bound": 8.251851851851853,
+  "lp_bound_floor": 8
+}

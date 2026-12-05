@@ -1,0 +1,73 @@
+======================================================================
+  Gurobi MIS Solver (ILP)
+======================================================================
+  Instances:   1
+  Timeout:     30.0s (0.0 hours)
+  Threads:     1
+  MIP Gap:     0.0
+  Output:      run\gurobi_results
+  Log dir:     run\gurobi_logs
+======================================================================
+
+======================================================================
+  [1/1] Processing: custom
+  File: graph/verified.graph
+  Started: 2026-12-05 19:36:41
+======================================================================
+Loading graph from graph/verified.graph...
+  Nodes: 256, Edges: 17,183
+  Loaded 17,183 edges in 0.0s
+  Density: 52.6%
+
+Building Gurobi model...
+  Variables: 256
+  Constraints: 17,183
+Set parameter LogFile to value "run\gurobi_logs\gurobi_custom.log"
+Restricted license - for non-production use only
+Set parameter TimeLimit to value 30
+Set parameter Threads to value 1
+Set parameter MIPGap to value 0
+Set parameter Method to value 1
+Set parameter Presolve to value 0
+  Adding 17,183 edge constraints...
+  Model built in 0.3s
+
+Solving with timeout=30.0s, threads=1, MIPGap=0.0...
+  Log file: run\gurobi_logs\gurobi_custom.log
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0
+
+
+Non-default parameters:
+TimeLimit  30
+MIPGap  0
+Method  1
+Presolve  0
+Threads  1
+
+  Error: Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+Traceback (most recent call last):
+  File ".\graph\source\analysis\baselines\lower_bounds\gurobi_mis.py", line 420, in main
+    result = solve_mis_gurobi(
+        num_nodes, edges,
+    ...<4 lines>...
+        verbose=not args.quiet
+    )
+  File ".\graph\source\analysis\baselines\lower_bounds\gurobi_mis.py", line 223, in solve_mis_gurobi
+    model.optimize()
+    ~~~~~~~~~~~~~~^^
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+
+Summary saved: run\gurobi_results\gurobi_results.json
+
+==========================================================================================
+  Summary
+==========================================================================================
+  Label           Nodes  Density    Lower    Upper      Gap Status      
+------------------------------------------------------------------------------------------
+  custom     error: Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+==========================================================================================
+
+Lower bound = best feasible IS found
+Upper bound = MIP bound (proven upper bound on optimal MIS)
+Gap = 0% means optimal solution found

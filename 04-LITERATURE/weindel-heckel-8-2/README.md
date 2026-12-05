@@ -4,6 +4,8 @@
 
 ### 复跑
 
+[干净检出的实跑回执](receipts/clean/README.md)包含从空缓存下载上游文件后的完整命令、输入摘要、逐阶段输出和返回码。
+
 在本目录运行。只验证精确最优值可用 `python exact/verify.py`，该脚本只依赖 Python 标准库。完整复跑使用 Python 3.14.9。在独立 Python 环境中执行：
 
 ```sh
