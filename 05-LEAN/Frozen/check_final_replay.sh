@@ -3,7 +3,7 @@
 scripts="$GITHUB_WORKSPACE/05-LEAN/Frozen"
 source "$scripts/hosted_receipt.sh"
 generated="$RUNNER_TEMP/bd04-final"
-run basis lake build BinaryDeletionFormalization.FrozenBound BinaryDeletionFormalization.FrozenCoverage BinaryDeletionFormalization.FrozenIncidence BinaryDeletionFormalization.FrozenLayerChunks BinaryDeletionFormalization.FrozenDegree
+run basis lake build BinaryDeletionFormalization.BD04Exact BinaryDeletionFormalization.FrozenBound BinaryDeletionFormalization.FrozenCoverage BinaryDeletionFormalization.FrozenIncidence BinaryDeletionFormalization.FrozenLayerChunks BinaryDeletionFormalization.FrozenDegree
 project_path=$(lake env printenv LEAN_PATH)
 export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
 export LEAN_PATH="$generated:$project_path"

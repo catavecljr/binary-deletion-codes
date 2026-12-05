@@ -1,4 +1,5 @@
 import BinaryDeletionFormalization.FrozenBound
+import BinaryDeletionFormalization.BD04Exact
 import FrozenBD04Coverage
 import FrozenDecodeBinding
 import FrozenBD04FullGraph
@@ -29,10 +30,20 @@ theorem frozenFileCertificate :
 theorem noBallCliqueFromFrozenBytes : NoBallClique 14 5 5 :=
   frozenFileCertificate.2.2.2
 
+/-- The six-word construction attains the upper bound checked on the frozen bytes. -/
+theorem maxCodeSizeFromFrozenBytes : maxCodeSize 14 5 = 6 := by
+  apply maxCodeSize_eq_of_exact
+  refine ⟨BinaryDeletion.BD04.lowerBound, ?_⟩
+  intro C hC
+  exact Nat.le_of_lt_succ (code_card_le_of_noBallClique hC noBallCliqueFromFrozenBytes)
+
 #check frozenFileCertificate
 #print axioms frozenFileCertificate
 set_option pp.fullNames true in
 #check noBallCliqueFromFrozenBytes
 #print axioms noBallCliqueFromFrozenBytes
+set_option pp.fullNames true in
+#check maxCodeSizeFromFrozenBytes
+#print axioms maxCodeSizeFromFrozenBytes
 
 end BinaryDeletion.Frozen.BD04
