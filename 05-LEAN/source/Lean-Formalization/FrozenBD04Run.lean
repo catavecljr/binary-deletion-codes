@@ -31,7 +31,8 @@ def main : IO Unit := do
 
   let tree := Frozen.BD04.treeBytes.data
   let bad := [("truncated", tree.pop), ("trailing", tree.push 1),
-              ("illegal root tag", tree.set! 0 2), ("false root leaf", tree.set! 0 0), ("missing required child", tree.set! 1 0)]
+              ("illegal root tag", tree.set! 0 2), ("false root leaf", tree.set! 0 0),
+              ("false child leaf", tree.set! 1 0), ("missing required child", tree.extract 0 1)]
   for (label, input) in bad do
     let result := FrozenTree.replay graph 5 input
     IO.println s!"{label}: {repr result}"

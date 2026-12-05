@@ -22,6 +22,7 @@ def main (args : List String) : IO Unit := do
   | "illegal-root-tag" => check mode (bytes.set! 0 2) none
   | "wrong-root-leaf" => check mode (bytes.set! 0 0) none
   | "wrong-child-leaf" => check mode (bytes.set! 1 0) none
+  | "missing-required-child" => check mode (bytes.extract 0 1) none
   | "valid-zero-tag" =>
     let result := BinaryDeletion.FrozenWide.replayFile (fun _ => 0) 2 1 #[0] 2
     IO.println s!"{mode}: bytes=1 result={repr result}"

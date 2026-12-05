@@ -40,7 +40,7 @@ case "$1" in
   mutations)
     case "$2" in
       original|truncated|trailing) tests=("$2") ;;
-      early) tests=(illegal-root-tag wrong-root-leaf wrong-child-leaf valid-zero-tag) ;;
+      early) tests=(illegal-root-tag wrong-root-leaf wrong-child-leaf missing-required-child valid-zero-tag) ;;
       *) exit 2 ;;
     esac
     input="$repo/03-VERIFIER/original/DC/certificate/no_clique_tree_12_3.bin"

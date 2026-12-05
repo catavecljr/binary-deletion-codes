@@ -1,5 +1,13 @@
 # Formalization progress
 
+## Original-byte verification for v1.0.0
+
+On 5 December the hosted Lean 4.36.0 run at `9c90405e8a703c8b408bf8a44e1fc97a1d167ea1` closed BD-01. The kernel reports full consumption of 1,990,243 bytes, `NoBallClique 12 3 11`, and `maxCodeSize 12 3 = 12`. The three top modules exited 0. The audited declarations depend on `propext`, `Classical.choice`, and `Quot.sound`. The run reused 96 verified shards and 82 root joins. [Hosted close](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47481017264/job/145551713077) · [Original receipts](../reports/frozen-bd01/47481017264/bd01-frozen-exact.zip)
+
+The fixed-candidate workflow builds all five cases, checks the rejection fixtures, renders the paper and collects evidence for the checked SHA. The owner tracks run IDs, individual failures and release status in [Issue #2](https://github.com/catavecljr/binary-deletion-codes/issues/2#issuecomment-7432022710).
+
+## Earlier structured-certificate milestones
+
 The release sequence starts with the computational research snapshot `v0.1.0`. The research checkpoints below record verification progress between releases.
 
 | Case | Exact size | Current evidence | Scheduled release |

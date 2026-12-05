@@ -1,7 +1,6 @@
 name: Frozen BD-02 and BD-04 candidate verification
 on:
-  push:
-    branches: [collab/v1-frozen-candidate]
+  workflow_call:
   workflow_dispatch:
 
 permissions:

@@ -19,7 +19,7 @@ def main : IO Unit := do
     throw (IO.userError "the unmodified frozen tree must consume exactly 75 bytes")
   let mutations := [("truncated", tree.pop), ("trailing", tree.push 1),
     ("illegal root tag", tree.set! 0 2), ("false root leaf", tree.set! 0 0),
-    ("false child leaf", tree.set! 1 0)]
+    ("false child leaf", tree.set! 1 0), ("missing required subtree", tree.extract 0 1)]
   for (label, changed) in mutations do
     let result := check changed
     IO.println s!"{label}: {repr result}"

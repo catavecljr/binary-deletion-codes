@@ -1,5 +1,7 @@
 # Reproduce the release candidate materials
 
+The workflow `v1-frozen-candidate.yml` runs the five original-byte proofs, fixtures and materials on one commit. A push to `collab/v1-frozen-candidate` starts it. For an existing run, look up the ID in [Issue #2](https://github.com/catavecljr/binary-deletion-codes/issues/2#issuecomment-7432022710) and use `gh run rerun RUN_ID` to replay that revision. The top-level release package contains the source archive, raw receipts, PDF, file manifest and an evidence index with job and artifact IDs. Check the distributed ZIP against its accompanying `SHA256SUMS.txt`. After extracting it, run `sha256sum --check --strict FILES.sha256` from the extracted directory.
+
 Download the `candidate-materials` artifact from the candidate run. Its `head.txt` records the full Git commit. The generated `manuscript.md`, `manuscript.tex`, `manuscript.pdf` and extracted `manuscript.txt` correspond to that checkout. The Markdown source for regeneration is `paper/manuscript.md`.
 
 From the extracted artifact directory, run the following in Bash.
