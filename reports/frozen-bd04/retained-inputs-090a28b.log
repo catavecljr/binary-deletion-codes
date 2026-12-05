@@ -1,0 +1,9 @@
+graph-full
+git diff --exit-code bc2f33b9444e90be0c01d6dabce56c0ea67933d8 090a28bdff148af68e5b1a011a561e919f5382d1 -- 05-LEAN/source/Lean-Formalization/lean-toolchain 05-LEAN/source/Lean-Formalization/.bootstrap/upstream-config 05-LEAN/Frozen/bind_bd04.py 05-LEAN/Frozen/ExportBD04Inputs.lean 05-LEAN/Frozen/generate_graph_certificate.py 05-LEAN/Frozen/generate_incidence_sample.py 05-LEAN/Frozen/check_full_graph.py 03-VERIFIER/independent/audit.py 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenGraph.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenIncidence.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/PackedBallTable.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenGraphCertificate.lean
+exit=0
+input-order
+git diff --exit-code 160b917a7aebecca5fcfc6ce275f8950b4823f9d 090a28bdff148af68e5b1a011a561e919f5382d1 -- 05-LEAN/source/Lean-Formalization/lean-toolchain 05-LEAN/source/Lean-Formalization/.bootstrap/upstream-config 05-LEAN/Frozen/bind_bd04.py 05-LEAN/Frozen/ExportBD04Inputs.lean 05-LEAN/Frozen/check_input_order.py 05-LEAN/Frozen/FrozenInputOrder.lean 05-LEAN/Frozen/FrozenDecodeBinding.lean 05-LEAN/Frozen/generate_coverage.py
+exit=0
+coverage-full
+git diff --exit-code 80a23c2bcafab8aa265cd0c89d03625e89385358 090a28bdff148af68e5b1a011a561e919f5382d1 -- 05-LEAN/source/Lean-Formalization/lean-toolchain 05-LEAN/source/Lean-Formalization/.bootstrap/upstream-config 05-LEAN/Frozen/bind_bd04.py 05-LEAN/Frozen/ExportBD04Inputs.lean 05-LEAN/Frozen/check_coverage_shards.py 05-LEAN/Frozen/generate_coverage.py 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenBalls.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenCoverage.lean
+exit=0

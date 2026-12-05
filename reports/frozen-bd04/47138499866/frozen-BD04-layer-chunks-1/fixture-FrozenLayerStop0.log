@@ -1,0 +1,11 @@
+FrozenLayerStop0.lean:12:0: warning: Definition `poolBindingTail2` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:13:0: warning: Definition `poolBindingTail1` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:14:0: warning: Definition `poolBindingTail0` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'BinaryDeletion.Frozen.BD04.NodeChunks.LayerData.stop0' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_seconds=0.65 max_rss_kb=1720108

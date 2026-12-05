@@ -1,0 +1,8 @@
+BinaryDeletion.FrozenTree.replay_sound {rows : Array ℕ} {k consumed : ℕ} {bytes : Array UInt8}
+  (h : replay rows k bytes = some consumed) (C : Finset ℕ) (hp : ∀ v ∈ C, v < rows.size)
+  (hc : BinaryDeletion.CliqueSearch.Clique (rowAt rows) C) : C.card < k
+'BinaryDeletion.FrozenTree.replay_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.FrozenTree.replay_consumes' depends on axioms: [propext, Classical.choice, Quot.sound]
+[("cardinality leaf", some 1), ("missing colour cutoff", none), ("complete children", some 3), ("truncated root", none),
+  ("missing child", none), ("trailing byte", none), ("illegal tag", none), ("false cardinality prune", none)]
+[("branch at cardinality leaf", none), ("immediate colour cutoff", some 1), ("missing child on an edge", none)]

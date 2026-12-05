@@ -1,0 +1,230 @@
+FrozenLayerStop0.lean:87:0: warning: Definition `poolBindingTail75` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:88:0: warning: Definition `poolBindingTail74` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:89:0: warning: Definition `poolBindingTail73` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:90:0: warning: Definition `poolBindingTail72` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:91:0: warning: Definition `poolBindingTail71` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:92:0: warning: Definition `poolBindingTail70` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:93:0: warning: Definition `poolBindingTail69` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:94:0: warning: Definition `poolBindingTail68` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:95:0: warning: Definition `poolBindingTail67` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:96:0: warning: Definition `poolBindingTail66` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:97:0: warning: Definition `poolBindingTail65` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:98:0: warning: Definition `poolBindingTail64` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:99:0: warning: Definition `poolBindingTail63` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:100:0: warning: Definition `poolBindingTail62` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:101:0: warning: Definition `poolBindingTail61` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:102:0: warning: Definition `poolBindingTail60` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:103:0: warning: Definition `poolBindingTail59` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:104:0: warning: Definition `poolBindingTail58` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:105:0: warning: Definition `poolBindingTail57` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:106:0: warning: Definition `poolBindingTail56` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:107:0: warning: Definition `poolBindingTail55` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:108:0: warning: Definition `poolBindingTail54` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:109:0: warning: Definition `poolBindingTail53` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:110:0: warning: Definition `poolBindingTail52` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:111:0: warning: Definition `poolBindingTail51` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:112:0: warning: Definition `poolBindingTail50` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:113:0: warning: Definition `poolBindingTail49` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:114:0: warning: Definition `poolBindingTail48` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:115:0: warning: Definition `poolBindingTail47` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:116:0: warning: Definition `poolBindingTail46` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:117:0: warning: Definition `poolBindingTail45` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:118:0: warning: Definition `poolBindingTail44` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:119:0: warning: Definition `poolBindingTail43` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:120:0: warning: Definition `poolBindingTail42` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:121:0: warning: Definition `poolBindingTail41` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:122:0: warning: Definition `poolBindingTail40` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:123:0: warning: Definition `poolBindingTail39` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:124:0: warning: Definition `poolBindingTail38` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:125:0: warning: Definition `poolBindingTail37` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:126:0: warning: Definition `poolBindingTail36` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:127:0: warning: Definition `poolBindingTail35` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:128:0: warning: Definition `poolBindingTail34` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:129:0: warning: Definition `poolBindingTail33` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:130:0: warning: Definition `poolBindingTail32` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:131:0: warning: Definition `poolBindingTail31` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:132:0: warning: Definition `poolBindingTail30` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:133:0: warning: Definition `poolBindingTail29` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:134:0: warning: Definition `poolBindingTail28` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:135:0: warning: Definition `poolBindingTail27` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:136:0: warning: Definition `poolBindingTail26` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:137:0: warning: Definition `poolBindingTail25` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:138:0: warning: Definition `poolBindingTail24` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:139:0: warning: Definition `poolBindingTail23` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:140:0: warning: Definition `poolBindingTail22` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:141:0: warning: Definition `poolBindingTail21` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:142:0: warning: Definition `poolBindingTail20` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:143:0: warning: Definition `poolBindingTail19` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:144:0: warning: Definition `poolBindingTail18` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:145:0: warning: Definition `poolBindingTail17` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:146:0: warning: Definition `poolBindingTail16` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:147:0: warning: Definition `poolBindingTail15` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:148:0: warning: Definition `poolBindingTail14` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:149:0: warning: Definition `poolBindingTail13` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:150:0: warning: Definition `poolBindingTail12` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:151:0: warning: Definition `poolBindingTail11` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:152:0: warning: Definition `poolBindingTail10` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:153:0: warning: Definition `poolBindingTail9` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:154:0: warning: Definition `poolBindingTail8` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:155:0: warning: Definition `poolBindingTail7` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:156:0: warning: Definition `poolBindingTail6` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:157:0: warning: Definition `poolBindingTail5` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:158:0: warning: Definition `poolBindingTail4` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:159:0: warning: Definition `poolBindingTail3` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:160:0: warning: Definition `poolBindingTail2` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:161:0: warning: Definition `poolBindingTail1` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerStop0.lean:162:0: warning: Definition `poolBindingTail0` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'BinaryDeletion.Frozen.BD04.NodeChunks.LayerData.stop0' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_seconds=2.02 max_rss_kb=1915588

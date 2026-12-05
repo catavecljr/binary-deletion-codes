@@ -1,0 +1,26 @@
+verified=calibration blocks=1 predicate_only=False
+verified=shard-00 blocks=36 predicate_only=False
+verified=shard-01 blocks=37 predicate_only=False
+verified=shard-02 blocks=37 predicate_only=False
+verified=shard-03 blocks=37 predicate_only=False
+verified=shard-04 blocks=36 predicate_only=False
+verified=shard-05 blocks=37 predicate_only=False
+verified=shard-06 blocks=37 predicate_only=False
+verified=shard-07 blocks=37 predicate_only=False
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04Degrees.olean FrozenBD04Degrees.lean
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Command terminated by signal 6
+elapsed_s=19.65 max_rss_kb=3922844
+module=FrozenBD04Degrees exit=134 elapsed_s=19.684
+Traceback (most recent call last):
+  File "/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_degrees.py", line 291, in <module>
+    main()
+  File "/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_degrees.py", line 287, in main
+    replay.assemble()
+  File "/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_degrees.py", line 251, in assemble
+    self.compile(FINAL,"frozenDegrees")
+  File "/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_degrees.py", line 96, in compile
+    checked.check_returncode()
+  File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['timeout', '-k', '10s', '5m', '/usr/bin/time', '-f', 'elapsed_s=%e max_rss_kb=%M', 'lean', '--threads=1', '-M', '3500', '-s', '32768', '-o', 'FrozenBD04Degrees.olean', 'FrozenBD04Degrees.lean']' returned non-zero exit status 134.

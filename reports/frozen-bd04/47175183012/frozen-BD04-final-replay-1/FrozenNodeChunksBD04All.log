@@ -1,0 +1,2 @@
+BinaryDeletion.Frozen.BD04.NodeChunks.consumes : replayIndexed rowAtRank 9438 5 treeBytes.data = some 48
+'BinaryDeletion.Frozen.BD04.NodeChunks.consumes' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+git rev-parse HEAD 
+exit=0 log=head.log
+lean --version 
+exit=0 log=version.log
+$ python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/bind_bd04.py /home/runner/work/_temp/bd04-degrees 
+exit=0 log=inputs.log
+$ lake build BinaryDeletionFormalization.FrozenCoverage BinaryDeletionFormalization.FrozenDegree 
+exit=0 log=basis.log
+$ python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/generate_graph_certificate.py /home/runner/work/_temp/bd04-degrees --inputs-only 
+exit=0 log=graph-inputs.log
+$ lean --threads=1 -o FrozenBD04GraphInputs.olean FrozenBD04GraphInputs.lean 
+exit=0 log=literals.log
+$ timeout -k 15s 10m python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_degrees.py /home/runner/work/_temp/bd04-degrees --mode sample 
+exit=0 log=degree-sample.log
+$ python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_degrees.py /home/runner/work/_temp/bd04-degrees --mode full 
+exit=134 log=degree-full.log

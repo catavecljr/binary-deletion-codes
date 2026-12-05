@@ -1,0 +1,10 @@
+git rev-parse HEAD 
+exit=0 log=head.log
+lean --version 
+exit=0 log=version.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/bind_bd04.py /home/runner/work/_temp/bd04-inputs 
+exit=0 log=inputs.log
+lake build BinaryDeletionFormalization.FrozenCoverage 
+exit=0 log=basis.log
+timeout -k 20s 25m python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_input_order.py /home/runner/work/_temp/bd04-inputs 
+exit=1 log=order-decode.log

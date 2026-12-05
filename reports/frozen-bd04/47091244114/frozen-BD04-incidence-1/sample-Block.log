@@ -1,0 +1,3 @@
+'BinaryDeletion.Frozen.BD04.IncidenceSample.masksAll' depends on axioms: [propext, Quot.sound]
+'BinaryDeletion.Frozen.BD04.IncidenceSample.colsAll' depends on axioms: [propext, Quot.sound]
+elapsed_seconds=9.44 max_rss_kb=1999304

@@ -1,0 +1,58 @@
+FrozenLayerOrder0.lean:16:0: warning: Definition `chosenBinding2Tail2` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:17:0: warning: Definition `chosenBinding2Tail1` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:18:0: warning: Definition `chosenBinding2Tail0` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0.lean:20:2: error: Type mismatch: After simplification, term
+  chosenBinding2Tail0
+ has type
+  @Eq (List ℕ) (vertexInterval 136 0 (3 + (1 + (3 + 1)))) (List.range' 3 1 ++ List.range' 7 1)
+but is expected to have type
+  @Eq (List ℕ) (vertexInterval 136 0 8) [3, 7]
+FrozenLayerOrder0.lean:32:34: warning: This simp argument is unused:
+  List.length_range'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_range, List.length_append, List.length_cons, List.length_nil]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FrozenLayerOrder0.lean:32:54: warning: This simp argument is unused:
+  List.length_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_range, List.length_range', List.length_cons, List.length_nil]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FrozenLayerOrder0.lean:32:74: warning: This simp argument is unused:
+  List.length_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_range, List.length_range', List.length_append, List.length_nil]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FrozenLayerOrder0.lean:32:92: warning: This simp argument is unused:
+  List.length_nil
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_range, List.length_range', List.length_append, List.length_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FrozenLayerOrder0.lean:32:109: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FrozenLayerOrder0.lean:32:113: warning: Unused tactic linter: `decide` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FrozenLayerOrder0.lean:32:113: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'BinaryDeletion.Frozen.BD04.NodeChunks.LayerData.order0' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Command exited with non-zero status 1
+elapsed_seconds=0.61 max_rss_kb=1712180

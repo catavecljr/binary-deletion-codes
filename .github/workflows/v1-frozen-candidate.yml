@@ -1,0 +1,26 @@
+name: Verify the five original frozen trees and release materials
+
+on:
+  push:
+    branches: [collab/v1-frozen-candidate]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  bd01:
+    uses: ./.github/workflows/frozen-bd01-hosted.yml
+  bd02-bd04:
+    uses: ./.github/workflows/frozen-bd02-bd04-candidate.yml
+  bd03-bd05:
+    uses: ./.github/workflows/frozen-source-packages.yml
+  materials:
+    uses: ./.github/workflows/candidate-package.yml
+  package:
+    needs: [bd01, bd02-bd04, bd03-bd05, materials]
+    uses: ./.github/workflows/frozen-release-package.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      verification_run: ${{ format('{0}', github.run_id) }}

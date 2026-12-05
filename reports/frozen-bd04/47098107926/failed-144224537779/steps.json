@@ -1,0 +1,62 @@
+{
+  "run_id": 47098107926,
+  "job": {
+    "id": 144224537779,
+    "name": "check (layer-chunks)",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47098107926,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Install the pinned project environment",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Build and check frozen format fixtures",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 4
+      },
+      {
+        "name": "Save outputs and numeric exits",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 5
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 10
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      }
+    ]
+  },
+  "run_artifacts": [
+    {
+      "id": 15713742714,
+      "name": "frozen-BD04-degrees-1",
+      "digest": "sha256:b86f7a943a6042a210417ab8eacacaa50f475741c17611d071ae72e594e1b303"
+    }
+  ]
+}

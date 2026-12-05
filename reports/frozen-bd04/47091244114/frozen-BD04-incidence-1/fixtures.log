@@ -1,0 +1,6 @@
+BinaryDeletion.FrozenIncidence.row_sound {mask order owner row : ℕ → ℕ} {n i j : ℕ} {outputs : List ℕ}
+  (accepted : checkRow mask order owner row n i outputs = true)
+  (incidence : ∀ o ∈ outputs, CliqueSearch.Has (owner o) j ↔ CliqueSearch.Has (mask (order j)) o) (hj : j < n) :
+  (row i).testBit j = FrozenGraphCertificate.edge mask order i j
+'BinaryDeletion.FrozenIncidence.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.FrozenIncidence.column_block_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

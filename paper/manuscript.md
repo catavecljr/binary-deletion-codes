@@ -2,7 +2,7 @@
 
 **Haoqin Zhang (张皓钦), Yifei Xiang (向逸飞)**
 
-**Revised manuscript — 4 December 2026**
+**Revised manuscript — 5 December 2026**
 
 ## Abstract
 
@@ -260,7 +260,7 @@ The quick command rebuilds the graphs from frozen candidate lists and validates 
 
 **2. Independent replay of the original files.** The Python checker regenerates the candidate balls and replays the original on-disk byte streams in all five cases. Its checks cover the original files distributed with the paper.
 
-**3. Lean checks on the original BD-04 files.** [Component receipts](https://github.com/catavecljr/binary-deletion-codes/pull/4) cover input binding, decoding, candidate coverage, graph edges, rank and degrees. The [tree receipt](https://github.com/catavecljr/binary-deletion-codes/blob/91c88fba552ae7121fde5b394a99b3566918df62/reports/frozen-bd04/47158177434/combined-tree.log) records that the Lean kernel checked `NodeChunks.consumes`: replay of the original tree under the frozen ranked graph consumed all 48 bytes. The successful build uses local normalization at the root cutoff to align the two representations. On 4 December 2026 the [joint kernel run](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012) for the closed BD-04 no-clique conclusion on the original bytes was still in progress. At this revision the original-byte Lean evidence is limited to these BD-04 receipts. The coverage of the five optimum statements in Lean comes from the structured certificates in item 1.
+**3. Lean replay of the original frozen files.** The 4 December preflight recorded complete kernel replays for BD-02, BD-03, BD-04 and BD-05, consuming 75, 9,548, 48 and 2,668 bytes respectively. The [BD-02 run](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47250054852) and the [BD-04 joint job](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012/job/144523806824) checked the frozen no-clique bounds on their respective commits. The [preflight record](https://github.com/catavecljr/binary-deletion-codes/issues/2#issuecomment-7399573148) reports local kernel checks for BD-03 and BD-05. At that preflight, six executable shards consumed the 1,990,243 bytes of BD-01, with kernel proofs for parts of the tree. On 5 December, the [BD-01 kernel run](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47481017264/job/145551713077) proved full consumption of the frozen tree and the matching upper bound. Combined with the twelve-word construction this gives the exact optimum. Acceptance of a release candidate requires separate kernel receipts for all five complete frozen trees on that candidate's commit. The candidate materials artifact records the checked commit in `head.txt` and includes the source, rendered paper and reproduction instructions.
 
 
 ## References

@@ -1,0 +1,6 @@
+BinaryDeletion.Frozen.BD04.NodeChunks.consumes : replayIndexed rowAtRank 9438 5 treeBytes.data = some 48
+'BinaryDeletion.Frozen.BD04.NodeChunks.consumes' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_seconds=2.03 max_rss_kb=2015772
+
+$ /usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean --threads=1 -s 65536 -o FrozenNodeChunksBD04All.olean FrozenNodeChunksBD04All.lean 
+exit=0 log=actual-FrozenNodeChunksBD04All.log

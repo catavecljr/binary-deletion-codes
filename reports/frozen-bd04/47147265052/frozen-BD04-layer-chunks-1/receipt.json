@@ -1,0 +1,9 @@
+{
+  "head": "8456b88f5c93d382d8b9f2a4af7b03d270b1e180",
+  "run_id": 47147265052,
+  "job": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47147265052/job/144398718320",
+  "job_conclusion": "failure",
+  "artifact": 15750567926,
+  "zip_digest": "sha256:e39f6f571ba4922fe9580b24042657de17a85226e59c9c2f3733694f69fc8a02",
+  "zip_bytes": 542662
+}

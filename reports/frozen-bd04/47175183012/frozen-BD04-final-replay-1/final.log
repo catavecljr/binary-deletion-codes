@@ -1,0 +1,7 @@
+BinaryDeletion.Frozen.BD04.frozenFileCertificate :
+  decodeBallRecords 64 ballBytes = some boundRows ∧
+    (StrictMono fun i => ballAt ↑i) ∧
+      FrozenTree.replayIndexed rowAtRank 9438 5 treeBytes.data = some 48 ∧ NoBallClique 14 5 5
+'BinaryDeletion.Frozen.BD04.frozenFileCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryDeletion.Frozen.BD04.noBallCliqueFromFrozenBytes : BinaryDeletion.NoBallClique 14 5 5
+'BinaryDeletion.Frozen.BD04.noBallCliqueFromFrozenBytes' depends on axioms: [propext, Classical.choice, Quot.sound]

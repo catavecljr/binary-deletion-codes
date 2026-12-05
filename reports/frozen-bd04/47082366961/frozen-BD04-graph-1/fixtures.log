@@ -1,0 +1,36 @@
+FrozenGraphTests.lean:6:57: error: Tactic `decide` failed to reduce
+  @decide (permutation #[1, 2, 3, 4] = [3, 0, 1, 2]) (instDecidableEqList (permutation #[1, 2, 3, 4]) [3, 0, 1, 2])
+to `true` or `false`.
+
+Reduction got stuck at
+  match permutation #[1, 2, 3, 4] with
+  | [] =>
+    match [3, 0, 1, 2] with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match [3, 0, 1, 2] with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | { decide := true, reflects_decide := hab } =>
+        match as.hasDecEq bs with
+        | { decide := true, reflects_decide := habs } => isTrue ⋯
+        | { decide := false, reflects_decide := nabs } => isFalse ⋯
+      | { decide := false, reflects_decide := nab } => isFalse ⋯
+FrozenGraphTests.lean:7:59: error: Tactic `decide` failed to reduce
+  @decide (orderedMasks #[1, 2, 3, 4] = #[4, 1, 2, 3]) ((orderedMasks #[1, 2, 3, 4]).instDecidableEq #[4, 1, 2, 3])
+to `true` or `false`.
+
+Reduction got stuck at
+  match orderedMasks #[1, 2, 3, 4] with
+  | { toList := [] } =>
+    match #[4, 1, 2, 3] with
+    | { toList := [] } => isTrue ⋯
+    | { toList := head :: tail } => isFalse ⋯
+  | { toList := a :: as } =>
+    match #[4, 1, 2, 3] with
+    | { toList := [] } => isFalse ⋯
+    | { toList := b :: bs } => { toList := a :: as }.instDecidableEqImpl { toList := b :: bs }
+'BinaryDeletion.FrozenGraph.has_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.FrozenGraph.permutation_mem' depends on axioms: [propext, Quot.sound]

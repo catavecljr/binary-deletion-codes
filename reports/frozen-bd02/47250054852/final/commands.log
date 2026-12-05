@@ -1,0 +1,492 @@
+$ lean --version 
+exit=0 log=lean-version.log
+$ lake --version 
+exit=0 log=lake-version.log
+$ lake env printenv LEAN_PATH 
+exit=0 log=project-path.log
+$ tar -xzf /home/runner/work/_temp/seed.tar.gz -C /home/runner/work/_temp 
+exit=0 log=extract-seed.log
+$ sha256sum /home/runner/work/_temp/parts/proof-input.tar.gz 
+exit=0 log=checksum-input.log
+$ tar -xzf /home/runner/work/_temp/parts/proof-input.tar.gz -C /home/runner/work/_temp/generated 
+exit=0 log=extract-input.log
+$ sha256sum /home/runner/work/_temp/parts/proof-tree.tar.gz 
+exit=0 log=checksum-tree.log
+$ tar -xzf /home/runner/work/_temp/parts/proof-tree.tar.gz -C /home/runner/work/_temp/generated 
+exit=0 log=extract-tree.log
+$ sha256sum /home/runner/work/_temp/parts/proof-graph-0.tar.gz 
+exit=0 log=checksum-graph-0.log
+$ tar -xzf /home/runner/work/_temp/parts/proof-graph-0.tar.gz -C /home/runner/work/_temp/generated 
+exit=0 log=extract-graph-0.log
+$ sha256sum /home/runner/work/_temp/parts/proof-graph-1.tar.gz 
+exit=0 log=checksum-graph-1.log
+$ tar -xzf /home/runner/work/_temp/parts/proof-graph-1.tar.gz -C /home/runner/work/_temp/generated 
+exit=0 log=extract-graph-1.log
+$ sha256sum /home/runner/work/_temp/parts/proof-graph-2.tar.gz 
+exit=0 log=checksum-graph-2.log
+$ tar -xzf /home/runner/work/_temp/parts/proof-graph-2.tar.gz -C /home/runner/work/_temp/generated 
+exit=0 log=extract-graph-2.log
+$ sha256sum /home/runner/work/_temp/parts/proof-graph-3.tar.gz 
+exit=0 log=checksum-graph-3.log
+$ tar -xzf /home/runner/work/_temp/parts/proof-graph-3.tar.gz -C /home/runner/work/_temp/generated 
+exit=0 log=extract-graph-3.log
+$ sha256sum /home/runner/work/_temp/parts/proof-graph-4.tar.gz 
+exit=0 log=checksum-graph-4.log
+$ tar -xzf /home/runner/work/_temp/parts/proof-graph-4.tar.gz -C /home/runner/work/_temp/generated 
+exit=0 log=extract-graph-4.log
+$ sha256sum /home/runner/work/_temp/parts/proof-graph-5.tar.gz 
+exit=0 log=checksum-graph-5.log
+$ tar -xzf /home/runner/work/_temp/parts/proof-graph-5.tar.gz -C /home/runner/work/_temp/generated 
+exit=0 log=extract-graph-5.log
+$ sha256sum /home/runner/work/_temp/parts/proof-graph-6.tar.gz 
+exit=0 log=checksum-graph-6.log
+$ tar -xzf /home/runner/work/_temp/parts/proof-graph-6.tar.gz -C /home/runner/work/_temp/generated 
+exit=0 log=extract-graph-6.log
+$ sha256sum /home/runner/work/_temp/parts/proof-graph-7.tar.gz 
+exit=0 log=checksum-graph-7.log
+$ tar -xzf /home/runner/work/_temp/parts/proof-graph-7.tar.gz -C /home/runner/work/_temp/generated 
+exit=0 log=extract-graph-7.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02FullGraph.olean FrozenBD02FullGraph.lean 
+exit=0 log=FrozenBD02FullGraph.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin0x8.olean FrozenBD02DegreeJoin0x8.lean 
+exit=0 log=FrozenBD02DegreeJoin0x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin8x8.olean FrozenBD02DegreeJoin8x8.lean 
+exit=0 log=FrozenBD02DegreeJoin8x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin16x8.olean FrozenBD02DegreeJoin16x8.lean 
+exit=0 log=FrozenBD02DegreeJoin16x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin24x8.olean FrozenBD02DegreeJoin24x8.lean 
+exit=0 log=FrozenBD02DegreeJoin24x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin32x8.olean FrozenBD02DegreeJoin32x8.lean 
+exit=0 log=FrozenBD02DegreeJoin32x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin40x8.olean FrozenBD02DegreeJoin40x8.lean 
+exit=0 log=FrozenBD02DegreeJoin40x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin48x8.olean FrozenBD02DegreeJoin48x8.lean 
+exit=0 log=FrozenBD02DegreeJoin48x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin56x8.olean FrozenBD02DegreeJoin56x8.lean 
+exit=0 log=FrozenBD02DegreeJoin56x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin64x8.olean FrozenBD02DegreeJoin64x8.lean 
+exit=0 log=FrozenBD02DegreeJoin64x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin72x8.olean FrozenBD02DegreeJoin72x8.lean 
+exit=0 log=FrozenBD02DegreeJoin72x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin80x8.olean FrozenBD02DegreeJoin80x8.lean 
+exit=0 log=FrozenBD02DegreeJoin80x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin88x8.olean FrozenBD02DegreeJoin88x8.lean 
+exit=0 log=FrozenBD02DegreeJoin88x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin96x8.olean FrozenBD02DegreeJoin96x8.lean 
+exit=0 log=FrozenBD02DegreeJoin96x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin104x8.olean FrozenBD02DegreeJoin104x8.lean 
+exit=0 log=FrozenBD02DegreeJoin104x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin112x8.olean FrozenBD02DegreeJoin112x8.lean 
+exit=0 log=FrozenBD02DegreeJoin112x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin120x8.olean FrozenBD02DegreeJoin120x8.lean 
+exit=0 log=FrozenBD02DegreeJoin120x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin128x8.olean FrozenBD02DegreeJoin128x8.lean 
+exit=0 log=FrozenBD02DegreeJoin128x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin136x8.olean FrozenBD02DegreeJoin136x8.lean 
+exit=0 log=FrozenBD02DegreeJoin136x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin144x8.olean FrozenBD02DegreeJoin144x8.lean 
+exit=0 log=FrozenBD02DegreeJoin144x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin152x8.olean FrozenBD02DegreeJoin152x8.lean 
+exit=0 log=FrozenBD02DegreeJoin152x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin160x8.olean FrozenBD02DegreeJoin160x8.lean 
+exit=0 log=FrozenBD02DegreeJoin160x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin168x8.olean FrozenBD02DegreeJoin168x8.lean 
+exit=0 log=FrozenBD02DegreeJoin168x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin176x8.olean FrozenBD02DegreeJoin176x8.lean 
+exit=0 log=FrozenBD02DegreeJoin176x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin184x8.olean FrozenBD02DegreeJoin184x8.lean 
+exit=0 log=FrozenBD02DegreeJoin184x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin192x8.olean FrozenBD02DegreeJoin192x8.lean 
+exit=0 log=FrozenBD02DegreeJoin192x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin200x8.olean FrozenBD02DegreeJoin200x8.lean 
+exit=0 log=FrozenBD02DegreeJoin200x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin208x8.olean FrozenBD02DegreeJoin208x8.lean 
+exit=0 log=FrozenBD02DegreeJoin208x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin216x8.olean FrozenBD02DegreeJoin216x8.lean 
+exit=0 log=FrozenBD02DegreeJoin216x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin224x8.olean FrozenBD02DegreeJoin224x8.lean 
+exit=0 log=FrozenBD02DegreeJoin224x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin232x8.olean FrozenBD02DegreeJoin232x8.lean 
+exit=0 log=FrozenBD02DegreeJoin232x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin240x8.olean FrozenBD02DegreeJoin240x8.lean 
+exit=0 log=FrozenBD02DegreeJoin240x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin248x8.olean FrozenBD02DegreeJoin248x8.lean 
+exit=0 log=FrozenBD02DegreeJoin248x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin256x8.olean FrozenBD02DegreeJoin256x8.lean 
+exit=0 log=FrozenBD02DegreeJoin256x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin264x8.olean FrozenBD02DegreeJoin264x8.lean 
+exit=0 log=FrozenBD02DegreeJoin264x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin272x8.olean FrozenBD02DegreeJoin272x8.lean 
+exit=0 log=FrozenBD02DegreeJoin272x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin280x8.olean FrozenBD02DegreeJoin280x8.lean 
+exit=0 log=FrozenBD02DegreeJoin280x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin288x8.olean FrozenBD02DegreeJoin288x8.lean 
+exit=0 log=FrozenBD02DegreeJoin288x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin296x8.olean FrozenBD02DegreeJoin296x8.lean 
+exit=0 log=FrozenBD02DegreeJoin296x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin304x8.olean FrozenBD02DegreeJoin304x8.lean 
+exit=0 log=FrozenBD02DegreeJoin304x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin312x8.olean FrozenBD02DegreeJoin312x8.lean 
+exit=0 log=FrozenBD02DegreeJoin312x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin320x8.olean FrozenBD02DegreeJoin320x8.lean 
+exit=0 log=FrozenBD02DegreeJoin320x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin328x8.olean FrozenBD02DegreeJoin328x8.lean 
+exit=0 log=FrozenBD02DegreeJoin328x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin336x8.olean FrozenBD02DegreeJoin336x8.lean 
+exit=0 log=FrozenBD02DegreeJoin336x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin344x8.olean FrozenBD02DegreeJoin344x8.lean 
+exit=0 log=FrozenBD02DegreeJoin344x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin352x8.olean FrozenBD02DegreeJoin352x8.lean 
+exit=0 log=FrozenBD02DegreeJoin352x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin360x8.olean FrozenBD02DegreeJoin360x8.lean 
+exit=0 log=FrozenBD02DegreeJoin360x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin368x8.olean FrozenBD02DegreeJoin368x8.lean 
+exit=0 log=FrozenBD02DegreeJoin368x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin376x8.olean FrozenBD02DegreeJoin376x8.lean 
+exit=0 log=FrozenBD02DegreeJoin376x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin384x8.olean FrozenBD02DegreeJoin384x8.lean 
+exit=0 log=FrozenBD02DegreeJoin384x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin392x8.olean FrozenBD02DegreeJoin392x8.lean 
+exit=0 log=FrozenBD02DegreeJoin392x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin400x8.olean FrozenBD02DegreeJoin400x8.lean 
+exit=0 log=FrozenBD02DegreeJoin400x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin408x8.olean FrozenBD02DegreeJoin408x8.lean 
+exit=0 log=FrozenBD02DegreeJoin408x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin416x8.olean FrozenBD02DegreeJoin416x8.lean 
+exit=0 log=FrozenBD02DegreeJoin416x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin424x8.olean FrozenBD02DegreeJoin424x8.lean 
+exit=0 log=FrozenBD02DegreeJoin424x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin432x8.olean FrozenBD02DegreeJoin432x8.lean 
+exit=0 log=FrozenBD02DegreeJoin432x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin440x8.olean FrozenBD02DegreeJoin440x8.lean 
+exit=0 log=FrozenBD02DegreeJoin440x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin448x8.olean FrozenBD02DegreeJoin448x8.lean 
+exit=0 log=FrozenBD02DegreeJoin448x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin456x8.olean FrozenBD02DegreeJoin456x8.lean 
+exit=0 log=FrozenBD02DegreeJoin456x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin464x8.olean FrozenBD02DegreeJoin464x8.lean 
+exit=0 log=FrozenBD02DegreeJoin464x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin472x8.olean FrozenBD02DegreeJoin472x8.lean 
+exit=0 log=FrozenBD02DegreeJoin472x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin480x8.olean FrozenBD02DegreeJoin480x8.lean 
+exit=0 log=FrozenBD02DegreeJoin480x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin488x8.olean FrozenBD02DegreeJoin488x8.lean 
+exit=0 log=FrozenBD02DegreeJoin488x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin496x8.olean FrozenBD02DegreeJoin496x8.lean 
+exit=0 log=FrozenBD02DegreeJoin496x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin504x8.olean FrozenBD02DegreeJoin504x8.lean 
+exit=0 log=FrozenBD02DegreeJoin504x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin512x8.olean FrozenBD02DegreeJoin512x8.lean 
+exit=0 log=FrozenBD02DegreeJoin512x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin520x8.olean FrozenBD02DegreeJoin520x8.lean 
+exit=0 log=FrozenBD02DegreeJoin520x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin528x8.olean FrozenBD02DegreeJoin528x8.lean 
+exit=0 log=FrozenBD02DegreeJoin528x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin536x8.olean FrozenBD02DegreeJoin536x8.lean 
+exit=0 log=FrozenBD02DegreeJoin536x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin544x8.olean FrozenBD02DegreeJoin544x8.lean 
+exit=0 log=FrozenBD02DegreeJoin544x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin552x8.olean FrozenBD02DegreeJoin552x8.lean 
+exit=0 log=FrozenBD02DegreeJoin552x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin560x8.olean FrozenBD02DegreeJoin560x8.lean 
+exit=0 log=FrozenBD02DegreeJoin560x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin568x8.olean FrozenBD02DegreeJoin568x8.lean 
+exit=0 log=FrozenBD02DegreeJoin568x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin576x8.olean FrozenBD02DegreeJoin576x8.lean 
+exit=0 log=FrozenBD02DegreeJoin576x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin584x8.olean FrozenBD02DegreeJoin584x8.lean 
+exit=0 log=FrozenBD02DegreeJoin584x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin592x8.olean FrozenBD02DegreeJoin592x8.lean 
+exit=0 log=FrozenBD02DegreeJoin592x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin600x8.olean FrozenBD02DegreeJoin600x8.lean 
+exit=0 log=FrozenBD02DegreeJoin600x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin608x8.olean FrozenBD02DegreeJoin608x8.lean 
+exit=0 log=FrozenBD02DegreeJoin608x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin616x8.olean FrozenBD02DegreeJoin616x8.lean 
+exit=0 log=FrozenBD02DegreeJoin616x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin624x8.olean FrozenBD02DegreeJoin624x8.lean 
+exit=0 log=FrozenBD02DegreeJoin624x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin632x8.olean FrozenBD02DegreeJoin632x8.lean 
+exit=0 log=FrozenBD02DegreeJoin632x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin640x8.olean FrozenBD02DegreeJoin640x8.lean 
+exit=0 log=FrozenBD02DegreeJoin640x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin648x8.olean FrozenBD02DegreeJoin648x8.lean 
+exit=0 log=FrozenBD02DegreeJoin648x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin656x8.olean FrozenBD02DegreeJoin656x8.lean 
+exit=0 log=FrozenBD02DegreeJoin656x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin664x8.olean FrozenBD02DegreeJoin664x8.lean 
+exit=0 log=FrozenBD02DegreeJoin664x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin672x8.olean FrozenBD02DegreeJoin672x8.lean 
+exit=0 log=FrozenBD02DegreeJoin672x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin680x8.olean FrozenBD02DegreeJoin680x8.lean 
+exit=0 log=FrozenBD02DegreeJoin680x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin688x8.olean FrozenBD02DegreeJoin688x8.lean 
+exit=0 log=FrozenBD02DegreeJoin688x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin696x8.olean FrozenBD02DegreeJoin696x8.lean 
+exit=0 log=FrozenBD02DegreeJoin696x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin704x8.olean FrozenBD02DegreeJoin704x8.lean 
+exit=0 log=FrozenBD02DegreeJoin704x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin712x8.olean FrozenBD02DegreeJoin712x8.lean 
+exit=0 log=FrozenBD02DegreeJoin712x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin720x8.olean FrozenBD02DegreeJoin720x8.lean 
+exit=0 log=FrozenBD02DegreeJoin720x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin728x8.olean FrozenBD02DegreeJoin728x8.lean 
+exit=0 log=FrozenBD02DegreeJoin728x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin736x8.olean FrozenBD02DegreeJoin736x8.lean 
+exit=0 log=FrozenBD02DegreeJoin736x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin744x8.olean FrozenBD02DegreeJoin744x8.lean 
+exit=0 log=FrozenBD02DegreeJoin744x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin752x8.olean FrozenBD02DegreeJoin752x8.lean 
+exit=0 log=FrozenBD02DegreeJoin752x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin760x8.olean FrozenBD02DegreeJoin760x8.lean 
+exit=0 log=FrozenBD02DegreeJoin760x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin768x8.olean FrozenBD02DegreeJoin768x8.lean 
+exit=0 log=FrozenBD02DegreeJoin768x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin776x8.olean FrozenBD02DegreeJoin776x8.lean 
+exit=0 log=FrozenBD02DegreeJoin776x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin784x8.olean FrozenBD02DegreeJoin784x8.lean 
+exit=0 log=FrozenBD02DegreeJoin784x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin792x8.olean FrozenBD02DegreeJoin792x8.lean 
+exit=0 log=FrozenBD02DegreeJoin792x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin800x8.olean FrozenBD02DegreeJoin800x8.lean 
+exit=0 log=FrozenBD02DegreeJoin800x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin808x8.olean FrozenBD02DegreeJoin808x8.lean 
+exit=0 log=FrozenBD02DegreeJoin808x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin816x8.olean FrozenBD02DegreeJoin816x8.lean 
+exit=0 log=FrozenBD02DegreeJoin816x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin824x8.olean FrozenBD02DegreeJoin824x8.lean 
+exit=0 log=FrozenBD02DegreeJoin824x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin832x8.olean FrozenBD02DegreeJoin832x8.lean 
+exit=0 log=FrozenBD02DegreeJoin832x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin840x8.olean FrozenBD02DegreeJoin840x8.lean 
+exit=0 log=FrozenBD02DegreeJoin840x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin848x8.olean FrozenBD02DegreeJoin848x8.lean 
+exit=0 log=FrozenBD02DegreeJoin848x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin856x8.olean FrozenBD02DegreeJoin856x8.lean 
+exit=0 log=FrozenBD02DegreeJoin856x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin864x8.olean FrozenBD02DegreeJoin864x8.lean 
+exit=0 log=FrozenBD02DegreeJoin864x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin872x8.olean FrozenBD02DegreeJoin872x8.lean 
+exit=0 log=FrozenBD02DegreeJoin872x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin880x8.olean FrozenBD02DegreeJoin880x8.lean 
+exit=0 log=FrozenBD02DegreeJoin880x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin888x8.olean FrozenBD02DegreeJoin888x8.lean 
+exit=0 log=FrozenBD02DegreeJoin888x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin896x8.olean FrozenBD02DegreeJoin896x8.lean 
+exit=0 log=FrozenBD02DegreeJoin896x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin904x8.olean FrozenBD02DegreeJoin904x8.lean 
+exit=0 log=FrozenBD02DegreeJoin904x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin912x8.olean FrozenBD02DegreeJoin912x8.lean 
+exit=0 log=FrozenBD02DegreeJoin912x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin920x9.olean FrozenBD02DegreeJoin920x9.lean 
+exit=0 log=FrozenBD02DegreeJoin920x9.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin929x8.olean FrozenBD02DegreeJoin929x8.lean 
+exit=0 log=FrozenBD02DegreeJoin929x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin937x8.olean FrozenBD02DegreeJoin937x8.lean 
+exit=0 log=FrozenBD02DegreeJoin937x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin945x8.olean FrozenBD02DegreeJoin945x8.lean 
+exit=0 log=FrozenBD02DegreeJoin945x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin953x8.olean FrozenBD02DegreeJoin953x8.lean 
+exit=0 log=FrozenBD02DegreeJoin953x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin961x8.olean FrozenBD02DegreeJoin961x8.lean 
+exit=0 log=FrozenBD02DegreeJoin961x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin969x8.olean FrozenBD02DegreeJoin969x8.lean 
+exit=0 log=FrozenBD02DegreeJoin969x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin977x8.olean FrozenBD02DegreeJoin977x8.lean 
+exit=0 log=FrozenBD02DegreeJoin977x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin985x8.olean FrozenBD02DegreeJoin985x8.lean 
+exit=0 log=FrozenBD02DegreeJoin985x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin993x8.olean FrozenBD02DegreeJoin993x8.lean 
+exit=0 log=FrozenBD02DegreeJoin993x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1001x8.olean FrozenBD02DegreeJoin1001x8.lean 
+exit=0 log=FrozenBD02DegreeJoin1001x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1009x8.olean FrozenBD02DegreeJoin1009x8.lean 
+exit=0 log=FrozenBD02DegreeJoin1009x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1017x8.olean FrozenBD02DegreeJoin1017x8.lean 
+exit=0 log=FrozenBD02DegreeJoin1017x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1025x10.olean FrozenBD02DegreeJoin1025x10.lean 
+exit=0 log=FrozenBD02DegreeJoin1025x10.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1035x8.olean FrozenBD02DegreeJoin1035x8.lean 
+exit=0 log=FrozenBD02DegreeJoin1035x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1043x8.olean FrozenBD02DegreeJoin1043x8.lean 
+exit=0 log=FrozenBD02DegreeJoin1043x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1051x8.olean FrozenBD02DegreeJoin1051x8.lean 
+exit=0 log=FrozenBD02DegreeJoin1051x8.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1059x13.olean FrozenBD02DegreeJoin1059x13.lean 
+exit=0 log=FrozenBD02DegreeJoin1059x13.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1072x11.olean FrozenBD02DegreeJoin1072x11.lean 
+exit=0 log=FrozenBD02DegreeJoin1072x11.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1083x12.olean FrozenBD02DegreeJoin1083x12.lean 
+exit=0 log=FrozenBD02DegreeJoin1083x12.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1095x9.olean FrozenBD02DegreeJoin1095x9.lean 
+exit=0 log=FrozenBD02DegreeJoin1095x9.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1104x12.olean FrozenBD02DegreeJoin1104x12.lean 
+exit=0 log=FrozenBD02DegreeJoin1104x12.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1116x14.olean FrozenBD02DegreeJoin1116x14.lean 
+exit=0 log=FrozenBD02DegreeJoin1116x14.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1130x15.olean FrozenBD02DegreeJoin1130x15.lean 
+exit=0 log=FrozenBD02DegreeJoin1130x15.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1145x15.olean FrozenBD02DegreeJoin1145x15.lean 
+exit=0 log=FrozenBD02DegreeJoin1145x15.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1160x14.olean FrozenBD02DegreeJoin1160x14.lean 
+exit=0 log=FrozenBD02DegreeJoin1160x14.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1174x13.olean FrozenBD02DegreeJoin1174x13.lean 
+exit=0 log=FrozenBD02DegreeJoin1174x13.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1187x12.olean FrozenBD02DegreeJoin1187x12.lean 
+exit=0 log=FrozenBD02DegreeJoin1187x12.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1199x14.olean FrozenBD02DegreeJoin1199x14.lean 
+exit=0 log=FrozenBD02DegreeJoin1199x14.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1213x16.olean FrozenBD02DegreeJoin1213x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1213x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1229x16.olean FrozenBD02DegreeJoin1229x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1229x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1245x16.olean FrozenBD02DegreeJoin1245x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1245x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1261x16.olean FrozenBD02DegreeJoin1261x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1261x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1277x16.olean FrozenBD02DegreeJoin1277x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1277x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1293x16.olean FrozenBD02DegreeJoin1293x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1293x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1309x16.olean FrozenBD02DegreeJoin1309x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1309x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1325x16.olean FrozenBD02DegreeJoin1325x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1325x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1341x16.olean FrozenBD02DegreeJoin1341x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1341x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1357x16.olean FrozenBD02DegreeJoin1357x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1357x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1373x16.olean FrozenBD02DegreeJoin1373x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1373x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1389x16.olean FrozenBD02DegreeJoin1389x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1389x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1405x16.olean FrozenBD02DegreeJoin1405x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1405x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1421x16.olean FrozenBD02DegreeJoin1421x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1421x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1437x16.olean FrozenBD02DegreeJoin1437x16.lean 
+exit=0 log=FrozenBD02DegreeJoin1437x16.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1453x17.olean FrozenBD02DegreeJoin1453x17.lean 
+exit=0 log=FrozenBD02DegreeJoin1453x17.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1470x17.olean FrozenBD02DegreeJoin1470x17.lean 
+exit=0 log=FrozenBD02DegreeJoin1470x17.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1487x18.olean FrozenBD02DegreeJoin1487x18.lean 
+exit=0 log=FrozenBD02DegreeJoin1487x18.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1505x18.olean FrozenBD02DegreeJoin1505x18.lean 
+exit=0 log=FrozenBD02DegreeJoin1505x18.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1523x17.olean FrozenBD02DegreeJoin1523x17.lean 
+exit=0 log=FrozenBD02DegreeJoin1523x17.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1540x18.olean FrozenBD02DegreeJoin1540x18.lean 
+exit=0 log=FrozenBD02DegreeJoin1540x18.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1558x20.olean FrozenBD02DegreeJoin1558x20.lean 
+exit=0 log=FrozenBD02DegreeJoin1558x20.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1578x20.olean FrozenBD02DegreeJoin1578x20.lean 
+exit=0 log=FrozenBD02DegreeJoin1578x20.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1598x24.olean FrozenBD02DegreeJoin1598x24.lean 
+exit=0 log=FrozenBD02DegreeJoin1598x24.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1622x23.olean FrozenBD02DegreeJoin1622x23.lean 
+exit=0 log=FrozenBD02DegreeJoin1622x23.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1645x24.olean FrozenBD02DegreeJoin1645x24.lean 
+exit=0 log=FrozenBD02DegreeJoin1645x24.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1669x25.olean FrozenBD02DegreeJoin1669x25.lean 
+exit=0 log=FrozenBD02DegreeJoin1669x25.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1694x26.olean FrozenBD02DegreeJoin1694x26.lean 
+exit=0 log=FrozenBD02DegreeJoin1694x26.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1720x26.olean FrozenBD02DegreeJoin1720x26.lean 
+exit=0 log=FrozenBD02DegreeJoin1720x26.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1746x26.olean FrozenBD02DegreeJoin1746x26.lean 
+exit=0 log=FrozenBD02DegreeJoin1746x26.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1772x27.olean FrozenBD02DegreeJoin1772x27.lean 
+exit=0 log=FrozenBD02DegreeJoin1772x27.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1799x28.olean FrozenBD02DegreeJoin1799x28.lean 
+exit=0 log=FrozenBD02DegreeJoin1799x28.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1827x31.olean FrozenBD02DegreeJoin1827x31.lean 
+exit=0 log=FrozenBD02DegreeJoin1827x31.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1858x32.olean FrozenBD02DegreeJoin1858x32.lean 
+exit=0 log=FrozenBD02DegreeJoin1858x32.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1890x32.olean FrozenBD02DegreeJoin1890x32.lean 
+exit=0 log=FrozenBD02DegreeJoin1890x32.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1922x32.olean FrozenBD02DegreeJoin1922x32.lean 
+exit=0 log=FrozenBD02DegreeJoin1922x32.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1954x38.olean FrozenBD02DegreeJoin1954x38.lean 
+exit=0 log=FrozenBD02DegreeJoin1954x38.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1992x38.olean FrozenBD02DegreeJoin1992x38.lean 
+exit=0 log=FrozenBD02DegreeJoin1992x38.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin2030x39.olean FrozenBD02DegreeJoin2030x39.lean 
+exit=0 log=FrozenBD02DegreeJoin2030x39.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin2069x39.olean FrozenBD02DegreeJoin2069x39.lean 
+exit=0 log=FrozenBD02DegreeJoin2069x39.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin2108x46.olean FrozenBD02DegreeJoin2108x46.lean 
+exit=0 log=FrozenBD02DegreeJoin2108x46.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin2154x47.olean FrozenBD02DegreeJoin2154x47.lean 
+exit=0 log=FrozenBD02DegreeJoin2154x47.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin2201x52.olean FrozenBD02DegreeJoin2201x52.lean 
+exit=0 log=FrozenBD02DegreeJoin2201x52.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin2253x56.olean FrozenBD02DegreeJoin2253x56.lean 
+exit=0 log=FrozenBD02DegreeJoin2253x56.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin2309x71.olean FrozenBD02DegreeJoin2309x71.lean 
+exit=0 log=FrozenBD02DegreeJoin2309x71.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin2380x89.olean FrozenBD02DegreeJoin2380x89.lean 
+exit=0 log=FrozenBD02DegreeJoin2380x89.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin2469x39.olean FrozenBD02DegreeJoin2469x39.lean 
+exit=0 log=FrozenBD02DegreeJoin2469x39.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin0x64.olean FrozenBD02DegreeJoin0x64.lean 
+exit=0 log=FrozenBD02DegreeJoin0x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin64x64.olean FrozenBD02DegreeJoin64x64.lean 
+exit=0 log=FrozenBD02DegreeJoin64x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin128x64.olean FrozenBD02DegreeJoin128x64.lean 
+exit=0 log=FrozenBD02DegreeJoin128x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin192x64.olean FrozenBD02DegreeJoin192x64.lean 
+exit=0 log=FrozenBD02DegreeJoin192x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin256x64.olean FrozenBD02DegreeJoin256x64.lean 
+exit=0 log=FrozenBD02DegreeJoin256x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin320x64.olean FrozenBD02DegreeJoin320x64.lean 
+exit=0 log=FrozenBD02DegreeJoin320x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin384x64.olean FrozenBD02DegreeJoin384x64.lean 
+exit=0 log=FrozenBD02DegreeJoin384x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin448x64.olean FrozenBD02DegreeJoin448x64.lean 
+exit=0 log=FrozenBD02DegreeJoin448x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin512x64.olean FrozenBD02DegreeJoin512x64.lean 
+exit=0 log=FrozenBD02DegreeJoin512x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin576x64.olean FrozenBD02DegreeJoin576x64.lean 
+exit=0 log=FrozenBD02DegreeJoin576x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin640x64.olean FrozenBD02DegreeJoin640x64.lean 
+exit=0 log=FrozenBD02DegreeJoin640x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin704x64.olean FrozenBD02DegreeJoin704x64.lean 
+exit=0 log=FrozenBD02DegreeJoin704x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin768x64.olean FrozenBD02DegreeJoin768x64.lean 
+exit=0 log=FrozenBD02DegreeJoin768x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin832x64.olean FrozenBD02DegreeJoin832x64.lean 
+exit=0 log=FrozenBD02DegreeJoin832x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin896x65.olean FrozenBD02DegreeJoin896x65.lean 
+exit=0 log=FrozenBD02DegreeJoin896x65.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin961x64.olean FrozenBD02DegreeJoin961x64.lean 
+exit=0 log=FrozenBD02DegreeJoin961x64.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1025x79.olean FrozenBD02DegreeJoin1025x79.lean 
+exit=0 log=FrozenBD02DegreeJoin1025x79.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1104x109.olean FrozenBD02DegreeJoin1104x109.lean 
+exit=0 log=FrozenBD02DegreeJoin1104x109.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1213x128.olean FrozenBD02DegreeJoin1213x128.lean 
+exit=0 log=FrozenBD02DegreeJoin1213x128.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1341x129.olean FrozenBD02DegreeJoin1341x129.lean 
+exit=0 log=FrozenBD02DegreeJoin1341x129.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1470x152.olean FrozenBD02DegreeJoin1470x152.lean 
+exit=0 log=FrozenBD02DegreeJoin1470x152.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1622x205.olean FrozenBD02DegreeJoin1622x205.lean 
+exit=0 log=FrozenBD02DegreeJoin1622x205.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1827x281.olean FrozenBD02DegreeJoin1827x281.lean 
+exit=0 log=FrozenBD02DegreeJoin1827x281.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin2108x400.olean FrozenBD02DegreeJoin2108x400.lean 
+exit=0 log=FrozenBD02DegreeJoin2108x400.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin0x512.olean FrozenBD02DegreeJoin0x512.lean 
+exit=0 log=FrozenBD02DegreeJoin0x512.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin512x513.olean FrozenBD02DegreeJoin512x513.lean 
+exit=0 log=FrozenBD02DegreeJoin512x513.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02DegreeJoin1025x1483.olean FrozenBD02DegreeJoin1025x1483.lean 
+exit=0 log=FrozenBD02DegreeJoin1025x1483.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 -o FrozenBD02Graph.olean FrozenBD02Graph.lean 
+exit=0 log=FrozenBD02Graph.log
+$ timeout -k 15s 20m lean --threads=1 -s 65536 /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/BD02/Final.lean 
+exit=0 log=final.log
+$ python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/BD02/audit.py /home/runner/work/_temp/receipts/final.log 
+exit=0 log=final-audit.log

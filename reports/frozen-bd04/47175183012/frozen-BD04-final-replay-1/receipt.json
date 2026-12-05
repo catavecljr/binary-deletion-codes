@@ -1,0 +1,71 @@
+{
+  "head": "91c88fba552ae7121fde5b394a99b3566918df62",
+  "run_id": 47175183012,
+  "run_attempt": 1,
+  "job": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47175183012/job/144523806824",
+  "job_name": "degrees / assemble",
+  "job_conclusion": "success",
+  "executed_steps": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "name": "Run ./.github/actions/frozen-degree-env",
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "name": "Run bash 05-LEAN/Frozen/degree_stage.sh assemble",
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "name": "Joint frozen file replay on the same checked commit",
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "conclusion": "success"
+    },
+    {
+      "number": 18,
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "conclusion": "success"
+    },
+    {
+      "number": 19,
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "artifact": 15769630361,
+  "artifact_name": "frozen-BD04-final-replay-1",
+  "zip_digest": "sha256:d31f073afe09ac237c86ba0546a0eeb6f6420605a18043ae8780dbb4d09208a4",
+  "zip_bytes": 714813,
+  "zip_members": 1891,
+  "commands_with_exit_zero": 1333
+}

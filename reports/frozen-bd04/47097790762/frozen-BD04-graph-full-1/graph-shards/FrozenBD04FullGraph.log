@@ -1,0 +1,6 @@
+{"module": "FrozenBD04FullGraph", "command": "lean --threads=1 -s 131072 -o FrozenBD04FullGraph.olean FrozenBD04FullGraph.lean", "exit": 0, "elapsed_s": 1.626}
+BinaryDeletion.Frozen.BD04.frozenCells (i : ℕ) :
+  i < 9438 → ∀ j < 9438, (rowAtRank i).testBit j = edge ballAt rankToIndex i j
+'BinaryDeletion.Frozen.BD04.frozenCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryDeletion.Frozen.BD04.frozenRanks (i : ℕ) : i < 9438 → checkRank rankToIndex indexToRank degreeAtRank 9438 i = true
+'BinaryDeletion.Frozen.BD04.frozenRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
