@@ -1,0 +1,6 @@
+✔ [1466/1475] Built BinaryDeletionFormalization.Definitions (891ms)
+✔ [1468/1475] Built BinaryDeletionFormalization.CliqueSearch (948ms)
+✔ [1470/1475] Built BinaryDeletionFormalization.Reduction (819ms)
+✔ [1472/1475] Built BinaryDeletionFormalization.BitMasks (888ms)
+✔ [1474/1475] Built BinaryDeletionFormalization.FrozenGraph (708ms)
+Build completed successfully (1475 jobs).

@@ -1,0 +1,3 @@
+BinaryDeletion.Frozen.BD02.frozenDegrees (i : ℕ) (hi : i < 2508) :
+  FrozenGraphCertificate.checkDegree rowAtRank degreeAtRank 2508 i = true
+'BinaryDeletion.Frozen.BD02.frozenDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]

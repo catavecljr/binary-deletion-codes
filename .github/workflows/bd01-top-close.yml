@@ -1,0 +1,101 @@
+name: BD-01 top-level kernel replay
+
+on:
+  push:
+    branches: [collab/v1-frozen-resume]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  PROOF: 05-LEAN/Frozen/BD01Hosted
+  PROJECT: 05-LEAN/source/Lean-Formalization
+  PROOF_SHA: 2160185de245da94f697e7a6cc08377f41b0ddce
+  GRAPH_SHA: 817f34faeaaee435a253363d924f1d2dd0163065
+
+jobs:
+  close:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind checkout and unchanged proof sources
+        run: |
+          mkdir "$RUNNER_TEMP/receipt"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/receipt/tested-sha.txt"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code "$GRAPH_SHA" HEAD -- "$PROJECT" "$PROOF" 03-VERIFIER \
+            ":(exclude)$PROOF/unpack-handoff.py" ":(exclude)$PROOF/diagnose-close.py"
+      - name: Verify archived ZIPs and collect disjoint proof objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15914925467/zip" > handoff.zip
+          python3 -Bu "$GITHUB_WORKSPACE/$PROOF/unpack-handoff.py" handoff.zip verified | tee receipt/input-sha256.txt
+          test "$(cat verified/bd01-recovered-graph/proof-head.txt)" = "$PROOF_SHA"
+          test "$(cat verified/bd01-recovered-graph/recovery-head.txt)" = "$GRAPH_SHA"
+          cd "$GITHUB_WORKSPACE"
+          tar --zstd -xf "$RUNNER_TEMP/verified/bd01-prepared/prepared.tar.zst" -C "$PROOF"
+          tar --zstd -xf "$RUNNER_TEMP/verified/bd01-recovered-graph/graph.tar.zst" -C "$PROOF"
+          python3 -B "$PROOF/collect-hosted.py" "$RUNNER_TEMP/verified" | tee "$RUNNER_TEMP/receipt/collection.log"
+          df -h .
+      - name: Recover the 82 verified root joins from the diagnostic run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15915847330/zip" > first-close.zip
+          echo '08d468582c4e514ed2f832c03d00cd36fbe904ee209b3758db84d5cdbe098e2d  first-close.zip' | sha256sum -c -
+          unzip -q first-close.zip -d first-close
+          test "$(cat first-close/tested-sha.txt)" = 86207202f740710414043f74d50094a822f9a0f8
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: deps
+        with:
+          path: |
+            ~/.elan
+            05-LEAN/source/Lean-Formalization/.lake
+          key: bd01-top-close-deps-ubuntu24-lean436-2160185
+      - name: Install pinned dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        run: bash "$PROOF/hosted.sh" dependencies
+      - name: Reproduce BD01Subtree0 and audit the closure
+        run: |
+          bash "$PROOF/hosted.sh" restore
+          cd "$PROJECT"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version | tee "$RUNNER_TEMP/receipt/lean-version.txt"
+          grep -F 'version 4.36.0' "$RUNNER_TEMP/receipt/lean-version.txt"
+          lake env python3 -B -u "$GITHUB_WORKSPACE/$PROOF/diagnose-close.py" "$RUNNER_TEMP/receipt" \
+            --reuse-root-joins "$RUNNER_TEMP/first-close"
+      - name: Save completed root joins
+        if: always()
+        run: |
+          cd "$PROOF/wide-bd01" || exit 0
+          find . -maxdepth 1 -name 'bd01At0Part*.olean' -printf '%f\0' > "$RUNNER_TEMP/joins.list"
+          if [[ -s "$RUNNER_TEMP/joins.list" ]]; then
+            tar --zstd --null -T "$RUNNER_TEMP/joins.list" -cf "$RUNNER_TEMP/receipt/root-joins.tar.zst"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: bd01-close-diagnostics-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: bd01-frozen-exact
+          path: |
+            ${{ runner.temp }}/receipt/*.log
+            ${{ runner.temp }}/receipt/*.json
+            ${{ runner.temp }}/receipt/*.txt
+          retention-days: 14
+          if-no-files-found: error

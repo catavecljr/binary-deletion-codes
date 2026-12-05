@@ -1,0 +1,8 @@
+ranks=6 outputs=3 blocks=2 ordered_pairs=36 last_block=2
+{"module": "FrozenFullGraphFixture", "command": "lean --threads=1 -s 131072 -o FrozenFullGraphFixture.olean FrozenFullGraphFixture.lean", "exit": 0, "elapsed_s": 0.962}
+{"module": "FrozenBD04FullGraphInputs", "command": "lean --threads=1 -s 131072 -o FrozenBD04FullGraphInputs.olean FrozenBD04FullGraphInputs.lean", "exit": 0, "elapsed_s": 0.981}
+{"module": "FrozenBD04FullGraphBlock00000", "command": "lean --threads=1 -s 131072 -o FrozenBD04FullGraphBlock00000.olean FrozenBD04FullGraphBlock00000.lean", "exit": 0, "elapsed_s": 1.055}
+{"module": "FrozenBD04FullGraphBlock00004", "command": "lean --threads=1 -s 131072 -o FrozenBD04FullGraphBlock00004.olean FrozenBD04FullGraphBlock00004.lean", "exit": 0, "elapsed_s": 1.086}
+{"module": "FrozenBD04FullGraph", "command": "lean --threads=1 -s 131072 -o FrozenBD04FullGraph.olean FrozenBD04FullGraph.lean", "exit": 0, "elapsed_s": 0.895}
+'BinaryDeletion.Frozen.BD04.frozenCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.Frozen.BD04.frozenRanks' depends on axioms: [propext, Classical.choice, Quot.sound]

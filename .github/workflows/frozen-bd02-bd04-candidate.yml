@@ -1,0 +1,42 @@
+name: Frozen BD-02 and BD-04 candidate verification
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bd02:
+    uses: ./.github/workflows/frozen-bd02.yml
+
+  bd04-joint:
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/frozen-degree-shards.yml
+    with:
+      reuse_degree_parts: false
+      joint: true
+
+  bd04-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/frozen-degree-env
+      - name: Run cardinality and colour-cutoff fixtures
+        run: bash 05-LEAN/Frozen/check.sh "$RUNNER_TEMP/controls/tree" tree
+      - name: Replay the frozen positive control and mutations
+        run: bash 05-LEAN/Frozen/check.sh "$RUNNER_TEMP/controls/replay" replay
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frozen-BD04-controls-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/controls
+          if-no-files-found: error

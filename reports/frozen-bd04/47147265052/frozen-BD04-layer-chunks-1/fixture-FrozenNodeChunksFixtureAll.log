@@ -1,0 +1,3 @@
+BinaryDeletion.Frozen.BD04.NodeChunks.consumes : replayIndexed rowAtRank 8 3 frozenBytes = some 3
+'BinaryDeletion.Frozen.BD04.NodeChunks.consumes' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_seconds=0.63 max_rss_kb=1721844

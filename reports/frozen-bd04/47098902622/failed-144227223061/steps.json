@@ -1,0 +1,62 @@
+{
+  "run_id": 47098902622,
+  "job": {
+    "id": 144227223061,
+    "name": "check (degrees)",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47098902622,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Install the pinned project environment",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Build and check frozen format fixtures",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 4
+      },
+      {
+        "name": "Save outputs and numeric exits",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 5
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 10
+      },
+      {
+        "name": "Complete job",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 11
+      }
+    ]
+  },
+  "run_artifacts": [
+    {
+      "id": 15713139083,
+      "name": "frozen-BD04-input-order-1",
+      "digest": "sha256:e2f5217da24aae3d2bf0b52cf0485cd70fbd19318fa29a3ab029dd0ef2eb5f43"
+    }
+  ]
+}

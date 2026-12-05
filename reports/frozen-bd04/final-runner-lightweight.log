@@ -1,0 +1,11 @@
+$ python -B pr4-check-final-routing.py (temporary Git and parser fixtures)
+routing: ordinary evidence change 0 lanes; explicit final trailer 1 lane
+synthetic parser fixture permitted: exit=0
+synthetic parser fixture incomplete: exit=1
+synthetic parser fixture extra_axiom: exit=1
+synthetic parser fixture conditional: exit=1
+exit=0
+$ bash -n 05-LEAN/Frozen/check_final_replay.sh
+exit=0
+$ bash -n 05-LEAN/Frozen/check.sh
+exit=0

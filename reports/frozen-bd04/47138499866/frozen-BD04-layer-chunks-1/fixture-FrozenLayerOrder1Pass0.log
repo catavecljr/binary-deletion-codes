@@ -1,0 +1,18 @@
+FrozenLayerOrder1Pass0.lean:17:58: error: unsolved goals
+case left
+⊢ layer rowAtRank 0 pSlice0 = (aSlice0, bSlice0)
+
+case boundary
+⊢ afterSlice rowAtRank 0 pSlice0 = 144
+
+case right
+⊢ layer rowAtRank 144 p1 = (a1, b1)
+FrozenLayerOrder1Pass0.lean:20:2: error: expected token
+FrozenLayerOrder1Pass0.lean:24:48: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FrozenLayerOrder1Pass0.lean:24:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Command exited with non-zero status 1
+elapsed_seconds=0.64 max_rss_kb=1705640

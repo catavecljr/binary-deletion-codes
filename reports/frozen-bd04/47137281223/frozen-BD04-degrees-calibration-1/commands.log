@@ -1,0 +1,14 @@
+$ git rev-parse HEAD 
+exit=0 log=head.log
+$ test efebd1c368d9913309a861a5ca4aa26df6379a98 = efebd1c368d9913309a861a5ca4aa26df6379a98 
+exit=0 log=candidate.log
+$ lean --version 
+exit=0 log=version.log
+$ lake build BinaryDeletionFormalization.FrozenCoverage BinaryDeletionFormalization.FrozenDegree 
+exit=0 log=basis.log
+$ python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/generate_graph_certificate.py /home/runner/work/_temp/bd04-final --inputs-only 
+exit=0 log=graph-source.log
+$ lean --threads=1 -o FrozenBD04GraphInputs.olean FrozenBD04GraphInputs.lean 
+exit=0 log=graph-literals.log
+$ python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_degrees.py /home/runner/work/_temp/bd04-final --mode calibrate --bundle /home/runner/work/_temp/degree-parts 
+exit=0 log=first-block.log

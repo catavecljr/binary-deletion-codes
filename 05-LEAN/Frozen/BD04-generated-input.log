@@ -1,0 +1,12 @@
+2026-12-03T18:17:46+08:00
+baseline HEAD 052ff24de9f7c620005652ba4e153d5585e2d256
+$ python -B 05-LEAN/Frozen/bind_bd04.py E:\科研学术\AI4Math\.tools\bd04-input-module --generate-only
+$ git -C E:\科研学术\AI4Math\二元删除码\binary-deletion-frozen-bd04 cat-file blob 13f2aa36b5cafde4ed13be43c37e7df21061eb8e:03-VERIFIER/original/DC/certificate/balls_14_5.bin
+exit=0 length=604032 sha256=577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223 worktree_equal=true
+$ git -C E:\科研学术\AI4Math\二元删除码\binary-deletion-frozen-bd04 cat-file blob 13f2aa36b5cafde4ed13be43c37e7df21061eb8e:03-VERIFIER/original/DC/certificate/no_clique_tree_14_5.bin
+exit=0 length=48 sha256=5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e worktree_equal=true
+E:\科研学术\AI4Math\.tools\bd04-input-module\FrozenBD04Inputs.lean sha256=3f1eec776420ae8277d7a1877a6a7d186c84daecc36820bc00004d44b0b524a2
+exit=0
+Independent Python literal readback. Roundtrip from the newly generated Lean module runs on the hosted runner.
+ballBytes: chunks=148 bytes=604032 sha256=577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223 literal_roundtrip_equal=true
+treeBytes: chunks=1 bytes=48 sha256=5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e literal_roundtrip_equal=true

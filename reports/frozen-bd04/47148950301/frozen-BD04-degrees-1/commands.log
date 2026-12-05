@@ -1,0 +1,32 @@
+$ git rev-parse HEAD 
+exit=0 log=head.log
+$ test 921b881a0b615bfd4dc280eb4ba78ab6a09cbb70 = 921b881a0b615bfd4dc280eb4ba78ab6a09cbb70 
+exit=0 log=candidate.log
+$ lean --version 
+exit=0 log=version.log
+$ lake build BinaryDeletionFormalization.FrozenCoverage BinaryDeletionFormalization.FrozenDegree 
+exit=0 log=basis.log
+$ sha256sum --check --strict SHA256SUMS 
+exit=0 log=shared-hashes.log
+$ test 47137281223 = 47137281223 
+exit=0 log=producer-run.log
+$ test assemble = assemble 
+exit=0 log=producer-stage.log
+$ gh api repos/catavecljr/binary-deletion-codes/actions/runs/47137281223/artifacts\?per_page=100 
+exit=0 log=producer-objects.log
+$ jq --exit-status --slurpfile index /home/runner/work/binary-deletion-codes/binary-deletion-codes/reports/frozen-bd04/47137281223/object-artifact-index.json $'\n        def identity: [.id, .name, .size_in_bytes, .digest, .workflow_run.head_sha];\n        ([.artifacts[] | select(.name | startswith("bd04-degree-")) |\n          select(.expired == false) | identity] | sort) ==\n        ([$index[0][] | identity] | sort)' /home/runner/work/_temp/degree-receipt/producer-objects.log 
+exit=0 log=producer-identities.log
+$ test efebd1c368d9913309a861a5ca4aa26df6379a98 = efebd1c368d9913309a861a5ca4aa26df6379a98 
+exit=0 log=shared-candidate.log
+$ git diff --exit-code efebd1c368d9913309a861a5ca4aa26df6379a98 921b881a0b615bfd4dc280eb4ba78ab6a09cbb70 -- 05-LEAN/source/Lean-Formalization/lean-toolchain 05-LEAN/source/Lean-Formalization/.bootstrap/upstream-config 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD01Data.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BD01Model.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BallDP.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BallTable.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/BitMasks.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/CliqueSearch.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/CliqueSplit.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/Definitions.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/EdgeTable.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenBalls.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenCoverage.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenDegree.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenGraph.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenGraphCertificate.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/NatTable.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/OwnerTable.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/PackedBallTable.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/RankTable.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/Reduction.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/ResidualModel.lean 05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/WordTable.lean 
+exit=0 log=producer-sources.log
+$ python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/generate_graph_certificate.py /home/runner/work/_temp/current-graph --inputs-only 
+exit=0 log=regenerate-graph.log
+$ cmp /home/runner/work/_temp/current-graph/FrozenBD04GraphInputs.lean /home/runner/work/_temp/degree-inputs/FrozenBD04GraphInputs.lean 
+exit=0 log=graph-source-match.log
+$ cmp /home/runner/work/_temp/current-graph/FrozenBD04OrderedRows.bin /home/runner/work/_temp/degree-inputs/FrozenBD04OrderedRows.bin 
+exit=0 log=graph-bytes-match.log
+$ cmp /home/runner/work/_temp/degree-inputs/lean-version.txt /home/runner/work/_temp/degree-receipt/version.log 
+exit=0 log=shared-toolchain.log
+$ python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_degrees.py /home/runner/work/_temp/bd04-final --mode assemble --shards 8 --bundle /home/runner/work/_temp/degree-parts --proof-head efebd1c368d9913309a861a5ca4aa26df6379a98 
+exit=0 log=assemble.log

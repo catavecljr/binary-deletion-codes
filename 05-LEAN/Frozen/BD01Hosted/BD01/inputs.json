@@ -1,0 +1,18 @@
+{
+  "case": 1,
+  "n": 12,
+  "t": 3,
+  "target": 11,
+  "vertices": 3498,
+  "edges": 2378777,
+  "ball_bytes": 223872,
+  "ball_sha256": "322311812246b942f57167f7623339214521f185539aed358ff08ef80f8a4222",
+  "tree_bytes": 1990243,
+  "tree_sha256": "9413e72ddf4bf5a0f8e9a0bcbbde3a5ce75dbfd91c390423ab6b4fc5afa74100",
+  "stride": 438,
+  "ranked_sha256": "bec694a860031c444ee0da0860202060f54df162640114c5df6d1f2bba9b2912",
+  "original_sha256": "d7648fa683533f31344cd7e464404d578ee92f9f6a3479939531c10989fab851",
+  "labels": [
+    1
+  ]
+}

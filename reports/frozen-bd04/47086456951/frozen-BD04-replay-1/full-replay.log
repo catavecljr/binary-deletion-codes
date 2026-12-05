@@ -1,0 +1,11 @@
+decoded masks=9438 bytes=604032
+complete candidate comparison=true
+partial ball: accepted=false
+swapped balls: accepted=false
+duplicate ball: accepted=false
+vertices=9438 target=5 input_bytes=48 replay=some 48
+truncated: none
+trailing: none
+illegal root tag: none
+false root leaf: none
+missing required child: none

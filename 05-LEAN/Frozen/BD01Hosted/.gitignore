@@ -1,0 +1,14 @@
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+*.pyc
+__pycache__/
+/wide-bd01/
+/plan/
+/logs/
+/BD01/balls.bin
+/BD01/tree.bin
+/BD01RootAudit.lean
+/BD01-rank-parts.txt

@@ -1,0 +1,41 @@
+name: Frozen BD03 and BD05 source replay
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Replay frozen ${{ matrix.instance }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        instance: [BD03, BD05]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install elan
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay package and verify the kernel declarations
+        env:
+          INSTANCE: ${{ matrix.instance }}
+          LEAN_NUM_THREADS: 2
+        run: bash ci/replay-frozen-source-package.sh "$INSTANCE" "$RUNNER_TEMP/frozen-receipts"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frozen-${{ matrix.instance }}-receipts-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/frozen-receipts
+          if-no-files-found: error
