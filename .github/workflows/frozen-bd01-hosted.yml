@@ -2,7 +2,8 @@ name: BD-01 original-byte Lean replay
 
 on:
   push:
-    branches: [ci/bd01-frozen-hosted-replay, collab/v1-frozen-candidate]
+    branches: [ci/bd01-frozen-hosted-replay]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
