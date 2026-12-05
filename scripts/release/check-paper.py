@@ -7,8 +7,17 @@ import sys
 def check_proof_scope(text, label):
     normalized = " ".join(text.split())
     normalized = re.sub(r"BD[-‐‑] *(\d{2})", r"BD-\1", normalized)
+    start = normalized.find("9.1. Reproduction and proof scope")
+    stop = normalized.find("References", start)
+    if start < 0 or stop < 0:
+        sys.exit(f"{label} missing Section 9.1 or References")
+    normalized = normalized[start:stop]
     required = (
         "structured certificates",
+        "Independent replay of the original files",
+        "Lean replay of the original frozen files",
+        "1,990,243",
+        "release candidate",
         "BD-02 and BD-04 use integer weights",
         "BD-03 and BD-05 use branching and colouring",
     )
@@ -62,4 +71,7 @@ if len(sys.argv) > 2:
         if sorted(words) != sorted(row["witness"]["words"]):
             sys.exit(f"PDF appendix mismatch for ({row['n']},{row['t']})")
     check_proof_scope(rendered, "PDF")
-    print("PDF: all ten digests and all five appendix witness groups match the replay")
+    word_count = sum(len(row["witness"]["words"]) for row in rows)
+    if word_count != 38:
+        sys.exit(f"Expected 38 witness words across five cases, got {word_count}")
+    print(f"PDF: all {len(digests)} full digests and {word_count} witness words match the replay")

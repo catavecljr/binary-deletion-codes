@@ -33,10 +33,12 @@ mkdir "$tmp/frozen"
 run freeze-archive git archive -o "$tmp/freeze.tar" "$frozen"
 run freeze-extract tar -xf "$tmp/freeze.tar" -C "$tmp/frozen"
 run freeze-verify python3 -B "$tmp/frozen/00-FREEZE/verify_sha256.py"
+run freeze-count grep -Fx 'PASS 173 payload files, SHA-256' "$out/freeze-verify.stdout"
 run python-env python3 -m venv "$tmp/venv"
 py="$tmp/venv/bin/python"
 run install-pytest "$py" -m pip install pytest==8.3.5
 run pytest "$py" -B -m pytest -q -p no:cacheprovider 03-VERIFIER/original/DC/verifier/test_verifier.py
+run pytest-count grep -E '^5 passed(, [0-9]+ warnings?)? in [0-9.]+s$' "$out/pytest.stdout"
 run replay "$py" -B 03-VERIFIER/independent/audit.py
 run manuscript-check "$py" -B scripts/release/check-paper.py "$out/replay.stdout"
 
@@ -46,10 +48,13 @@ run install-paper-tools sudo apt-get -q -y --no-install-recommends install \
 run pandoc-version pandoc --version
 run tex-version xelatex --version
 cp paper/manuscript.md "$out/manuscript.md"
-run paper pandoc --from=markdown+tex_math_single_backslash --pdf-engine=xelatex \
-    --no-highlight -V documentclass=amsart -V "CJKmainfont=Noto Serif CJK SC" -V geometry:margin=22mm -V fontsize=10pt "$out/manuscript.md" -o "$out/manuscript.pdf"
+paper_args=(--from=markdown+tex_math_single_backslash --pdf-engine=xelatex --no-highlight
+  -V documentclass=amsart -V "CJKmainfont=Noto Serif CJK SC" -V geometry:margin=22mm -V fontsize=10pt)
+run paper-tex pandoc "${paper_args[@]}" --standalone --to=latex "$out/manuscript.md" -o "$out/manuscript.tex"
+run paper pandoc "${paper_args[@]}" "$out/manuscript.md" -o "$out/manuscript.pdf"
 run pdf-info pdfinfo "$out/manuscript.pdf"
-run pdf-text pdftotext -layout "$out/manuscript.pdf" "$tmp/paper.txt"
-run pdf-check "$py" -B scripts/release/check-paper.py "$out/replay.stdout" "$tmp/paper.txt"
+run pdf-text pdftotext -layout "$out/manuscript.pdf" "$out/manuscript.txt"
+run pdf-check "$py" -B scripts/release/check-paper.py "$out/replay.stdout" "$out/manuscript.txt"
+cp paper/REPRODUCE.md "$out/REPRODUCE.md"
 
 (cd "$out" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
