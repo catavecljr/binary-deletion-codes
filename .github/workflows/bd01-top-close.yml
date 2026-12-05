@@ -46,6 +46,15 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/verified/bd01-recovered-graph/graph.tar.zst" -C "$PROOF"
           python3 -B "$PROOF/collect-hosted.py" "$RUNNER_TEMP/verified" | tee "$RUNNER_TEMP/receipt/collection.log"
           df -h .
+      - name: Recover the 82 verified root joins from the diagnostic run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15915847330/zip" > first-close.zip
+          echo '08d468582c4e514ed2f832c03d00cd36fbe904ee209b3758db84d5cdbe098e2d  first-close.zip' | sha256sum -c -
+          unzip -q first-close.zip -d first-close
+          test "$(cat first-close/tested-sha.txt)" = 86207202f740710414043f74d50094a822f9a0f8
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         id: deps
         with:
@@ -63,7 +72,8 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version | tee "$RUNNER_TEMP/receipt/lean-version.txt"
           grep -F 'version 4.36.0' "$RUNNER_TEMP/receipt/lean-version.txt"
-          lake env python3 -B -u "$GITHUB_WORKSPACE/$PROOF/diagnose-close.py" "$RUNNER_TEMP/receipt"
+          lake env python3 -B -u "$GITHUB_WORKSPACE/$PROOF/diagnose-close.py" "$RUNNER_TEMP/receipt" \
+            --reuse-root-joins "$RUNNER_TEMP/first-close"
       - name: Save completed root joins
         if: always()
         run: |

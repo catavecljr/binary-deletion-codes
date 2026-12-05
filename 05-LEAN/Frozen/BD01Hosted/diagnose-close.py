@@ -22,6 +22,32 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def top_memory_mib():
+    meminfo = Path("/proc/meminfo").read_text().splitlines()
+    available = int(next(s for s in meminfo if s.startswith("MemAvailable:")).split()[1]) // 1024
+    group = Path("/sys/fs/cgroup")
+    if (group / "memory.max").is_file():
+        limit = (group / "memory.max").read_text().strip()
+        if limit != "max":
+            spare = int(limit) - int((group / "memory.current").read_text())
+            available = min(available, spare // (1024 * 1024))
+    return max(1, min(9216, available * 2 // 3))
+
+
+def restore_joins(previous, parts):
+    package = previous / "root-joins.tar.zst"
+    members = subprocess.check_output(["tar", "--zstd", "-tf", package], text=True).splitlines()
+    if (json.loads((previous / "root-parts.json").read_bytes()) != parts
+            or sorted(members) != sorted(name + ".olean" for name in parts)):
+        raise ValueError("archived joins differ from the prepared manifest")
+    for name in parts:
+        record = json.loads((previous / (name + ".json")).read_bytes())
+        source = WIDE / (name + ".lean")
+        if record["returncode"] != 0 or hashlib.sha256(source.read_bytes()).hexdigest() != record["source_sha256"]:
+            raise ValueError(f"unverified source or failed join: {name}")
+    subprocess.run(["tar", "--zstd", "-xf", package, "-C", WIDE], check=True)
+
+
 def system_snapshot():
     values = {}
     for path in ("/proc/meminfo", "/proc/self/limits", "/proc/self/cgroup",
@@ -103,6 +129,7 @@ def run(name, command, cwd, env, receipts, source=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("receipt_dir", type=Path)
+    parser.add_argument("--reuse-root-joins", type=Path, help="verified previous close diagnostics")
     args = parser.parse_args()
     if platform.system() != "Linux":
         parser.error("the diagnostic requires Linux wait4 and /proc")
@@ -124,9 +151,9 @@ def main():
     write_json(receipts / "resources-before.json", system_snapshot())
     run("lean-version", [lean, "--version"], WIDE, env, receipts)
 
-    def compile_module(name, directory, limited=True):
+    def compile_module(name, directory, memory):
         source = directory / f"{name}.lean"
-        flags = ["-M", "3800"] if limited else []
+        flags = ["-M", str(memory)] if memory is not None else []
         command = [lean, "-j1", "-s65536", *flags, "-o", f"{name}.olean", source.name]
         run(name, command, directory, env, receipts, source)
         if not (directory / f"{name}.olean").is_file():
@@ -140,13 +167,18 @@ def main():
             if not (WIDE / f"{child}.olean").is_file():
                 raise FileNotFoundError(f"{part} requires the restored shard object {child}.olean")
     write_json(receipts / "root-parts.json", parts)
-    # These joins were compiled in the failed close job; only their children were archived.
-    for part in parts:
-        compile_module(part, WIDE)
+    if args.reuse_root_joins:
+        restore_joins(args.reuse_root_joins, parts)
+        prior_sha = (args.reuse_root_joins / "tested-sha.txt").read_text().strip()
+        write_json(receipts / "reused-joins.json", {"tested_sha": prior_sha, "parts": parts})
+        print(f"Restored {len(parts)} verified root joins from {prior_sha}", flush=True)
+    else:
+        for part in parts:
+            compile_module(part, WIDE, 3800)
     for name, directory in (("BD01Subtree0", WIDE), ("BD01ReplayPartitioned", WIDE),
                             ("BD01FrozenExact", ROOT)):
         shutil.copyfile(directory / f"{name}.lean", receipts / f"{name}.lean")
-        compile_module(name, directory, limited=directory == WIDE)
+        compile_module(name, directory, top_memory_mib() if directory == WIDE else None)
     run("axioms", [sys.executable, "-B", str(ROOT / "hosted-axioms.py"),
                    str(receipts / "BD01FrozenExact.log")], ROOT, env, receipts)
     write_json(receipts / "resources-after.json", system_snapshot())
