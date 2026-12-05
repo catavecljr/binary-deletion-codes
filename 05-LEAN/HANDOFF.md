@@ -1,5 +1,9 @@
 # Binary Deletion Codes 协作接续
 
+[正式发布 v1.0.0](https://github.com/catavecljr/binary-deletion-codes/releases/tag/v1.0.0) 已完成五例原始字节的同版 Lean 验收，受检提交为 `6d050627fb59495f339af65e9a364f4f48c4afb9`。[联合运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47487583449) · [Windows 本机验收](https://github.com/catavecljr/binary-deletion-codes/releases/download/v1.0.0/windows-local-validation-v1.0.0.zip)
+
+以下为原协作记录。
+
 2026-12-03 北京时间。本轮进度以 `research/progress` 为汇总入口，原始计算成果见 [v0.1.0 冻结版](https://github.com/catavecljr/binary-deletion-codes/releases/tag/v0.1.0)。
 
 | 命题 | 此前证据 | 修订候选 |

@@ -1,6 +1,6 @@
 # Five Exact Optima for Short Binary Deletion-Correcting Codes
 
-Research integration branch. Each instance includes an explicit codebook and a replayable upper-bound certificate. The initial public snapshot is tagged `v0.1.0`. See the [delivery status](DELIVERY-STATUS.md) for the manuscript, verification evidence and release gates.
+[Download v1.0.0](https://github.com/catavecljr/binary-deletion-codes/releases/tag/v1.0.0) for the verified source, manuscript PDF, proof receipts and checksums. Each instance includes an explicit codebook and a replayable upper-bound certificate. The initial public computation snapshot is tagged `v0.1.0`. See [delivery status](DELIVERY-STATUS.md) for verification evidence.
 
 | Instance | Word length | Deletions | Exact size | Excluded residual clique |
 |---|---:|---:|---:|---:|
@@ -10,7 +10,7 @@ Research integration branch. Each instance includes an explicit codebook and a r
 | BD-04 | 14 | 5 | 6 | 5 |
 | BD-05 | 15 | 5 | 7 | 6 |
 
-A code corrects up to *t* arbitrary deletions when every possible received subsequence determines at most one transmitted word. For words of a fixed length *n*, this is equivalent to requiring disjoint sets of length *n − t* subsequences. Under this definition, the five optima above have independently replayed finite computation certificates. For all five instances, the research candidate also has an unconditional Lean optimum theorem with a type and axiom audit. The [Lean evidence summary](05-LEAN/LEAN-STATUS.md) and [delivery status](DELIVERY-STATUS.md) distinguish the structured Lean proofs, independent Python replay of the original files, and BD-04 Lean receipts.
+A code corrects up to *t* arbitrary deletions when every possible received subsequence determines at most one transmitted word. For words of a fixed length *n*, this is equivalent to requiring disjoint sets of length *n − t* subsequences. Under this definition, the five optima above have independently replayed finite computation certificates. For each instance, v1.0.0 includes a Lean proof of complete consumption of the original frozen proof tree, a no-clique theorem and an unconditional optimum theorem. The [Lean evidence summary](05-LEAN/LEAN-STATUS.md) links the type and axiom audits, and [delivery status](DELIVERY-STATUS.md) links the independent Python and Windows verification receipts.
 
 ## Reproduce the certificates
 

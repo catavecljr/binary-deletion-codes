@@ -1,4 +1,10 @@
-# Public research snapshot v0.1.0
+# Publication history
+
+## v1.0.0
+
+The [official release](https://github.com/catavecljr/binary-deletion-codes/releases/tag/v1.0.0) includes the source and reproduction bundle for the five original-byte Lean proofs, the revised manuscript PDF, local Windows verification receipts, and SHA-256 checksums. The tested commit is `6d050627fb59495f339af65e9a364f4f48c4afb9`. The [earlier Zenodo record](https://doi.org/10.5281/zenodo.24794763) identifies the review artifact. The GitHub release identifies the v1.0.0 proof bundle.
+
+## Public research snapshot v0.1.0
 
 This independent repository publishes the mathematical source, construction data, Python proof-tree generator and checkers, five exact computation certificates, literature notes and both Lean project drafts from the December 3, 2026 research freeze.
 

@@ -2,7 +2,13 @@
 
 The frozen toolchain is Lean 4.36.0 with Lake 5.0.0-src+611c117. Mathlib v4.36.0 is pinned at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
-## Current research candidate
+## v1.0.0 original-file verification
+
+[Released v1.0.0](https://github.com/catavecljr/binary-deletion-codes/releases/tag/v1.0.0) at `6d050627fb59495f339af65e9a364f4f48c4afb9` proves complete consumption of the original five byte trees (1,990,243, 75, 9,548, 48 and 2,668 bytes), the corresponding no-clique results, and the five unconditional optima (12, 6, 7, 6 and 7). The audited declarations use `propext`, `Classical.choice`, and `Quot.sound`.
+
+The [unified Actions run](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47487583449) and [Windows receipts](https://github.com/catavecljr/binary-deletion-codes/releases/download/v1.0.0/windows-local-validation-v1.0.0.zip) record the results, including the original, malformed and legal-tag controls. The [release criteria](RELEASE-ACCEPTANCE.md) specify the input and proof bindings.
+
+## Earlier research candidate
 
 1. **Lean, five structured-certificate proofs.** At [candidate `9d44813`](https://github.com/catavecljr/binary-deletion-codes/commit/9d44813b46f8a043afc9858f045692a8ceb630f4), the kernel checked all five unconditional optimum theorems (12, 6, 7, 6, 7). The [type and axiom receipts](../reports/shift-20261203-1515/candidate-lean/9d44813) report only `propext`, `Classical.choice` and `Quot.sound`. See [the formalization source](source/Lean-Formalization).
 2. **Python, five original byte streams.** The independent verifier regenerates the five graphs and replays the original on-disk proof trees. See [reproduction](../reproduce.py) and the [delivery receipts](../DELIVERY-STATUS.md).
