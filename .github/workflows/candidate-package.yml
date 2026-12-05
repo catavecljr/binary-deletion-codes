@@ -1,5 +1,7 @@
 name: Candidate materials
 on:
+  push:
+    branches: [ci/v1-frozen-materials]
   workflow_call:
     inputs:
       assemble:

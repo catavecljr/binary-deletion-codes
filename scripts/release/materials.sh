@@ -44,7 +44,8 @@ run manuscript-check "$py" -B scripts/release/check-paper.py "$out/replay.stdout
 
 run apt-update sudo apt-get -q update
 run install-paper-tools sudo apt-get -q -y --no-install-recommends install \
-    pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern fonts-noto-cjk poppler-utils
+    pandoc texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended lmodern fonts-noto-cjk poppler-utils
+run xecjk-style kpsewhich xeCJK.sty
 run pandoc-version pandoc --version
 run tex-version xelatex --version
 cp paper/manuscript.md "$out/manuscript.md"
