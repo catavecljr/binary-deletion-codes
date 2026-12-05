@@ -83,9 +83,17 @@ def main():
             receipt["gurobi_run"] = entry
             if "error" in entry:
                 require("size-limited license" in entry["error"], entry["error"])
-            elif entry["status"] == "OPTIMAL":
-                require(entry["valid"] and entry["lower_bound"] == entry["upper_bound"] == 7,
-                        "unexpected Gurobi result")
+                receipt["gurobi_outcome"] = "license_limit_no_bounds"
+            else:
+                status = entry["status"]
+                require(status in {"OPTIMAL", "TIME_LIMIT", "NODE_LIMIT", "SOLUTION_LIMIT", "INTERRUPTED"},
+                        f"unexpected Gurobi status {status}")
+                lower, upper = entry["lower_bound"], entry["upper_bound"]
+                require(0 <= lower <= 7 and (lower == 0 or entry["valid"]), "invalid Gurobi incumbent")
+                require(upper is None or upper >= 7 - 1e-7, "invalid Gurobi upper bound")
+                if status == "OPTIMAL":
+                    require(lower == upper == 7, "unexpected Gurobi optimum")
+                receipt["gurobi_outcome"] = status
         receipt["verified"] = True
     finally:
         (OUT / "receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n",
