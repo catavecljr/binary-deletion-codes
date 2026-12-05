@@ -1,0 +1,61 @@
+✔ [1471/1487] Built BinaryDeletionFormalization.Definitions (665ms)
+✔ [1476/1545] Built BinaryDeletionFormalization.CliqueSearch (753ms)
+✔ [1523/1549] Built BinaryDeletionFormalization.NatTable (197ms)
+✔ [1525/1549] Built BinaryDeletionFormalization.Reduction (731ms)
+✔ [1526/1549] Built BinaryDeletionFormalization.RankTable (2.1s)
+✔ [1530/1559] Built BinaryDeletionFormalization.WordTable (1.9s)
+✔ [1534/1559] Built BinaryDeletionFormalization.OwnerTable (1.1s)
+✔ [1536/1559] Built BinaryDeletionFormalization.BallTable (3.0s)
+✔ [1537/1559] Built BinaryDeletionFormalization.BitMasks (758ms)
+✔ [1542/1559] Built BinaryDeletionFormalization.BD01Model (2.1s)
+✔ [1543/1559] Built BinaryDeletionFormalization.PackedBallTable (708ms)
+✔ [1548/1559] Built BinaryDeletionFormalization.CliqueSplit (665ms)
+✔ [1550/1559] Built BinaryDeletionFormalization.EdgeTable (9.0s)
+✔ [1552/1559] Built BinaryDeletionFormalization.BD01Data (598ms)
+✔ [1554/1559] Built BinaryDeletionFormalization.BallDP (711ms)
+✔ [1556/1559] Built BinaryDeletionFormalization.ResidualModel (710ms)
+✖ [1558/1559] Building BinaryDeletionFormalization.FrozenBalls (678ms)
+trace: .> LEAN_PATH=/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenBalls.lean -o /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean/BinaryDeletionFormalization/FrozenBalls.olean -i /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean/BinaryDeletionFormalization/FrozenBalls.ilean -c /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/ir/BinaryDeletionFormalization/FrozenBalls.c --setup /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/ir/BinaryDeletionFormalization/FrozenBalls.setup.json --json
+warning: BinaryDeletionFormalization/FrozenBalls.lean:95:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+error: BinaryDeletionFormalization/FrozenBalls.lean:97:8: Type mismatch
+  Or.inr
+has type
+  ?m.64 → ?m.63 ∨ ?m.64
+but is expected to have type
+  (v ∈ if True then uniqueRuns (b :: tail) else b :: uniqueRuns (b :: tail)) → v = b ∨ v = b ∨ v ∈ tail
+error: BinaryDeletionFormalization/FrozenBalls.lean:99:10: Type mismatch
+  Or.inl hv
+has type
+  v = b ∨ ?m.79
+but is expected to have type
+  v ∈ if True then uniqueRuns (b :: tail) else b :: uniqueRuns (b :: tail)
+error: BinaryDeletionFormalization/FrozenBalls.lean:100:10: Type mismatch
+  hv
+has type
+  v = b ∨ v ∈ tail
+but is expected to have type
+  v ∈ if True then uniqueRuns (b :: tail) else b :: uniqueRuns (b :: tail)
+warning: BinaryDeletionFormalization/FrozenBalls.lean:101:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: BinaryDeletionFormalization/FrozenBalls.lean:95:29: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uniqueRuns, mem_uniqueRuns v (b :: tail), List.mem_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: BinaryDeletionFormalization/FrozenBalls.lean:95:41: This simp argument is unused:
+  mem_uniqueRuns v (b :: tail)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uniqueRuns, if_pos rfl, List.mem_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- BinaryDeletionFormalization.FrozenBalls
+error: build failed

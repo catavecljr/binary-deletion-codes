@@ -1,0 +1,4 @@
+BinaryDeletion.Frozen.BD04.frozen_membership (b : ℕ) :
+  b ∈ BinaryDeletion.Frozen.BD04.boundRows ↔
+    (∃ w, BinaryDeletion.wordBallMask 14 5 w = b) ∧ BinaryDeletion.Frozen.retainedMask 14 5 b = true
+'BinaryDeletion.Frozen.BD04.frozen_membership' depends on axioms: [propext, Classical.choice, Quot.sound]

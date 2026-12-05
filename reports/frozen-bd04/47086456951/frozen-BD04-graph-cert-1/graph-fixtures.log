@@ -1,0 +1,4 @@
+'BinaryDeletion.FrozenGraphCertificate.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.FrozenGraphCertificate.degree_sound' depends on axioms: [propext, Quot.sound]
+'BinaryDeletion.FrozenGraphCertificate.order_injective' does not depend on any axioms
+'BinaryDeletion.FrozenGraphCertificate.order_surjective' does not depend on any axioms

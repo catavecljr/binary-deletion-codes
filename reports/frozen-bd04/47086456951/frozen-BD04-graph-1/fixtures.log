@@ -1,0 +1,2 @@
+'BinaryDeletion.FrozenGraph.has_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDeletion.FrozenGraph.permutation_mem' depends on axioms: [propext, Classical.choice, Quot.sound]

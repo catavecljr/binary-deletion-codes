@@ -1,0 +1,38 @@
+✔ [1465/1525] Built BinaryDeletionFormalization.Definitions (613ms)
+✔ [1467/1525] Built BinaryDeletionFormalization.CliqueSearch (652ms)
+✔ [1525/1549] Built BinaryDeletionFormalization.NatTable (172ms)
+✔ [1527/1561] Built BinaryDeletionFormalization.Reduction (653ms)
+✔ [1528/1561] Built BinaryDeletionFormalization.RankTable (1.8s)
+✔ [1530/1561] Built BinaryDeletionFormalization.BallTable (3.4s)
+✔ [1532/1561] Built BinaryDeletionFormalization.WordTable (1.6s)
+✔ [1537/1561] Built BinaryDeletionFormalization.OwnerTable (1.0s)
+✔ [1539/1567] Built BinaryDeletionFormalization.BitMasks (660ms)
+✔ [1544/1567] Built BinaryDeletionFormalization.BD01Model (1.9s)
+✔ [1545/1567] Built BinaryDeletionFormalization.PackedBallTable (620ms)
+✔ [1548/1567] Built BinaryDeletionFormalization.FrozenGraph (515ms)
+✔ [1550/1567] Built BinaryDeletionFormalization.CliqueSplit (565ms)
+✔ [1552/1567] Built BinaryDeletionFormalization.FrozenGraphCertificate (534ms)
+⚠ [1554/1567] Built BinaryDeletionFormalization.FrozenDegree (616ms)
+warning: BinaryDeletionFormalization/FrozenDegree.lean:39:51: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: BinaryDeletionFormalization/FrozenDegree.lean:39:61: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: BinaryDeletionFormalization/FrozenDegree.lean:39:51: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: BinaryDeletionFormalization/FrozenDegree.lean:39:61: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+✔ [1556/1567] Built BinaryDeletionFormalization.EdgeTable (8.4s)
+✔ [1558/1567] Built BinaryDeletionFormalization.BD01Data (504ms)
+✔ [1560/1567] Built BinaryDeletionFormalization.BallDP (611ms)
+✔ [1562/1567] Built BinaryDeletionFormalization.ResidualModel (615ms)
+✔ [1564/1567] Built BinaryDeletionFormalization.FrozenBalls (579ms)
+✔ [1566/1567] Built BinaryDeletionFormalization.FrozenCoverage (522ms)
+Build completed successfully (1567 jobs).

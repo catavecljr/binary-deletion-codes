@@ -1,0 +1,12 @@
+git rev-parse HEAD 
+exit=0 log=head.log
+lean --version 
+exit=0 log=version.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/bind_bd04.py /home/runner/work/_temp/bd04-inputs 
+exit=0 log=inputs.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/generate_coverage.py /home/runner/work/_temp/bd04-inputs 
+exit=0 log=generate.log
+lake build BinaryDeletionFormalization.FrozenCoverage 
+exit=0 log=basis.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/check_coverage_shards.py /home/runner/work/_temp/bd04-inputs /home/runner/work/_temp/frozen/coverage-shards --workers 2 
+exit=0 log=full-coverage.log

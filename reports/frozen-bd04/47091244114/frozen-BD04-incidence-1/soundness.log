@@ -1,0 +1,3 @@
+BinaryDeletion.Frozen.BD04.IncidenceSample.sampledEdges (j : ℕ) (hj : j < 64) :
+  (rowAtRank 0).testBit (0 + j) = FrozenGraphCertificate.edge ballAt rankToIndex 0 (0 + j)
+'BinaryDeletion.Frozen.BD04.IncidenceSample.sampledEdges' depends on axioms: [propext, Classical.choice, Quot.sound]

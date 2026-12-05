@@ -1,0 +1,1001 @@
+verified=calibration blocks=1 predicate_only=True
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08256x4.olean FrozenBD04DegreeRows08256x4.lean
+elapsed_s=0.86 max_rss_kb=1835316
+module=FrozenBD04DegreeRows08256x4 exit=0 elapsed_s=0.868
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08260x4.olean FrozenBD04DegreeRows08260x4.lean
+elapsed_s=0.86 max_rss_kb=1835416
+module=FrozenBD04DegreeRows08260x4 exit=0 elapsed_s=0.864
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08264x4.olean FrozenBD04DegreeRows08264x4.lean
+elapsed_s=0.87 max_rss_kb=1837416
+module=FrozenBD04DegreeRows08264x4 exit=0 elapsed_s=0.879
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08268x4.olean FrozenBD04DegreeRows08268x4.lean
+elapsed_s=0.87 max_rss_kb=1837440
+module=FrozenBD04DegreeRows08268x4 exit=0 elapsed_s=0.881
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08272x4.olean FrozenBD04DegreeRows08272x4.lean
+elapsed_s=0.90 max_rss_kb=1837328
+module=FrozenBD04DegreeRows08272x4 exit=0 elapsed_s=0.905
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08276x4.olean FrozenBD04DegreeRows08276x4.lean
+elapsed_s=0.86 max_rss_kb=1853948
+module=FrozenBD04DegreeRows08276x4 exit=0 elapsed_s=0.867
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08280x4.olean FrozenBD04DegreeRows08280x4.lean
+elapsed_s=0.89 max_rss_kb=1837300
+module=FrozenBD04DegreeRows08280x4 exit=0 elapsed_s=0.899
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08284x4.olean FrozenBD04DegreeRows08284x4.lean
+elapsed_s=0.87 max_rss_kb=1837572
+module=FrozenBD04DegreeRows08284x4 exit=0 elapsed_s=0.881
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08256.olean FrozenBD04DegreeBlock08256.lean
+elapsed_s=0.64 max_rss_kb=1815220
+module=FrozenBD04DegreeBlock08256 exit=0 elapsed_s=0.642
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08288x4.olean FrozenBD04DegreeRows08288x4.lean
+elapsed_s=0.87 max_rss_kb=1835368
+module=FrozenBD04DegreeRows08288x4 exit=0 elapsed_s=0.880
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08292x4.olean FrozenBD04DegreeRows08292x4.lean
+elapsed_s=0.88 max_rss_kb=1835204
+module=FrozenBD04DegreeRows08292x4 exit=0 elapsed_s=0.885
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08296x4.olean FrozenBD04DegreeRows08296x4.lean
+elapsed_s=0.85 max_rss_kb=1835504
+module=FrozenBD04DegreeRows08296x4 exit=0 elapsed_s=0.856
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08300x4.olean FrozenBD04DegreeRows08300x4.lean
+elapsed_s=0.85 max_rss_kb=1837476
+module=FrozenBD04DegreeRows08300x4 exit=0 elapsed_s=0.859
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08304x4.olean FrozenBD04DegreeRows08304x4.lean
+elapsed_s=0.87 max_rss_kb=1853860
+module=FrozenBD04DegreeRows08304x4 exit=0 elapsed_s=0.880
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08308x4.olean FrozenBD04DegreeRows08308x4.lean
+elapsed_s=0.87 max_rss_kb=1853788
+module=FrozenBD04DegreeRows08308x4 exit=0 elapsed_s=0.873
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08312x4.olean FrozenBD04DegreeRows08312x4.lean
+elapsed_s=0.87 max_rss_kb=1841656
+module=FrozenBD04DegreeRows08312x4 exit=0 elapsed_s=0.872
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08316x4.olean FrozenBD04DegreeRows08316x4.lean
+elapsed_s=0.90 max_rss_kb=1854064
+module=FrozenBD04DegreeRows08316x4 exit=0 elapsed_s=0.903
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08288.olean FrozenBD04DegreeBlock08288.lean
+elapsed_s=0.65 max_rss_kb=1815496
+module=FrozenBD04DegreeBlock08288 exit=0 elapsed_s=0.656
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08320x4.olean FrozenBD04DegreeRows08320x4.lean
+elapsed_s=0.87 max_rss_kb=1835440
+module=FrozenBD04DegreeRows08320x4 exit=0 elapsed_s=0.873
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08324x4.olean FrozenBD04DegreeRows08324x4.lean
+elapsed_s=0.84 max_rss_kb=1835500
+module=FrozenBD04DegreeRows08324x4 exit=0 elapsed_s=0.851
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08328x4.olean FrozenBD04DegreeRows08328x4.lean
+elapsed_s=0.85 max_rss_kb=1835408
+module=FrozenBD04DegreeRows08328x4 exit=0 elapsed_s=0.853
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08332x4.olean FrozenBD04DegreeRows08332x4.lean
+elapsed_s=0.85 max_rss_kb=1835544
+module=FrozenBD04DegreeRows08332x4 exit=0 elapsed_s=0.854
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08336x4.olean FrozenBD04DegreeRows08336x4.lean
+elapsed_s=0.86 max_rss_kb=1835636
+module=FrozenBD04DegreeRows08336x4 exit=0 elapsed_s=0.866
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08340x4.olean FrozenBD04DegreeRows08340x4.lean
+elapsed_s=0.87 max_rss_kb=1853980
+module=FrozenBD04DegreeRows08340x4 exit=0 elapsed_s=0.874
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08344x4.olean FrozenBD04DegreeRows08344x4.lean
+elapsed_s=0.86 max_rss_kb=1843716
+module=FrozenBD04DegreeRows08344x4 exit=0 elapsed_s=0.871
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08348x4.olean FrozenBD04DegreeRows08348x4.lean
+elapsed_s=0.85 max_rss_kb=1835600
+module=FrozenBD04DegreeRows08348x4 exit=0 elapsed_s=0.860
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08320.olean FrozenBD04DegreeBlock08320.lean
+elapsed_s=0.62 max_rss_kb=1815152
+module=FrozenBD04DegreeBlock08320 exit=0 elapsed_s=0.627
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08352x4.olean FrozenBD04DegreeRows08352x4.lean
+elapsed_s=0.83 max_rss_kb=1835264
+module=FrozenBD04DegreeRows08352x4 exit=0 elapsed_s=0.839
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08356x4.olean FrozenBD04DegreeRows08356x4.lean
+elapsed_s=0.87 max_rss_kb=1835652
+module=FrozenBD04DegreeRows08356x4 exit=0 elapsed_s=0.873
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08360x4.olean FrozenBD04DegreeRows08360x4.lean
+elapsed_s=0.87 max_rss_kb=1835780
+module=FrozenBD04DegreeRows08360x4 exit=0 elapsed_s=0.874
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08364x4.olean FrozenBD04DegreeRows08364x4.lean
+elapsed_s=0.85 max_rss_kb=1841720
+module=FrozenBD04DegreeRows08364x4 exit=0 elapsed_s=0.859
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08368x4.olean FrozenBD04DegreeRows08368x4.lean
+elapsed_s=0.86 max_rss_kb=1835436
+module=FrozenBD04DegreeRows08368x4 exit=0 elapsed_s=0.868
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08372x4.olean FrozenBD04DegreeRows08372x4.lean
+elapsed_s=0.88 max_rss_kb=1853876
+module=FrozenBD04DegreeRows08372x4 exit=0 elapsed_s=0.885
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08376x4.olean FrozenBD04DegreeRows08376x4.lean
+elapsed_s=0.87 max_rss_kb=1835412
+module=FrozenBD04DegreeRows08376x4 exit=0 elapsed_s=0.875
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08380x4.olean FrozenBD04DegreeRows08380x4.lean
+elapsed_s=0.88 max_rss_kb=1837304
+module=FrozenBD04DegreeRows08380x4 exit=0 elapsed_s=0.884
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08352.olean FrozenBD04DegreeBlock08352.lean
+elapsed_s=0.65 max_rss_kb=1815284
+module=FrozenBD04DegreeBlock08352 exit=0 elapsed_s=0.660
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08384x4.olean FrozenBD04DegreeRows08384x4.lean
+elapsed_s=0.86 max_rss_kb=1835300
+module=FrozenBD04DegreeRows08384x4 exit=0 elapsed_s=0.864
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08388x4.olean FrozenBD04DegreeRows08388x4.lean
+elapsed_s=0.87 max_rss_kb=1835252
+module=FrozenBD04DegreeRows08388x4 exit=0 elapsed_s=0.881
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08392x4.olean FrozenBD04DegreeRows08392x4.lean
+elapsed_s=0.87 max_rss_kb=1835388
+module=FrozenBD04DegreeRows08392x4 exit=0 elapsed_s=0.876
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08396x4.olean FrozenBD04DegreeRows08396x4.lean
+elapsed_s=0.88 max_rss_kb=1853792
+module=FrozenBD04DegreeRows08396x4 exit=0 elapsed_s=0.882
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08400x4.olean FrozenBD04DegreeRows08400x4.lean
+elapsed_s=0.86 max_rss_kb=1835320
+module=FrozenBD04DegreeRows08400x4 exit=0 elapsed_s=0.871
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08404x4.olean FrozenBD04DegreeRows08404x4.lean
+elapsed_s=0.86 max_rss_kb=1835316
+module=FrozenBD04DegreeRows08404x4 exit=0 elapsed_s=0.869
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08408x4.olean FrozenBD04DegreeRows08408x4.lean
+elapsed_s=0.88 max_rss_kb=1853784
+module=FrozenBD04DegreeRows08408x4 exit=0 elapsed_s=0.886
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08412x4.olean FrozenBD04DegreeRows08412x4.lean
+elapsed_s=0.88 max_rss_kb=1853860
+module=FrozenBD04DegreeRows08412x4 exit=0 elapsed_s=0.891
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08384.olean FrozenBD04DegreeBlock08384.lean
+elapsed_s=0.63 max_rss_kb=1815260
+module=FrozenBD04DegreeBlock08384 exit=0 elapsed_s=0.632
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08416x4.olean FrozenBD04DegreeRows08416x4.lean
+elapsed_s=0.86 max_rss_kb=1835492
+module=FrozenBD04DegreeRows08416x4 exit=0 elapsed_s=0.871
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08420x4.olean FrozenBD04DegreeRows08420x4.lean
+elapsed_s=0.86 max_rss_kb=1835288
+module=FrozenBD04DegreeRows08420x4 exit=0 elapsed_s=0.866
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08424x4.olean FrozenBD04DegreeRows08424x4.lean
+elapsed_s=0.86 max_rss_kb=1835464
+module=FrozenBD04DegreeRows08424x4 exit=0 elapsed_s=0.864
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08428x4.olean FrozenBD04DegreeRows08428x4.lean
+elapsed_s=0.85 max_rss_kb=1835408
+module=FrozenBD04DegreeRows08428x4 exit=0 elapsed_s=0.856
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08432x4.olean FrozenBD04DegreeRows08432x4.lean
+elapsed_s=0.86 max_rss_kb=1835448
+module=FrozenBD04DegreeRows08432x4 exit=0 elapsed_s=0.864
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08436x4.olean FrozenBD04DegreeRows08436x4.lean
+elapsed_s=0.87 max_rss_kb=1853784
+module=FrozenBD04DegreeRows08436x4 exit=0 elapsed_s=0.873
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08440x4.olean FrozenBD04DegreeRows08440x4.lean
+elapsed_s=0.87 max_rss_kb=1853952
+module=FrozenBD04DegreeRows08440x4 exit=0 elapsed_s=0.880
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08444x4.olean FrozenBD04DegreeRows08444x4.lean
+elapsed_s=0.86 max_rss_kb=1835656
+module=FrozenBD04DegreeRows08444x4 exit=0 elapsed_s=0.865
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08416.olean FrozenBD04DegreeBlock08416.lean
+elapsed_s=0.63 max_rss_kb=1815116
+module=FrozenBD04DegreeBlock08416 exit=0 elapsed_s=0.641
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08448x4.olean FrozenBD04DegreeRows08448x4.lean
+elapsed_s=0.85 max_rss_kb=1835312
+module=FrozenBD04DegreeRows08448x4 exit=0 elapsed_s=0.862
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08452x4.olean FrozenBD04DegreeRows08452x4.lean
+elapsed_s=0.87 max_rss_kb=1835284
+module=FrozenBD04DegreeRows08452x4 exit=0 elapsed_s=0.878
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08456x4.olean FrozenBD04DegreeRows08456x4.lean
+elapsed_s=0.84 max_rss_kb=1835420
+module=FrozenBD04DegreeRows08456x4 exit=0 elapsed_s=0.851
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08460x4.olean FrozenBD04DegreeRows08460x4.lean
+elapsed_s=0.87 max_rss_kb=1853636
+module=FrozenBD04DegreeRows08460x4 exit=0 elapsed_s=0.881
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08464x4.olean FrozenBD04DegreeRows08464x4.lean
+elapsed_s=0.88 max_rss_kb=1853840
+module=FrozenBD04DegreeRows08464x4 exit=0 elapsed_s=0.891
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08468x4.olean FrozenBD04DegreeRows08468x4.lean
+elapsed_s=0.87 max_rss_kb=1853796
+module=FrozenBD04DegreeRows08468x4 exit=0 elapsed_s=0.876
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08472x4.olean FrozenBD04DegreeRows08472x4.lean
+elapsed_s=0.87 max_rss_kb=1837372
+module=FrozenBD04DegreeRows08472x4 exit=0 elapsed_s=0.875
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08476x4.olean FrozenBD04DegreeRows08476x4.lean
+elapsed_s=0.88 max_rss_kb=1853856
+module=FrozenBD04DegreeRows08476x4 exit=0 elapsed_s=0.883
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08448.olean FrozenBD04DegreeBlock08448.lean
+elapsed_s=0.65 max_rss_kb=1815068
+module=FrozenBD04DegreeBlock08448 exit=0 elapsed_s=0.655
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08480x4.olean FrozenBD04DegreeRows08480x4.lean
+elapsed_s=0.87 max_rss_kb=1835380
+module=FrozenBD04DegreeRows08480x4 exit=0 elapsed_s=0.880
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08484x4.olean FrozenBD04DegreeRows08484x4.lean
+elapsed_s=0.85 max_rss_kb=1843684
+module=FrozenBD04DegreeRows08484x4 exit=0 elapsed_s=0.860
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08488x4.olean FrozenBD04DegreeRows08488x4.lean
+elapsed_s=0.87 max_rss_kb=1841572
+module=FrozenBD04DegreeRows08488x4 exit=0 elapsed_s=0.879
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08492x4.olean FrozenBD04DegreeRows08492x4.lean
+elapsed_s=0.89 max_rss_kb=1853576
+module=FrozenBD04DegreeRows08492x4 exit=0 elapsed_s=0.896
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08496x4.olean FrozenBD04DegreeRows08496x4.lean
+elapsed_s=0.89 max_rss_kb=1835304
+module=FrozenBD04DegreeRows08496x4 exit=0 elapsed_s=0.895
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08500x4.olean FrozenBD04DegreeRows08500x4.lean
+elapsed_s=0.90 max_rss_kb=1853824
+module=FrozenBD04DegreeRows08500x4 exit=0 elapsed_s=0.910
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08504x4.olean FrozenBD04DegreeRows08504x4.lean
+elapsed_s=0.89 max_rss_kb=1853920
+module=FrozenBD04DegreeRows08504x4 exit=0 elapsed_s=0.899
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08508x4.olean FrozenBD04DegreeRows08508x4.lean
+elapsed_s=0.90 max_rss_kb=1853696
+module=FrozenBD04DegreeRows08508x4 exit=0 elapsed_s=0.904
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08480.olean FrozenBD04DegreeBlock08480.lean
+elapsed_s=0.65 max_rss_kb=1815148
+module=FrozenBD04DegreeBlock08480 exit=0 elapsed_s=0.654
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08512x4.olean FrozenBD04DegreeRows08512x4.lean
+elapsed_s=0.88 max_rss_kb=1835532
+module=FrozenBD04DegreeRows08512x4 exit=0 elapsed_s=0.888
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08516x4.olean FrozenBD04DegreeRows08516x4.lean
+elapsed_s=0.88 max_rss_kb=1841648
+module=FrozenBD04DegreeRows08516x4 exit=0 elapsed_s=0.891
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08520x4.olean FrozenBD04DegreeRows08520x4.lean
+elapsed_s=0.85 max_rss_kb=1835628
+module=FrozenBD04DegreeRows08520x4 exit=0 elapsed_s=0.857
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08524x4.olean FrozenBD04DegreeRows08524x4.lean
+elapsed_s=0.85 max_rss_kb=1835600
+module=FrozenBD04DegreeRows08524x4 exit=0 elapsed_s=0.860
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08528x4.olean FrozenBD04DegreeRows08528x4.lean
+elapsed_s=0.87 max_rss_kb=1835572
+module=FrozenBD04DegreeRows08528x4 exit=0 elapsed_s=0.876
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08532x4.olean FrozenBD04DegreeRows08532x4.lean
+elapsed_s=0.88 max_rss_kb=1835336
+module=FrozenBD04DegreeRows08532x4 exit=0 elapsed_s=0.884
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08536x4.olean FrozenBD04DegreeRows08536x4.lean
+elapsed_s=0.90 max_rss_kb=1853712
+module=FrozenBD04DegreeRows08536x4 exit=0 elapsed_s=0.903
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08540x4.olean FrozenBD04DegreeRows08540x4.lean
+elapsed_s=0.89 max_rss_kb=1843728
+module=FrozenBD04DegreeRows08540x4 exit=0 elapsed_s=0.892
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08512.olean FrozenBD04DegreeBlock08512.lean
+elapsed_s=0.65 max_rss_kb=1814904
+module=FrozenBD04DegreeBlock08512 exit=0 elapsed_s=0.652
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08544x4.olean FrozenBD04DegreeRows08544x4.lean
+elapsed_s=0.86 max_rss_kb=1835308
+module=FrozenBD04DegreeRows08544x4 exit=0 elapsed_s=0.867
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08548x4.olean FrozenBD04DegreeRows08548x4.lean
+elapsed_s=0.86 max_rss_kb=1835288
+module=FrozenBD04DegreeRows08548x4 exit=0 elapsed_s=0.869
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08552x4.olean FrozenBD04DegreeRows08552x4.lean
+elapsed_s=0.88 max_rss_kb=1835432
+module=FrozenBD04DegreeRows08552x4 exit=0 elapsed_s=0.889
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08556x4.olean FrozenBD04DegreeRows08556x4.lean
+elapsed_s=0.89 max_rss_kb=1835468
+module=FrozenBD04DegreeRows08556x4 exit=0 elapsed_s=0.896
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08560x4.olean FrozenBD04DegreeRows08560x4.lean
+elapsed_s=0.88 max_rss_kb=1835344
+module=FrozenBD04DegreeRows08560x4 exit=0 elapsed_s=0.883
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08564x4.olean FrozenBD04DegreeRows08564x4.lean
+elapsed_s=0.87 max_rss_kb=1853776
+module=FrozenBD04DegreeRows08564x4 exit=0 elapsed_s=0.879
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08568x4.olean FrozenBD04DegreeRows08568x4.lean
+elapsed_s=0.88 max_rss_kb=1853988
+module=FrozenBD04DegreeRows08568x4 exit=0 elapsed_s=0.891
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08572x4.olean FrozenBD04DegreeRows08572x4.lean
+elapsed_s=0.90 max_rss_kb=1853736
+module=FrozenBD04DegreeRows08572x4 exit=0 elapsed_s=0.906
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08544.olean FrozenBD04DegreeBlock08544.lean
+elapsed_s=0.66 max_rss_kb=1815128
+module=FrozenBD04DegreeBlock08544 exit=0 elapsed_s=0.663
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08576x4.olean FrozenBD04DegreeRows08576x4.lean
+elapsed_s=0.87 max_rss_kb=1835464
+module=FrozenBD04DegreeRows08576x4 exit=0 elapsed_s=0.872
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08580x4.olean FrozenBD04DegreeRows08580x4.lean
+elapsed_s=0.86 max_rss_kb=1835552
+module=FrozenBD04DegreeRows08580x4 exit=0 elapsed_s=0.866
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08584x4.olean FrozenBD04DegreeRows08584x4.lean
+elapsed_s=0.88 max_rss_kb=1835472
+module=FrozenBD04DegreeRows08584x4 exit=0 elapsed_s=0.886
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08588x4.olean FrozenBD04DegreeRows08588x4.lean
+elapsed_s=0.88 max_rss_kb=1835400
+module=FrozenBD04DegreeRows08588x4 exit=0 elapsed_s=0.886
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08592x4.olean FrozenBD04DegreeRows08592x4.lean
+elapsed_s=0.89 max_rss_kb=1853704
+module=FrozenBD04DegreeRows08592x4 exit=0 elapsed_s=0.898
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08596x4.olean FrozenBD04DegreeRows08596x4.lean
+elapsed_s=0.91 max_rss_kb=1853764
+module=FrozenBD04DegreeRows08596x4 exit=0 elapsed_s=0.919
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08600x4.olean FrozenBD04DegreeRows08600x4.lean
+elapsed_s=0.91 max_rss_kb=1841472
+module=FrozenBD04DegreeRows08600x4 exit=0 elapsed_s=0.914
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08604x4.olean FrozenBD04DegreeRows08604x4.lean
+elapsed_s=0.89 max_rss_kb=1853768
+module=FrozenBD04DegreeRows08604x4 exit=0 elapsed_s=0.902
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08576.olean FrozenBD04DegreeBlock08576.lean
+elapsed_s=0.64 max_rss_kb=1814920
+module=FrozenBD04DegreeBlock08576 exit=0 elapsed_s=0.648
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08608x4.olean FrozenBD04DegreeRows08608x4.lean
+elapsed_s=0.87 max_rss_kb=1835464
+module=FrozenBD04DegreeRows08608x4 exit=0 elapsed_s=0.882
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08612x4.olean FrozenBD04DegreeRows08612x4.lean
+elapsed_s=0.87 max_rss_kb=1835412
+module=FrozenBD04DegreeRows08612x4 exit=0 elapsed_s=0.872
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08616x4.olean FrozenBD04DegreeRows08616x4.lean
+elapsed_s=0.88 max_rss_kb=1835364
+module=FrozenBD04DegreeRows08616x4 exit=0 elapsed_s=0.884
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08620x4.olean FrozenBD04DegreeRows08620x4.lean
+elapsed_s=0.86 max_rss_kb=1835180
+module=FrozenBD04DegreeRows08620x4 exit=0 elapsed_s=0.864
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08624x4.olean FrozenBD04DegreeRows08624x4.lean
+elapsed_s=0.89 max_rss_kb=1835560
+module=FrozenBD04DegreeRows08624x4 exit=0 elapsed_s=0.893
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08628x4.olean FrozenBD04DegreeRows08628x4.lean
+elapsed_s=0.89 max_rss_kb=1835268
+module=FrozenBD04DegreeRows08628x4 exit=0 elapsed_s=0.898
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08632x4.olean FrozenBD04DegreeRows08632x4.lean
+elapsed_s=0.89 max_rss_kb=1835256
+module=FrozenBD04DegreeRows08632x4 exit=0 elapsed_s=0.895
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08636x4.olean FrozenBD04DegreeRows08636x4.lean
+elapsed_s=0.91 max_rss_kb=1837284
+module=FrozenBD04DegreeRows08636x4 exit=0 elapsed_s=0.918
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08608.olean FrozenBD04DegreeBlock08608.lean
+elapsed_s=0.69 max_rss_kb=1815004
+module=FrozenBD04DegreeBlock08608 exit=0 elapsed_s=0.695
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08640x4.olean FrozenBD04DegreeRows08640x4.lean
+elapsed_s=0.88 max_rss_kb=1841284
+module=FrozenBD04DegreeRows08640x4 exit=0 elapsed_s=0.883
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08644x4.olean FrozenBD04DegreeRows08644x4.lean
+elapsed_s=0.87 max_rss_kb=1835332
+module=FrozenBD04DegreeRows08644x4 exit=0 elapsed_s=0.875
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08648x4.olean FrozenBD04DegreeRows08648x4.lean
+elapsed_s=0.88 max_rss_kb=1835348
+module=FrozenBD04DegreeRows08648x4 exit=0 elapsed_s=0.886
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08652x4.olean FrozenBD04DegreeRows08652x4.lean
+elapsed_s=0.87 max_rss_kb=1853584
+module=FrozenBD04DegreeRows08652x4 exit=0 elapsed_s=0.881
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08656x4.olean FrozenBD04DegreeRows08656x4.lean
+elapsed_s=0.87 max_rss_kb=1835460
+module=FrozenBD04DegreeRows08656x4 exit=0 elapsed_s=0.878
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08660x4.olean FrozenBD04DegreeRows08660x4.lean
+elapsed_s=0.89 max_rss_kb=1837288
+module=FrozenBD04DegreeRows08660x4 exit=0 elapsed_s=0.898
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08664x4.olean FrozenBD04DegreeRows08664x4.lean
+elapsed_s=0.88 max_rss_kb=1853800
+module=FrozenBD04DegreeRows08664x4 exit=0 elapsed_s=0.885
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08668x4.olean FrozenBD04DegreeRows08668x4.lean
+elapsed_s=0.87 max_rss_kb=1853892
+module=FrozenBD04DegreeRows08668x4 exit=0 elapsed_s=0.872
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08640.olean FrozenBD04DegreeBlock08640.lean
+elapsed_s=0.66 max_rss_kb=1814992
+module=FrozenBD04DegreeBlock08640 exit=0 elapsed_s=0.665
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08672x4.olean FrozenBD04DegreeRows08672x4.lean
+elapsed_s=0.88 max_rss_kb=1843640
+module=FrozenBD04DegreeRows08672x4 exit=0 elapsed_s=0.883
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08676x4.olean FrozenBD04DegreeRows08676x4.lean
+elapsed_s=0.87 max_rss_kb=1835364
+module=FrozenBD04DegreeRows08676x4 exit=0 elapsed_s=0.878
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08680x4.olean FrozenBD04DegreeRows08680x4.lean
+elapsed_s=0.87 max_rss_kb=1835316
+module=FrozenBD04DegreeRows08680x4 exit=0 elapsed_s=0.880
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08684x4.olean FrozenBD04DegreeRows08684x4.lean
+elapsed_s=0.87 max_rss_kb=1835364
+module=FrozenBD04DegreeRows08684x4 exit=0 elapsed_s=0.878
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08688x4.olean FrozenBD04DegreeRows08688x4.lean
+elapsed_s=0.88 max_rss_kb=1835272
+module=FrozenBD04DegreeRows08688x4 exit=0 elapsed_s=0.886
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08692x4.olean FrozenBD04DegreeRows08692x4.lean
+elapsed_s=0.87 max_rss_kb=1841508
+module=FrozenBD04DegreeRows08692x4 exit=0 elapsed_s=0.881
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08696x4.olean FrozenBD04DegreeRows08696x4.lean
+elapsed_s=0.88 max_rss_kb=1853812
+module=FrozenBD04DegreeRows08696x4 exit=0 elapsed_s=0.890
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08700x4.olean FrozenBD04DegreeRows08700x4.lean
+elapsed_s=0.86 max_rss_kb=1835416
+module=FrozenBD04DegreeRows08700x4 exit=0 elapsed_s=0.865
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08672.olean FrozenBD04DegreeBlock08672.lean
+elapsed_s=0.66 max_rss_kb=1814840
+module=FrozenBD04DegreeBlock08672 exit=0 elapsed_s=0.663
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08704x4.olean FrozenBD04DegreeRows08704x4.lean
+elapsed_s=0.85 max_rss_kb=1835560
+module=FrozenBD04DegreeRows08704x4 exit=0 elapsed_s=0.854
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08708x4.olean FrozenBD04DegreeRows08708x4.lean
+elapsed_s=0.86 max_rss_kb=1835528
+module=FrozenBD04DegreeRows08708x4 exit=0 elapsed_s=0.862
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08712x4.olean FrozenBD04DegreeRows08712x4.lean
+elapsed_s=0.87 max_rss_kb=1835468
+module=FrozenBD04DegreeRows08712x4 exit=0 elapsed_s=0.876
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08716x4.olean FrozenBD04DegreeRows08716x4.lean
+elapsed_s=0.88 max_rss_kb=1835456
+module=FrozenBD04DegreeRows08716x4 exit=0 elapsed_s=0.892
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08720x4.olean FrozenBD04DegreeRows08720x4.lean
+elapsed_s=0.86 max_rss_kb=1835420
+module=FrozenBD04DegreeRows08720x4 exit=0 elapsed_s=0.870
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08724x4.olean FrozenBD04DegreeRows08724x4.lean
+elapsed_s=0.90 max_rss_kb=1835628
+module=FrozenBD04DegreeRows08724x4 exit=0 elapsed_s=0.908
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08728x4.olean FrozenBD04DegreeRows08728x4.lean
+elapsed_s=0.87 max_rss_kb=1835508
+module=FrozenBD04DegreeRows08728x4 exit=0 elapsed_s=0.872
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08732x4.olean FrozenBD04DegreeRows08732x4.lean
+elapsed_s=0.87 max_rss_kb=1841612
+module=FrozenBD04DegreeRows08732x4 exit=0 elapsed_s=0.880
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08704.olean FrozenBD04DegreeBlock08704.lean
+elapsed_s=0.64 max_rss_kb=1815268
+module=FrozenBD04DegreeBlock08704 exit=0 elapsed_s=0.646
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08736x4.olean FrozenBD04DegreeRows08736x4.lean
+elapsed_s=0.85 max_rss_kb=1835460
+module=FrozenBD04DegreeRows08736x4 exit=0 elapsed_s=0.860
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08740x4.olean FrozenBD04DegreeRows08740x4.lean
+elapsed_s=0.86 max_rss_kb=1841588
+module=FrozenBD04DegreeRows08740x4 exit=0 elapsed_s=0.872
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08744x4.olean FrozenBD04DegreeRows08744x4.lean
+elapsed_s=0.87 max_rss_kb=1835316
+module=FrozenBD04DegreeRows08744x4 exit=0 elapsed_s=0.875
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08748x4.olean FrozenBD04DegreeRows08748x4.lean
+elapsed_s=0.85 max_rss_kb=1841576
+module=FrozenBD04DegreeRows08748x4 exit=0 elapsed_s=0.862
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08752x4.olean FrozenBD04DegreeRows08752x4.lean
+elapsed_s=0.87 max_rss_kb=1835324
+module=FrozenBD04DegreeRows08752x4 exit=0 elapsed_s=0.874
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08756x4.olean FrozenBD04DegreeRows08756x4.lean
+elapsed_s=0.86 max_rss_kb=1841492
+module=FrozenBD04DegreeRows08756x4 exit=0 elapsed_s=0.870
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08760x4.olean FrozenBD04DegreeRows08760x4.lean
+elapsed_s=0.86 max_rss_kb=1835504
+module=FrozenBD04DegreeRows08760x4 exit=0 elapsed_s=0.864
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08764x4.olean FrozenBD04DegreeRows08764x4.lean
+elapsed_s=0.88 max_rss_kb=1835604
+module=FrozenBD04DegreeRows08764x4 exit=0 elapsed_s=0.890
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08736.olean FrozenBD04DegreeBlock08736.lean
+elapsed_s=0.64 max_rss_kb=1815052
+module=FrozenBD04DegreeBlock08736 exit=0 elapsed_s=0.648
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08768x4.olean FrozenBD04DegreeRows08768x4.lean
+elapsed_s=0.86 max_rss_kb=1835532
+module=FrozenBD04DegreeRows08768x4 exit=0 elapsed_s=0.866
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08772x4.olean FrozenBD04DegreeRows08772x4.lean
+elapsed_s=0.86 max_rss_kb=1835868
+module=FrozenBD04DegreeRows08772x4 exit=0 elapsed_s=0.870
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08776x4.olean FrozenBD04DegreeRows08776x4.lean
+elapsed_s=0.86 max_rss_kb=1835616
+module=FrozenBD04DegreeRows08776x4 exit=0 elapsed_s=0.866
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08780x4.olean FrozenBD04DegreeRows08780x4.lean
+elapsed_s=0.88 max_rss_kb=1835320
+module=FrozenBD04DegreeRows08780x4 exit=0 elapsed_s=0.885
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08784x4.olean FrozenBD04DegreeRows08784x4.lean
+elapsed_s=0.87 max_rss_kb=1835480
+module=FrozenBD04DegreeRows08784x4 exit=0 elapsed_s=0.876
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08788x4.olean FrozenBD04DegreeRows08788x4.lean
+elapsed_s=0.88 max_rss_kb=1835352
+module=FrozenBD04DegreeRows08788x4 exit=0 elapsed_s=0.882
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08792x4.olean FrozenBD04DegreeRows08792x4.lean
+elapsed_s=0.89 max_rss_kb=1843592
+module=FrozenBD04DegreeRows08792x4 exit=0 elapsed_s=0.898
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08796x4.olean FrozenBD04DegreeRows08796x4.lean
+elapsed_s=0.86 max_rss_kb=1835276
+module=FrozenBD04DegreeRows08796x4 exit=0 elapsed_s=0.867
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08768.olean FrozenBD04DegreeBlock08768.lean
+elapsed_s=0.66 max_rss_kb=1815188
+module=FrozenBD04DegreeBlock08768 exit=0 elapsed_s=0.664
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08800x4.olean FrozenBD04DegreeRows08800x4.lean
+elapsed_s=0.86 max_rss_kb=1835660
+module=FrozenBD04DegreeRows08800x4 exit=0 elapsed_s=0.866
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08804x4.olean FrozenBD04DegreeRows08804x4.lean
+elapsed_s=0.84 max_rss_kb=1835812
+module=FrozenBD04DegreeRows08804x4 exit=0 elapsed_s=0.846
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08808x4.olean FrozenBD04DegreeRows08808x4.lean
+elapsed_s=0.83 max_rss_kb=1835372
+module=FrozenBD04DegreeRows08808x4 exit=0 elapsed_s=0.842
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08812x4.olean FrozenBD04DegreeRows08812x4.lean
+elapsed_s=0.83 max_rss_kb=1835772
+module=FrozenBD04DegreeRows08812x4 exit=0 elapsed_s=0.837
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08816x4.olean FrozenBD04DegreeRows08816x4.lean
+elapsed_s=0.85 max_rss_kb=1835424
+module=FrozenBD04DegreeRows08816x4 exit=0 elapsed_s=0.861
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08820x4.olean FrozenBD04DegreeRows08820x4.lean
+elapsed_s=0.86 max_rss_kb=1835380
+module=FrozenBD04DegreeRows08820x4 exit=0 elapsed_s=0.871
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08824x4.olean FrozenBD04DegreeRows08824x4.lean
+elapsed_s=0.85 max_rss_kb=1835328
+module=FrozenBD04DegreeRows08824x4 exit=0 elapsed_s=0.857
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08828x4.olean FrozenBD04DegreeRows08828x4.lean
+elapsed_s=0.87 max_rss_kb=1835672
+module=FrozenBD04DegreeRows08828x4 exit=0 elapsed_s=0.874
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08800.olean FrozenBD04DegreeBlock08800.lean
+elapsed_s=0.65 max_rss_kb=1815116
+module=FrozenBD04DegreeBlock08800 exit=0 elapsed_s=0.659
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08832x4.olean FrozenBD04DegreeRows08832x4.lean
+elapsed_s=0.87 max_rss_kb=1835328
+module=FrozenBD04DegreeRows08832x4 exit=0 elapsed_s=0.876
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08836x4.olean FrozenBD04DegreeRows08836x4.lean
+elapsed_s=0.85 max_rss_kb=1835360
+module=FrozenBD04DegreeRows08836x4 exit=0 elapsed_s=0.855
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08840x4.olean FrozenBD04DegreeRows08840x4.lean
+elapsed_s=0.84 max_rss_kb=1833276
+module=FrozenBD04DegreeRows08840x4 exit=0 elapsed_s=0.845
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08844x4.olean FrozenBD04DegreeRows08844x4.lean
+elapsed_s=0.87 max_rss_kb=1835276
+module=FrozenBD04DegreeRows08844x4 exit=0 elapsed_s=0.879
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08848x4.olean FrozenBD04DegreeRows08848x4.lean
+elapsed_s=0.86 max_rss_kb=1835464
+module=FrozenBD04DegreeRows08848x4 exit=0 elapsed_s=0.871
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08852x4.olean FrozenBD04DegreeRows08852x4.lean
+elapsed_s=0.87 max_rss_kb=1841444
+module=FrozenBD04DegreeRows08852x4 exit=0 elapsed_s=0.880
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08856x4.olean FrozenBD04DegreeRows08856x4.lean
+elapsed_s=0.87 max_rss_kb=1835152
+module=FrozenBD04DegreeRows08856x4 exit=0 elapsed_s=0.878
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08860x4.olean FrozenBD04DegreeRows08860x4.lean
+elapsed_s=0.86 max_rss_kb=1835116
+module=FrozenBD04DegreeRows08860x4 exit=0 elapsed_s=0.862
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08832.olean FrozenBD04DegreeBlock08832.lean
+elapsed_s=0.67 max_rss_kb=1814704
+module=FrozenBD04DegreeBlock08832 exit=0 elapsed_s=0.678
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08864x4.olean FrozenBD04DegreeRows08864x4.lean
+elapsed_s=0.88 max_rss_kb=1835120
+module=FrozenBD04DegreeRows08864x4 exit=0 elapsed_s=0.885
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08868x4.olean FrozenBD04DegreeRows08868x4.lean
+elapsed_s=0.87 max_rss_kb=1835004
+module=FrozenBD04DegreeRows08868x4 exit=0 elapsed_s=0.880
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08872x4.olean FrozenBD04DegreeRows08872x4.lean
+elapsed_s=0.87 max_rss_kb=1835380
+module=FrozenBD04DegreeRows08872x4 exit=0 elapsed_s=0.880
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08876x4.olean FrozenBD04DegreeRows08876x4.lean
+elapsed_s=0.89 max_rss_kb=1841668
+module=FrozenBD04DegreeRows08876x4 exit=0 elapsed_s=0.895
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08880x4.olean FrozenBD04DegreeRows08880x4.lean
+elapsed_s=0.88 max_rss_kb=1835484
+module=FrozenBD04DegreeRows08880x4 exit=0 elapsed_s=0.890
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08884x4.olean FrozenBD04DegreeRows08884x4.lean
+elapsed_s=0.88 max_rss_kb=1835320
+module=FrozenBD04DegreeRows08884x4 exit=0 elapsed_s=0.891
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08888x4.olean FrozenBD04DegreeRows08888x4.lean
+elapsed_s=0.90 max_rss_kb=1835328
+module=FrozenBD04DegreeRows08888x4 exit=0 elapsed_s=0.904
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08892x4.olean FrozenBD04DegreeRows08892x4.lean
+elapsed_s=0.90 max_rss_kb=1835460
+module=FrozenBD04DegreeRows08892x4 exit=0 elapsed_s=0.905
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08864.olean FrozenBD04DegreeBlock08864.lean
+elapsed_s=0.65 max_rss_kb=1814632
+module=FrozenBD04DegreeBlock08864 exit=0 elapsed_s=0.662
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08896x4.olean FrozenBD04DegreeRows08896x4.lean
+elapsed_s=0.87 max_rss_kb=1833584
+module=FrozenBD04DegreeRows08896x4 exit=0 elapsed_s=0.878
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08900x4.olean FrozenBD04DegreeRows08900x4.lean
+elapsed_s=0.87 max_rss_kb=1835524
+module=FrozenBD04DegreeRows08900x4 exit=0 elapsed_s=0.880
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08904x4.olean FrozenBD04DegreeRows08904x4.lean
+elapsed_s=0.87 max_rss_kb=1841744
+module=FrozenBD04DegreeRows08904x4 exit=0 elapsed_s=0.877
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08908x4.olean FrozenBD04DegreeRows08908x4.lean
+elapsed_s=0.88 max_rss_kb=1835296
+module=FrozenBD04DegreeRows08908x4 exit=0 elapsed_s=0.884
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08912x4.olean FrozenBD04DegreeRows08912x4.lean
+elapsed_s=0.86 max_rss_kb=1835656
+module=FrozenBD04DegreeRows08912x4 exit=0 elapsed_s=0.869
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08916x4.olean FrozenBD04DegreeRows08916x4.lean
+elapsed_s=0.89 max_rss_kb=1835492
+module=FrozenBD04DegreeRows08916x4 exit=0 elapsed_s=0.900
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08920x4.olean FrozenBD04DegreeRows08920x4.lean
+elapsed_s=0.88 max_rss_kb=1835412
+module=FrozenBD04DegreeRows08920x4 exit=0 elapsed_s=0.889
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08924x4.olean FrozenBD04DegreeRows08924x4.lean
+elapsed_s=0.88 max_rss_kb=1835604
+module=FrozenBD04DegreeRows08924x4 exit=0 elapsed_s=0.884
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08896.olean FrozenBD04DegreeBlock08896.lean
+elapsed_s=0.67 max_rss_kb=1814884
+module=FrozenBD04DegreeBlock08896 exit=0 elapsed_s=0.677
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08928x4.olean FrozenBD04DegreeRows08928x4.lean
+elapsed_s=0.85 max_rss_kb=1833492
+module=FrozenBD04DegreeRows08928x4 exit=0 elapsed_s=0.859
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08932x4.olean FrozenBD04DegreeRows08932x4.lean
+elapsed_s=0.86 max_rss_kb=1835448
+module=FrozenBD04DegreeRows08932x4 exit=0 elapsed_s=0.867
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08936x4.olean FrozenBD04DegreeRows08936x4.lean
+elapsed_s=0.86 max_rss_kb=1835636
+module=FrozenBD04DegreeRows08936x4 exit=0 elapsed_s=0.872
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08940x4.olean FrozenBD04DegreeRows08940x4.lean
+elapsed_s=0.86 max_rss_kb=1835468
+module=FrozenBD04DegreeRows08940x4 exit=0 elapsed_s=0.870
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08944x4.olean FrozenBD04DegreeRows08944x4.lean
+elapsed_s=0.85 max_rss_kb=1833156
+module=FrozenBD04DegreeRows08944x4 exit=0 elapsed_s=0.860
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08948x4.olean FrozenBD04DegreeRows08948x4.lean
+elapsed_s=0.86 max_rss_kb=1835588
+module=FrozenBD04DegreeRows08948x4 exit=0 elapsed_s=0.864
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08952x4.olean FrozenBD04DegreeRows08952x4.lean
+elapsed_s=0.85 max_rss_kb=1835512
+module=FrozenBD04DegreeRows08952x4 exit=0 elapsed_s=0.857
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08956x4.olean FrozenBD04DegreeRows08956x4.lean
+elapsed_s=0.85 max_rss_kb=1835496
+module=FrozenBD04DegreeRows08956x4 exit=0 elapsed_s=0.853
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08928.olean FrozenBD04DegreeBlock08928.lean
+elapsed_s=0.63 max_rss_kb=1814628
+module=FrozenBD04DegreeBlock08928 exit=0 elapsed_s=0.639
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08960x4.olean FrozenBD04DegreeRows08960x4.lean
+elapsed_s=0.83 max_rss_kb=1833100
+module=FrozenBD04DegreeRows08960x4 exit=0 elapsed_s=0.835
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08964x4.olean FrozenBD04DegreeRows08964x4.lean
+elapsed_s=0.85 max_rss_kb=1835396
+module=FrozenBD04DegreeRows08964x4 exit=0 elapsed_s=0.859
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08968x4.olean FrozenBD04DegreeRows08968x4.lean
+elapsed_s=0.89 max_rss_kb=1835492
+module=FrozenBD04DegreeRows08968x4 exit=0 elapsed_s=0.897
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08972x4.olean FrozenBD04DegreeRows08972x4.lean
+elapsed_s=0.84 max_rss_kb=1835492
+module=FrozenBD04DegreeRows08972x4 exit=0 elapsed_s=0.844
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08976x4.olean FrozenBD04DegreeRows08976x4.lean
+elapsed_s=0.85 max_rss_kb=1835396
+module=FrozenBD04DegreeRows08976x4 exit=0 elapsed_s=0.859
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08980x4.olean FrozenBD04DegreeRows08980x4.lean
+elapsed_s=0.84 max_rss_kb=1835408
+module=FrozenBD04DegreeRows08980x4 exit=0 elapsed_s=0.850
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08984x4.olean FrozenBD04DegreeRows08984x4.lean
+elapsed_s=0.85 max_rss_kb=1835460
+module=FrozenBD04DegreeRows08984x4 exit=0 elapsed_s=0.861
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08988x4.olean FrozenBD04DegreeRows08988x4.lean
+elapsed_s=0.87 max_rss_kb=1835424
+module=FrozenBD04DegreeRows08988x4 exit=0 elapsed_s=0.874
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08960.olean FrozenBD04DegreeBlock08960.lean
+elapsed_s=0.66 max_rss_kb=1814540
+module=FrozenBD04DegreeBlock08960 exit=0 elapsed_s=0.666
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08992x4.olean FrozenBD04DegreeRows08992x4.lean
+elapsed_s=0.85 max_rss_kb=1833332
+module=FrozenBD04DegreeRows08992x4 exit=0 elapsed_s=0.853
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows08996x4.olean FrozenBD04DegreeRows08996x4.lean
+elapsed_s=0.86 max_rss_kb=1835600
+module=FrozenBD04DegreeRows08996x4 exit=0 elapsed_s=0.868
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09000x4.olean FrozenBD04DegreeRows09000x4.lean
+elapsed_s=0.86 max_rss_kb=1835444
+module=FrozenBD04DegreeRows09000x4 exit=0 elapsed_s=0.870
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09004x4.olean FrozenBD04DegreeRows09004x4.lean
+elapsed_s=0.87 max_rss_kb=1835564
+module=FrozenBD04DegreeRows09004x4 exit=0 elapsed_s=0.877
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09008x4.olean FrozenBD04DegreeRows09008x4.lean
+elapsed_s=0.87 max_rss_kb=1835456
+module=FrozenBD04DegreeRows09008x4 exit=0 elapsed_s=0.877
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09012x4.olean FrozenBD04DegreeRows09012x4.lean
+elapsed_s=0.86 max_rss_kb=1835708
+module=FrozenBD04DegreeRows09012x4 exit=0 elapsed_s=0.871
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09016x4.olean FrozenBD04DegreeRows09016x4.lean
+elapsed_s=0.91 max_rss_kb=1835532
+module=FrozenBD04DegreeRows09016x4 exit=0 elapsed_s=0.916
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09020x4.olean FrozenBD04DegreeRows09020x4.lean
+elapsed_s=0.88 max_rss_kb=1835340
+module=FrozenBD04DegreeRows09020x4 exit=0 elapsed_s=0.885
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock08992.olean FrozenBD04DegreeBlock08992.lean
+elapsed_s=0.66 max_rss_kb=1814584
+module=FrozenBD04DegreeBlock08992 exit=0 elapsed_s=0.666
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09024x4.olean FrozenBD04DegreeRows09024x4.lean
+elapsed_s=0.86 max_rss_kb=1833504
+module=FrozenBD04DegreeRows09024x4 exit=0 elapsed_s=0.867
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09028x4.olean FrozenBD04DegreeRows09028x4.lean
+elapsed_s=0.87 max_rss_kb=1833060
+module=FrozenBD04DegreeRows09028x4 exit=0 elapsed_s=0.877
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09032x4.olean FrozenBD04DegreeRows09032x4.lean
+elapsed_s=0.85 max_rss_kb=1835268
+module=FrozenBD04DegreeRows09032x4 exit=0 elapsed_s=0.858
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09036x4.olean FrozenBD04DegreeRows09036x4.lean
+elapsed_s=0.86 max_rss_kb=1835524
+module=FrozenBD04DegreeRows09036x4 exit=0 elapsed_s=0.869
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09040x4.olean FrozenBD04DegreeRows09040x4.lean
+elapsed_s=0.86 max_rss_kb=1835356
+module=FrozenBD04DegreeRows09040x4 exit=0 elapsed_s=0.869
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09044x4.olean FrozenBD04DegreeRows09044x4.lean
+elapsed_s=0.83 max_rss_kb=1835236
+module=FrozenBD04DegreeRows09044x4 exit=0 elapsed_s=0.839
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09048x4.olean FrozenBD04DegreeRows09048x4.lean
+elapsed_s=0.84 max_rss_kb=1835296
+module=FrozenBD04DegreeRows09048x4 exit=0 elapsed_s=0.847
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09052x4.olean FrozenBD04DegreeRows09052x4.lean
+elapsed_s=0.85 max_rss_kb=1835244
+module=FrozenBD04DegreeRows09052x4 exit=0 elapsed_s=0.861
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09024.olean FrozenBD04DegreeBlock09024.lean
+elapsed_s=0.66 max_rss_kb=1814620
+module=FrozenBD04DegreeBlock09024 exit=0 elapsed_s=0.668
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09056x4.olean FrozenBD04DegreeRows09056x4.lean
+elapsed_s=0.83 max_rss_kb=1833128
+module=FrozenBD04DegreeRows09056x4 exit=0 elapsed_s=0.832
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09060x4.olean FrozenBD04DegreeRows09060x4.lean
+elapsed_s=0.84 max_rss_kb=1835532
+module=FrozenBD04DegreeRows09060x4 exit=0 elapsed_s=0.849
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09064x4.olean FrozenBD04DegreeRows09064x4.lean
+elapsed_s=0.84 max_rss_kb=1835280
+module=FrozenBD04DegreeRows09064x4 exit=0 elapsed_s=0.849
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09068x4.olean FrozenBD04DegreeRows09068x4.lean
+elapsed_s=0.84 max_rss_kb=1835256
+module=FrozenBD04DegreeRows09068x4 exit=0 elapsed_s=0.845
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09072x4.olean FrozenBD04DegreeRows09072x4.lean
+elapsed_s=0.84 max_rss_kb=1835044
+module=FrozenBD04DegreeRows09072x4 exit=0 elapsed_s=0.843
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09076x4.olean FrozenBD04DegreeRows09076x4.lean
+elapsed_s=0.83 max_rss_kb=1835168
+module=FrozenBD04DegreeRows09076x4 exit=0 elapsed_s=0.840
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09080x4.olean FrozenBD04DegreeRows09080x4.lean
+elapsed_s=0.83 max_rss_kb=1835368
+module=FrozenBD04DegreeRows09080x4 exit=0 elapsed_s=0.838
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09084x4.olean FrozenBD04DegreeRows09084x4.lean
+elapsed_s=0.83 max_rss_kb=1835224
+module=FrozenBD04DegreeRows09084x4 exit=0 elapsed_s=0.835
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09056.olean FrozenBD04DegreeBlock09056.lean
+elapsed_s=0.65 max_rss_kb=1814552
+module=FrozenBD04DegreeBlock09056 exit=0 elapsed_s=0.655
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09088x4.olean FrozenBD04DegreeRows09088x4.lean
+elapsed_s=0.85 max_rss_kb=1835404
+module=FrozenBD04DegreeRows09088x4 exit=0 elapsed_s=0.859
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09092x4.olean FrozenBD04DegreeRows09092x4.lean
+elapsed_s=0.84 max_rss_kb=1835316
+module=FrozenBD04DegreeRows09092x4 exit=0 elapsed_s=0.848
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09096x4.olean FrozenBD04DegreeRows09096x4.lean
+elapsed_s=0.83 max_rss_kb=1834976
+module=FrozenBD04DegreeRows09096x4 exit=0 elapsed_s=0.839
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09100x4.olean FrozenBD04DegreeRows09100x4.lean
+elapsed_s=0.84 max_rss_kb=1835156
+module=FrozenBD04DegreeRows09100x4 exit=0 elapsed_s=0.851
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09104x4.olean FrozenBD04DegreeRows09104x4.lean
+elapsed_s=0.85 max_rss_kb=1835092
+module=FrozenBD04DegreeRows09104x4 exit=0 elapsed_s=0.853
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09108x4.olean FrozenBD04DegreeRows09108x4.lean
+elapsed_s=0.84 max_rss_kb=1835264
+module=FrozenBD04DegreeRows09108x4 exit=0 elapsed_s=0.848
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09112x4.olean FrozenBD04DegreeRows09112x4.lean
+elapsed_s=0.84 max_rss_kb=1835192
+module=FrozenBD04DegreeRows09112x4 exit=0 elapsed_s=0.844
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09116x4.olean FrozenBD04DegreeRows09116x4.lean
+elapsed_s=0.85 max_rss_kb=1835260
+module=FrozenBD04DegreeRows09116x4 exit=0 elapsed_s=0.860
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09088.olean FrozenBD04DegreeBlock09088.lean
+elapsed_s=0.66 max_rss_kb=1814568
+module=FrozenBD04DegreeBlock09088 exit=0 elapsed_s=0.665
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09120x4.olean FrozenBD04DegreeRows09120x4.lean
+elapsed_s=0.83 max_rss_kb=1835284
+module=FrozenBD04DegreeRows09120x4 exit=0 elapsed_s=0.836
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09124x4.olean FrozenBD04DegreeRows09124x4.lean
+elapsed_s=0.84 max_rss_kb=1835296
+module=FrozenBD04DegreeRows09124x4 exit=0 elapsed_s=0.845
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09128x4.olean FrozenBD04DegreeRows09128x4.lean
+elapsed_s=0.83 max_rss_kb=1835288
+module=FrozenBD04DegreeRows09128x4 exit=0 elapsed_s=0.842
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09132x4.olean FrozenBD04DegreeRows09132x4.lean
+elapsed_s=0.85 max_rss_kb=1835260
+module=FrozenBD04DegreeRows09132x4 exit=0 elapsed_s=0.855
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09136x4.olean FrozenBD04DegreeRows09136x4.lean
+elapsed_s=0.84 max_rss_kb=1835108
+module=FrozenBD04DegreeRows09136x4 exit=0 elapsed_s=0.850
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09140x4.olean FrozenBD04DegreeRows09140x4.lean
+elapsed_s=0.85 max_rss_kb=1835264
+module=FrozenBD04DegreeRows09140x4 exit=0 elapsed_s=0.852
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09144x4.olean FrozenBD04DegreeRows09144x4.lean
+elapsed_s=0.86 max_rss_kb=1835156
+module=FrozenBD04DegreeRows09144x4 exit=0 elapsed_s=0.863
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09148x4.olean FrozenBD04DegreeRows09148x4.lean
+elapsed_s=0.86 max_rss_kb=1835276
+module=FrozenBD04DegreeRows09148x4 exit=0 elapsed_s=0.864
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09120.olean FrozenBD04DegreeBlock09120.lean
+elapsed_s=0.66 max_rss_kb=1814640
+module=FrozenBD04DegreeBlock09120 exit=0 elapsed_s=0.670
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09152x4.olean FrozenBD04DegreeRows09152x4.lean
+elapsed_s=0.85 max_rss_kb=1835124
+module=FrozenBD04DegreeRows09152x4 exit=0 elapsed_s=0.853
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09156x4.olean FrozenBD04DegreeRows09156x4.lean
+elapsed_s=0.83 max_rss_kb=1835088
+module=FrozenBD04DegreeRows09156x4 exit=0 elapsed_s=0.837
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09160x4.olean FrozenBD04DegreeRows09160x4.lean
+elapsed_s=0.83 max_rss_kb=1835192
+module=FrozenBD04DegreeRows09160x4 exit=0 elapsed_s=0.834
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09164x4.olean FrozenBD04DegreeRows09164x4.lean
+elapsed_s=0.86 max_rss_kb=1835040
+module=FrozenBD04DegreeRows09164x4 exit=0 elapsed_s=0.868
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09168x4.olean FrozenBD04DegreeRows09168x4.lean
+elapsed_s=0.85 max_rss_kb=1835112
+module=FrozenBD04DegreeRows09168x4 exit=0 elapsed_s=0.862
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09172x4.olean FrozenBD04DegreeRows09172x4.lean
+elapsed_s=0.85 max_rss_kb=1835100
+module=FrozenBD04DegreeRows09172x4 exit=0 elapsed_s=0.859
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09176x4.olean FrozenBD04DegreeRows09176x4.lean
+elapsed_s=0.84 max_rss_kb=1835132
+module=FrozenBD04DegreeRows09176x4 exit=0 elapsed_s=0.842
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09180x4.olean FrozenBD04DegreeRows09180x4.lean
+elapsed_s=0.86 max_rss_kb=1835284
+module=FrozenBD04DegreeRows09180x4 exit=0 elapsed_s=0.864
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09152.olean FrozenBD04DegreeBlock09152.lean
+elapsed_s=0.64 max_rss_kb=1814644
+module=FrozenBD04DegreeBlock09152 exit=0 elapsed_s=0.647
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09184x4.olean FrozenBD04DegreeRows09184x4.lean
+elapsed_s=0.82 max_rss_kb=1835132
+module=FrozenBD04DegreeRows09184x4 exit=0 elapsed_s=0.825
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09188x4.olean FrozenBD04DegreeRows09188x4.lean
+elapsed_s=0.83 max_rss_kb=1833044
+module=FrozenBD04DegreeRows09188x4 exit=0 elapsed_s=0.832
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09192x4.olean FrozenBD04DegreeRows09192x4.lean
+elapsed_s=0.83 max_rss_kb=1833136
+module=FrozenBD04DegreeRows09192x4 exit=0 elapsed_s=0.836
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09196x4.olean FrozenBD04DegreeRows09196x4.lean
+elapsed_s=0.83 max_rss_kb=1835220
+module=FrozenBD04DegreeRows09196x4 exit=0 elapsed_s=0.836
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09200x4.olean FrozenBD04DegreeRows09200x4.lean
+elapsed_s=0.83 max_rss_kb=1835036
+module=FrozenBD04DegreeRows09200x4 exit=0 elapsed_s=0.839
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09204x4.olean FrozenBD04DegreeRows09204x4.lean
+elapsed_s=0.85 max_rss_kb=1835204
+module=FrozenBD04DegreeRows09204x4 exit=0 elapsed_s=0.859
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09208x4.olean FrozenBD04DegreeRows09208x4.lean
+elapsed_s=0.86 max_rss_kb=1835000
+module=FrozenBD04DegreeRows09208x4 exit=0 elapsed_s=0.866
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09212x4.olean FrozenBD04DegreeRows09212x4.lean
+elapsed_s=0.85 max_rss_kb=1835104
+module=FrozenBD04DegreeRows09212x4 exit=0 elapsed_s=0.859
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09184.olean FrozenBD04DegreeBlock09184.lean
+elapsed_s=0.65 max_rss_kb=1814560
+module=FrozenBD04DegreeBlock09184 exit=0 elapsed_s=0.661
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09216x4.olean FrozenBD04DegreeRows09216x4.lean
+elapsed_s=0.84 max_rss_kb=1834988
+module=FrozenBD04DegreeRows09216x4 exit=0 elapsed_s=0.852
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09220x4.olean FrozenBD04DegreeRows09220x4.lean
+elapsed_s=0.87 max_rss_kb=1833076
+module=FrozenBD04DegreeRows09220x4 exit=0 elapsed_s=0.873
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09224x4.olean FrozenBD04DegreeRows09224x4.lean
+elapsed_s=0.89 max_rss_kb=1833092
+module=FrozenBD04DegreeRows09224x4 exit=0 elapsed_s=0.898
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09228x4.olean FrozenBD04DegreeRows09228x4.lean
+elapsed_s=0.84 max_rss_kb=1833068
+module=FrozenBD04DegreeRows09228x4 exit=0 elapsed_s=0.847
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09232x4.olean FrozenBD04DegreeRows09232x4.lean
+elapsed_s=0.84 max_rss_kb=1835128
+module=FrozenBD04DegreeRows09232x4 exit=0 elapsed_s=0.847
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09236x4.olean FrozenBD04DegreeRows09236x4.lean
+elapsed_s=0.84 max_rss_kb=1835004
+module=FrozenBD04DegreeRows09236x4 exit=0 elapsed_s=0.846
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09240x4.olean FrozenBD04DegreeRows09240x4.lean
+elapsed_s=0.86 max_rss_kb=1834964
+module=FrozenBD04DegreeRows09240x4 exit=0 elapsed_s=0.869
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09244x4.olean FrozenBD04DegreeRows09244x4.lean
+elapsed_s=0.85 max_rss_kb=1835220
+module=FrozenBD04DegreeRows09244x4 exit=0 elapsed_s=0.858
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09216.olean FrozenBD04DegreeBlock09216.lean
+elapsed_s=0.65 max_rss_kb=1814524
+module=FrozenBD04DegreeBlock09216 exit=0 elapsed_s=0.657
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09248x4.olean FrozenBD04DegreeRows09248x4.lean
+elapsed_s=0.83 max_rss_kb=1832988
+module=FrozenBD04DegreeRows09248x4 exit=0 elapsed_s=0.833
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09252x4.olean FrozenBD04DegreeRows09252x4.lean
+elapsed_s=0.82 max_rss_kb=1833132
+module=FrozenBD04DegreeRows09252x4 exit=0 elapsed_s=0.831
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09256x4.olean FrozenBD04DegreeRows09256x4.lean
+elapsed_s=0.84 max_rss_kb=1833112
+module=FrozenBD04DegreeRows09256x4 exit=0 elapsed_s=0.847
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09260x4.olean FrozenBD04DegreeRows09260x4.lean
+elapsed_s=0.84 max_rss_kb=1835044
+module=FrozenBD04DegreeRows09260x4 exit=0 elapsed_s=0.844
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09264x4.olean FrozenBD04DegreeRows09264x4.lean
+elapsed_s=0.83 max_rss_kb=1835132
+module=FrozenBD04DegreeRows09264x4 exit=0 elapsed_s=0.839
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09268x4.olean FrozenBD04DegreeRows09268x4.lean
+elapsed_s=0.85 max_rss_kb=1835064
+module=FrozenBD04DegreeRows09268x4 exit=0 elapsed_s=0.853
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09272x4.olean FrozenBD04DegreeRows09272x4.lean
+elapsed_s=0.84 max_rss_kb=1835068
+module=FrozenBD04DegreeRows09272x4 exit=0 elapsed_s=0.850
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09276x4.olean FrozenBD04DegreeRows09276x4.lean
+elapsed_s=0.85 max_rss_kb=1835040
+module=FrozenBD04DegreeRows09276x4 exit=0 elapsed_s=0.855
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09248.olean FrozenBD04DegreeBlock09248.lean
+elapsed_s=0.65 max_rss_kb=1814360
+module=FrozenBD04DegreeBlock09248 exit=0 elapsed_s=0.654
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09280x4.olean FrozenBD04DegreeRows09280x4.lean
+elapsed_s=0.84 max_rss_kb=1833140
+module=FrozenBD04DegreeRows09280x4 exit=0 elapsed_s=0.849
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09284x4.olean FrozenBD04DegreeRows09284x4.lean
+elapsed_s=0.85 max_rss_kb=1835156
+module=FrozenBD04DegreeRows09284x4 exit=0 elapsed_s=0.855
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09288x4.olean FrozenBD04DegreeRows09288x4.lean
+elapsed_s=0.84 max_rss_kb=1834836
+module=FrozenBD04DegreeRows09288x4 exit=0 elapsed_s=0.846
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09292x4.olean FrozenBD04DegreeRows09292x4.lean
+elapsed_s=0.86 max_rss_kb=1835288
+module=FrozenBD04DegreeRows09292x4 exit=0 elapsed_s=0.862
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09296x4.olean FrozenBD04DegreeRows09296x4.lean
+elapsed_s=0.85 max_rss_kb=1834940
+module=FrozenBD04DegreeRows09296x4 exit=0 elapsed_s=0.857
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09300x4.olean FrozenBD04DegreeRows09300x4.lean
+elapsed_s=0.86 max_rss_kb=1835024
+module=FrozenBD04DegreeRows09300x4 exit=0 elapsed_s=0.864
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09304x4.olean FrozenBD04DegreeRows09304x4.lean
+elapsed_s=0.86 max_rss_kb=1835044
+module=FrozenBD04DegreeRows09304x4 exit=0 elapsed_s=0.868
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09308x4.olean FrozenBD04DegreeRows09308x4.lean
+elapsed_s=0.86 max_rss_kb=1835220
+module=FrozenBD04DegreeRows09308x4 exit=0 elapsed_s=0.865
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09280.olean FrozenBD04DegreeBlock09280.lean
+elapsed_s=0.66 max_rss_kb=1814244
+module=FrozenBD04DegreeBlock09280 exit=0 elapsed_s=0.663
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09312x4.olean FrozenBD04DegreeRows09312x4.lean
+elapsed_s=0.84 max_rss_kb=1833200
+module=FrozenBD04DegreeRows09312x4 exit=0 elapsed_s=0.844
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09316x4.olean FrozenBD04DegreeRows09316x4.lean
+elapsed_s=0.86 max_rss_kb=1835176
+module=FrozenBD04DegreeRows09316x4 exit=0 elapsed_s=0.862
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09320x4.olean FrozenBD04DegreeRows09320x4.lean
+elapsed_s=0.84 max_rss_kb=1835092
+module=FrozenBD04DegreeRows09320x4 exit=0 elapsed_s=0.846
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09324x4.olean FrozenBD04DegreeRows09324x4.lean
+elapsed_s=0.84 max_rss_kb=1835152
+module=FrozenBD04DegreeRows09324x4 exit=0 elapsed_s=0.846
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09328x4.olean FrozenBD04DegreeRows09328x4.lean
+elapsed_s=0.86 max_rss_kb=1835152
+module=FrozenBD04DegreeRows09328x4 exit=0 elapsed_s=0.863
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09332x4.olean FrozenBD04DegreeRows09332x4.lean
+elapsed_s=0.83 max_rss_kb=1835084
+module=FrozenBD04DegreeRows09332x4 exit=0 elapsed_s=0.842
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09336x4.olean FrozenBD04DegreeRows09336x4.lean
+elapsed_s=0.83 max_rss_kb=1835024
+module=FrozenBD04DegreeRows09336x4 exit=0 elapsed_s=0.841
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09340x4.olean FrozenBD04DegreeRows09340x4.lean
+elapsed_s=0.85 max_rss_kb=1835120
+module=FrozenBD04DegreeRows09340x4 exit=0 elapsed_s=0.856
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09312.olean FrozenBD04DegreeBlock09312.lean
+elapsed_s=0.65 max_rss_kb=1814272
+module=FrozenBD04DegreeBlock09312 exit=0 elapsed_s=0.656
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09344x4.olean FrozenBD04DegreeRows09344x4.lean
+elapsed_s=0.86 max_rss_kb=1833084
+module=FrozenBD04DegreeRows09344x4 exit=0 elapsed_s=0.866
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09348x4.olean FrozenBD04DegreeRows09348x4.lean
+elapsed_s=0.85 max_rss_kb=1832900
+module=FrozenBD04DegreeRows09348x4 exit=0 elapsed_s=0.853
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09352x4.olean FrozenBD04DegreeRows09352x4.lean
+elapsed_s=0.84 max_rss_kb=1832940
+module=FrozenBD04DegreeRows09352x4 exit=0 elapsed_s=0.848
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09356x4.olean FrozenBD04DegreeRows09356x4.lean
+elapsed_s=0.82 max_rss_kb=1830812
+module=FrozenBD04DegreeRows09356x4 exit=0 elapsed_s=0.830
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09360x4.olean FrozenBD04DegreeRows09360x4.lean
+elapsed_s=0.85 max_rss_kb=1832944
+module=FrozenBD04DegreeRows09360x4 exit=0 elapsed_s=0.859
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09364x4.olean FrozenBD04DegreeRows09364x4.lean
+elapsed_s=0.85 max_rss_kb=1832988
+module=FrozenBD04DegreeRows09364x4 exit=0 elapsed_s=0.853
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09368x4.olean FrozenBD04DegreeRows09368x4.lean
+elapsed_s=0.85 max_rss_kb=1832840
+module=FrozenBD04DegreeRows09368x4 exit=0 elapsed_s=0.852
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09372x4.olean FrozenBD04DegreeRows09372x4.lean
+elapsed_s=0.86 max_rss_kb=1833016
+module=FrozenBD04DegreeRows09372x4 exit=0 elapsed_s=0.862
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09344.olean FrozenBD04DegreeBlock09344.lean
+elapsed_s=0.65 max_rss_kb=1813996
+module=FrozenBD04DegreeBlock09344 exit=0 elapsed_s=0.655
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09376x4.olean FrozenBD04DegreeRows09376x4.lean
+elapsed_s=0.84 max_rss_kb=1831024
+module=FrozenBD04DegreeRows09376x4 exit=0 elapsed_s=0.852
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09380x4.olean FrozenBD04DegreeRows09380x4.lean
+elapsed_s=0.88 max_rss_kb=1830880
+module=FrozenBD04DegreeRows09380x4 exit=0 elapsed_s=0.886
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09384x4.olean FrozenBD04DegreeRows09384x4.lean
+elapsed_s=0.81 max_rss_kb=1830936
+module=FrozenBD04DegreeRows09384x4 exit=0 elapsed_s=0.820
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09388x4.olean FrozenBD04DegreeRows09388x4.lean
+elapsed_s=0.81 max_rss_kb=1830888
+module=FrozenBD04DegreeRows09388x4 exit=0 elapsed_s=0.818
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09392x4.olean FrozenBD04DegreeRows09392x4.lean
+elapsed_s=0.82 max_rss_kb=1830916
+module=FrozenBD04DegreeRows09392x4 exit=0 elapsed_s=0.829
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09396x4.olean FrozenBD04DegreeRows09396x4.lean
+elapsed_s=0.86 max_rss_kb=1830892
+module=FrozenBD04DegreeRows09396x4 exit=0 elapsed_s=0.863
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09400x4.olean FrozenBD04DegreeRows09400x4.lean
+elapsed_s=0.82 max_rss_kb=1830876
+module=FrozenBD04DegreeRows09400x4 exit=0 elapsed_s=0.832
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09404x4.olean FrozenBD04DegreeRows09404x4.lean
+elapsed_s=0.83 max_rss_kb=1832992
+module=FrozenBD04DegreeRows09404x4 exit=0 elapsed_s=0.837
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09376.olean FrozenBD04DegreeBlock09376.lean
+elapsed_s=0.65 max_rss_kb=1813964
+module=FrozenBD04DegreeBlock09376 exit=0 elapsed_s=0.661
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09408x4.olean FrozenBD04DegreeRows09408x4.lean
+elapsed_s=0.82 max_rss_kb=1832848
+module=FrozenBD04DegreeRows09408x4 exit=0 elapsed_s=0.824
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09412x4.olean FrozenBD04DegreeRows09412x4.lean
+elapsed_s=0.82 max_rss_kb=1830796
+module=FrozenBD04DegreeRows09412x4 exit=0 elapsed_s=0.828
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09416x4.olean FrozenBD04DegreeRows09416x4.lean
+elapsed_s=0.83 max_rss_kb=1830896
+module=FrozenBD04DegreeRows09416x4 exit=0 elapsed_s=0.840
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09420x4.olean FrozenBD04DegreeRows09420x4.lean
+elapsed_s=0.80 max_rss_kb=1830664
+module=FrozenBD04DegreeRows09420x4 exit=0 elapsed_s=0.812
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09424x4.olean FrozenBD04DegreeRows09424x4.lean
+elapsed_s=0.84 max_rss_kb=1830776
+module=FrozenBD04DegreeRows09424x4 exit=0 elapsed_s=0.848
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09428x4.olean FrozenBD04DegreeRows09428x4.lean
+elapsed_s=0.83 max_rss_kb=1831016
+module=FrozenBD04DegreeRows09428x4 exit=0 elapsed_s=0.840
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09432x4.olean FrozenBD04DegreeRows09432x4.lean
+elapsed_s=0.84 max_rss_kb=1830836
+module=FrozenBD04DegreeRows09432x4 exit=0 elapsed_s=0.851
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeRows09436x2.olean FrozenBD04DegreeRows09436x2.lean
+elapsed_s=0.74 max_rss_kb=1828248
+module=FrozenBD04DegreeRows09436x2 exit=0 elapsed_s=0.747
+$ timeout -k 10s 5m /usr/bin/time -f 'elapsed_s=%e max_rss_kb=%M' lean --threads=1 -M 3500 -s 32768 -o FrozenBD04DegreeBlock09408.olean FrozenBD04DegreeBlock09408.lean
+elapsed_s=0.67 max_rss_kb=1813856
+module=FrozenBD04DegreeBlock09408 exit=0 elapsed_s=0.674
+saved=shard-07 blocks=37 modules=333 files=666

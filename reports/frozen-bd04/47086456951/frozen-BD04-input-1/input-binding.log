@@ -1,0 +1,11 @@
+$ git -C /home/runner/work/binary-deletion-codes/binary-deletion-codes cat-file blob 13f2aa36b5cafde4ed13be43c37e7df21061eb8e:03-VERIFIER/original/DC/certificate/balls_14_5.bin
+exit=0 length=604032 sha256=577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223 worktree_equal=true
+$ git -C /home/runner/work/binary-deletion-codes/binary-deletion-codes cat-file blob 13f2aa36b5cafde4ed13be43c37e7df21061eb8e:03-VERIFIER/original/DC/certificate/no_clique_tree_14_5.bin
+exit=0 length=48 sha256=5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e worktree_equal=true
+/home/runner/work/_temp/bd04-inputs/FrozenBD04Inputs.lean sha256=3f1eec776420ae8277d7a1877a6a7d186c84daecc36820bc00004d44b0b524a2
+$ lean -o FrozenBD04Inputs.olean FrozenBD04Inputs.lean
+exit=0
+$ lean --run ExportBD04Inputs.lean /home/runner/work/_temp/bd04-inputs/tmp9q8oxgah
+exit=0
+Lean output balls_14_5.bin length=604032 sha256=577c1667d81b7cee9f70fc01db926e17edf23119b4205904ece9b28df3ce3223 byte_equal=true
+Lean output no_clique_tree_14_5.bin length=48 sha256=5bf90435cd45d0475cbb0ace7e7e3a672ed2a3a4984ad3e8624d8878725a9c2e byte_equal=true

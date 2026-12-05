@@ -1,0 +1,10 @@
+git rev-parse HEAD 
+exit=0 log=head.log
+lean --version 
+exit=0 log=version.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/bind_bd04.py /home/runner/work/_temp/bd04-inputs 
+exit=0 log=input-binding.log
+lake build BinaryDeletionFormalization.FrozenGraph BinaryDeletionFormalization.FrozenBalls BinaryDeletionFormalization.FrozenTree 
+exit=0 log=prepare.log
+env LEAN_PATH=/home/runner/work/_temp/bd04-inputs:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean lean --run FrozenBD04Run.lean 
+exit=0 log=full-replay.log

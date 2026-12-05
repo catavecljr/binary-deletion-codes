@@ -1,0 +1,16 @@
+FrozenLayerOrder0Pass0Block584.lean:19:0: warning: Definition `join584_586` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0Pass0Block584.lean:20:0: warning: Definition `join586_588` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0Pass0Block584.lean:21:0: warning: Definition `join588_590` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0Pass0Block584.lean:22:0: warning: Definition `join584_588` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+FrozenLayerOrder0Pass0Block584.lean:23:0: warning: Definition `join584_590` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+elapsed_seconds=2.56 max_rss_kb=1818496

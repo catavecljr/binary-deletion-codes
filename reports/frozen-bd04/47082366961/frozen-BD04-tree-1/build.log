@@ -1,0 +1,48 @@
+✔ [1278/1281] Built BinaryDeletionFormalization.CliqueSearch (656ms)
+✖ [1280/1281] Building BinaryDeletionFormalization.FrozenTree (732ms)
+trace: .> LEAN_PATH=/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/BinaryDeletionFormalization/FrozenTree.lean -o /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean/BinaryDeletionFormalization/FrozenTree.olean -i /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/lib/lean/BinaryDeletionFormalization/FrozenTree.ilean -c /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/ir/BinaryDeletionFormalization/FrozenTree.c --setup /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/source/Lean-Formalization/.lake/build/ir/BinaryDeletionFormalization/FrozenTree.setup.json --json
+error: BinaryDeletionFormalization/FrozenTree.lean:207:12: Type mismatch: After simplification, term
+  h
+ has type
+  (tag = 1 ∧ ¬k = 0) ∧
+    visits row (node row bytes k) (cutoff row k) (List.drop k cols).flatten.reverse p (i + 1) = some j
+but is expected to have type
+  visits row (node row bytes k) (cutoff row k) (List.drop k cols).flatten.reverse p (i + 1) = some j
+error: BinaryDeletionFormalization/FrozenTree.lean:208:8: unsolved goals
+case neg
+row : ℕ → ℕ
+bytes : Array UInt8
+k : ℕ
+ih : ∀ (p : List ℕ) (i j : ℕ) (C : Finset ℕ), node row bytes k p i = some j → Within C p → Clique row C → C.card < k
+p : List ℕ
+i j : ℕ
+C : Finset ℕ
+hp : Within C p
+hc : Clique row C
+tag : UInt8
+htag : bytes[i]? = some tag
+hlen : ¬p.length < k + 1
+hg : ¬(tag == 1 && k != 0) = true
+h :
+  (tag = 1 ∧ ¬k = 0) ∧
+    ((layers row p.length p).bind fun cols =>
+        visits row (node row bytes k) (cutoff row k) (List.drop k cols).flatten.reverse p (i + 1)) =
+      some j
+⊢ C.card < k + 1
+warning: BinaryDeletionFormalization/FrozenTree.lean:202:44: This simp argument is unused:
+  hg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [node, htag, hlen, hs] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: BinaryDeletionFormalization/FrozenTree.lean:208:34: This simp argument is unused:
+  hg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [node, htag, hlen] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- BinaryDeletionFormalization.FrozenTree
+error: build failed

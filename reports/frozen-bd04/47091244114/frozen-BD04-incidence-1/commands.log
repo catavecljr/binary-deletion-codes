@@ -1,0 +1,24 @@
+git rev-parse HEAD 
+exit=0 log=head.log
+lean --version 
+exit=0 log=version.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/bind_bd04.py /home/runner/work/_temp/bd04-inputs 
+exit=0 log=inputs.log
+lake build BinaryDeletionFormalization.FrozenIncidence 
+exit=0 log=basis.log
+lake env lean FrozenIncidenceTests.lean 
+exit=0 log=fixtures.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/generate_graph_certificate.py /home/runner/work/_temp/bd04-inputs --inputs-only 
+exit=0 log=graph-inputs.log
+python -B /home/runner/work/binary-deletion-codes/binary-deletion-codes/05-LEAN/Frozen/generate_incidence_sample.py /home/runner/work/_temp/bd04-inputs --first 0 --row 0 
+exit=0 log=sample.log
+lean -o FrozenBD04GraphInputs.olean FrozenBD04GraphInputs.lean 
+exit=0 log=graph-literals.log
+/usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean -s 131072 -o FrozenIncidenceSampleInputs.olean FrozenIncidenceSampleInputs.lean 
+exit=0 log=sample-Inputs.log
+/usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean -s 131072 -o FrozenIncidenceSampleBlock.olean FrozenIncidenceSampleBlock.lean 
+exit=0 log=sample-Block.log
+/usr/bin/time -f elapsed_seconds=%e\ max_rss_kb=%M timeout -k 15s 12m lean -s 131072 -o FrozenIncidenceSampleRow.olean FrozenIncidenceSampleRow.lean 
+exit=0 log=sample-Row.log
+lean FrozenIncidenceSample.lean 
+exit=0 log=soundness.log

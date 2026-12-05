@@ -1,0 +1,3 @@
+'BinaryDeletion.Frozen.decodeFixed_flatten' depends on axioms: [propext]
+'BinaryDeletion.Frozen.decodeFixed_misaligned' depends on axioms: [propext]
+'BinaryDeletion.Frozen.mem_iff_of_checkBallRows' depends on axioms: [propext, Classical.choice, Quot.sound]
