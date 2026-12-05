@@ -1,0 +1,54 @@
+name: Frozen BD-02 verification
+on:
+  push:
+    branches: [collab/frozen-tree-bd02, research/progress]
+    paths:
+      - '05-LEAN/Frozen/BD02/**'
+      - '05-LEAN/source/**'
+      - '03-VERIFIER/independent/**'
+      - '03-VERIFIER/original/DC/certificate/*_12_4.bin'
+      - '.github/actions/frozen-bd02/**'
+      - '.github/workflows/frozen-bd02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  basis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/frozen-bd02
+        with:
+          stage: basis
+  proof:
+    needs: basis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [input, tree, graph-0, graph-1, graph-2, graph-3, graph-4, graph-5, graph-6, graph-7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/frozen-bd02
+        with:
+          stage: ${{ matrix.stage }}
+  final:
+    needs: proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/frozen-bd02
+        with:
+          stage: final
