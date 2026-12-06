@@ -1,0 +1,101 @@
+name: Issue 16 uniform fourfold construction and onset
+on:
+  push:
+    branches: [collab/issue16-uniform]
+permissions:
+  contents: read
+jobs:
+  construction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-uniform/round.sh construct
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uniform-construction-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  catalogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh catalogue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uniform-cuts-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: checker-source
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uniform-binaries-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  proof:
+    needs: [catalogue,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: uniform-cuts-${{ github.sha }}
+          path: cuts
+      - uses: actions/download-artifact@v4
+        with:
+          name: uniform-binaries-${{ github.sha }}
+          path: solver
+      - env:
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-uniform/round.sh proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uniform-core-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  audit:
+    needs: [construction,proof]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: uniform-core-*-${{ github.sha }}
+          path: shards
+      - run: bash 07-EXTREMAL/results/issue16-uniform/round.sh audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uniform-audit-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

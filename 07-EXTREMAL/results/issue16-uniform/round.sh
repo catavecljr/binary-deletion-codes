@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -eu
+dir=07-EXTREMAL/results/issue16-uniform
+mkdir -p evidence
+git rev-parse HEAD > evidence/head.txt
+test "$(cat evidence/head.txt)" = "${GITHUB_SHA:-$(git rev-parse HEAD)}"
+{ python --version; g++ --version; uname -a; } > evidence/versions.txt
+trap '(cd evidence && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)' EXIT
+record() {
+    local name=$1 rc=0
+    shift
+    printf '%q ' "$@" > "evidence/$name.command.txt"
+    printf '\n' >> "evidence/$name.command.txt"
+    "$@" > "evidence/$name.stdout" 2> "evidence/$name.stderr" || rc=$?
+    echo "$rc" > "evidence/$name.exit.txt"
+    cat "evidence/$name.stderr" >&2
+    return "$rc"
+}
+case "$1" in
+construct)
+    record constructions python -B "$dir/earlier.py"
+    record five-six-seven python -B "$dir/small_five.py"
+    record two-loss python -B "$dir/two_high.py"
+    record binary python -B "$dir/small_capacity.py"
+    record finite-gains python -B "$dir/five_gain.py" --out evidence/gains.jsonl
+    record defective python -B "$dir/defect_faces.py" --out evidence/price-exclusions.jsonl
+    cat evidence/constructions.stdout evidence/defective.stdout
+    ;;
+proof)
+    for d in cuts solver; do
+        (cd "$d" && sha256sum --quiet -c SHA256SUMS)
+        test "$(cat "$d/head.txt")" = "$GITHUB_SHA"
+    done
+    chmod +x solver/bin/*
+    cp solver/{checker-head.stdout,programs.stdout,cadical-version.stdout} evidence/
+    record pack python -B "$dir/run_proof.py" "$PART"
+    cat evidence/pack.stdout
+    ;;
+audit)
+    record faces python -B "$dir/faces.py" --proofs shards --head "$GITHUB_SHA" --out evidence/spectra.jsonl
+    cat evidence/faces.stdout
+    ;;
+*) exit 2;;
+esac
