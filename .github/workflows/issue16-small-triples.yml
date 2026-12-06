@@ -1,0 +1,84 @@
+name: Issue 16 small-alphabet fourfold thresholds
+on:
+  push:
+    branches: [collab/issue16-complete-three]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh prepare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-prepare-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  catalogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh catalogue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small-cuts-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: checker-source
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-binaries-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  ten:
+    needs: [prepare, catalogue, solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-cuts-${{ github.sha }}
+          path: cuts
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-binaries-${{ github.sha }}
+          path: solver
+      - env:
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh ten
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-ten-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

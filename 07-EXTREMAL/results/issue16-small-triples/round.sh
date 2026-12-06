@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -eu
+dir=07-EXTREMAL/results/issue16-small-triples
+prior=07-EXTREMAL/results/issue16-three
+mkdir -p evidence
+git rev-parse HEAD > evidence/head.txt
+test "$(cat evidence/head.txt)" = "${GITHUB_SHA:-$(git rev-parse HEAD)}"
+{ python --version; g++ --version; uname -a; } > evidence/versions.txt
+trap '(cd evidence && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)' EXIT
+record() {
+    local name=$1 rc=0
+    shift
+    printf '%q ' "$@" > "evidence/$name.command.txt"
+    printf '\n' >> "evidence/$name.command.txt"
+    "$@" > "evidence/$name.stdout" 2> "evidence/$name.stderr" || rc=$?
+    echo "$rc" > "evidence/$name.exit.txt"
+    cat "evidence/$name.stderr" >&2
+    return "$rc"
+}
+case "$1" in
+prepare)
+    record spectra python -B "$dir/equality.py" "$prior" "$dir/evidence/pr20.zip" --out evidence/spectra
+    record targets cmp evidence/spectra/unknown-q10.txt "$dir/q10-targets.txt"
+    cat evidence/spectra.stdout
+    ;;
+catalogue)
+    mkdir -p evidence/cuts
+    record build g++ -std=c++17 -O3 -Wall -Wextra "$prior/cut_catalog.cpp" -o /tmp/bd-small-cuts
+    for kind in 441 442 443 444; do
+        record "rank-$kind" /tmp/bd-small-cuts "$kind" 0 "evidence/cuts/$kind.tsv" --all
+    done
+    ;;
+ten)
+    (cd cuts && sha256sum --quiet -c SHA256SUMS)
+    (cd solver && sha256sum --quiet -c SHA256SUMS)
+    test "$(cat cuts/head.txt)" = "$GITHUB_SHA"
+    test "$(cat solver/head.txt)" = "$GITHUB_SHA"
+    chmod +x solver/bin/*
+    cp solver/{programs.stdout,cadical-version.stdout,checker-head.stdout} evidence/
+    record decide python -B "$dir/solve_ten.py" "$PART" cuts/cuts solver/bin evidence/case
+    cat evidence/decide.stdout
+    ;;
+*) exit 2;;
+esac
