@@ -122,15 +122,17 @@ struct Search {
     vector<Column> cols;
     vector<int> order;
     vector<vector<int>> neighbors;
+    vector<int> core;
     Words answer;
     uint64_t budget, nodes = 0;
     int depth = 0;
     bool exhausted = false, found = false, cached = false;
+    bool plain;
     map<uint64_t, vector<uint16_t>> triangle_index;
     size_t stored_indices = 0;
 
-    Search(Domains& d, set<string>& no, vector<Column> p, uint64_t limit)
-        : domains(d), impossible(no), cols(move(p)), budget(limit) {}
+    Search(Domains& d, set<string>& no, vector<Column> p, uint64_t limit, bool use_plain)
+        : domains(d), impossible(no), cols(move(p)), budget(limit), plain(use_plain) {}
 
     void choose_order() {
         vector<int> todo;
@@ -177,7 +179,7 @@ struct Search {
                     if (w[row][j] == char('0'+a)) c.pos[row][k++] = j;
                 c.pos[row][k] = int(w[row].size());
             }
-            for (const auto& prev : constraints) {
+            if (!plain) for (const auto& prev : constraints) {
                 Choice edge;
                 for (int row=0; row<3; ++row) {
                     string projected;
@@ -255,7 +257,7 @@ struct Search {
         const auto& c = cs[i];
         array<const vector<uint16_t>*,8> filters{};
         const vector<uint16_t>* shortest=nullptr;
-        for (int k=0; k<i; ++k) {
+        if (!plain) for (int k=0; k<i; ++k) {
             filters[k]=candidates(c.earlier[k],selected[k],*c.options);
             if (filters[k] && (!shortest || filters[k]->size()<shortest->size()))
                 shortest=filters[k];
@@ -274,7 +276,7 @@ struct Search {
             const auto& t=(*c.options)[idx];
             if (budget && nodes == budget) { exhausted = true; return; }
             ++nodes;
-            if (d == 1) {
+            if (!plain && d == 1) {
                 Choice rev;
                 for (int r=0; r<3; ++r) rev[r] = domains.binary[t[r]].reverse;
                 if (rev < t) continue; // simultaneous reversal of the three final words
@@ -300,10 +302,14 @@ struct Search {
 
     void run() {
         // An absent restriction to a subset rules out the whole profile.
-        if (!impossible.empty()) for (int mask=1; mask<(1<<cols.size()); ++mask) {
+        if (!plain && !impossible.empty()) for (int mask=1; mask<(1<<cols.size()); ++mask) {
             vector<Column> subset;
             for (size_t i=0; i<cols.size(); ++i) if (mask & (1<<i)) subset.push_back(cols[i]);
-            if (impossible.count(key(subset))) { cached = true; return; }
+            if (impossible.count(key(subset))) {
+                for (size_t i=0; i<cols.size(); ++i) if (mask & (1<<i)) core.push_back(i);
+                cached = true;
+                return;
+            }
         }
         choose_order();
         Words w;
@@ -312,27 +318,35 @@ struct Search {
         if (!found && !exhausted) {
             // No branch reached depth+1. Reversal normalization only uses the
             // first pair and therefore also preserves existence of this prefix.
-            vector<Column> sub;
-            for (int i=0; i<=depth; ++i) sub.push_back(cols[order[i]]);
-            impossible.insert(key(sub));
+            core.assign(order.begin(), order.begin()+depth+1);
+            sort(core.begin(), core.end());
+            if (!plain) {
+                vector<Column> sub;
+                for (int i : core) sub.push_back(cols[i]);
+                impossible.insert(key(sub));
+            }
         }
     }
 };
 
 int main(int argc, char** argv) {
     if (argc==2 && string(argv[1])=="--help") {
-        cout<<"endpoint_search [node-budget, 0=unlimited]. Each stdin line is 1..8 three-digit "
-              "columns (digits 0..4). SAT words use zero-based input column indices.\n";
+        cout<<"endpoint_search [--plain] [node-budget, 0=unlimited]. Each stdin line is 1..8 "
+              "three-digit columns (digits 0..4). UNSAT core is reusable input. SAT words and "
+              "core_indices use zero-based input column indices. --plain disables the ternary "
+              "index, cross-profile pruning and reversal normalization.\n";
         return 0;
     }
     try {
-        if (argc>2) throw invalid_argument("expected at most one node budget");
         uint64_t limit = 1000000;
-        if (argc==2) {
-            string s = argv[1];
-            if (s.empty() || s.find_first_not_of("0123456789")!=string::npos)
+        bool plain=false, has_limit=false;
+        for (int i=1; i<argc; ++i) {
+            string s = argv[i];
+            if (s=="--plain" && !plain) { plain=true; continue; }
+            if (has_limit || s.empty() || s.find_first_not_of("0123456789")!=string::npos)
                 throw invalid_argument("invalid node budget");
             limit = stoull(s);
+            has_limit=true;
         }
         Domains domains;
         set<string> impossible;
@@ -350,11 +364,25 @@ int main(int argc, char** argv) {
             }
             if (cols.empty()) continue;
             if (cols.size()>8) throw invalid_argument("profile has more than eight columns");
-            Search s(domains,impossible,cols,limit);
+            Search s(domains,impossible,cols,limit,plain);
             s.run();
             cout<<"{\"profile\":\""<<profile<<"\",\"status\":\""
                 <<(s.found?"SAT":s.exhausted?"UNKNOWN":"UNSAT")<<"\",\"nodes\":"<<s.nodes
-                <<",\"max_depth\":"<<s.depth<<",\"cached\":"<<(s.cached?"true":"false");
+                <<",\"max_depth\":"<<s.depth<<",\"cached\":"<<(s.cached?"true":"false")
+                <<",\"plain\":"<<(plain?"true":"false");
+            if (!s.core.empty()) {
+                cout<<",\"core\":\"";
+                for (size_t j=0; j<s.core.size(); ++j) {
+                    if (j) cout<<' ';
+                    for (int count : cols[s.core[j]]) cout<<count;
+                }
+                cout<<"\",\"core_indices\":[";
+                for (size_t j=0; j<s.core.size(); ++j) {
+                    if (j) cout<<',';
+                    cout<<s.core[j];
+                }
+                cout<<']';
+            }
             if (s.found) cout<<",\"words\":[\""<<s.answer[0]<<"\",\""<<s.answer[1]<<"\",\""<<s.answer[2]<<"\"]";
             cout<<"}"<<endl;
         }

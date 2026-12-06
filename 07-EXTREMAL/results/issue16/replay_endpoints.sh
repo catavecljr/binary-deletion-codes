@@ -23,5 +23,8 @@ record seed python -B "$dir/check_endpoints.py"
 record profiles python -B "$dir/endpoint_profiles.py" --profiles-out evidence/q6.txt
 record compile g++ -std=c++17 -O3 -Wall -Wextra -pedantic "$dir/endpoint_search.cpp" -o /tmp/issue16-endpoint-search
 record search bash -c 'exec /tmp/issue16-endpoint-search 1000000000 < evidence/q6.txt'
-record check python -B "$dir/check_endpoints.py" --ledger evidence/q6.txt evidence/search.stdout
+record check python -B "$dir/check_endpoints.py" --ledger evidence/q6.txt evidence/search.stdout --cores-out evidence/cores.txt
+record plain bash -c 'exec /tmp/issue16-endpoint-search --plain 0 < evidence/cores.txt'
+record audit python -B "$dir/check_endpoints.py" --plain-ledger evidence/cores.txt evidence/plain.stdout
 cat evidence/check.stdout
+tail -1 evidence/audit.stdout

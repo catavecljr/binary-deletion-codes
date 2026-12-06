@@ -2,7 +2,7 @@
 
 八字母上三词能同时达到长度 26。拆分中央方格标签给出实词，三角形补长把结论推广到所有 $N_{4,3}(8+3t)=26+8t$，其中 $t\ge0$。[词列与证明](M4-BLOCK-EIGHT.md)
 
-六字母上已知长度 20 的构造和上界 21。若其中两词按相反的字母顺序分块，则至多 20，即使第三词允许任意词序也成立。[二元秩证明](M4-BLOCK-ENDPOINT.md)
+六字母上 $N_{4,3}(6)=20$。[长度 20 的实词](M4-EQUAL-PILOT.md)给出下界。下文的穷尽搜索排除了长度 21 的一般词序；更长的词若存在也可截为 21。另有一个不依赖计算的证明，适用于其中两词按相反字母顺序分块、第三词任意的情形。[二元秩证明](M4-BLOCK-ENDPOINT.md)
 
 对 $q=6+3t$ 的一般词序，上端从 $t$ 可平移至 $t+1$；当 $t\ge11$ 时，每种上端见证都能删去三个满边字母降至 $t-1$。因此整条上端可行性只需判定 $0\le t\le10$。[有限归约及其重数边界](M4-ENDPOINT-REDUCTION.md)
 
@@ -18,4 +18,6 @@
 
 第一份[托管重放](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47638099838)核得秩筛后 270 谱，双字母筛后 197 谱，密集三字母筛后 95 谱。消去行置换得到 22 个代表，其中 21 个穷尽排除，谱 `443 443 443 334 334 334` 达到一千万分支的预算。后续搜索在引入新字母时，先以它和两个旧字母的实际三字母投影筛选相容的二元投影，随后按原法检查完整词序。
 
-在仓库根目录运行 `bash 07-EXTREMAL/results/issue16/replay_endpoints.sh`。工作流按候选 SHA 保存环境、各步命令、数字退出码、标准输出、标准错误、文件校验和及逐谱结果。最终检查器把每个搜索结果与输入逐行对齐，并对实际见证重新计算重数、长度和三对 LCS。[重放脚本](results/issue16/replay_endpoints.sh) · [工作流](../.github/workflows/issue16-endpoints.yml)
+在受检提交 `563a7660e3d696f5ccbbad3d9e3c9b7535463ed4` 上，22 个谱全部返回 UNSAT。上述尾谱尝试 13,016 个经过三字母筛选的候选，最深到达三列，已经排除一个四列子谱。各步退出码均为 0。原始 ZIP 的 SHA-256 为 `604761dccd9f261df770251b53a88fdb3c74604e37e38f73ee390ecded66237c`，内含逐谱输出、命令、版本和逐文件校验和。[完整穷尽运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47638887625) · [随库归档](results/issue16/evidence/563a7660e3d696f5ccbbad3d9e3c9b7535463ed4/hosted.zip)
+
+在仓库根目录运行 `bash 07-EXTREMAL/results/issue16/replay_endpoints.sh`。工作流按候选 SHA 保存环境、各步命令、数字退出码、标准输出、标准错误、文件校验和及逐谱结果。每个无解谱的 `core_indices` 给出从零计数的原列号。检查器核对每个子谱与原列逐一对应，再将去重后的子谱交给 `--plain 0`。此模式关闭三字母索引、跨谱缓存、反转去重以及节点预算，复用二元投影、间隙重构和 LCS 动态规划。任一未决都会使验证失败。[重放脚本](results/issue16/replay_endpoints.sh) · [工作流](../.github/workflows/issue16-endpoints.yml)
