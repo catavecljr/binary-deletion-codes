@@ -1,0 +1,32 @@
+{
+  "tested_sha": "2df7e81cb90e29e7d52e92f2c3ad6cd466a5f4eb",
+  "python": "3.14.9 (main, Oct 21 2026, 17:48:58) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cwd": "repository root",
+  "steps": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "07-EXTREMAL/results/issue10/check_table.py"
+      ],
+      "exit": 0,
+      "sha256": {
+        "check_table.log": "7f86918e799a4887c1b3ae480a4b8f1e35b9b6504709db7d44e4caf3261113c3",
+        "check_table.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "07-EXTREMAL/results/issue10/check_full_anchor.py"
+      ],
+      "exit": 0,
+      "sha256": {
+        "check_full_anchor.log": "c0164575eb2c88c39af522af5a7d34f22ad1e4d384061e5687029d4bcfa1d150",
+        "check_full_anchor.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

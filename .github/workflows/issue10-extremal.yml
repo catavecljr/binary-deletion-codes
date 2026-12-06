@@ -5,6 +5,7 @@ on:
     paths:
       - '07-EXTREMAL/*.py'
       - '07-EXTREMAL/binary-receipt.json'
+      - '07-EXTREMAL/results/issue10/**'
       - '.github/workflows/issue10-extremal.yml'
   workflow_dispatch:
 

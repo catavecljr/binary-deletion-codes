@@ -28,14 +28,19 @@ StellarMind-sci 从集成提交 [0e461aa](https://github.com/catavecljr/binary-d
 
 GitHub 返回的归档 SHA-256 分别为 cores 的 `04e27d0bc257bd9f8fbbf1b81dee3fcc4978f1fb39a7b803334f5cece60b4ed3` 和 binary 的 `e70fbe952c7dd323243fd517a13b0222f7cc366cb71dc4fb297b593478aeba62`。此目录保存了解包的原始文件。
 
+在归档提交 [2df7e81](https://github.com/catavecljr/binary-deletion-codes/commit/2df7e81cb90e29e7d52e92f2c3ad6cd466a5f4eb) 上，轻量检查验证了两份托管回执中每个原始流的散列，按式 (1) 从长度 $2q$ 逐一向下试至首个可行长度，并复核五个全满字母的空类型，两个命令退出均为 0。[校验命令与摘要](cross-checks.json) · [阈值和达到阈值的向量](check_table.log) · [五个分段搜索结果](check_full_anchor.log)
+
+对第六个空类型还可从三个空词逐次插入四个新字母，按其指定重数枚举所有插入位置，每层删去已共享某个长度三子序列的词组。投影到前一层只会减少公共子序列，故每个可行终态都有保留的父状态。[逐字母反向核查](check_three_pairs.py)。工作分支的最终托管入口逐字节对照九张重建向量表和二元见证回执，并重新运行上述轻量核查。
+
 ## 复跑
 
-在仓库根目录运行。前两条为标准库轻量抽查；整表由 T1 公式检查 $3\le q\le28$，其中 $26,27,28$ 覆盖统一周期起点 26 起的全部余数类。
+在仓库根目录运行。下面的抽查仅需 Python 标准库。整表由 T1 公式检查 $3\le q\le28$，其中 $26,27,28$ 覆盖统一周期起点 26 起的全部余数类。
 
 ```sh
 python -B 07-EXTREMAL/verify_m2k3_threshold.py
 python -B 07-EXTREMAL/results/issue10/check_table.py
 python -B 07-EXTREMAL/results/issue10/check_full_anchor.py
+python -B 07-EXTREMAL/results/issue10/check_three_pairs.py
 ```
 
 完整重建在托管 runner 上运行，下方输出目录任选空目录。前一组需要 Python 标准库，后一组另需上文注明版本的 NumPy、Numba。

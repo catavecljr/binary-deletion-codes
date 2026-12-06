@@ -1,0 +1,5 @@
+e=3, d=(0, 1, 1): exists=False, assignments=4
+e=4, d=(0, 0, 2): exists=False, assignments=18
+e=4, d=(0, 1, 1): exists=False, assignments=24
+e=5, d=(0, 0, 1): exists=False, assignments=112
+e=6, d=(0, 0, 0): exists=False, assignments=252

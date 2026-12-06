@@ -36,10 +36,13 @@ def main():
             raise SystemExit(proc.returncode)
 
     python = [sys.executable, "-B"]
+    archive = root / rd / "results" / "issue10"
     if args.suite == "binary":
         run("versions.log", python + ["-m", "pip", "freeze"])
         run("binary.json", python + [rd + "verify_binary.py", "--all", "--expected", rd + "binary-receipt.json"])
         run("lcs.log", python + [rd + "verify_binary_lcs.py"])
+        if (output / "binary.json").read_bytes() != (archive / "binary" / "binary.json").read_bytes():
+            raise ValueError("binary replay differs from the archived witness and graph record")
         return
 
     run("t1.log", python + [rd + "verify_t1_boundaries.py"])
@@ -50,6 +53,11 @@ def main():
         run(name, python + [rd + "enumerate_m2k3.py", "--e", str(e)])
     run("vectors.log", python + [rd + "check_m2k3_vectors.py", "--complete"]
         + [str(output / name) for name in names])
+    for name in names:
+        if (output / name).read_bytes() != (archive / "cores" / name).read_bytes():
+            raise ValueError(f"regenerated vector table differs: {name}")
+    for script in ("check_table", "check_full_anchor", "check_three_pairs"):
+        run(script + ".log", python + [str(archive / (script + ".py"))])
 
 
 if __name__ == "__main__":
