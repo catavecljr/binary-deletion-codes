@@ -67,6 +67,15 @@ def main():
     for j,budget in enumerate(budgets):
         model.add(sum(costs[c][2][j]*v for c,v in names.items())<=budget)
 
+    # With at most six units of the first dual slack, at least one face has both
+    # h1=9 and h2=4. Its five >=10-copy columns are uniquely 244,244,344,344,444.
+    # Relabel the four rows so that this face is 012 and the common short row is 0.
+    if 0<=budgets[0]<8:
+        primary={(2,4,4):2,(3,4,4):2,(4,4,4):1}
+        for p in product(range(5),repeat=3):
+            if sum(p)>=10:
+                model.add(sum(v for c,v in names.items() if projected[c][0]==p)==primary.get(p,0))
+
     old=archived(args.source/'evidence',8)
     oldp={canonical(profile(key)):key for key in old}
     if args.new_q20_cut:

@@ -40,7 +40,7 @@ def main():
     assert tight == ['0244','0344','0444','1244']
     print(json.dumps({'simultaneous_equality_columns':tight}))
     near = ('344','434','443')
-    low = ('244','424','442')
+    low = ('244','424','442','334','343','433')
     four_high = {orbit(t) for t in combinations_with_replacement(near,4)}
     for t in sorted(four_high):
         row = identify(' '.join(t))
@@ -54,7 +54,7 @@ def main():
         if 'core' not in row:
             opened.append(t)
         print(json.dumps(row))
-    assert opened == [('244', '244', '344', '344', '444')]
+    assert len(primaries)==26 and opened == [('244', '244', '344', '344', '444')]
     for short, expected in (((1,0,3,2),False), ((1,2,3,0),True)):
         extended = list(opened[0])
         for omitted in range(1,4):

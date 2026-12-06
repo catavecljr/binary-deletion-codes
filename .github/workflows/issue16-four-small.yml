@@ -121,3 +121,56 @@ jobs:
           name: four-orders-${{ matrix.part }}-${{ github.sha }}
           path: evidence/
           if-no-files-found: error
+  batch:
+    needs: [spectra,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: four-binaries-${{ github.sha }}
+          path: solver
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: four-spectra-*-${{ github.sha }}
+          path: spectra
+      - env:
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-four-small/round.sh batch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-batch-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  audit:
+    needs: [geometry,orders]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: four-spectra-*-${{ github.sha }}
+          path: spectra
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: four-orders-*-${{ github.sha }}
+          path: orders
+      - run: bash 07-EXTREMAL/results/issue16-four-small/round.sh audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-audit-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

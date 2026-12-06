@@ -19,6 +19,7 @@ record() {
 }
 case "$1" in
 geometry)
+    record small-words python -B "$dir/small_witnesses.py"
     record grids python -B "$dir/four_frontier.py"
     record cross python -B "$dir/cross_letter.py"
     record layers python -B "$dir/shifted_layers.py" "$prior" --remaining evidence/remaining-layers.txt
@@ -46,6 +47,26 @@ orders)
     done
     record solve python -B "$dir/hosted_orders.py" spectra solver/bin evidence/raw "$PART"
     cat evidence/solve.stdout
+    ;;
+batch)
+    (cd solver && sha256sum --quiet -c SHA256SUMS)
+    test "$(cat solver/head.txt)" = "$GITHUB_SHA"
+    chmod +x solver/bin/*
+    cp solver/{programs.stdout,cadical-version.stdout,checker-head.stdout} evidence/
+    for sub in spectra/four-spectra-*; do
+        (cd "$sub" && sha256sum --quiet -c SHA256SUMS)
+    done
+    record fixture python -B "$dir/batches.py" --smoke --bin solver/bin --out evidence/fixtures
+    if ((PART<5)); then
+        record private python -B "$dir/private_queries.py" "$PART"
+    fi
+    record solve python -B "$dir/batches.py" --head "$GITHUB_SHA" --inputs spectra --bin solver/bin --out evidence/raw --part "$PART"
+    cat evidence/solve.stdout
+    ;;
+audit)
+    record checked python -B "$dir/audit.py" "$GITHUB_SHA" spectra orders
+    record words python -B "$dir/small_witnesses.py"
+    cat evidence/checked.stdout
     ;;
 library)
     python -m venv /tmp/bd-four-venv
