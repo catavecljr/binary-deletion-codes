@@ -1,0 +1,5 @@
+In file included from /home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_envelope.cpp:4:
+/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_board.cpp: In function ‘int ordinary_board_main(int, char**)’:
+/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_board.cpp:148:1: warning: control reaches end of non-void function [-Wreturn-type]
+  148 | }
+      | ^

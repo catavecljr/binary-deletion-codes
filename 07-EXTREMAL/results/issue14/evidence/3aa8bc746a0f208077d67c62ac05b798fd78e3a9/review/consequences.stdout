@@ -1,0 +1,6 @@
+four independent examples accepted by the pinned lift checker
+q=19 k=4 n=36 LCS [3, 3, 3, 3, 3, 3]
+q=6 m=4 n=22 two extras LCS [4]
+m=4 k=3 13 40 [4, 4, 4]
+m=4 k=3 16 48 [4, 4, 4]
+m=4 k=3 19 56 [4, 4, 4]

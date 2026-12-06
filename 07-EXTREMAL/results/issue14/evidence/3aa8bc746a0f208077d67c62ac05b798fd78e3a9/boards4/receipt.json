@@ -1,0 +1,151 @@
+{
+  "sha": "3aa8bc746a0f208077d67c62ac05b798fd78e3a9",
+  "suite": "boards4",
+  "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "steps": [
+    {
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "exit": 0,
+      "sha256": {
+        "compiler.stdout": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8",
+        "compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_board.cpp",
+        "-o",
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-board"
+      ],
+      "exit": 0,
+      "sha256": {
+        "build.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_boards.py",
+        "emit",
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-masks.txt"
+      ],
+      "exit": 0,
+      "sha256": {
+        "masks.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "masks.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_boards.py",
+        "jobs"
+      ],
+      "exit": 0,
+      "sha256": {
+        "jobs.stdout": "219aeee325ef14c5a2373f0a8e535240547a685abffd0a9a05d4a0394d4b15fd",
+        "jobs.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-board",
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-masks.txt",
+        "113_113_113_0_6"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-113_113_113_0_6.stdout": "21ce80331a4f56fed578836a42c7a2930d5ca60c965fed314d5251bfeb1e2c26",
+        "case-113_113_113_0_6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-board",
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-masks.txt",
+        "113_123_0_6"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-113_123_0_6.stdout": "1ca67984d7070d8dfd68af94fd33f7ddfd0c563f6cf5ace41feae5208dc94806",
+        "case-113_123_0_6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-board",
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-masks.txt",
+        "123_1_4"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-123_1_4.stdout": "0fd8a2f98b62ecb2eea9000eac402e35994a197f84157d9535e086c68603013b",
+        "case-123_1_4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-board",
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-masks.txt",
+        "123_311_0_5"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-123_311_0_5.stdout": "84a6f1ebae381107e105afa65de37cfbd12bbcd101ed1867d3b774ac5ed042e4",
+        "case-123_311_0_5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-board",
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-masks.txt",
+        "133_133_0_5"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-133_133_0_5.stdout": "2f63bb317887eb1f6bbce6811fe768096017425286e73528925cad8fcb24cecd",
+        "case-133_133_0_5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-board",
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-masks.txt",
+        "133_233_0_5"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-133_233_0_5.stdout": "3a525880189d88948ff4754efeb6731cc74689d095c7e3884d541139b650419c",
+        "case-133_233_0_5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-board",
+        "/home/runner/work/_temp/issue14-m7vuv_9o/q19-masks.txt",
+        "333_0_4"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-333_0_4.stdout": "5773e9890a0839354b75c701c59df98f879182dab8b2fba090d0baba50a670e8",
+        "case-333_0_4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "generated_mask_table": {
+    "sha256": "8c804aa7dddcf3546a8cb5716b17407dbcbc1df8820d45c04e10177a0b8e0baa",
+    "bytes": 222412
+  },
+  "certificates_sha256": {}
+}

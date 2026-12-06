@@ -1,0 +1,10 @@
+Name: python-sat
+Version: 1.8.dev24
+Summary: A Python library for prototyping with SAT oracles
+Home-page: https://github.com/pysathq/pysat
+Author: Alexey Ignatiev, Joao Marques-Silva, Antonio Morgado
+Author-email: alexey.ignatiev@monash.edu, joao.marques-silva@univ-toulouse.fr, ajrmorgado@gmail.com
+License: MIT
+Location: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages
+Requires: six
+Required-by: 
