@@ -1,0 +1,62 @@
+name: Issue 16 independently check full quartet order partitions
+on:
+  push:
+    branches: [collab/issue16-four-certificates]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'four-cert-solver-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  replay:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'four-cert-solver-${{ github.sha }}', path: solver}
+      - env: {GH_TOKEN: '${{ github.token }}', PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-certificates/round.sh part "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-cert-shard-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  q19-face:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'four-cert-solver-${{ github.sha }}', path: solver}
+      - run: bash 07-EXTREMAL/results/issue16-four-certificates/round.sh face
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-cert-face19-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  classify:
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'four-cert-shard-*-${{ github.sha }}', path: parts}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-certificates/round.sh classify "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-cert-coverage-${{ github.sha }}', path: evidence/, if-no-files-found: error}
