@@ -124,8 +124,8 @@ def check_result(cols, rec):
 
 
 class Worker:
-    def __init__(self, exe, budget, plain=False):
-        self.p = subprocess.Popen([str(exe), str(budget)] + (["--plain"] if plain else []),
+    def __init__(self, exe, budget, plain=False, options=()):
+        self.p = subprocess.Popen([str(exe), str(budget), *options] + (["--plain"] if plain else []),
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   text=True, encoding="ascii", bufsize=1)
 
@@ -159,7 +159,7 @@ def previous(paths):
 
 
 def solve(args, inputs):
-    worker = Worker(args.solver.resolve(), args.budget)
+    worker = Worker(args.solver.resolve(), args.budget, options=args.solver_option)
     blocked, witnesses, asked = {}, {}, {}
     with (args.out/"queries.jsonl").open("w",encoding="utf8") as queries, (
             args.out/"coverage.jsonl").open("w",encoding="utf8") as coverage:
@@ -289,6 +289,8 @@ def verify(args,inputs):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--solver",type=Path)
+    parser.add_argument("--solver-option",action="append",default=[],
+                        help="additional solver argument, e.g. --solver-option=--rank-boxes")
     parser.add_argument("--cores",type=Path,required=True)
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--prior",action="append",type=Path,default=[])

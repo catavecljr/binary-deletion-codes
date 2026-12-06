@@ -5,47 +5,66 @@ on:
 permissions:
   contents: read
 jobs:
-  q9:
+  prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        part: [0, 1, 2, 3]
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Classify dense nine-letter cores and check deletion certificates
-        env:
-          PART: ${{ matrix.part }}
-        run: bash 07-EXTREMAL/results/issue16-three/replay.sh
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh prepare
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: three-q9-${{ matrix.part }}-${{ github.sha }}
+          name: prepare-${{ github.sha }}
           path: evidence/
           if-no-files-found: error
-  deep:
+  search:
+    needs: prepare
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 8
       matrix:
-        part: [packing, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check unresolved projections and tight rank images
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepare-${{ github.sha }}
+          path: stage
+      - name: Exact anchored search
         env:
           PART: ${{ matrix.part }}
-        run: bash 07-EXTREMAL/results/issue16-three/deep.sh
+        run: bash 07-EXTREMAL/results/issue16-three/round.sh search
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: deep-${{ matrix.part }}-${{ github.sha }}
+          name: core-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  combine:
+    needs: search
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepare-${{ github.sha }}
+          path: stage
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: core-*-${{ github.sha }}
+          path: evidence/inputs/current
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh combine
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-${{ github.sha }}
           path: evidence/
           if-no-files-found: error
