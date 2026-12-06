@@ -1,0 +1,8 @@
+3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]
+h 4 2B margins [4, 2, 2, 4, 8] 2J margins [6, 2, 0, 2, 10]
+h 5 2B margins [8, 6, 7, 11, 18, 28] 2J margins [8, 4, 3, 7, 18, 38]
+h 6 2B margins [16, 14, 16, 22, 32, 46, 64] 2J margins [14, 10, 10, 16, 30, 54, 90]
+h 7 2B margins [29, 27, 30, 38, 51, 69, 92, 120] 2J margins [25, 21, 22, 30, 47, 75, 116, 172]
+{'k': 4, 'q': 21, 'n': 25, 'core_lengths': [19, 19, 17, 17], 'required_degrees': [3, 3, 4, 4], 'lcs': [2, 2, 2, 2, 2, 2]} sha256(canonical JSON) b11e678257fba25b79f5b102af296af28f6d3df6ff7a69b80d3c4ee55c8dac5b
+{'k': 5, 'q': 42, 'n': 41, 'core_lengths': [33, 35, 33, 35, 32], 'required_degrees': [4, 3, 4, 3, 5], 'lcs': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]} sha256(canonical JSON) 43e98110831a8dc3f671cae74a490a6e4ab127d93f8a7df61f7844fd102786d8
+{'k': 6, 'q': 72, 'n': 61, 'core_lengths': [55, 53, 57, 55, 57, 55], 'required_degrees': [3, 4, 2, 3, 2, 3], 'lcs': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]} sha256(canonical JSON) dce1eb6d60c4fa4f6df814facd8efea29d6444c5133f34e733ba56049d5629ff

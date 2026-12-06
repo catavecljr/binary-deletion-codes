@@ -1,0 +1,46 @@
+name: Issue 12 construction replay
+on:
+  push:
+    branches: [collab/issue12-construction-review]
+    paths:
+      - '07-EXTREMAL/results/issue12/*.py'
+      - '07-EXTREMAL/results/issue12/*.cpp'
+      - '07-EXTREMAL/results/issue12/evidence/**/receipt.json'
+      - '.github/workflows/issue12-construction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  binary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [binary16, binary18, lcs18]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B 07-EXTREMAL/results/issue12/run.py ${{ matrix.suite }} "$RUNNER_TEMP/output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue12-${{ matrix.suite }}-${{ github.sha }}
+          path: ${{ runner.temp }}/output
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'python-sat==1.8.dev24'
+      - run: python -B 07-EXTREMAL/results/issue12/run.py research "$RUNNER_TEMP/output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue12-research-${{ github.sha }}
+          path: ${{ runner.temp }}/output

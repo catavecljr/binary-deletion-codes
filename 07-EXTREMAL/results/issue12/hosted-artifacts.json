@@ -1,0 +1,101 @@
+[
+  {
+    "run": 47615387425,
+    "artifact_id": 15972534603,
+    "name": "issue12-binary16-88ea4ba21268f171b3102bc681534559a1730191",
+    "size_bytes": 2051,
+    "sha256": "3488b19e66fd4b861c49b05e002180327fca549edc2bd446b7f80814c4ae3235",
+    "files": 7,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47615387425/artifacts/15972534603"
+  },
+  {
+    "run": 47615387425,
+    "artifact_id": 15973391209,
+    "name": "issue12-binary18-88ea4ba21268f171b3102bc681534559a1730191",
+    "size_bytes": 2811,
+    "sha256": "94e0e9c96348b43aa9413d3c167b0b34cac4d911246c94f7a0cf85b27cde9d07",
+    "files": 7,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47615387425/artifacts/15973391209"
+  },
+  {
+    "run": 47615387425,
+    "artifact_id": 15972837858,
+    "name": "issue12-research-88ea4ba21268f171b3102bc681534559a1730191",
+    "size_bytes": 2403,
+    "sha256": "b501ebb85e6d35262bf262a2071d59555353d48a786c783edd5e0b75eb9bc53b",
+    "files": 7,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47615387425/artifacts/15972837858"
+  },
+  {
+    "run": 47616164544,
+    "artifact_id": 15973970439,
+    "name": "issue12-binary16-9f304a7a8f5d0bbe95539f4d11b58d823b6ec217",
+    "size_bytes": 2051,
+    "sha256": "5d543ccacf50c498e2abf1bda4fb949d2b860218c997908284712e4b3842d304",
+    "files": 7,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47616164544/artifacts/15973970439"
+  },
+  {
+    "run": 47616164544,
+    "artifact_id": 15973587100,
+    "name": "issue12-binary18-9f304a7a8f5d0bbe95539f4d11b58d823b6ec217",
+    "size_bytes": 2811,
+    "sha256": "9422dcd25ee3336ac9265272ec7a6ece6930439e0e8aa6356148acf95591f32e",
+    "files": 7,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47616164544/artifacts/15973587100"
+  },
+  {
+    "run": 47616164544,
+    "artifact_id": 15973227101,
+    "name": "issue12-lcs18-9f304a7a8f5d0bbe95539f4d11b58d823b6ec217",
+    "size_bytes": 1760,
+    "sha256": "7e14e14cd899b06695534aa3c9305590ef6463f6de72204cf1205aeb13ea8b5e",
+    "files": 7,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47616164544/artifacts/15973227101"
+  },
+  {
+    "run": 47616164544,
+    "artifact_id": 15973512205,
+    "name": "issue12-research-9f304a7a8f5d0bbe95539f4d11b58d823b6ec217",
+    "size_bytes": 8835,
+    "sha256": "5230d6b67e1f7a71da7d5fd74024bc8c7f204409baee7d750cf169349c3b9ae6",
+    "files": 28,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47616164544/artifacts/15973512205"
+  },
+  {
+    "run": 47617214997,
+    "artifact_id": 15973907801,
+    "name": "issue12-binary16-2760604dc42f6089fdf939ae4b18c60900cf38b8",
+    "size_bytes": 2051,
+    "sha256": "1838ba453bcb768e4482d8427fcc561bbb7cca2cc151389c4c7be7d189285fd3",
+    "files": 7,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47617214997/artifacts/15973907801"
+  },
+  {
+    "run": 47617214997,
+    "artifact_id": 15973444620,
+    "name": "issue12-binary18-2760604dc42f6089fdf939ae4b18c60900cf38b8",
+    "size_bytes": 2810,
+    "sha256": "e0ac123894c45e2146f4211c447e6982762f907a374b09dd7636c52f5123c67e",
+    "files": 7,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47617214997/artifacts/15973444620"
+  },
+  {
+    "run": 47617214997,
+    "artifact_id": 15973569295,
+    "name": "issue12-lcs18-2760604dc42f6089fdf939ae4b18c60900cf38b8",
+    "size_bytes": 1784,
+    "sha256": "5fb3b643309f6e7daac8f347e6e0cfaa19cb48ca23e844a8fe6937ff298cea9f",
+    "files": 7,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47617214997/artifacts/15973569295"
+  },
+  {
+    "run": 47617214997,
+    "artifact_id": 15973522859,
+    "name": "issue12-research-2760604dc42f6089fdf939ae4b18c60900cf38b8",
+    "size_bytes": 11200,
+    "sha256": "9dec21c605c9752f542b34f91a140c7e7ceb0b1f90cbea4fb760711c4c329905",
+    "files": 36,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47617214997/artifacts/15973522859"
+  }
+]
