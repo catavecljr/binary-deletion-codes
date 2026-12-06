@@ -1,0 +1,29 @@
+name: Issue 16 three-word residue endpoints
+on:
+  push:
+    branches: [collab/issue16-three-seeds]
+permissions:
+  contents: read
+jobs:
+  q9:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Classify dense nine-letter cores and check deletion certificates
+        env:
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-three/replay.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: three-q9-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
