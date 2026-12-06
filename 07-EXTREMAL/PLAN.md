@@ -6,7 +6,7 @@ PR 15 已正式验收。$m=3$ 的任意词数充分范围已推进到 $5inom{k}
 
 从下一轮起，StellarMind-sci 负责选题、优先级、计划更新、执行、协作者智能体分工与后续研究分支合并。本机负责独立复核、复现抽查和证据整理。一般 $m$、四重数的等长阈值、临界右侧的匹配界仍是候选方向，下一轮目标由协作者确定。试点任务单记录双机轮检的回执、候选 SHA 与合并结果。[双机试点](collaboration/README.md)
 
-本轮试点得到 $N_{4,3}(6)=20$ 和 $N_{4,3}(8+3t)=26+8t$（$t\ge0$）。对 $6+3t$ 余数类，剩余的一位差距可归约到 $1\le t\le10$；下一个未决端点是 $q=9,n=29$。对于四个及以上的额外词，现有补度障碍只覆盖七字母方格加边构造族。[端点证明与复跑](M4-ENDPOINTS.md) · [首轮多词结果](M4-EQUAL-PILOT.md) · [试点任务单](https://github.com/catavecljr/binary-deletion-codes/issues/16)
+三词已有 $N_{4,3}(6)=20$、$N_{4,3}(8+3t)=26+8t$（$t\ge0$）。九字母三词见证长 29，三个新字母的平移闭合了全部 $N_{4,3}(6+3t)=21+8t$（$t\ge1$）。四词在 $q=28$ 达到 72，在 $q=29$ 达到精确值 73，在 $q\ge30$ 达到 $2q+16$。对于 $k\ge4$，已有充分范围 $q\ge7\binom{k}{3}+3k$。首轮的补度障碍只适用于指定的七字母方格加边族。更小 $q$ 上的一般多词端点，以及较大三词字母表中各个重数谱的分类，还有开放部分。[六、八字母端点](M4-ENDPOINTS.md) · [九字母见证与平移](M4-THREE-CORES.md) · [四词 29 字母](M4-FOUR-29.md) · [多词充分范围](SPLIT-GRID-RESIDUES.md) · [试点任务单](https://github.com/catavecljr/binary-deletion-codes/issues/16)
 
 2026-12-06，PR 13 合入后修订。研究分支 `research/high-deletion-extremal`。 [独立复核](REVIEW-PR13.md) · [最新交接](NEXT-HANDOFF.md) · [文献](REFERENCES.md) · [上版完整计划](https://github.com/catavecljr/binary-deletion-codes/blob/bf92c80b90a3657c4ce564455c82d2073cb95186/07-EXTREMAL/PLAN.md)
 

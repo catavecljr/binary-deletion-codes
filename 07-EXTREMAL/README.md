@@ -4,6 +4,8 @@
 
 [Issue 14 复审及机器证据](results/issue14/README.md)包含三重数改进起点、四重数收益与共享三元组构造。
 
+四重数等长端点现有[九字母三词种子及全部三字母平移](M4-THREE-CORES.md)，以及[四词在 29 个字母上的精确长度 73](M4-FOUR-29.md)。两组完整词列均可直接重算逐对 LCS。
+
 构造主线研究入口，更新于 2026-12-06（北京时间）。本项目研究 $q$ 元码的接收端只保留 $m+1$ 个符号时，能容纳 $k$ 个额外码字的临界长度。 [前置成果 v1.0.0](https://github.com/catavecljr/binary-deletion-codes/releases/tag/v1.0.0)
 
 | 阅读入口 | 内容 |
