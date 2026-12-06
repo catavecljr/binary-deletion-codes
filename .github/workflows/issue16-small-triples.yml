@@ -163,3 +163,56 @@ jobs:
           name: small-combined-${{ github.sha }}
           path: evidence/
           if-no-files-found: error
+  remaining:
+    needs: [short, solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-profiles-*-${{ github.sha }}
+          path: profiles
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-binaries-${{ github.sha }}
+          path: solver
+      - env:
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh remaining
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-remaining-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  classify:
+    needs: [remaining, combine]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-profiles-*-${{ github.sha }}
+          path: profiles
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-remaining-*-${{ github.sha }}
+          path: shards
+      - run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh classify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-classified-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

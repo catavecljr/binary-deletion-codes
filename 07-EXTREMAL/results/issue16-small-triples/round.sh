@@ -66,5 +66,17 @@ combine)
     record audit python -B "$dir/combine.py" "$GITHUB_SHA" stage verified
     cat evidence/audit.stdout
     ;;
+remaining)
+    (cd solver && sha256sum --quiet -c SHA256SUMS)
+    test "$(cat solver/head.txt)" = "$GITHUB_SHA"
+    chmod +x solver/bin/*
+    cp solver/{programs.stdout,cadical-version.stdout,checker-head.stdout} evidence/
+    record solve python -B "$dir/remaining.py" shard --head "$GITHUB_SHA" --part "$PART" --inputs profiles --binaries solver/bin --out evidence/raw
+    cat evidence/solve.stdout
+    ;;
+classify)
+    record classify python -B "$dir/remaining.py" combine --head "$GITHUB_SHA" --inputs profiles --shards shards --out evidence
+    cat evidence/classify.stdout
+    ;;
 *) exit 2;;
 esac
