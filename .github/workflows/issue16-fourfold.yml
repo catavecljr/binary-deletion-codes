@@ -1,0 +1,39 @@
+name: Issue 16 fourfold equal lengths
+on:
+  push:
+    branches: [collab/issue16-fourfold-thresholds]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check lengths, multiplicities and pair LCS
+        shell: bash
+        run: |
+          set -eu
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          test "$(cat evidence/head.txt)" = "$GITHUB_SHA"
+          python --version > evidence/python-version.txt
+          uname -a > evidence/environment.txt
+          command='python -B 07-EXTREMAL/results/issue16/verify.py'
+          echo "$command" > evidence/command.txt
+          rc=0
+          python -B 07-EXTREMAL/results/issue16/verify.py > evidence/verify.stdout 2> evidence/verify.stderr || rc=$?
+          echo "$rc" > evidence/exit.txt
+          (cd evidence && sha256sum head.txt python-version.txt environment.txt command.txt exit.txt verify.stdout verify.stderr > SHA256SUMS)
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fourfold-equal-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
