@@ -1,0 +1,218 @@
+name: Issue 16 small-alphabet fourfold thresholds
+on:
+  push:
+    branches: [collab/issue16-complete-three]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh prepare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-prepare-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  catalogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh catalogue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small-cuts-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: checker-source
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-binaries-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  ten:
+    needs: [prepare, catalogue, solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-cuts-${{ github.sha }}
+          path: cuts
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-binaries-${{ github.sha }}
+          path: solver
+      - env:
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh ten
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-ten-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  short:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        q: [3, 4, 5, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          Q: ${{ matrix.q }}
+        run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh short
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-profiles-${{ matrix.q }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  probe:
+    needs: [catalogue, solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        family: [seven, eight-face]
+        part: [0, 1, 2, 3, 4, 5, 6]
+        exclude:
+          - family: eight-face
+            part: 6
+        include:
+          - family: twenty
+            part: 0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-cuts-${{ github.sha }}
+          path: cuts
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-binaries-${{ github.sha }}
+          path: solver
+      - env:
+          FAMILY: ${{ matrix.family }}
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh probe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-probe-${{ matrix.family }}-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  combine:
+    needs: [prepare, ten]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-prepare-${{ github.sha }}
+          path: stage
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-ten-*-${{ github.sha }}
+          path: verified
+      - run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh combine
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-combined-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  remaining:
+    needs: [short, solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-profiles-*-${{ github.sha }}
+          path: profiles
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-binaries-${{ github.sha }}
+          path: solver
+      - env:
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh remaining
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-remaining-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  classify:
+    needs: [remaining, combine]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-profiles-*-${{ github.sha }}
+          path: profiles
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-remaining-*-${{ github.sha }}
+          path: shards
+      - run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh classify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-classified-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
