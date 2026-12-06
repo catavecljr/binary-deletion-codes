@@ -4,6 +4,7 @@
 #include <cmath>
 #include <iostream>
 #include <set>
+#include <string>
 #include <vector>
 
 using Triple=std::array<int,3>;

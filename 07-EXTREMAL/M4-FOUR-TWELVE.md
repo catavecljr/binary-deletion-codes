@@ -1,6 +1,6 @@
 # 十二字母四词长 35 的少量四支持字母归约
 
-设每行每字母至多四份，逐对 LCS 至多四。若存在四条十二字母长 35 的词，则至少三枚字母同时出现在四行。恰有三枚时，只余下表第 2、5、6、7、8 号五个完整重数谱。使用全部四行的一般词序判定仍有可能继续排除它们。每一行的字符串列出四个顶点上的重数，列间空格分隔，表编号从零开始。
+设每行每字母至多四份，逐对 LCS 至多四。若存在四条十二字母长 35 的词，则至少四枚字母同时出现在四行。恰有三枚时，频数枚举留下九个完整谱，先对四支持字母的词序作投影检查，余下表中的五个谱。对九谱的一般四行词序合并判定，求解退出 20，DRAT 验证退出 0。每行字符串列出四个顶点上的重数，列间以空格分隔，编号从零开始。[九谱原始 CNF 与 DRAT](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47701037340/artifacts/16009222594) · [独立重编码和证明重放](https://github.com/catavecljr/binary-deletion-codes/pull/24#pullrequestreview-6213357188)
 
 | 编号 | 完整谱 |
 | ---: | --- |
@@ -63,4 +63,4 @@
 bash 07-EXTREMAL/results/issue16-four-certificates/q12/replay.sh
 ```
 
-默认输出目录为 `evidence/`。`head.txt` 固定本次受检提交，`versions.txt` 保存工具版本，各阶段保留实际命令、标准输出、标准错误与数字退出码，`SHA256SUMS` 汇总工件摘要。`lengths.json`、`spectra.json` 记录各层计数，后一文件逐尺寸登记九个完整谱。`nine.txt` 给出九谱，`traces.json` 保留高字母词序枚举，`five.txt` 列出五个余谱。至少四枚四支持字母的分支仍需独立论证。[Bash 入口](results/issue16-four-certificates/q12/replay.sh)
+默认输出目录为 `evidence/`。`head.txt` 固定本次受检提交，`versions.txt` 保存工具版本，各阶段保留实际命令、标准输出、标准错误与数字退出码，`SHA256SUMS` 汇总工件摘要。`lengths.json`、`spectra.json` 记录各层计数，后一文件逐尺寸登记九个完整谱。`nine.txt` 给出九谱，`traces.json` 保留高字母词序枚举，`five.txt` 列出仅通过高字母检查的五谱。九谱的一般词序证书排清三高分支。四条长 35 词的一般可行性仍取决于至少四枚四支持字母的分支。[频数重建](results/issue16-four-certificates/q12/replay.sh) · [九谱词序证书](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47701037340/artifacts/16009222594)
