@@ -1,0 +1,52 @@
+name: Issue 16 four-word cuts on a nearly saturated triple
+on:
+  push:
+    branches: [collab/issue16-near-faces]
+permissions: {contents: read}
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-near-faces/round.sh prepare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'near-faces-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  trees:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: {q: [21,22,23], part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {name: 'near-faces-${{ github.sha }}', path: prep}
+      - env: {Q: '${{ matrix.q }}', PART: '${{ matrix.part }}', OPENBLAS_NUM_THREADS: '1'}
+        run: bash 07-EXTREMAL/results/issue16-near-faces/round.sh trees "$Q" "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'near-trees-${{ matrix.q }}-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  audit:
+    needs: trees
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'near-faces-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'near-trees-*-${{ github.sha }}', path: partitions}
+      - run: bash 07-EXTREMAL/results/issue16-near-faces/round.sh audit
+      - uses: actions/upload-artifact@v4
+        with: {name: 'near-coverage-${{ github.sha }}', path: evidence/, if-no-files-found: error}
