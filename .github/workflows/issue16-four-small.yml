@@ -1,0 +1,123 @@
+name: Issue 16 four-word small alphabets
+on:
+  push:
+    branches: [collab/issue16-four-spectrum]
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-four-small/round.sh geometry
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-geometry-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  spectra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {q: 4, n: 13}
+          - {q: 5, n: 16}
+          - {q: 6, n: 20}
+          - {q: 6, n: 19}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          Q: ${{ matrix.q }}
+          N: ${{ matrix.n }}
+        run: bash 07-EXTREMAL/results/issue16-four-small/round.sh spectra
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-spectra-${{ matrix.q }}-${{ matrix.n }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {part: 0, alphabets: "4 11 18 25"}
+          - {part: 1, alphabets: "5 12 19 26"}
+          - {part: 2, alphabets: "6 13 20 27"}
+          - {part: 3, alphabets: "7 14 21"}
+          - {part: 4, alphabets: "8 15 22"}
+          - {part: 5, alphabets: "9 16 23"}
+          - {part: 6, alphabets: "10 17 24"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          ALPHABETS: ${{ matrix.alphabets }}
+        run: bash 07-EXTREMAL/results/issue16-four-small/round.sh library
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-library-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: checker-source
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-binaries-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  orders:
+    needs: [spectra,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: four-binaries-${{ github.sha }}
+          path: solver
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: four-spectra-*-${{ github.sha }}
+          path: spectra
+      - env:
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-four-small/round.sh orders
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-orders-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
