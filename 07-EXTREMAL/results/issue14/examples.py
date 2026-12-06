@@ -61,13 +61,46 @@ def short_roles(k, triples):
     return {t:slots[j] for j,t in owner.items()}
 
 
-def build(k, q, local=None, special=False):
+def rounded_roles(k, triples):
+    incident = Counter(v for t in triples for v in t)
+    slots = [(v,j>=incident[v]//3) for v in range(k) for j in range((incident[v]+2)//3)]
+    # Fill every slot. Dummy items can only occupy a ceiling slot, hence real
+    # triples leave the floor quota filled in every row.
+    items = list(triples) + [None]*(len(slots)-len(triples))
+    choices = [[j for j,(v,optional) in enumerate(slots) if (optional if t is None else v in t)]
+               for t in items]
+    owner = {}
+    def take(i, seen):
+        for j in choices[i]:
+            if j not in seen:
+                seen.add(j)
+                if j not in owner or take(owner[j],seen):
+                    owner[j]=i
+                    return True
+        return False
+    for i in range(len(items)):
+        assert take(i,set())
+    result = {items[i]:slots[j][0] for j,i in owner.items() if items[i] is not None}
+    short = Counter(result.values())
+    assert all(incident[v]//3<=short[v]<=(incident[v]+2)//3 for v in range(k))
+    return result
+
+
+def build(k, q, local=None, special=False, rounded=False):
     n, rem = divmod(6*q+9*comb(k,3), k)
     triples = list(combinations(range(k),3))
-    windows = [] if local is not None or special else choose_windows(k,n,rem)
+    if rounded:
+        from residues import residue_edges
+        windows = [[tuple(sorted(t)) for t in residue_edges(k,n)]]
+    else:
+        windows = [] if local is not None or special else choose_windows(k,n,rem)
     switched = {t for window in windows for t in window}
     assert len(switched)==sum(map(len,windows))
-    roles = short_roles(k,triples)
+    if rounded:
+        roles = rounded_roles(k,[t for t in triples if t not in switched])
+        roles.update({t:t[0] for t in switched})
+    else:
+        roles = short_roles(k,triples)
     groups = [[] for _ in range(k)]
     e = 0
     for t in triples:
@@ -132,6 +165,11 @@ def main():
             assert cert["remainder"]==2
         print(json.dumps({key:v for key,v in cert.items() if key not in ("extra_words","pad_edges")}))
         (out/f"k{k}-q{q}.json").write_text(json.dumps(cert,separators=(",",":"))+"\n",encoding="utf-8")
+    for k in (5,6,7,8):
+        first=5*comb(k,3)+3*k
+        for q in range(first,first+k):
+            cert=build(k,q,rounded=True)
+            print("rounded",k,q,cert["n"],len(cert["windows"][0]),max(cert["pair_lcs"]))
 
 
 if __name__=="__main__":

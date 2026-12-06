@@ -1,0 +1,24 @@
+(3, 3, 1) min cells 3 tight masks before relabel 51
+(3, 3, 2) min cells 6 tight masks before relabel 189
+(3, 3, 3) min cells 9 tight masks before relabel 144
+(3, 2, 2) min cells 4 tight masks before relabel 0
+mixed False board pool sizes [195, 195, 47, 47] complete 38 strong e Counter({(3, 3): 18, (4, 3): 10, (3, 4): 10})
+False (3, 7, 9, 9) (3, 7, 9, 9) 2 2
+False (3, 7, 9, 9) (4, 7, 12, 12) 2 34
+False (3, 7, 9, 9) (4, 10, 9, 12) 2 10
+False (3, 7, 9, 9) (4, 10, 10, 11) 2 10
+False (3, 7, 9, 9) (4, 10, 11, 10) 2 10
+False (3, 7, 9, 9) (4, 10, 12, 9) 2 10
+False (4, 7, 12, 12) (3, 7, 9, 9) 34 2
+False (4, 10, 9, 12) (3, 7, 9, 9) 10 2
+False (4, 10, 10, 11) (3, 7, 9, 9) 10 2
+False (4, 10, 11, 10) (3, 7, 9, 9) 10 2
+False (4, 10, 12, 9) (3, 7, 9, 9) 10 2
+mixed True board pool sizes [117, 117, 47, 35] complete 8 strong e Counter({(4, 3): 6, (3, 3): 2})
+True (3, 7, 9, 9) (3, 6, 9, 9) 2 4
+True (4, 10, 10, 11) (3, 6, 9, 9) 10 4
+True (4, 10, 11, 10) (3, 6, 9, 9) 10 4
+mixed False board pool sizes [195, 195, 47, 47] complete 38 strong e Counter({(3, 3): 18, (4, 3): 10, (3, 4): 10})
+requests False 5688 one-board unique 1944
+mixed True board pool sizes [117, 117, 47, 35] complete 8 strong e Counter({(4, 3): 6, (3, 3): 2})
+requests True 1152 one-board unique 864
