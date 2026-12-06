@@ -1,0 +1,57 @@
+{
+  "results": [
+    {
+      "n": 12,
+      "t": 4,
+      "retained_length": 8,
+      "vertices": 2508,
+      "forward_edges": 206666,
+      "forward_rows_sha256": "9f696a1595cbf46e742d4cb86fb3042dab14cfcc88bf65cd96555d75b60cc5d9",
+      "excluded_clique_size": 5,
+      "maximum_code_size": 6,
+      "codewords": [
+        "000000000000",
+        "000000011111",
+        "001101010101",
+        "011111110000",
+        "111000001100",
+        "111111111111"
+      ]
+    },
+    {
+      "n": 14,
+      "t": 5,
+      "retained_length": 9,
+      "vertices": 9438,
+      "forward_edges": 1200868,
+      "forward_rows_sha256": "64cd449116e0d312353b2419d1ec8a56d1cb35f0325b4fb2938ca15c2c4decfe",
+      "excluded_clique_size": 5,
+      "maximum_code_size": 6,
+      "codewords": [
+        "00000000000000",
+        "00000000111111",
+        "00111111110000",
+        "01010101010101",
+        "11110000001100",
+        "11111111111111"
+      ]
+    },
+    {
+      "n": 16,
+      "t": 6,
+      "retained_length": 10,
+      "vertices": 35750,
+      "forward_edges": 6884320,
+      "forward_rows_sha256": "8d58e268c38aebc7d242c2596a2a3606f38079dee59dd5cb8a7a5cdd952e71ed",
+      "excluded_clique_size": 4,
+      "maximum_code_size": 5,
+      "codewords": [
+        "0000000000000000",
+        "0000000001111111",
+        "0010101010101010",
+        "0111111100000000",
+        "1111111111111111"
+      ]
+    }
+  ]
+}

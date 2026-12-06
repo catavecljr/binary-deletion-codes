@@ -1,0 +1,4 @@
+q=3 n=5 words=[[1, 2, 1, 0, 0], [2, 0, 2, 1, 1], [0, 1, 0, 2, 2]] LCS=[2, 2, 2] spectrum_sizes=[6, 6, 6] intersections=[0, 0, 0]
+q=4 n=6 words=[[1, 1, 2, 2, 0, 0], [3, 3, 0, 0, 1, 1], [0, 0, 2, 2, 3, 3]] LCS=[2, 2, 2] spectrum_sizes=[7, 7, 7] intersections=[0, 0, 0]
+q=5 n=8 words=[[3, 3, 4, 4, 0, 1, 2, 0], [1, 1, 0, 0, 2, 2, 3, 3], [2, 2, 0, 0, 1, 1, 4, 4]] LCS=[2, 2, 2] spectrum_sizes=[27, 16, 16] intersections=[0, 0, 0]
+Constructions attain floor((4q+4)/3) at q=3..30; multiplicities and pairwise LCS checked.

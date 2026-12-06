@@ -1,0 +1,9 @@
+e=0 vector_witnesses=1 positive_profiles=1 null_profiles=0 direct_word_oracle=True
+e=1 vector_witnesses=4 positive_profiles=3 null_profiles=0 direct_word_oracle=True
+e=2 vector_witnesses=9 positive_profiles=6 null_profiles=0 direct_word_oracle=True
+e=3 vector_witnesses=17 positive_profiles=10 null_profiles=1 direct_word_oracle=True
+e=4 vector_witnesses=27 positive_profiles=12 null_profiles=3 direct_word_oracle=False
+e=5 vector_witnesses=34 positive_profiles=8 null_profiles=1 direct_word_oracle=False
+e=6 vector_witnesses=38 positive_profiles=4 null_profiles=1 direct_word_oracle=False
+e=7 vector_witnesses=40 positive_profiles=2 null_profiles=0 direct_word_oracle=False
+e=8 vector_witnesses=41 positive_profiles=1 null_profiles=0 direct_word_oracle=False

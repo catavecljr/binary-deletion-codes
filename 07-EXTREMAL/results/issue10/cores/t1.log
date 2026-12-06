@@ -1,0 +1,4 @@
+degree demand vectors checked = 2804
+integer length bounds checked = 7620
+H(1)..H(10) = [1, 7, 20, 44, 81, 135, 208, 304, 425, 575]
+PASS

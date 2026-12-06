@@ -1,0 +1,28 @@
+{
+  "tested_sha": "2acd4d4b92513416e30e9e73c3f78e80a50c9e82",
+  "python": "3.14.9 (main, Oct 21 2026, 17:48:58) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cwd": "repository root",
+  "checks": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "07-EXTREMAL/verify_t1_boundaries.py"
+      ],
+      "exit": 0,
+      "log": "boundaries.log",
+      "sha256": "3ee2b618ae63b42c2fbb954ac722b22e9874422e067093ec6dc043528d3ce7f9"
+    },
+    {
+      "argv": [
+        "python",
+        "-c",
+        "from itertools import combinations; spec=lambda w:{''.join(p) for p in combinations(w,2)}; codes=[['0011','2222'],['0000','2222'],['0000','1111','2222']]; print([(c,all(spec(x).isdisjoint(spec(y)) for x,y in combinations(c,2))) for c in codes]); assert all(spec(x).isdisjoint(spec(y)) for c in codes for x,y in combinations(c,2))"
+      ],
+      "exit": 0,
+      "log": "normalization.log",
+      "sha256": "da04318b20f6bc3490ecfbc6bf80f365fe8672520d377d041967ac9d0a3a4da7"
+    }
+  ]
+}
