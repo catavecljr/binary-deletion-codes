@@ -85,11 +85,34 @@ def main():
                 assert not dest.exists()
                 shutil.copyfile(table,dest)
         assert len(list(tables.glob("*.json")))==49
-        run("join", [sys.executable,"-B",HERE/"q19_boards.py","join",tables])
+        joined = run("join", [sys.executable,"-B",HERE/"q19_boards.py","join",tables])
+        compiler = out.parent/"q19-trace"
+        masks = out.parent/"q19-trace-masks.txt"
+        work = out.parent/"q19-traces"
+        bounded = [sys.executable,"-B",HERE/"target19_batch.py"]
+        run("compiler", ["g++","--version"])
+        run("build-tracer", ["g++","-std=c++17","-O3",HERE/"q19_board.cpp","-o",compiler])
+        run("mask-table", [sys.executable,"-B",HERE/"q19_boards.py","emit",masks])
+        run("recover-profiles", [*bounded,"prepare","--board",compiler,"--masks",masks,
+                                 "--join",joined,"--out",work])
+        shutil.copyfile(work/"samples.json", out/"samples.json")
+        trace_log = json.loads((work/"traces"/"commands.json").read_bytes())
+        for step in trace_log:
+            streams = {}
+            for name,h in step["sha256"].items():
+                dest = out/("trace-"+name)
+                shutil.copyfile(work/"traces"/name,dest)
+                assert digest(dest)==h
+                streams[dest.name]=h
+            receipt["steps"].append(dict(argv=step["argv"],exit=step["exit"],sha256=streams))
+        run("sat-version", [sys.executable,"-m","pip","show","python-sat"])
+        run("bounded-search", [*bounded,"solve","--samples",out/"samples.json","--out",out,
+                               "--conflicts",20000,"--face-conflicts",4000])
     else:
         run("residues", [sys.executable, "-B", HERE/"residues.py"])
         run("local-audit", [sys.executable, "-B", HERE/"local_audit.py"])
         run("examples", [sys.executable, "-B", HERE/"examples.py", out])
+        run("consequences", [sys.executable, "-B", HERE/"consequences.py", out])
         run("q19-obstruction", [sys.executable, "-B", HERE/"issue14_k4_obstruction.py"])
         run("high-layouts", [sys.executable, "-B", HERE/"high_layouts.py"])
         run("book-local", [sys.executable, "-B", HERE/"book.py"])

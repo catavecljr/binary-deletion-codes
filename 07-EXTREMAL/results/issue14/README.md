@@ -20,3 +20,7 @@ python -B 07-EXTREMAL/results/issue14/download_run.py 47625361369 /tmp/issue14-a
 ~~~
 
 [首个证据提交 9076592](https://github.com/catavecljr/binary-deletion-codes/commit/9076592690f6d01f7aa3c7e8852c0a6ae6de60c8) 的[两个托管作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47625361369)完成 7 型矩阵与七组实际三词、5,618 张两词矩阵、5 至 7 点窗口及 5,044 个专用余数调节实例。[ZIP 与摘要](evidence/9076592690f6d01f7aa3c7e8852c0a6ae6de60c8/artifacts.json) · [秩矩阵回执](evidence/9076592690f6d01f7aa3c7e8852c0a6ae6de60c8/ranks/receipt.json)
+
+[源码 f2bd43f](https://github.com/catavecljr/binary-deletion-codes/commit/f2bd43f9b8c0543f0aa5c5a2552605b3483c70e0) 的[两项完整运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47626030775)生成了[四点余量 2 的全部词](evidence/f2bd43f9b8c0543f0aa5c5a2552605b3483c70e0/review/k4-q37.json)、[跨窗八点的全部词](evidence/f2bd43f9b8c0543f0aa5c5a2552605b3483c70e0/review/k8-q314.json)及[76 行模板摘要](evidence/f2bd43f9b8c0543f0aa5c5a2552605b3483c70e0/review/book-76.stdout)。模板的 2,850 对 LCS 均至多 2，684 对同部行字母表不交。[ZIP 与 SHA-256](evidence/f2bd43f9b8c0543f0aa5c5a2552605b3483c70e0/artifacts.json)
+
+[源码 2e63649](https://github.com/catavecljr/binary-deletion-codes/commit/2e636499598cc3aa8a54b11174063330a0b33a24) 的[十项托管作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47626521345)包括七个四点分片、合并及两项常规重放。[49 张板及十个剩余全局向量](../../Q19-RANK-BOARDS.md) · [逐布局原始合并结果](evidence/2e636499598cc3aa8a54b11174063330a0b33a24/join/join.stdout) · [工件校验表](evidence/2e636499598cc3aa8a54b11174063330a0b33a24/artifacts.json)
