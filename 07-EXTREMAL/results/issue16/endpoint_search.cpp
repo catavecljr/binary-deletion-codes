@@ -40,13 +40,13 @@ struct Binary {
 
 struct Domains {
     vector<Binary> binary;
+    vector<string> strings;
+    map<string, uint8_t> ids;
     array<array<vector<uint8_t>, 5>, 5> buckets;
     array<array<bool, 251>, 251> allowed{};
     map<pair<Column, Column>, vector<Choice>> cache;
 
     Domains() {
-        vector<string> strings;
-        map<string, uint8_t> ids;
         for (int a = 0; a <= 4; ++a) for (int b = 0; b <= 4; ++b) {
             string w = string(a, '0') + string(b, '1');
             do {
@@ -112,6 +112,8 @@ struct Constraint {
     const vector<Choice>* options;
     array<array<int,6>,3> pos{};
     int old;
+    // old-old binary projections against each earlier constraint in this extension
+    vector<Choice> earlier;
 };
 
 struct Search {
@@ -124,6 +126,8 @@ struct Search {
     uint64_t budget, nodes = 0;
     int depth = 0;
     bool exhausted = false, found = false, cached = false;
+    map<uint64_t, vector<uint16_t>> triangle_index;
+    size_t stored_indices = 0;
 
     Search(Domains& d, set<string>& no, vector<Column> p, uint64_t limit)
         : domains(d), impossible(no), cols(move(p)), budget(limit) {}
@@ -165,7 +169,7 @@ struct Search {
         int added = order[d];
         vector<Constraint> constraints;
         for (int a : neighbors[d]) {
-            Constraint c{&domains.get(cols[a],cols[added]), {}, a};
+            Constraint c{&domains.get(cols[a],cols[added]), {}, a, {}};
             for (int row=0; row<3; ++row) {
                 int k=0;
                 c.pos[row][k++] = -1;
@@ -173,14 +177,71 @@ struct Search {
                     if (w[row][j] == char('0'+a)) c.pos[row][k++] = j;
                 c.pos[row][k] = int(w[row].size());
             }
+            for (const auto& prev : constraints) {
+                Choice edge;
+                for (int row=0; row<3; ++row) {
+                    string projected;
+                    for (char ch : w[row]) {
+                        if (ch == char('0'+prev.old)) projected += '0';
+                        if (ch == char('0'+a)) projected += '1';
+                    }
+                    edge[row] = domains.ids.at(projected);
+                }
+                c.earlier.push_back(edge);
+            }
             constraints.push_back(c);
         }
         Gaps initial;
         for (int row=0; row<3; ++row) initial.hi[row].fill(int(w[row].size()));
-        assign(w,d,constraints,0,initial);
+        vector<Choice> selected(constraints.size());
+        assign(w,d,constraints,0,initial,selected);
     }
 
-    void assign(const Words& w, int d, const vector<Constraint>& cs, int i, const Gaps& g) {
+    // ab fixes the old order in each row. ax and bx determine the gap of each
+    // x: its two before-counts must be exactly those of a prefix of ab.
+    bool triangle_ok(Choice ab, Choice ax, Choice bx) const {
+        Words w;
+        for (int r=0; r<3; ++r) {
+            const auto& old = domains.strings[ab[r]];
+            const auto& left = domains.strings[ax[r]];
+            const auto& ac = domains.binary[ax[r]].before;
+            const auto& bc = domains.binary[bx[r]].before;
+            int n = int(count(left.begin(),left.end(),'1'));
+            int gap = 0, zeros = 0;
+            for (int j=0; j<n; ++j) {
+                int next = ac[j]+bc[j]; // both arrays nondecreasing
+                while (gap<next) {
+                    zeros += old[gap]=='0';
+                    w[r] += old[gap++];
+                }
+                if (zeros != ac[j]) return false;
+                w[r] += '2';
+            }
+            w[r].append(old,gap,string::npos);
+        }
+        return compatible(w);
+    }
+
+    // Invert each two-edge assignment to all possible third-edge indices.
+    // The six binary ids encode the multiplicities, hence also the uniquely
+    // ordered bx domain. Bounded caches fall back to direct gap enumeration.
+    const vector<uint16_t>* candidates(Choice ab, Choice ax, const vector<Choice>& options) {
+        if (options.size()>1024) return nullptr;
+        uint64_t id=0;
+        for (auto x : ab) id=(id<<8)|x;
+        for (auto x : ax) id=(id<<8)|x;
+        auto it=triangle_index.find(id);
+        if (it!=triangle_index.end()) return &it->second;
+        if (triangle_index.size()>=200000 || stored_indices>=4000000) return nullptr;
+        vector<uint16_t> valid;
+        for (size_t j=0; j<options.size(); ++j)
+            if (triangle_ok(ab,ax,options[j])) valid.push_back(static_cast<uint16_t>(j));
+        stored_indices+=valid.size();
+        return &triangle_index.emplace(id,move(valid)).first->second;
+    }
+
+    void assign(const Words& w, int d, const vector<Constraint>& cs, int i, const Gaps& g,
+                vector<Choice>& selected) {
         int added = order[d];
         if (i == int(cs.size())) {
             Words next = w;
@@ -192,7 +253,25 @@ struct Search {
             return;
         }
         const auto& c = cs[i];
-        for (const auto& t : *c.options) {
+        array<const vector<uint16_t>*,8> filters{};
+        const vector<uint16_t>* shortest=nullptr;
+        for (int k=0; k<i; ++k) {
+            filters[k]=candidates(c.earlier[k],selected[k],*c.options);
+            if (filters[k] && (!shortest || filters[k]->size()<shortest->size()))
+                shortest=filters[k];
+            if (shortest && shortest->empty()) return;
+        }
+        size_t count=shortest ? shortest->size() : c.options->size();
+        for (size_t j=0; j<count; ++j) {
+            size_t idx=shortest ? (*shortest)[j] : j;
+            bool included=true;
+            for (int k=0; k<i; ++k) if (filters[k] && filters[k]!=shortest &&
+                !binary_search(filters[k]->begin(),filters[k]->end(),idx)) {
+                included=false;
+                break;
+            }
+            if (!included) continue;
+            const auto& t=(*c.options)[idx];
             if (budget && nodes == budget) { exhausted = true; return; }
             ++nodes;
             if (d == 1) {
@@ -211,7 +290,10 @@ struct Search {
                     if (next.lo[r][j] > next.hi[r][j]) { ok = false; break; }
                 }
             }
-            if (ok) assign(w,d,cs,i+1,next);
+            if (ok) {
+                selected[i]=t;
+                assign(w,d,cs,i+1,next,selected);
+            }
             if (found || exhausted) return;
         }
     }

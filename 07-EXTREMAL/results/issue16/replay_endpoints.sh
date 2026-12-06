@@ -22,6 +22,6 @@ record() {
 record seed python -B "$dir/check_endpoints.py"
 record profiles python -B "$dir/endpoint_profiles.py" --profiles-out evidence/q6.txt
 record compile g++ -std=c++17 -O3 -Wall -Wextra -pedantic "$dir/endpoint_search.cpp" -o /tmp/issue16-endpoint-search
-record search bash -c 'exec /tmp/issue16-endpoint-search 10000000 < evidence/q6.txt'
+record search bash -c 'exec /tmp/issue16-endpoint-search 1000000000 < evidence/q6.txt'
 record check python -B "$dir/check_endpoints.py" --ledger evidence/q6.txt evidence/search.stdout
 cat evidence/check.stdout
