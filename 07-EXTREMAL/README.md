@@ -1,5 +1,7 @@
 # 高删除率码的有限长度极值
 
+[Issue 14 复审及机器证据](results/issue14/README.md)包含三重数改进起点、四重数收益与共享三元组构造。
+
 构造主线研究入口，更新于 2026-12-06（北京时间）。本项目研究 $q$ 元码的接收端只保留 $m+1$ 个符号时，能容纳 $k$ 个额外码字的临界长度。 [前置成果 v1.0.0](https://github.com/catavecljr/binary-deletion-codes/releases/tag/v1.0.0)
 
 | 阅读入口 | 内容 |

@@ -113,6 +113,22 @@ def main():
         assert rec['rank_image']==g*h
         known.append(dict(sizes=[f,g,h],image=g*h))
     report['product_constructions']=known
+    # High-support lower bound uses only the weight target from the seven positive
+    # types and the diagonal-cube argument applicable to all triples.
+    margins = []
+    for count in range(4,11):
+        minimum = None
+        types = []
+        for profile in combinations_with_replacement(range(1,5),count):
+            cost = sum(max(b+2*a-2,4*(a+b+c-8)) for a,b,c in combinations(profile,3))
+            margin = cost-4*(sum(profile)-8)
+            if minimum is None or margin < minimum:
+                minimum, types = margin, []
+            if margin == minimum:
+                types.append(profile)
+        margins.append(dict(support=count,minimum_budget_margin=minimum,types=types))
+    assert [row['minimum_budget_margin'] for row in margins]==[2,7,16,27,44,68,100]
+    report['high_support']=margins
     print(json.dumps(report,separators=(',',':')))
 
 

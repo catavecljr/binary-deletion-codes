@@ -1,0 +1,22 @@
+# Issue 14 的复审、构造与机器证据
+
+起点 [fe6b13c](https://github.com/catavecljr/binary-deletion-codes/commit/fe6b13ce64f78626ea3af29aa8571ab82aa11469) 与开工时的集成分支相同。[任务单](https://github.com/catavecljr/binary-deletion-codes/issues/14) · [首项实核回执](https://github.com/catavecljr/binary-deletion-codes/issues/14#issuecomment-7453971495) · [前轮独立验收](https://github.com/catavecljr/binary-deletion-codes/blob/fe6b13ce64f78626ea3af29aa8571ab82aa11469/07-EXTREMAL/REVIEW-PR13.md)
+
+| 结论或问题 | 可核查依据 |
+|---|---|
+| 三重数任意词数的精确式、稳定性、临界抽样与起点 | [逐项复审，充分范围改进到 $q\ge5C+4k$](../../REVIEW-M3-ALL-K.md) · [度至多二的切换超图](residues.py) · [五字母下界和窗口的直接检查](local_audit.py) |
+| 两个独立构造及四点首点 | [造词及传统 LCS 动态规划](examples.py) · [20 和 21 的种子，余一实例 19](../../FOUR-POINT-ONSET.md) |
+| 四重数七个正收益型；允许高支持的 $E_4(k)=16C$ | [单字母矩阵逆向实现与分型证明](../../M4-RANK.md) · [C++ 穷举](m4_rank.cpp) · [真实词核验及高支持检查](rank_realization.py) |
+| $m=2,\lambda=2$ 的严格改进 | [共享三元组的五行构造与两层放大](../../SHARED-TRIPLES.md) · [局部词与预算](book.py) · [整模板检验](build_book.py) |
+
+**独立造词。** examples.py 不导入原生成器。检查四点 $(k,q)=(4,37)$ 的余量 2 与 $(8,314)$ 的两个窗口。后例两个窗口都实际切换，顶点 3 在两窗中同时参与。用穷举互异边子集选切换，用三元组到短角色槽位的增广路匹配平衡短行。各段按取负的导数排序，随后贪心配对剩余度最大的两点，用互逆顺序置入边字母并截齐。还独立生成 $(4,20),(4,21)$。每份完整 JSON 均含全部额外词、切换边、核心长度、补度图及逐对 LCS；相应字母表的常数词隐式加入。
+
+**复跑。** GitHub 托管 Ubuntu 24.04，Python 3.12 和 C++17；无 Lean 依赖。两项作业各写 receipt.json，内有实际 HEAD、工作目录、环境、命令参数、数字退出码和每个原始输出流的 SHA-256。工件以 ZIP 的 SHA-256 校验，已归档的下载元数据和原始输出在 [evidence](evidence) 下。核心枚举有 64 位无符号计数，单张像集在 64 位掩码内。使用以下命令从仓库根目录分别复跑。
+
+~~~sh
+python -B 07-EXTREMAL/results/issue14/replay.py ranks /tmp/issue14-ranks
+python -B 07-EXTREMAL/results/issue14/replay.py review /tmp/issue14-review
+python -B 07-EXTREMAL/results/issue14/download_run.py 47625361369 /tmp/issue14-archive
+~~~
+
+[首个证据提交 9076592](https://github.com/catavecljr/binary-deletion-codes/commit/9076592690f6d01f7aa3c7e8852c0a6ae6de60c8) 的[两个托管作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47625361369)完成 7 型矩阵与七组实际三词、5,618 张两词矩阵、5 至 7 点窗口及 5,044 个专用余数调节实例。[ZIP 与摘要](evidence/9076592690f6d01f7aa3c7e8852c0a6ae6de60c8/artifacts.json) · [秩矩阵回执](evidence/9076592690f6d01f7aa3c7e8852c0a6ae6de60c8/ranks/receipt.json)

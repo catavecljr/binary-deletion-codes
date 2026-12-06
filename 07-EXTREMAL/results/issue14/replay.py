@@ -53,6 +53,10 @@ def main():
     else:
         run("residues", [sys.executable, "-B", HERE/"residues.py"])
         run("local-audit", [sys.executable, "-B", HERE/"local_audit.py"])
+        run("examples", [sys.executable, "-B", HERE/"examples.py", out])
+        run("q19-obstruction", [sys.executable, "-B", HERE/"issue14_k4_obstruction.py"])
+        run("book-local", [sys.executable, "-B", HERE/"book.py"])
+        run("book-76", [sys.executable, "-B", HERE/"build_book.py", "18"])
     receipt["certificates_sha256"] = {p.name:digest(p) for p in sorted(out.glob("*.json"))
                                       if p.name != "receipt.json"}
     save()
