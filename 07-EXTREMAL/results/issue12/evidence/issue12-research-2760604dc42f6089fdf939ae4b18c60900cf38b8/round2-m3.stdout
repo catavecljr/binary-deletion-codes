@@ -1,0 +1,28 @@
+{
+  "construction_checks": 208,
+  "q": [
+    3,
+    18
+  ],
+  "m": [
+    2,
+    14
+  ],
+  "corner_budget_permitted_count_profiles": 122,
+  "max_surplus_allowed_by_corner_budget": 16,
+  "q5_m3_example": {
+    "q": 5,
+    "m": 3,
+    "length": 12,
+    "codewords": [
+      "444333012120",
+      "111000222333",
+      "222000111444"
+    ],
+    "pairwise_lcs": [
+      3,
+      3,
+      3
+    ]
+  }
+}

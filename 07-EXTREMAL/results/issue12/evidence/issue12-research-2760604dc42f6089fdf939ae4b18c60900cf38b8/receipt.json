@@ -1,0 +1,216 @@
+{
+  "sha": "2760604dc42f6089fdf939ae4b18c60900cf38b8",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "suite": "research",
+  "steps": [
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/structure/verify.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/structure",
+      "exit": 0,
+      "sha256": {
+        "handoff-verify.stdout": "80b0a5e5cbf7a53d4bb3a9929fdc6f96c668fbb65b21a9c4e00b0dfa1c4a4518",
+        "handoff-verify.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/structure/frontier.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/structure",
+      "exit": 0,
+      "sha256": {
+        "handoff-frontier.stdout": "eecd3e8c7cc68a110aa7337e1d4ae2981b6a1b6f8e494b2dbe161884e36b6d33",
+        "handoff-frontier.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/round2/verify_m3_progress.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "round2-m3.stdout": "b202aaf6552d1d00d32d764e11495d46ccc69a43acce1cabcded43060dbde912",
+        "round2-m3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/verify_archive.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "verify_archive.stdout": "379baaa3c9e6a5bc453e42f5f7d11b34c071c2c402e6de00addb2ac3ade21eee",
+        "verify_archive.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/issue12-ae-check.py",
+        "/home/runner/work/_temp/output"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "issue12-ae-check.stdout": "7f1f8ab3fc18fcd0f9f9d36866e75e9ba9fa4bf78da65b674050cc9ce8ba5a3d",
+        "issue12-ae-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/issue12-j-check.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "issue12-j-check.stdout": "5d02621152940becc7101d7f21255eee5499d967dce2e01a0af3e61f4ba5e1ac",
+        "issue12-j-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/j_two.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "j_two.stdout": "ff089b4bfe412fc3196806a52fa0f4057fcd42ad67e8e7be5d54047e0cb88f75",
+        "j_two.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/quartic.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "quartic.stdout": "59ed8049b87dc8ece39d6749659fac021ee45fd338dfcc66a2ab9449d7f9d1ca",
+        "quartic.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/upper.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "upper.stdout": "e0bc6fd0e91647f01d6ab964ee9ef7517fe3ac1e6839a00a397541024f28bdbe",
+        "upper.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/verify_seeds.py",
+        "/home/runner/work/_temp/output"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "verify_seeds.stdout": "bed94d6e554a3bb1bd9c47eee4554073ee50895a3678bf7fd7f4c4b62de803f6",
+        "verify_seeds.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/issue12-m3weights.py",
+        "--q9",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/structure/m3-q9.json"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "issue12-m3weights.stdout": "d5c12768aa9e189a0cfbf7be099d7b330234b0478d1e905146b1961976683e11",
+        "issue12-m3weights.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/issue12-ae-residue.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "issue12-ae-residue.stdout": "325667641927344e4f45fa5419e60bb36e96bb7c7dc44c53d7ac9056e3ccfb12",
+        "issue12-ae-residue.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/tableau_binary.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "tableau_binary.stdout": "4ae46f9628b5a43d6e2fcb01a5cbb71ab5d946275fd2c4bcb326234434a90b69",
+        "tableau_binary.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-m",
+        "pip",
+        "show",
+        "python-sat"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "sat-version.stdout": "6b9af540b18b877e3bb97c151b58b4aea18360ad2fb20ff5d0714ba5be87420e",
+        "sat-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/search55.py"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "search55.stdout": "5a5cb7e620144d66721b8c5e37485df3da8f6fbb8c58cc398266423b7b1e7d29",
+        "search55.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "certificates_sha256": {
+    "k4-q21.json": "9a086747781abdc44ede0a4dcc029e5773c9c0668a8e08b3ae37cdbf6013278c",
+    "k5-q42.json": "565458198355b292e07a8b95d4bde12e4adcb14748a2316cfef3132f64547b29",
+    "k6-q72.json": "003352c0f2baca6088e68bc1fdabfbf852bd9a72cb0a73d291a203fb716c841e",
+    "q10-optimal.json": "8dc615e34160c0b879367adeb319ede03ac232ffb6c30fbf6f0d3ad69fc7ee2c",
+    "q55-optimal.json": "dd002695fdc6132fa442835565a22906be1ef2cca802ebfd2f9de5806e490b86"
+  }
+}

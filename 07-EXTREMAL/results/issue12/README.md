@@ -29,9 +29,12 @@ $M_2(18,7)=5$。五词为全零、全一、$0^91^9$、$1^90^9$、$(01)^9$。选�
 
 ## 复跑入口
 
+[完整证明提交 2760604](https://github.com/catavecljr/binary-deletion-codes/commit/2760604dc42f6089fdf939ae4b18c60900cf38b8) 的[四项托管作业](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47617214997)全部通过。研究作业 15 个子命令、三个二元作业各 3 个子命令，数字退出码均为 0。第三轮四份 ZIP 及前两轮七份 ZIP 均已下载，逐一核对 GitHub 的 SHA-256、成员文件集及所有成员内容，合计 127 个文件。[各 ZIP 下载地址、大小和摘要](hosted-artifacts.json) · [研究回执与 5 份证书的 SHA-256](evidence/issue12-research-2760604dc42f6089fdf939ae4b18c60900cf38b8/receipt.json) · [55 字母完整见证](evidence/issue12-research-2760604dc42f6089fdf939ae4b18c60900cf38b8/q55-optimal.json) · [独立全图与无四团计数](evidence/issue12-lcs18-2760604dc42f6089fdf939ae4b18c60900cf38b8/independent-graph.stdout)
+
 在仓库根目录任选独立的空输出目录。轻量检查只用标准库。
 
 ```sh
+python -B 07-EXTREMAL/results/issue12/verify_archive.py
 python -B 07-EXTREMAL/results/issue12/verify_seeds.py
 python -B 07-EXTREMAL/results/issue12/issue12-j-check.py
 python -B 07-EXTREMAL/results/issue12/upper.py

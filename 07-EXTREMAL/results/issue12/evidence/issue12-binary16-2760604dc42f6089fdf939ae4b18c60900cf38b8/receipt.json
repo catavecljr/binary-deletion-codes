@@ -1,0 +1,52 @@
+{
+  "sha": "2760604dc42f6089fdf939ae4b18c60900cf38b8",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "suite": "binary16",
+  "steps": [
+    {
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "compiler.stdout": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8",
+        "compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "g++",
+        "-O3",
+        "-march=native",
+        "-std=c++20",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue12/binary_shards.cpp",
+        "-lcrypto",
+        "-o",
+        "/home/runner/work/_temp/binary16-issue12"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "compile.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compile.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/binary16-issue12",
+        "16",
+        "0",
+        "35750"
+      ],
+      "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+      "exit": 0,
+      "sha256": {
+        "roots.stdout": "0139c89489c38f4564ec602d42a089256e7221034113c6d67f41c51420af5d08",
+        "roots.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

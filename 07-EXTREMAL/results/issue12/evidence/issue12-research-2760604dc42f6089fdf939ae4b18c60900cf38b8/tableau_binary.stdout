@@ -1,0 +1,4 @@
+side=1 recovered=1
+side=2 recovered=2
+side=3 recovered=42
+binary n=18 retained=11 words= ['000000000000000000', '111111111111111111', '000000000111111111', '111111111000000000', '010101010101010101'] ball sizes= [1, 1, 8, 8, 1816]
