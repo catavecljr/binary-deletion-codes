@@ -1,0 +1,5 @@
+(3, 3, 1) min cells 3 tight masks before relabel 51
+(3, 3, 2) min cells 6 tight masks before relabel 189
+(3, 3, 3) min cells 9 tight masks before relabel 144
+(3, 2, 2) min cells 4 tight masks before relabel 0
+tiles 864 visited 50332 residues [(0, 0, 0), (0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0), (2, 2, 2)]

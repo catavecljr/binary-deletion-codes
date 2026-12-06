@@ -13,6 +13,7 @@ struct Instance {
     int n, threshold;
     std::vector<int> id, words;
     std::vector<unsigned char> row;
+    std::vector<std::vector<int>> forward;
     unsigned symbols[2]{};
     int first = 0;
     uint64_t edges = 0;
@@ -23,6 +24,7 @@ struct Instance {
             int j = id[prefix];
             if (j < 0) throw std::runtime_error("weight mismatch");
             row[j / 8] |= 1u << (j % 8);
+            forward[id[first]].push_back(j);
             ++edges;
             return;
         }
@@ -44,6 +46,7 @@ int main() {
         g.words.push_back(x);
     }
     g.row.resize((g.words.size()+7)/8);
+    g.forward.resize(g.words.size());
     auto ctx = std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)>(EVP_MD_CTX_new(), EVP_MD_CTX_free);
     if (!ctx || !EVP_DigestInit_ex(ctx.get(),EVP_sha256(),nullptr)) return 1;
     for (int x : g.words) {
@@ -59,5 +62,40 @@ int main() {
     if (!EVP_DigestFinal_ex(ctx.get(),digest,nullptr)) return 1;
     std::cout << "vertices=" << g.words.size() << " edges=" << g.edges << " forward_sha256=";
     for (auto b : digest) std::cout << std::hex << std::setw(2) << std::setfill('0') << int(b);
-    std::cout << '\n';
+    std::cout << std::dec << std::endl;
+
+    // Reorient by increasing degree, breaking ties by vertex number. Every K4
+    // has one least pair in this order. Its two later members must be adjacent.
+    const int count = g.words.size();
+    std::vector<int> degree(count);
+    for (int u=0; u<count; ++u) {
+        degree[u] += g.forward[u].size();
+        for (int v : g.forward[u]) ++degree[v];
+    }
+    std::vector<std::vector<int>> later(count);
+    for (int u=0; u<count; ++u)
+        for (int v : g.forward[u]) {
+            if (degree[u]<=degree[v]) later[u].push_back(v);
+            else later[v].push_back(u);
+        }
+    std::vector<int> mark(count,-1), shared;
+    uint64_t triangles = 0;
+    for (int u=0; u<count; ++u) {
+        for (int v : later[u]) mark[v]=u;
+        for (int v : later[u]) {
+            shared.clear();
+            for (int w : later[v]) if (mark[w]==u) shared.push_back(w);
+            triangles += shared.size();
+            for (size_t i=0; i<shared.size(); ++i)
+                for (size_t j=0; j<i; ++j) {
+                    int a=std::min(shared[i],shared[j]), b=std::max(shared[i],shared[j]);
+                    if (std::binary_search(g.forward[a].begin(),g.forward[a].end(),b)) {
+                        std::cout << "K4 words: " << g.words[u] << ' ' << g.words[v] << ' '
+                                  << g.words[a] << ' ' << g.words[b] << '\n';
+                        return 2;
+                    }
+                }
+        }
+    }
+    std::cout << "triangles=" << triangles << " four_cliques=0\n";
 }

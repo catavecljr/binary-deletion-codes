@@ -5,6 +5,7 @@ on:
     paths:
       - '07-EXTREMAL/results/issue12/*.py'
       - '07-EXTREMAL/results/issue12/*.cpp'
+      - '07-EXTREMAL/results/issue12/evidence/**/receipt.json'
       - '.github/workflows/issue12-construction.yml'
   workflow_dispatch:
 permissions:

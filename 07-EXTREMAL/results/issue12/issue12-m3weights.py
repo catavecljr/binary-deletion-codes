@@ -113,6 +113,12 @@ if __name__=='__main__':
     args=ap.parse_args()
     stat,options=candidates()
     report=dict(matrix_types=stat,cover=exact_cover(options))
+    w=[list(map(int,t)) for t in ('0111222333','3332221110','2100032132')]
+    witnesses=[]
+    for q in range(4,56,3):
+        if q in (4,7,55): witnesses.append(verify_words(w,q,2*q+2))
+        w=extend_three(w,q)
+    report['offset_two_witnesses']=witnesses
     if args.q9:
         words=json.loads(args.q9.read_text(encoding='utf-8'))['extra_words']
         witnesses=[]
