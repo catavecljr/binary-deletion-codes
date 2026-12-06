@@ -152,7 +152,7 @@ jobs:
           path: evidence/
           if-no-files-found: error
   audit:
-    needs: [geometry,orders]
+    needs: [geometry,orders,batch]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -167,6 +167,10 @@ jobs:
         with:
           pattern: four-orders-*-${{ github.sha }}
           path: orders
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: four-batch-*-${{ github.sha }}
+          path: batches
       - run: bash 07-EXTREMAL/results/issue16-four-small/round.sh audit
       - uses: actions/upload-artifact@v4
         if: always()

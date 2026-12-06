@@ -25,6 +25,9 @@ geometry)
     record layers python -B "$dir/shifted_layers.py" "$prior" --remaining evidence/remaining-layers.txt
     test ! -s evidence/remaining-layers.txt
     record twenty python -B "$dir/q20_reduction.py" "$prior"
+    record sixteen python -B "$dir/q16_reduction.py" evidence/twenty.stdout
+    record density python -B "$dir/quartic_frontier.py"
+    record independent-words python -B "$dir/independent_words.py" evidence/small-words.stdout evidence/grids.stdout
     record binary-compile g++ -std=c++17 -O2 -Wall -Wextra -pedantic "$dir/small_four.cpp" -o /tmp/bd-four-small
     record binary6 /tmp/bd-four-small 2 6
     record binary7 /tmp/bd-four-small 2 7
@@ -59,14 +62,28 @@ batch)
     record fixture python -B "$dir/batches.py" --smoke --bin solver/bin --out evidence/fixtures
     if ((PART<5)); then
         record private python -B "$dir/private_queries.py" "$PART"
+    elif ((PART==5)); then
+        record sixteen-word python -B "$dir/endpoint_queries.py" sixteen word
+    elif ((PART==6)); then
+        record twenty-word python -B "$dir/endpoint_queries.py" twenty word
+    elif ((PART==7)); then
+        mkdir -p evidence/cuts
+        record cut-build g++ -std=c++17 -O3 -Wall -Wextra "$prior/cut_catalog.cpp" -o /tmp/bd-four-cuts
+        for kind in 422 442 443 444; do
+            record "rank-$kind" /tmp/bd-four-cuts "$kind" 0 "evidence/cuts/$kind.tsv" --all
+        done
+        record sixteen-packing python -B "$dir/endpoint_queries.py" sixteen packing
     fi
     record solve python -B "$dir/batches.py" --head "$GITHUB_SHA" --inputs spectra --bin solver/bin --out evidence/raw --part "$PART"
     cat evidence/solve.stdout
     ;;
 audit)
     record checked python -B "$dir/audit.py" "$GITHUB_SHA" spectra orders
+    record batch-partition python -B "$dir/audit_batch.py" "$GITHUB_SHA" spectra batches
     record words python -B "$dir/small_witnesses.py"
+    record independent-words python -B "$dir/independent_words.py" evidence/words.stdout
     cat evidence/checked.stdout
+    cat evidence/batch-partition.stdout
     ;;
 library)
     python -m venv /tmp/bd-four-venv
