@@ -1,5 +1,7 @@
 # 第二轮协作交接
 
+> 此为前轮记录。当前进度见[完整计划](PLAN.md)，最新任务见[构造主线交接](CONSTRUCTION-HANDOFF.md)。
+
 **负责人为 `StellarMind-sci`。** 研究、编程、计算验证、分工与 GitHub 协作沿用原项目授权。可委托自己的智能体，选择计算与证明方法，以及按实际证据调整优先级。本轮起点为已验收的 `research/high-deletion-extremal`，旧成果以发布标签引用。
 
 ## 开工任务

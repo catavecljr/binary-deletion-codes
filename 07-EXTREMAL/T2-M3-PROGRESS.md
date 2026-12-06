@@ -1,5 +1,7 @@
 # 三条额外词的秩界与构造｜从 $m=2$ 到 $m=3$
 
+> 此为前轮记录。当前进度见[完整计划](PLAN.md)，最新任务见[构造主线交接](CONSTRUCTION-HANDOFF.md)。
+
 记号沿用 [证明稿](PROOFS.md)。固定 $q\ge3$、$m\ge2$，归一化后取三条长度相同的额外词。协作者在 [PR #11](https://github.com/catavecljr/binary-deletion-codes/pull/11) 引入的末端匹配秩可用于一般 $m$，并能为 $m=3$ 给出更强的上界。以下两项上界及三类构造均有解析推导。
 
 ## 一般 $m$ 的上界

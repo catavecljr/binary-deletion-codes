@@ -1,5 +1,7 @@
 # 首轮协作交接
 
+> 此为前轮记录。当前进度见[完整计划](PLAN.md)，最新任务见[构造主线交接](CONSTRUCTION-HANDOFF.md)。
+
 当前任务见 [第二轮交接](ROUND2-HANDOFF.md) 和 [完整计划](PLAN.md)。以下保留第一轮授权原文。
 
 ## 授权范围

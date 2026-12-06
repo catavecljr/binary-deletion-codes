@@ -28,3 +28,9 @@
 - 在 Burgess 与 Bukh–Zhou 的被引研究中追四类结果。多重有向打包、允许重复点的序列打包、覆盖多重图的周期极值、固定 LCS 的小码本。现有公开检索为定向核对，尚未完成订阅库的完整查新。
 - 核对原仓库 $(8,2)$ 调查的最新回执和论文更正。有多个版本时逐个注明 Table 2 数据及原始工件，避免把历史成因推测写进稿件。 [原复核](https://github.com/catavecljr/binary-deletion-codes/issues/8)
 - 期刊准备以现行作者说明为准，版本、资料公开及重叠说明见 [研究方案](PLAN.md)。 [IEEE TIT 作者指南](https://www.itsoc.org/it-trans/author-info)
+
+## 构造主线补充
+
+- Burgess 等 [§4 Lemma 4.1、Theorem 4.3](https://arxiv.org/html/2410.22607v2#S4) 已有低出现次数的定向引理。把三元组当点、顶点当块，每点度三，两个不同点同属至多两个块，因此该引理也能导出所需的段序存在性。比较时须把已知存在性、本文显式排序、可重复局部词和最终精确阈值逐项拆开。继续查广义有向打包、重复点及有序三元组。
+- Dan Romik，[Permutations with short monotone subsequences](https://geodesic.mathdoc.fr/articles/10.46298/dmtcs.3421/)，EuroComb 2005。极值排列与一对方形标准杨表的描述已有研究。本文允许重复字母，两侧均取弱单调，需重点对照有限字母数公式、最少标签下的刚性及其删除码应用。还应查重复值的 Erdős–Szekeres 变体、平面分拆与偏序链分解，未确认首创。
+- Ron M. Adin、Yuval Roichman，[Enumeration of Standard Young Tableaux](https://arxiv.org/abs/1408.4497v2)。方形计数使用经典 Frame–Robinson–Thrall 钩长公式。计数前须先证明秩可恢复读取顺序。表数与码在等价关系下的轨道数应分别报告。
