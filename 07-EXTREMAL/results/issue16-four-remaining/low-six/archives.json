@@ -1,0 +1,153 @@
+[
+ {
+  "head": "1281d198d29968da6e874bc52c7ebb91dc967995",
+  "run": 47672722302,
+  "id": 15997851612,
+  "archive": "combined-1281d198d29968da6e874bc52c7ebb91dc967995.zip",
+  "sha256": "1070186f7afada4890d12dfd5795687d1e2b6d5335c365af04be046a059cd6e8",
+  "repo_path": "07-EXTREMAL/results/issue16-small-triples/evidence/pr20.zip"
+ },
+ {
+  "head": "0020be38c2a318356af918f06d1957bf137da016",
+  "run": 47701037340,
+  "id": 16009108436,
+  "archive": "four-cert-low-private-0-0020be38c2a318356af918f06d1957bf137da016.zip",
+  "sha256": "ac71de0d0dc596a143c8b9ee9b25ba5c4a9eabd6ea3dcab6e68709ecb55623e1",
+  "tags": [
+   "probe"
+  ],
+  "group": "four-cert-low-private-0"
+ },
+ {
+  "head": "0020be38c2a318356af918f06d1957bf137da016",
+  "run": 47701037340,
+  "id": 16009332258,
+  "archive": "four-cert-low-private-1-0020be38c2a318356af918f06d1957bf137da016.zip",
+  "sha256": "f51eb542aa80d3a1402100a175187160a53a48e83a4b166aa68ac93395d94095",
+  "tags": [
+   "probe"
+  ],
+  "group": "four-cert-low-private-1"
+ },
+ {
+  "head": "0020be38c2a318356af918f06d1957bf137da016",
+  "run": 47701037340,
+  "id": 16008504456,
+  "archive": "four-cert-low-private-2-0020be38c2a318356af918f06d1957bf137da016.zip",
+  "sha256": "c634bda379868b48cc13108a915abb80bc112414eb928be57cc62693a38ebd11",
+  "tags": [
+   "probe"
+  ],
+  "group": "four-cert-low-private-2"
+ },
+ {
+  "head": "0020be38c2a318356af918f06d1957bf137da016",
+  "run": 47701037340,
+  "id": 16008343653,
+  "archive": "four-cert-low-private-3-0020be38c2a318356af918f06d1957bf137da016.zip",
+  "sha256": "cc64ae40b10a159eefc5067f63d6a2f45c4b64bc3a868e1ec926d970256f9498",
+  "tags": [
+   "probe"
+  ],
+  "group": "four-cert-low-private-3"
+ },
+ {
+  "head": "0020be38c2a318356af918f06d1957bf137da016",
+  "run": 47701037340,
+  "id": 16008852435,
+  "archive": "four-cert-low-private-4-0020be38c2a318356af918f06d1957bf137da016.zip",
+  "sha256": "504d0934fb3f7371d19b2641c8879e172d00e8aa54f5f13f9122f46fb6e5a3d5",
+  "tags": [
+   "probe"
+  ],
+  "group": "four-cert-low-private-4"
+ },
+ {
+  "head": "0020be38c2a318356af918f06d1957bf137da016",
+  "run": 47701037340,
+  "id": 16008912394,
+  "archive": "four-cert-low-private-5-0020be38c2a318356af918f06d1957bf137da016.zip",
+  "sha256": "94cb127e88cf59d4f3498c0677b6c7a7a11f45a51a3193524593827c85a36a26",
+  "tags": [
+   "probe"
+  ],
+  "group": "four-cert-low-private-5"
+ },
+ {
+  "head": "68bddfd6a747e70c7354159ae40e8fa7fd209097",
+  "run": 47688785292,
+  "id": 16003929855,
+  "archive": "four-batch-0-68bddfd6a747e70c7354159ae40e8fa7fd209097.zip",
+  "sha256": "f7ef3830eb8157fbbe5adbfc4766c5fc22d524d721de1b5c946c71444f244b12",
+  "tags": [
+   "private-case"
+  ],
+  "group": "four-batch-0"
+ },
+ {
+  "head": "68bddfd6a747e70c7354159ae40e8fa7fd209097",
+  "run": 47688785292,
+  "id": 16004357641,
+  "archive": "four-batch-1-68bddfd6a747e70c7354159ae40e8fa7fd209097.zip",
+  "sha256": "3291221164b76179a35a6f69c6e84806891ff32583a4a7e4dae2a48d75c96c5e",
+  "tags": [
+   "private-case"
+  ],
+  "group": "four-batch-1"
+ },
+ {
+  "head": "68bddfd6a747e70c7354159ae40e8fa7fd209097",
+  "run": 47688785292,
+  "id": 16003664179,
+  "archive": "four-batch-2-68bddfd6a747e70c7354159ae40e8fa7fd209097.zip",
+  "sha256": "39e452e129b75540563ea127fea131c03c3f8a47271d7db6f93d87c9aff883a3",
+  "tags": [
+   "private-case"
+  ],
+  "group": "four-batch-2"
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16006822870,
+  "archive": "coupled-query-0-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "14f7961611b29527fd0b62844a82f5b3e633d0776f3a9bd0494e575c499a0bce",
+  "tags": [
+   "case-12"
+  ],
+  "group": "coupled-query-0"
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16006892708,
+  "archive": "coupled-query-3-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "6f437bee1116f62219c5a3023eeb5a0b50de599c1121daa496198befac88f43a",
+  "tags": [
+   "case-39"
+  ],
+  "group": "coupled-query-3"
+ },
+ {
+  "head": "f1cedd1a5ae236820d8fe928e06b39816d64cd31",
+  "run": 47693050286,
+  "id": 16005389252,
+  "archive": "middle-five-0-f1cedd1a5ae236820d8fe928e06b39816d64cd31.zip",
+  "sha256": "6fa550b689ef21f254160b3eed357847ac8ea0b1059eace574efd0627eeef1e1",
+  "tags": [
+   "seven-shared-16"
+  ],
+  "group": "middle-five-0"
+ },
+ {
+  "head": "f1cedd1a5ae236820d8fe928e06b39816d64cd31",
+  "run": 47693050286,
+  "id": 16005548896,
+  "archive": "middle-probe-0-f1cedd1a5ae236820d8fe928e06b39816d64cd31.zip",
+  "sha256": "626d91dff75a5335413359f8b9297fc55fd4ec9a03b0bb2bfda07db447d9fc7a",
+  "tags": [
+   "face"
+  ],
+  "group": "middle-probe-0"
+ }
+]

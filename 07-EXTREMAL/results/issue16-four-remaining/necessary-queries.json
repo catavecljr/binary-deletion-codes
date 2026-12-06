@@ -1,0 +1,6 @@
+[
+  {"label":"low-seven-common-three-a","arity":3,"profile":"144 244 244 244 324 344 344","covers":"all eight remaining low-private spectra"},
+  {"label":"low-seven-common-three-b","arity":3,"profile":"114 134 442 442 442 442 443 443","covers":"all eight remaining low-private spectra"},
+  {"label":"low-seven-common-two-faces","arity":4,"profile":"0124 0244 0244 0344 0344 0444 1144 3142 2044 2044 2044 3044 3044","covers":"all eight remaining low-private spectra"},
+  {"label":"six-high-1334-common","arity":3,"profile":"114 133 144 414 414 414 424 434 434 443","covers":"six remaining spectra with high multiset type 5x1144+1334"}
+]
