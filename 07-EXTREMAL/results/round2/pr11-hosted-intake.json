@@ -1,0 +1,19 @@
+{
+  "tested_commit": "f997c1c7e3bde1c31a687039dff4d8f66ff51275",
+  "run": 47596927492,
+  "reviewed_blobs": 55,
+  "suites": {
+    "binary": {
+      "artifact": 15965445979,
+      "sha256": "98a154c4e854923fc81c0a758f3d1110fede8d2548d359c4aa7d3eb571843e7b",
+      "steps": 3,
+      "hashed_streams": 6
+    },
+    "cores": {
+      "artifact": 15964684274,
+      "sha256": "d6d67ec50b367248205b5258a8bcda869ba93676e730244cbc914641f65cf1cf",
+      "steps": 16,
+      "hashed_streams": 32
+    }
+  }
+}
