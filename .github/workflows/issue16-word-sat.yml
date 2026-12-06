@@ -1,0 +1,101 @@
+name: Issue 16 independent word-order certificates
+on:
+  push:
+    branches: [collab/issue16-word-sat]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: checker-source
+          persist-credentials: false
+      - name: Build the proof checker and verify SAT and UNSAT fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p tools/bin
+          git rev-parse HEAD > tools/head.txt
+          test "$(cat tools/head.txt)" = "$GITHUB_SHA"
+          git -C checker-source rev-parse HEAD > tools/checker-head.txt
+          test "$(cat tools/checker-head.txt)" = 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          sudo apt-get -qq update
+          (cd tools && apt-get download cadical > apt.stdout 2> apt.stderr)
+          dpkg-deb -x tools/cadical_*.deb /tmp/bd-cadical
+          cp /tmp/bd-cadical/usr/bin/cadical tools/bin/
+          cc -O2 checker-source/drat-trim.c -lm -o tools/bin/drat-trim
+          { tools/bin/cadical --version; cc --version; python --version; dpkg-deb -f tools/cadical_*.deb Version; } > tools/versions.txt
+          sha256sum checker-source/drat-trim.c tools/cadical_*.deb tools/bin/* > tools/programs.sha256
+          dir=07-EXTREMAL/results/issue16-three
+          python -B "$dir/check_endpoint_cnf.py" > tools/encoding.stdout
+          python -B "$dir/experiment.py" --smoke --bin tools/bin --out tools/smoke
+          (cd tools && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sat-tools-${{ github.sha }}
+          path: tools/
+          if-no-files-found: error
+  search:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        task: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: sat-tools-${{ github.sha }}
+          path: tools
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47668216064
+          pattern: cut-*-0c4b88ab28d1206d871b7a92c112b45e4cc56170
+          path: cuts
+      - name: Check a disjoint list of dense cores
+        shell: bash
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          set -euo pipefail
+          dir=07-EXTREMAL/results/issue16-three
+          chmod +x tools/bin/*
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/head.txt
+          test "$(cat evidence/head.txt)" = "$GITHUB_SHA"
+          cp tools/{versions.txt,programs.sha256,checker-head.txt} evidence/
+          (cd tools && sha256sum --quiet -c SHA256SUMS)
+          for f in cuts/*; do
+            test "$(cat "$f/head.txt")" = 0c4b88ab28d1206d871b7a92c112b45e4cc56170
+            (cd "$f" && sha256sum --quiet -c SHA256SUMS)
+          done
+          trap '(cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)' EXIT
+          printf '%q ' python -B "$dir/experiment.py" --task "$TASK" --bin tools/bin --cut-root cuts --out evidence --targets "$dir/sat-targets.txt" > evidence/search.command.txt
+          rc=0
+          python -B "$dir/experiment.py" --task "$TASK" --bin tools/bin --cut-root cuts --out evidence --targets "$dir/sat-targets.txt" > evidence/search.stdout 2> evidence/search.stderr || rc=$?
+          echo "$rc" > evidence/search.exit.txt
+          cat evidence/search.stdout
+          cat evidence/search.stderr >&2
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sat-core-${{ matrix.task }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
