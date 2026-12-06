@@ -150,12 +150,13 @@ inline bool filter(std::vector<Letter>& state,const std::array<bool,16>& placed,
             // Unplaced letters already satisfy every universal rank box.
             // When all masks in the size range obey the current occupancy
             // constraints their exact marginals are available in O(upper-lower).
-            if (placed[a] || (any&~x.possible) || (x.forced&~every)) {
+            bool specific=placed[a] || x.cut_boxes;
+            if (specific || (any&~x.possible) || (x.forced&~every)) {
                 // Skip this entire optional refinement if its scan budget is
                 // insufficient. A prefix of a catalogue can never refute a state.
                 if (bounded && to-from>scan_limit) continue;
                 if (bounded) scan_limit-=to-from;
-                auto boxes=placed[a]?minimal_boxes(x):std::vector<Mask>{};
+                auto boxes=specific?minimal_boxes(x):std::vector<Mask>{};
                 any=0; every=all; lowest=65;
                 std::vector<Mask> small;
                 int count=0;
@@ -188,28 +189,8 @@ inline bool rank_boxes_catalog_possible(const std::vector<std::array<int,3>>& fu
         const std::array<std::string,3>& partial,const RankBoxCatalog& catalog,
         std::size_t scan_limit=0) {
     using namespace issue16_boxes;
-    if (full_cols.size()>16) throw std::invalid_argument("rank boxes support up to 16 labels");
-    Positions pos{};
-    std::array<Col,16> counts{};
     std::array<bool,16> placed{};
     std::vector<Letter> state(full_cols.size());
-    int total=0;
-    for (int a=0;a<int(full_cols.size());++a) {
-        for (int n:full_cols[a]) if (n<0||n>4) throw std::invalid_argument("invalid multiplicity");
-        state[a].col=full_cols[a]; total+=(state[a].lower=cost(full_cols[a]));
-    }
-    for (int r=0;r<3;++r) for (int j=0;j<int(partial[r].size());++j) {
-        int a=partial[r][j]-'0';
-        if (a<0 || a>=int(full_cols.size()) || counts[a][r]>=4)
-            throw std::invalid_argument("invalid projection");
-        placed[a]=true; pos[r][a][counts[a][r]++]=j;
-    }
-    for (int a=0;a<int(full_cols.size());++a)
-        if (placed[a] && counts[a]!=full_cols[a]) throw std::invalid_argument("partial column");
-    if (total>64 || !intervals(full_cols,partial,pos,placed,state)) return false;
-    for (int a=0;a<int(full_cols.size());++a) if (state[a].lower) {
-        boxes(state[a]);
-        if (placed[a] && !narrow_images(state[a],64-total+state[a].lower)) return false;
-    }
+    if (!build_state(full_cols,partial,state,placed)) return false;
     return issue16_box_catalog::filter(state,placed,catalog,scan_limit);
 }

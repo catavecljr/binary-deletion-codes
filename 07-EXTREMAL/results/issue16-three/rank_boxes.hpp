@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -36,6 +37,7 @@ struct Letter {
     Mask forced=0,possible=all;
     // An empty vector denotes no completed enumeration. Never use a truncated catalogue.
     bool exact=false;
+    bool cut_boxes=false;
     std::vector<Mask> images;
 };
 
@@ -112,9 +114,108 @@ inline const std::array<Mask,64>& distinct(Col col) {
 }
 
 using Positions=std::array<std::array<std::array<int,4>,16>,3>;
+
+// A bit names a gap in an old word (including both end gaps). A dense
+// unplaced letter implies every old row has at most 63 entries: there are
+// at most 16 labels and each has at most four copies in a full row.
+struct CutGraph {
+    using Domains=std::array<Mask,3>;
+    Mask edge[3][4][64]{};
+    Mask range[3][16][64]{};
+    Domains full{};
+    std::vector<std::pair<Domains,Mask>> cache;
+
+    static Mask through(int k) { return k==63 ? all : bit(k+1)-1; }
+    void configure(const std::array<std::string,3>& w) {
+        for (int r=0;r<3;++r) {
+            int n=int(w[r].size());
+            if (n>=64) throw std::logic_error("missing dense letter in a full old row");
+            full[r]=through(n);
+        }
+    }
+    void layers(int p,int n,int m,const std::uint8_t (&pre)[65][65],
+                const std::uint8_t (&suf)[65][65]) {
+        for (int i=0;i<=n;++i) for (int j=0;j<=m;++j)
+            for (int r=pre[i][j];r<=3-int(suf[i][j]);++r) edge[p][r][i]|=bit(j);
+        for (int lo=0;lo<4;++lo) for (int i=0;i<=n;++i) {
+            Mask m0=0;
+            for (int hi=lo;hi<4;++hi) {
+                m0|=edge[p][hi][i];
+                range[p][interval_code(lo,hi)][i]=m0;
+            }
+        }
+    }
+    // For a fixed AB rank and cuts a,b, AC and BC must support the same c.
+    Mask cells(const Domains& d) {
+        for (const auto& item:cache) if (item.first==d) return item.second;
+        Mask out=0;
+        for (int x=0;x<4;++x) {
+            unsigned plane=0;
+            for (Mask aa=d[0];aa && plane!=65535;aa&=aa-1) {
+                int a=first(aa);
+                Mask ac[4];
+                for (int y=0;y<4;++y) ac[y]=edge[1][y][a]&d[2];
+                for (Mask bb=edge[0][x][a]&d[1];bb && plane!=65535;bb&=bb-1) {
+                    int b=first(bb);
+                    for (int y=0;y<4;++y) if (ac[y] && ((plane>>(4*y))&15)!=15)
+                        for (int z=0;z<4;++z) if (ac[y]&edge[2][z][b]) plane|=1u<<(4*y+z);
+                }
+            }
+            out|=Mask(plane)<<(16*x);
+        }
+        cache.emplace_back(d,out);
+        return out;
+    }
+    bool constrain(Letter& letter) {
+        Mask d[3][4]{};
+        for (int r=0;r<3;++r) for (int i=0;i<letter.col[r];++i) d[r][i]=full[r];
+        bool change;
+        do {
+            change=false;
+            for (int r=0;r<3;++r) for (int i=1;i<letter.col[r];++i) {
+                Mask& earlier=d[r][i-1]; Mask& later=d[r][i];
+                Mask e=earlier&through(63-__builtin_clzll(later));
+                Mask l=later&(~Mask(0)<<first(earlier));
+                if (!e || !l) return false;
+                if (e!=earlier || l!=later) change=true;
+                earlier=e;later=l;
+            }
+            for (int p=0;p<3;++p) {
+                int u=pairs[p][0],v=pairs[p][1];
+                const auto& m=letter.mat[p];
+                for (int i=0;i<m.n;++i) for (int j=0;j<m.m;++j) {
+                    int t=i*m.m+j;
+                    const Mask* neighborhood=range[p][interval_code(m.lo[t],m.hi[t])];
+                    Mask& left=d[u][i]; Mask& right=d[v][j];
+                    Mask supported_left=0,supported_right=0;
+                    for (Mask z=left;z;z&=z-1) {
+                        int cut=first(z);
+                        Mask support=right&neighborhood[cut];
+                        if (support) { supported_left|=bit(cut); supported_right|=support; }
+                    }
+                    if (!supported_left) return false;
+                    if (left!=supported_left || right!=supported_right) change=true;
+                    left=supported_left;right=supported_right;
+                }
+            }
+        } while (change);
+        Mask possible=0;
+        int t=0;
+        for (int i=0;i<letter.col[0];++i)
+            for (int j=0;j<letter.col[1];++j) for (int k=0;k<letter.col[2];++k,++t) {
+                Mask b=letter.box[t]&cells({d[0][i],d[1][j],d[2][k]});
+                if (!b) return false;
+                if (b!=letter.box[t]) letter.cut_boxes=true;
+                letter.box[t]=b; possible|=b;
+            }
+        letter.possible&=possible;
+        return true;
+    }
+};
+
 inline bool intervals(const std::vector<Col>& cols,const std::array<std::string,3>& w,
                       const Positions& pos,const std::array<bool,16>& placed,
-                      std::vector<Letter>& state) {
+                      std::vector<Letter>& state,CutGraph* cuts=nullptr) {
     for (int p=0;p<3;++p) {
         int u=pairs[p][0],v=pairs[p][1],n=int(w[u].size()),m=int(w[v].size());
         std::uint8_t pre[65][65]{},suf[65][65]{};
@@ -123,6 +224,7 @@ inline bool intervals(const std::vector<Col>& cols,const std::array<std::string,
         if (pre[n][m]>4) return false;
         for (int i=n-1;i>=0;--i) for (int j=m-1;j>=0;--j)
             suf[i][j]=w[u][i]==w[v][j]?suf[i+1][j+1]+1:std::max(suf[i+1][j],suf[i][j+1]);
+        if (cuts) cuts->layers(p,n,m,pre,suf);
         for (int a=0;a<int(cols.size());++a) {
             auto& mat=state[a].mat[p];
             mat.n=cols[a][u]; mat.m=cols[a][v];
@@ -245,16 +347,11 @@ inline bool propagate(std::vector<Letter>& state) {
         return true;
     }
 }
-} // namespace issue16_boxes
-
-inline bool rank_boxes_possible(const std::vector<std::array<int,3>>& full_cols,
-                                const std::array<std::string,3>& partial) {
-    using namespace issue16_boxes;
+inline bool build_state(const std::vector<Col>& full_cols,const std::array<std::string,3>& partial,
+                        std::vector<Letter>& state,std::array<bool,16>& placed,bool use_cuts=true) {
     if (full_cols.size()>16) throw std::invalid_argument("rank boxes support up to 16 labels");
     Positions pos{};
     std::array<Col,16> counts{};
-    std::array<bool,16> placed{};
-    std::vector<Letter> state(full_cols.size());
     int total=0;
     for (int a=0;a<int(full_cols.size());++a) {
         for (int n:full_cols[a]) if (n<0 || n>4) throw std::invalid_argument("invalid multiplicity");
@@ -268,10 +365,30 @@ inline bool rank_boxes_possible(const std::vector<std::array<int,3>>& full_cols,
     }
     for (int a=0;a<int(full_cols.size());++a)
         if (placed[a] && counts[a]!=full_cols[a]) throw std::invalid_argument("partial column");
-    if (total>64 || !intervals(full_cols,partial,pos,placed,state)) return false;
+    int missing_cost=0;
+    for (int a=0;a<int(full_cols.size());++a) if (!placed[a]) missing_cost+=state[a].lower;
+    std::optional<CutGraph> cuts;
+    bool nonempty=!partial[0].empty()||!partial[1].empty()||!partial[2].empty();
+    if (use_cuts && missing_cost && nonempty) {
+        cuts.emplace();
+        cuts->configure(partial);
+    }
+    if (total>64 || !intervals(full_cols,partial,pos,placed,state,cuts?&*cuts:nullptr)) return false;
+    if (cuts && pop(cuts->cells(cuts->full))<missing_cost) return false;
     for (int a=0;a<int(full_cols.size());++a) if (state[a].lower) {
         boxes(state[a]);
         if (placed[a] && !narrow_images(state[a],64-total+state[a].lower)) return false;
+        if (!placed[a] && cuts && !cuts->constrain(state[a])) return false;
     }
+    return true;
+}
+} // namespace issue16_boxes
+
+inline bool rank_boxes_possible(const std::vector<std::array<int,3>>& full_cols,
+                                const std::array<std::string,3>& partial) {
+    using namespace issue16_boxes;
+    std::vector<Letter> state(full_cols.size());
+    std::array<bool,16> placed{};
+    if (!build_state(full_cols,partial,state,placed)) return false;
     return propagate(state);
 }

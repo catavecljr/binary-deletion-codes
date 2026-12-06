@@ -71,12 +71,27 @@ struct Search{
     bool plain,preserve,sat=false,unknown=false,rank_boxes=false;
     U box_calls=0,box_rejections=0;
     const RankBoxCatalog* catalog=nullptr;
+    bool ordered_labels=false;
+    int part=0,parts=1;
+    U partition_seen=0,partition_entered=0;
     Triple solution;vector<int> core;
     explicit Search(vector<Col> p,U b,int c,bool pl,bool pr):cols(move(p)),budget(b),cap(c),plain(pl),preserve(pr){}
     void tick(){if(budget && nodes>=budget)throw Limit{};++nodes;}
     bool pair_support(const Triple&,const Domain&,const Pattern&,const Domain&,const Pattern&);
     void visit(const Triple&,const vector<int>&);
     void start();
+    bool normal(const string& word) const {
+        array<int,16> where;
+        where.fill(-1);
+        for(size_t i=0;i<word.size();++i){
+            int a=word[i]-'0';
+            if(where[a]<0)where[a]=int(i);
+        }
+        for(size_t a=0;a<cols.size();++a)if(where[a]>=0)
+            for(size_t b=a+1;b<cols.size();++b)
+                if(where[b]>=0 && cols[a]==cols[b] && where[a]>where[b])return false;
+        return true;
+    }
 };
 void Ext::prepare(){
     array<U,3> initial,keep{};
@@ -127,6 +142,7 @@ void Ext::prepare(){
 void Ext::make_row(int r,int k,U possible,Choice state){
     if(k==c[r]){
         state.word=insertions(base[r],state.slots,k,letter);state.mask=maskof(state.word);
+        if(r==0 && s.ordered_labels && !s.normal(state.word))return;
         row[r].push_back(move(state));return;
     }
     while(possible){
@@ -214,6 +230,19 @@ bool Search::pair_support(const Triple& w,const Domain& a,const Pattern& x,const
 }
 void Search::visit(const Triple& w,const vector<int>& rest){
     depth=max(depth,int(core.size()-rest.size()));++anchor_count;
+    if(ordered_labels && !normal(w[0]))return;
+    if(parts>1 && core.size()-rest.size()==min<size_t>(3,core.size())){
+        // Each complete extension passes through one deterministic projected
+        // anchor. Hash collisions group anchors and preserve the partition.
+        uint64_t h=14695981039346656037ULL;
+        for(const auto& row:w){
+            for(unsigned char c:row)h=(h^c)*1099511628211ULL;
+            h=(h^255)*1099511628211ULL;
+        }
+        ++partition_seen;
+        if(int(h%parts)!=part)return;
+        ++partition_entered;
+    }
     if(rest.empty()){solution=w;sat=true;return;}
     if(rank_boxes){
         ++box_calls;
@@ -223,7 +252,7 @@ void Search::visit(const Triple& w,const vector<int>& rest){
     vector<Domain> ds;ds.reserve(rest.size());int choice=0;
     for(int symbol:rest){
         auto same=find_if(ds.begin(),ds.end(),[&](auto& d){return d.c==cols[symbol];});
-        if(same!=ds.end()){Domain copy=*same;copy.symbol=symbol;ds.push_back(move(copy));continue;}
+        if(same!=ds.end() && !ordered_labels){Domain copy=*same;copy.symbol=symbol;ds.push_back(move(copy));continue;}
         Ext e(*this,w,cols[symbol],char('0'+symbol));e.prepare();
         Domain d{cols[symbol],symbol,{},false,{}};
         d.complete=e.each([&](const Pattern& p){d.data.push_back(p);return int(d.data.size())<=cap;});
@@ -313,7 +342,7 @@ void Search::start(){
     try{
         binary_each(cols[a],cols[b],[&](const Triple& p){
             tick();Triple rev,w=p;for(int r=0;r<3;r++)rev[r]=string(p[r].rbegin(),p[r].rend());
-            if(!plain&&rev<p)return true;
+            if(!plain&&!ordered_labels&&rev<p)return true;
             for(string& v:w)for(char& c:v)c=char('0'+(c=='0'?a:b));
             visit(w,rest);return !sat;
         });
@@ -327,9 +356,16 @@ int main(int argc,char** argv){
     try{
         U budget=3000000;int cap=12;bool plain=false,preserve=false,seen=false,rank_boxes=false;
         unique_ptr<RankBoxCatalog> catalog;
+        bool ordered_labels=false;
+        int part=0,parts=1;
         for(int k=1;k<argc;k++){
             string v=argv[k];
-            if(v=="--help"){cout<<"anchor_search [budget; 0=unlimited] [--cap 1..256] [--plain] [--input-order] [--rank-boxes]\n";return 0;}
+            if(v=="--help"){cout<<"anchor_search [budget; 0=unlimited] [--cap 1..256] [--plain] [--input-order] [--rank-boxes] [--catalog FILE] [--ordered-labels] [--part I --parts N]\n";return 0;}
+            if(v=="--ordered-labels"){ordered_labels=true;continue;}
+            if((v=="--parts" || v=="--part") && k+1<argc){
+                int n=stoi(argv[++k]);
+                (v=="--parts"?parts:part)=n;continue;
+            }
             if(v=="--rank-boxes"){rank_boxes=true;continue;}
             if(v=="--catalog" && k+1<argc){catalog=make_unique<RankBoxCatalog>(argv[++k]);rank_boxes=true;continue;}
             if(v=="--plain"){plain=true;continue;}if(v=="--input-order"){preserve=true;continue;}
@@ -339,6 +375,7 @@ int main(int argc,char** argv){
             if(set_cap){if(!n||n>256)throw invalid_argument("bad cap");cap=int(n);}
             else if(!seen){budget=n;seen=true;}else throw invalid_argument("extra budget");
         }
+        if(part<0 || parts<1 || part>=parts)throw invalid_argument("invalid partition");
         string line;
         while(getline(cin,line)){
             istringstream in(line);string t;vector<Col> c;
@@ -346,16 +383,19 @@ int main(int argc,char** argv){
                 c.push_back({t[0]-48,t[1]-48,t[2]-48});}
             if(c.empty())continue;
             if(c.size()>16)throw invalid_argument("too many columns");
-            Search s(c,budget,cap,plain,preserve);s.rank_boxes=rank_boxes;s.catalog=catalog.get();s.start();vector<int> ids(c.size());iota(ids.begin(),ids.end(),0);
+            Search s(c,budget,cap,plain,preserve);s.rank_boxes=rank_boxes;s.catalog=catalog.get();
+            s.part=part;s.parts=parts;s.ordered_labels=ordered_labels;s.start();
+            vector<int> ids(c.size());iota(ids.begin(),ids.end(),0);
             if(rank_boxes && !s.unknown && !s.sat)s.core=ids;
-            cout<<"{\"profile\":\""<<fmt(c,ids)<<"\",\"status\":\""<<(s.sat?"SAT":s.unknown?"UNKNOWN":"UNSAT")
+            cout<<"{\"profile\":\""<<fmt(c,ids)<<"\",\"status\":\""<<(s.sat?"SAT":s.unknown?"UNKNOWN":parts==1?"UNSAT":"PIECE_UNSAT")
                 <<"\",\"nodes\":"<<s.nodes<<",\"max_depth\":"<<s.depth<<",\"anchors\":"<<s.anchor_count
                 <<",\"merge_checks\":"<<s.merges<<",\"box_calls\":"<<s.box_calls<<",\"box_rejections\":"<<s.box_rejections
-                <<",\"plain\":"<<(plain?"true":"false");
+                <<",\"part\":"<<part<<",\"parts\":"<<parts<<",\"selected\":"<<s.partition_entered
+                <<",\"partition_seen\":"<<s.partition_seen<<",\"plain\":"<<(plain?"true":"false");
             if(s.sat){cout<<",\"words\":[";
                 for(int i=0;i<3;i++)cout<<(i?",\"":"\"")<<s.solution[i]<<"\"";
                 cout<<']';}
-            else if(!s.unknown){cout<<",\"core\":\""<<fmt(c,s.core)<<"\",\"core_indices\":[";
+            else if(!s.unknown && parts==1){cout<<",\"core\":\""<<fmt(c,s.core)<<"\",\"core_indices\":[";
                 for(size_t i=0;i<s.core.size();i++)cout<<(i?",":"")<<s.core[i];
                 cout<<']';}
             cout<<'}'<<endl;

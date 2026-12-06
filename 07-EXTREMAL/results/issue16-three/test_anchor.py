@@ -80,7 +80,8 @@ def main():
         if max(map(sum, zip(*p))) <= 6:
             profiles.append(p)
     answers = list(map(direct, profiles))
-    for opts in [(), ("--input-order",), ("--plain",), ("--rank-boxes",)]:
+    for opts in [(), ("--input-order",), ("--plain",), ("--rank-boxes",),
+                 ("--rank-boxes","--ordered-labels")]:
         records = run(profiles, "0", "--cap", "64", *opts)
         for p, rec, yes in zip(profiles, records, answers):
             assert rec["status"] == ("SAT" if yes else "UNSAT")
@@ -95,7 +96,19 @@ def main():
     check(sparse_unsat, with_sparse)
     boundary = [(4,0,0)]*16
     check(boundary, run([boundary], "0")[0])
-    print("64 direct-oracle profiles x 4 modes; merge path, UNKNOWN, sparse restoration and 64-position boundary passed")
+    split=[run(profiles,"0","--rank-boxes","--ordered-labels","--part",str(i),"--parts","3")
+           for i in range(3)]
+    for row,(p,yes) in enumerate(zip(profiles,answers)):
+        pieces=[shard[row] for shard in split]
+        assert all(r["part"]==i and r["parts"]==3 for i,r in enumerate(pieces))
+        assert all(r["status"] in {"SAT","PIECE_UNSAT"} for r in pieces)
+        assert any(r["status"]=="SAT" for r in pieces)==yes
+        for r in pieces:
+            if r["status"]=="SAT":
+                check(p,r)
+            else:
+                assert "core" not in r
+    print("64 direct-oracle profiles in 5 modes and 3 complementary partitions; sparse restoration and 64-position boundary passed")
 
 
 if __name__ == "__main__":

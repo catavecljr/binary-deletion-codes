@@ -1,6 +1,6 @@
-# 29 个字母上的四条长度 73 等长词
+# 29 个字母上的四词精确阈值
 
-四重数阈值满足 $73\le N_{4,4}(29)\le74$。上界为 $4n\le8\cdot29+16\binom43=296$。下面给出下界的实际词。字母依次编码为 `0123456789ABCDEFGHIJKLMNOPQRS`。
+$N_{4,4}(29)=73$。净超额界给出 $4n\le8\cdot29+16\binom43=296$。下列四词达到 73，末节排除唯一更大的候选长度 74。字母依次编码为 `0123456789ABCDEFGHIJKLMNOPQRS`。
 
 ```text
 SSSSLLLLMMMMNRRRROOOOPPPPQQQQEEEEFFFFGKKKKHHHHIIIIJJJJD987AD987BAD98CBAD9
@@ -17,4 +17,18 @@ JJJJIIIIHHHHGGGGKKKFFFFEEEEQQQQPPPPOOOONNNNRRRMMMMLLLL6210362104362154362
 
 在行 $i$ 中，将含 $i$ 的三元组 $T$ 按 $\prod_{j\in T\setminus\{i\}}(i-j)$ 递增排序，平局任意打破。若两行 $i,j$ 共享 $T=\{i,j,r\}$ 与 $T'=\{i,j,s\}$，对应排序差在 $i$ 处为 $(i-j)(s-r)$、在 $j$ 处恰为其相反数，故词对中所有公共段顺序相反。各段字母表互不交，任一共同子序列只用一段。最后对新字母 `S`，在行 0 首端、行 2 末端各放四份，四行即全部长 73。行 0、2 若公共使用 `S` 就不能同时使用核心。总字母数为 $4\cdot7+1=29$。
 
-从仓库根目录运行 `python -B 07-EXTREMAL/results/issue16-three/k4q29_witness.py` 可重建上述四词，并用标准动态规划独立计算六个 LCS，依次均为 4。长度 74 的存在性仍待判定。
+从仓库根目录运行 `python -B 07-EXTREMAL/results/issue16-three/k4q29_witness.py` 可重建上述四词，并用标准动态规划独立计算六个 LCS，依次均为 4。
+
+## 排除长度 74
+
+长度 74 使净超额界取等。每个支持恰含三行的字母专属于一个三元组，四个三元组各自都必须达到 16 单位净超额；其余字母均为满边。逐面枚举并扣除已证禁型后，面至少含六个三方共有字母。若有六字母面，则它属于七个局部谱之一。若四面都至少七字母，面大小只能是 $(7,7,7,7)$ 加一条满边或 $(7,7,7,8)$。若所有七字母面的局部行长都是四的倍数，前一情形四行总长都是四的倍数，后一情形缺席八字母面的那一行长也是四的倍数，均与 74 矛盾。因此后一类实例必须使用 77 个七字母例外谱之一。[84 个必要候选的归约](results/issue16-three/K4-Q29-SPECTRA.md) · [独立轨道枚举](results/issue16-three/audit_targets.py)
+
+此前分片的禁型由删除映射排除了 84 个候选中的 81 个。其余三谱以实际词序为搜索对象。对于每个固定锚，先后缀 LCS 给出末端秩的必要区间，所有未放置字母仍参与格数下界。全部合法锚或插入选择都已排除。下面的节点数对应固定提交 `4babbdd82d65b877cf62177244bf20452f51015c`，三个查询都没有触及其预算。
+
+| 局部重数谱 | 穷尽节点 | 到访锚数 |
+|---|---:|---:|
+| `244 244 244 244 344 344 424` | 25,703 | 55 |
+| `244 244 244 244 244 344 434` | 20 | 10 |
+| `244 244 244 344 344 424 442` | 95,738 | 52 |
+
+汇总工件内 `result/four.jsonl` 给出全部 84 条截取证明及其原始求解记录入口，`inputs/current/core-{0,1,2}-…/four/queries.jsonl` 内分别可查表中三行。ZIP 的 SHA-256 为 `4e40af0bd9f485efbf6e47647e1c5853c7eb09b20b09f6915f7a8a0b5f4a22db`。[受检运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47664586710) · [原始工件](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47664586710/artifacts/15994531995)

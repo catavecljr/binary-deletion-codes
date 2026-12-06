@@ -15,7 +15,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def checked_archive(data, target, head):
+def checked_archive(data, target, head, tree=None):
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         keys=[k for k in z.namelist() if not k.endswith("/")]
         assert len(keys)==len(set(keys))
@@ -30,7 +30,14 @@ def checked_archive(data, target, head):
             seen.add(k)
         assert seen==set(keys)-{"SHA256SUMS"}
         assert all(z.read(k).strip()==b"0" for k in keys if k.endswith(".exit.txt"))
-        z.extractall(target)
+        if tree is None:
+            z.extractall(target)
+        else:
+            for k in keys:
+                if k.startswith(tree):
+                    p=target/k[len(tree):]
+                    p.parent.mkdir(exist_ok=True,parents=True)
+                    p.write_bytes(z.read(k))
 
 
 def unpack(archive, dest):
@@ -53,4 +60,10 @@ def unpack(archive, dest):
 
 
 if __name__=="__main__":
-    unpack(Path(sys.argv[1]),Path(sys.argv[2]))
+    if len(sys.argv)==4 and sys.argv[3]=="--anchors":
+        data=Path(sys.argv[1]).read_bytes()
+        assert sha(data)=="4e40af0bd9f485efbf6e47647e1c5853c7eb09b20b09f6915f7a8a0b5f4a22db"
+        checked_archive(data,Path(sys.argv[2]),"4babbdd82d65b877cf62177244bf20452f51015c",tree="inputs/current/")
+        print("Verified run 47664586710, artifact 15994531995, SHA256",sha(data))
+    else:
+        unpack(Path(sys.argv[1]),Path(sys.argv[2]))

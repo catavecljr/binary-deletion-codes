@@ -68,6 +68,7 @@ string transposed(const Mat& m,int n,int k) {
     return s;
 }
 
+#ifndef ISSUE16_CATALOG_HELPERS_ONLY
 int main(int argc,char** argv) {
   try {
     if (argc!=4 && argc!=6) throw invalid_argument("rank_catalog TYPE EXTRA OUT.tsv [PART PARTS]");
@@ -164,3 +165,4 @@ int main(int argc,char** argv) {
   } catch (const exception& e) { cerr<<e.what()<<'\n'; return 2; }
   return 0;
 }
+#endif

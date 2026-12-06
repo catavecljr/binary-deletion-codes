@@ -18,15 +18,14 @@ jobs:
           name: prepare-${{ github.sha }}
           path: evidence/
           if-no-files-found: error
-  search:
+  cuts:
     needs: prepare
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 100
     strategy:
       fail-fast: false
-      max-parallel: 8
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        slack: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +34,37 @@ jobs:
         with:
           name: prepare-${{ github.sha }}
           path: stage
+      - name: Enumerate extendible rank images for this slack
+        env:
+          SLACK: ${{ matrix.slack }}
+        run: bash 07-EXTREMAL/results/issue16-three/round.sh catalog
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cut-${{ matrix.slack }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  search:
+    needs: cuts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepare-${{ github.sha }}
+          path: stage
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cut-*-${{ github.sha }}
+          path: cut-inputs
       - name: Exact anchored search
         env:
           PART: ${{ matrix.part }}
@@ -61,6 +91,10 @@ jobs:
         with:
           pattern: core-*-${{ github.sha }}
           path: evidence/inputs/current
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cut-*-${{ github.sha }}
+          path: evidence/inputs/cuts
       - run: bash 07-EXTREMAL/results/issue16-three/round.sh combine
       - uses: actions/upload-artifact@v4
         if: always()
