@@ -26,6 +26,7 @@ prepare)
     record four-witness python -B "$dir/k4q29_witness.py"
     record classify python -B "$dir/unify.py" --root history --rays evidence/rays/rays.jsonl --four "$dir/necessary84.txt" --out evidence/baseline
     record targets python -B "$dir/refine.py" prepare --stage evidence
+    record two-blocks python -B "$dir/parallel_blocks.py" evidence/baseline/unknown-q9.txt evidence/baseline/unknown-q12.txt evidence/baseline/unknown-q15.txt evidence/baseline/unknown-q36.txt
     mkdir -p evidence/raw-counts
     cp history/47662902449/15992757601/catalogs/*.tsv.json evidence/raw-counts/
     record masks python -B "$dir/prepare_box_catalog.py" --catalog-dir history/47662902449/15992757601/catalogs --out evidence/raw-boxes.txt

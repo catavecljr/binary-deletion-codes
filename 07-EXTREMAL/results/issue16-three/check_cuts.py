@@ -43,8 +43,11 @@ def audit(folder,ref):
         selected={int(row[0],16):[] for row in sample}
         with Path(str(p)+".holes").open() as fp:
             for line in fp:
-                a,b=(int(word,16) for word in line.split())
+                mask,hole,*mats=line.split()
+                a,b=int(mask,16),int(hole,16)
+                assert len(mats)==3
                 if a in selected:
+                    assert excluded_cells(tuple(map(int,data["type"])),mats)==(a,b)
                     selected[a].append(b)
         for raw,*ms in sample:
             m,h=excluded_cells(tuple(map(int,data["type"])),ms)
