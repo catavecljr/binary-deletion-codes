@@ -1,0 +1,143 @@
+[
+ {
+  "head": "dd2553f1209d9935daa42e65671b99fc91d6eece",
+  "run": 47685461231,
+  "id": 16003300314,
+  "archive": "small-classified-dd2553f1209d9935daa42e65671b99fc91d6eece.zip",
+  "sha256": "9114935066e8a93986986df66b17ed15f1455ebe11b2e5ac20c64786d33be8a4",
+  "cases": [
+   22
+  ]
+ },
+ {
+  "head": "f1cedd1a5ae236820d8fe928e06b39816d64cd31",
+  "run": 47693050286,
+  "id": 16005389252,
+  "archive": "middle-five-0-f1cedd1a5ae236820d8fe928e06b39816d64cd31.zip",
+  "sha256": "6fa550b689ef21f254160b3eed357847ac8ea0b1059eace574efd0627eeef1e1",
+  "cases": [
+   16
+  ]
+ },
+ {
+  "head": "f1cedd1a5ae236820d8fe928e06b39816d64cd31",
+  "run": 47693050286,
+  "id": 16005269525,
+  "archive": "middle-five-1-f1cedd1a5ae236820d8fe928e06b39816d64cd31.zip",
+  "sha256": "6495bc2a326856a7833cfbd6207b67954b876d0c3fcc9b53340287f4cf3b8ce6",
+  "cases": [
+   1
+  ]
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16006744253,
+  "archive": "coupled-query-10-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "b6ce1fe77e42e82d8d586c775e9185f9c0f26edac4498b37c58498cbe9c65fd9",
+  "cases": [
+   22
+  ]
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16007532575,
+  "archive": "coupled-query-11-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "e1ce2e957fb81771d38d477c9cbcaf8a0c1fe1f1dad600b3bd58480fbafc789b",
+  "cases": [
+   23,
+   47
+  ]
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16007418135,
+  "archive": "coupled-query-2-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "446b130350549fb7ef3c8092616e4ee200815565177b6dc85fefbc206bc68f9f",
+  "cases": [
+   26
+  ]
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16006892708,
+  "archive": "coupled-query-3-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "6f437bee1116f62219c5a3023eeb5a0b50de599c1121daa496198befac88f43a",
+  "cases": [
+   51
+  ]
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16006579849,
+  "archive": "coupled-query-5-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "329aaae374a08b859cd5cfc3f2486dc34a338d7774ab6d9712f7b214a940b29a",
+  "cases": [
+   53
+  ]
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16006528669,
+  "archive": "coupled-query-6-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "e091747df03d42d78c57401824c814b8ff69e6d48e54b9f0d3d43be68852a4cd",
+  "cases": [
+   42
+  ]
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16006923639,
+  "archive": "coupled-query-7-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "a72991421599682822ad8fe7f35101bbd42aaf3e04661586e0725474b3c5c907",
+  "cases": [
+   31,
+   43
+  ]
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16006269479,
+  "archive": "coupled-query-8-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "84c10c489cb246f0f030b4385f5ed77e077c7db8dcca9127f98f1c6661ff7813",
+  "cases": [
+   44
+  ]
+ },
+ {
+  "head": "b372ce85f1f29537ed24a12c126f91fdefeea352",
+  "run": 47696688963,
+  "id": 16007875019,
+  "archive": "coupled-query-9-b372ce85f1f29537ed24a12c126f91fdefeea352.zip",
+  "sha256": "fc4bdb700926fd7b03155edd0ad9661d0c35342b7e388e21e26fd251a715675b",
+  "cases": [
+   33,
+   45
+  ]
+ },
+ {
+  "head": "f5730d7be12b51a92a85e102441162d4eda72d83",
+  "run": 47698277964,
+  "id": 16007837304,
+  "archive": "four-cert-high7-4-f5730d7be12b51a92a85e102441162d4eda72d83.zip",
+  "sha256": "12b913842b9e93f6ca93b98552b119b1c86d00b9869497ccd843e2686189795f",
+  "cases": [
+   4
+  ]
+ },
+ {
+  "head": "1281d198d29968da6e874bc52c7ebb91dc967995",
+  "run": 47672722302,
+  "id": 15997851612,
+  "archive": "combined-1281d198d29968da6e874bc52c7ebb91dc967995.zip",
+  "sha256": "1070186f7afada4890d12dfd5795687d1e2b6d5335c365af04be046a059cd6e8",
+  "repo_path": "07-EXTREMAL/results/issue16-small-triples/evidence/pr20.zip"
+ }
+]
