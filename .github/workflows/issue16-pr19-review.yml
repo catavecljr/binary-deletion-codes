@@ -1,0 +1,40 @@
+name: Issue 16 independent review of PR 19
+on:
+  push:
+    branches: [collab/issue16-pr19-independent]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Audit pinned candidate with independent LCS checkers
+        shell: bash
+        run: |
+          set -eu
+          mkdir evidence
+          git rev-parse HEAD > evidence/review-head.txt
+          git rev-parse HEAD^ > evidence/candidate.txt
+          test "$(cat evidence/candidate.txt)" = d35262ff7d58374c33387c817b76edc65de7cb14
+          git diff --exit-code HEAD^ HEAD -- 07-EXTREMAL/results/central-split 07-EXTREMAL/SPLIT-GRID-RESIDUES.md
+          python --version > evidence/version.txt
+          uname -a >> evidence/version.txt
+          echo 'python -B 07-EXTREMAL/results/pr19-review/audit.py' > evidence/command.txt
+          rc=0
+          python -B 07-EXTREMAL/results/pr19-review/audit.py > evidence/audit.stdout 2> evidence/audit.stderr || rc=$?
+          echo "$rc" > evidence/exit.txt
+          (cd evidence && sha256sum *.txt *.stdout *.stderr > SHA256SUMS)
+          cat evidence/audit.stdout
+          cat evidence/audit.stderr >&2
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pr19-independent-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
