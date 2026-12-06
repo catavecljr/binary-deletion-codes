@@ -1,0 +1,107 @@
+name: Issue 16 four-word coupled faces and fixed-triple extensions
+on:
+  push:
+    branches: [collab/issue16-four-coupled]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-coupled/round.sh prepare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'coupled-prepare-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'coupled-solver-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  queries:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'coupled-solver-${{ github.sha }}', path: solver}
+      - env: {PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-coupled/round.sh queries
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'coupled-query-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  frequencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy: {fail-fast: false, matrix: {include: [{q: 21, n: 57}, {q: 22, n: 59}, {q: 23, n: 61}]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {Q: '${{ matrix.q }}', N: '${{ matrix.n }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-coupled/round.sh frequencies
+      - uses: actions/upload-artifact@v4
+        with: {name: 'coupled-freq-${{ matrix.q }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  orient:
+    needs: [prepare,frequencies]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'coupled-prepare-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'coupled-freq-*-${{ github.sha }}', path: counts}
+      - env: {PART: '${{ matrix.part }}'}
+        run: |
+          for entry in '21 57' '22 59' '23 61'; do
+            read -r q n <<< "$entry"
+            mkdir "run-$q"
+            ln -s "$PWD/counts/coupled-freq-$q-$GITHUB_SHA" freq
+            Q="$q" N="$n" bash 07-EXTREMAL/results/issue16-four-coupled/round.sh orient
+            mv evidence "run-$q/evidence"
+            unlink freq
+          done
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          mv run-{21,22,23} evidence/
+          (cd evidence && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'coupled-orient-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  anchors:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix: {include: [{q: 7, n: 21}, {q: 8, n: 24}, {q: 9, n: 27}, {q: 10, n: 29}, {q: 11, n: 32}, {q: 12, n: 35}, {q: 13, n: 37}, {q: 14, n: 39}, {q: 15, n: 41}, {q: 16, n: 45}, {q: 17, n: 47}, {q: 18, n: 49}, {q: 19, n: 51}, {q: 21, n: 56}, {q: 22, n: 59}, {q: 23, n: 61}]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'coupled-prepare-${{ github.sha }}', path: prep}
+      - env: {Q: '${{ matrix.q }}', N: '${{ matrix.n }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-coupled/round.sh anchors
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'coupled-anchors-${{ matrix.q }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}

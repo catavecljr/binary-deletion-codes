@@ -50,6 +50,28 @@ struct Orient {
     }
     bool any_old(){for(int d=0;d<4;++d)if(archive(d))return true;return false;}
 
+    bool possible_primary() const {
+        // If the first dual has slack below 8, some face simultaneously fills
+        // layers 1 and 2. Its five columns of total >=10 have types 244,244,
+        // 344,344,444 and the same short row. Try all face/short-row choices.
+        if(70*q+360-32*n>=8)return true;
+        for(int omit=0;omit<4;++omit)for(int short_row=0;short_row<4;++short_row){
+            if(short_row==omit)continue;
+            int used[5]={};bool allowed=true;
+            for(const auto& c:chosen){
+                int total=0;
+                for(int i=0;i<4;++i)if(i!=omit)total+=c[i];
+                if(total<10)continue;
+                int s=c[short_row];++used[s];
+                if(s<2||used[s]>(s==4?1:2)){allowed=false;break;}
+                for(int i=0;i<4;++i)if(i!=short_row&&i!=omit&&c[i]!=4)allowed=false;
+                if(!allowed)break;
+            }
+            if(allowed)return true;
+        }
+        return false;
+    }
+
     static bool allowed(const Quartet&c,const Quartet&sig){
         for(int d=0;d<4;++d)if(sig[d]!=-1){
             int how=0,t=12;for(int i=0;i<4;++i)if(i!=d){how+=c[i]==4;t=min(t,c[i]);}
@@ -64,7 +86,7 @@ struct Orient {
         if(pos==int(domains.size())){
             ++leaves;
             common.rows=chosen;
-            if(!common.small_subsets(4) || any_old())return false;
+            if(any_old() || !common.small_subsets(4))return false;
             Quartet p={0,1,2,3};vector<int> best;
             do{vector<int> v;for(const auto& c:chosen)v.push_back(125*c[p[0]]+25*c[p[1]]+5*c[p[2]]+c[p[3]]);
                 sort(v.begin(),v.end());if(best.empty()||v<best)best=move(v);
@@ -79,7 +101,7 @@ struct Orient {
             if(!ok)continue;
             if(any_of(chosen.begin(),chosen.end(),[&](const Quartet& a){return !common.compatible(a,o.col);}))continue;
             chosen.push_back(o.col);
-            if(!any_old() && depth(pos+1,left))return true;
+            if(possible_primary() && !any_old() && depth(pos+1,left))return true;
             chosen.pop_back();
         }
         return false;
@@ -148,7 +170,7 @@ int main(int argc,char**argv){
     if(argc<7 || argc>9){cerr<<"orient_types q n cores.txt sorted.txt part parts [seconds] [first]\n";return 2;}
     try{
         int q=stoi(argv[1]),n=stoi(argv[2]),part=stoi(argv[5]),parts=stoi(argv[6]);
-        if(q<2||q>19||n<1||parts<1||part<0||part>=parts)throw runtime_error("parameters");
+        if(q<2||q>23||n<1||parts<1||part<0||part>=parts)throw runtime_error("parameters");
         Search common(q,n,argc>=8?stoi(argv[7]):0);common.read(argv[3]);
         Orient o(common,argc==9);ifstream f(argv[4]);if(!f)throw runtime_error("histogram file");
         int rows=0,done=0;string line;

@@ -12,7 +12,9 @@ from q16_reduction import charges
 
 def candidates(q,n):
     cap=(256,64,36,16,4)
-    if q>=16:
+    if q>=20:
+        multiplier,constant,weights=8,70,(1,0,2,2,0)
+    elif q>=16:
         multiplier,constant,weights=8,72,(1,0,0,4,0)
     elif q>=12:
         multiplier,constant,weights=10,96,(1,0,0,2,4)
@@ -23,6 +25,10 @@ def candidates(q,n):
     for typ in combinations_with_replacement(range(5),4):
         cost=charges(typ)
         slack=constant+sum(w*x for w,x in zip(weights,cost))-multiplier*sum(typ)
+        assert slack>=0
+        if q>=20 and (50+cost[0]+2*cost[2]-6*sum(typ)>50*q+328-24*n
+                      or 32+cost[0]-4*sum(typ)>32*q+256-16*n):
+            continue
         if slack<=budget:
             entries.append((slack,sum(typ),cost,''.join(map(str,typ))))
     entries.sort(reverse=True)

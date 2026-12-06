@@ -22,6 +22,11 @@ using Quartet = array<int,4>;
 const vector<int> triple_bounds={0,4,7,11,14,16,20,22,26,29,31};
 const vector<int> four_bounds={0,4,6,10,12,15,18,22,25,28,31,33,36,38,41,43,46,48,50,52};
 int tri_bound(int a){return a<int(triple_bounds.size())?triple_bounds[a]:(8*a+16)/3;}
+int four_bound(int size){
+    if(size<int(four_bounds.size()))return four_bounds.at(size);
+    if(size==20)return 54;
+    return min({(70*size+360)/32,(50*size+328)/24,(32*size+256)/16});
+}
 
 struct Obstruction {
     vector<Triple> columns;
@@ -43,7 +48,7 @@ struct Search {
     uint64_t nodes=0, canonical_triples=0, cheap=0, extensions=0,joined=0;
 
     Search(int letters,int length,int budget):q(letters),n(length),seconds(budget),
-        lower2(n-tri_bound(q-1)),lower1(n-four_bounds.at(q-1)),rows(q){
+        lower2(n-tri_bound(q-1)),lower1(n-four_bound(q-1)),rows(q){
         for(int a=0;a<=4;++a)for(int b=0;b<=4;++b)for(int c=0;c<=4;++c){
             Triple t={a,b,c};sort(t.begin(),t.end());
             int x=t[0],y=t[1],z=t[2];
@@ -163,7 +168,7 @@ struct Search {
             if(size==q || size<2)continue;
             int tri=tri_bound(size),above=0;int least=1000;
             for(int r=0;r<width;++r){above+=sum[r]>tri;least=min(least,sum[r]);}
-            if(above>=3 || (width==4 && least>four_bounds.at(size))){
+            if(above>=3 || (width==4 && least>four_bound(size))){
                 if(explain){cerr<<"reject subset="<<g<<" letters="<<size<<" rows=";
                     for(int r=0;r<width;++r)cerr<<(r?",":"")<<sum[r];
                     cerr<<'\n';}
