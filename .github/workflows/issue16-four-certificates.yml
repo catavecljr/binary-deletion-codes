@@ -75,3 +75,70 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'four-cert-high7-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  support-three:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-certificates/support.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-cert-support-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  next-probes:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [low-private]
+        part: [0,1,2,3,4,5]
+        include: [{mode: q12-high3, part: 0}]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'four-cert-solver-${{ github.sha }}', path: solver}
+      - env: {MODE: '${{ matrix.mode }}', PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-certificates/round.sh "$MODE" "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-cert-${{ matrix.mode }}-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  high7-graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {part: [0,1,2,3,4,5,6]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}', PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-certificates/high7.sh graph "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-cert-h7-graph-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  high7-classify:
+    needs: high7-graph
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'four-cert-h7-graph-*-${{ github.sha }}', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-four-certificates/high7.sh combine
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-cert-h7-proof-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  twelve-reduction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-certificates/q12/replay.sh evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-cert-twelve-${{ github.sha }}', path: evidence/, if-no-files-found: error}

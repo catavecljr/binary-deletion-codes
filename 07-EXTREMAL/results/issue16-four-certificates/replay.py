@@ -133,9 +133,34 @@ def residual(index):
     if r['status']=='UNSAT':assert (r['exit'],r['proof_exit'])==(20,0)
     print(json.dumps({k:r[k] for k in ('profile','status','exit','proof_exit','words') if k in r}))
 
+def further(mode, index):
+    from itertools import combinations
+    if mode == 'low-private':
+        lines = (HERE/'q25-low-private.txt').read_text().splitlines()
+        profile = lines[index]
+        result = solve(profile,'word',500,Path('evidence/probe'),Path('solver/bin'),Path('.'))
+        if result['status'] == 'SAT':
+            check_words(profile,result['words'])
+    else:
+        from profile_batch import solve as decide_group
+        lines = (HERE/'q12n35-three-high-tables.txt').read_text().splitlines()
+        assert len(set(lines)) == 9
+        for profile in lines:
+            columns = split_columns(profile)
+            assert len(columns) == 12 and tuple(map(sum,zip(*columns))) == (35,)*4
+            assert sum(all(c) for c in columns) == 3
+        result = decide_group(lines,Path('solver/bin'),Path('evidence/probe'),900)
+        if result['status'] == 'SAT':
+            assert [lcs(a,b) for a,b in combinations(result['words'],2)] == result['lcs']
+            assert max(result['lcs']) <= 4
+    if result['status'] == 'UNSAT':
+        assert (result['exit'],result['proof_exit']) == (20,0)
+    print(json.dumps({k:result[k] for k in ('profile','profiles','status','exit','proof_exit','lcs','words') if k in result}))
+
 if __name__=='__main__':
     if sys.argv[1]=='part':replay(int(sys.argv[2]))
     elif sys.argv[1]=='classify':classify(sys.argv[2])
     elif sys.argv[1]=='face':local_face()
     elif sys.argv[1]=='residual':residual(int(sys.argv[2]))
+    elif sys.argv[1] in ('low-private','q12-high3'):further(sys.argv[1],int(sys.argv[2]))
     else:raise ValueError(sys.argv)
