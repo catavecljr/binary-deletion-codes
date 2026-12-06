@@ -60,3 +60,18 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'four-cert-coverage-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  seven-shared:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy: {fail-fast: false, matrix: {part: [0,1,2,3,4,5]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'four-cert-solver-${{ github.sha }}', path: solver}
+      - env: {PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-certificates/round.sh residual "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-cert-high7-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}

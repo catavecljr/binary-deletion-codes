@@ -14,8 +14,9 @@ HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE.parent/'issue16-four-coupled'),str(HERE.parent/'issue16-four-small'),str(HERE.parent/'issue16-three')]
 from sources import collect
 from profile_batch import encode
+from four_orders import split_columns,solve as solve_quartet
 from experiment import execute,solve
-from audit_hosted_middle import check_words
+from audit_hosted_middle import check_words,lcs
 
 MANIFEST=json.loads((HERE/'order-archives.json').read_text())
 OLD=MANIFEST['head']
@@ -43,7 +44,7 @@ def replay(part):
             assert all(len(s.split())==row['q'] and all(sum(int(c[i]) for c in s.split())==row['n'] for i in range(4)) for s in row['profiles'])
             with tempfile.TemporaryDirectory() as tmp:
                 tmp=Path(tmp);cnf=tmp/'instance.cnf';proof=tmp/'solver.drat'
-                encode(row['profiles'],cnf)
+                encode([split_columns(text) for text in row['profiles']],cnf)
                 assert digest(cnf)==row['instance']['sha256']
                 for name,key in [('instance.cnf','instance'),('solver.drat','proof')]:
                     with z.open(prefix+name+'.gz') as raw,gzip.GzipFile(fileobj=raw) as data:
@@ -106,8 +107,35 @@ def local_face():
     elif r['status']=='UNSAT':assert (r['exit'],r['proof_exit'])==(20,0)
     print(json.dumps({k:r[k] for k in ('profile','status','exit','proof_exit','words') if k in r}))
 
+def residual(index):
+    from itertools import combinations,permutations
+    cases=[
+        '114 114 114 114 144 434 441 441 441 442 443 443',
+        '114 114 114 114 244 441 441 442 442 442 442 443',
+        '0144 0424 0434 0434 0443 1414 1414 2414 4141 4141 4141 4141',
+        '0244 0244 0244 0344 0424 1144 1144 1244 4411 4411 4411 4411',
+        '0244 0344 0344 0434 1144 1144 1144 1144 2044 3044 3044 4034 4411 4411 4412',
+        '0144 0424 0434 0434 0443 1414 1414 2404 2404 2404 2414 3404 4034 4042 4043 4043 4141 4141 4141 4141 4240 4340 4340 4402 4430']
+    target=cases[index]
+    full=split_columns(cases[-1])
+    assert cases[-1] in (HERE.parent/'issue16-four-coupled/h7-all-four.txt').read_text().splitlines()
+    cols=[tuple(map(int,c)) for c in target.split()]
+    width=len(cols[0])
+    # All six tests are literal column submultisets up to independent row/letter relabeling.
+    assert any(not (Counter(cols)-Counter(tuple(c[i] for i in p) for c in full)) for p in permutations(range(4),width))
+    out=Path('evidence/probe')
+    if width==3:
+        r=solve(target,'word',350,out,Path('solver/bin'),Path('.'))
+        if r['status']=='SAT':check_words(target,r['words'])
+    else:
+        r=solve_quartet(target,Path('solver/bin'),out,550)
+        if r['status']=='SAT':assert [lcs(a,b) for a,b in combinations(r['words'],2)]==r['lcs'] and max(r['lcs'])<=4
+    if r['status']=='UNSAT':assert (r['exit'],r['proof_exit'])==(20,0)
+    print(json.dumps({k:r[k] for k in ('profile','status','exit','proof_exit','words') if k in r}))
+
 if __name__=='__main__':
     if sys.argv[1]=='part':replay(int(sys.argv[2]))
     elif sys.argv[1]=='classify':classify(sys.argv[2])
     elif sys.argv[1]=='face':local_face()
+    elif sys.argv[1]=='residual':residual(int(sys.argv[2]))
     else:raise ValueError(sys.argv)
