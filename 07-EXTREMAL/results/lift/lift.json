@@ -1,0 +1,22 @@
+{
+  "window_states_and_max_switches": {
+    "4": [
+      15,
+      3
+    ],
+    "5": [
+      81,
+      4
+    ],
+    "6": [
+      243,
+      4
+    ],
+    "7": [
+      729,
+      4
+    ]
+  },
+  "full_word_checks": 72,
+  "range": "one k-wide interval at Q for k=4..12, residues alone through k=60"
+}

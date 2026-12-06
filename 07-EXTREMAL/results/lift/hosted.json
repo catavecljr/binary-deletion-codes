@@ -1,0 +1,34 @@
+{
+  "head": "f57184103750317bfd706163d7e4ad628a036898",
+  "run": 47617900289,
+  "artifacts": [
+    {
+      "id": "15973214809",
+      "suite": "binary18",
+      "sha256": "97aca5da3a8198bb9a8fdc07ec3d6dbe661342bb4daf2303ee680c23973f90f9",
+      "steps": 3,
+      "verified_members": 6
+    },
+    {
+      "id": "15973724981",
+      "suite": "research",
+      "sha256": "50020edf4f1ec7c237aac7848b2bd35aa556c695ab08739240dc204e15f54c29",
+      "steps": 15,
+      "verified_members": 35
+    },
+    {
+      "id": "15974217408",
+      "suite": "lcs18",
+      "sha256": "1e6b2b63360e514fae3c522d1f18d3b6bd63a33422026b8b80e714747ac93aa9",
+      "steps": 3,
+      "verified_members": 6
+    },
+    {
+      "id": "15974645417",
+      "suite": "binary16",
+      "sha256": "86ae5c45172ba3cdbe6e5894b7080711f933a547fc27ce5f179b8a037aaffed2",
+      "steps": 3,
+      "verified_members": 6
+    }
+  ]
+}

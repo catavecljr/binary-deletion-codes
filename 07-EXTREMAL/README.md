@@ -5,25 +5,27 @@
 | 阅读入口 | 内容 |
 | --- | --- |
 | [完整研究计划](PLAN.md) | 主稿、开放问题、阶段任务和验收 |
-| [当前交接](CONSTRUCTION-HANDOFF.md) · [程序](results/structure/) | 协作任务、可执行生成器、检查器与回执 |
+| [当前交接](NEXT-HANDOFF.md) · [程序](results/structure/) | 协作任务、可执行生成器、检查器与回执 |
 | [任意额外词数的精确阈值](STRUCTURE-M2.md) | 秩格稳定性、导数排序、奇偶调节、临界曲线 |
 | [杨表与构造自由度](TABLEAUX.md) · [首次可达公式](FRONTIER.md) | 一般参数、取等分类和余数损耗 |
 | [T1 证明稿](PROOFS.md) · [逐引理审阅](T1-REVIEW.md) | 有限核心充要式、加权秩、周期及近满重数 |
 | [$m=2,k=3$ 精确式](T2-M2-K3.md) · [独立复核](REVIEW-PR11.md) | 全参数阈值、211 个向量和第二路径的验收回执 |
-| [$m=3$ 进展](T2-M3-PROGRESS.md) | 新上界、三个余数的构造、核心规模和周期起点 |
+| [$m=3$ 进展](T2-M3-PROGRESS.md) | 早期上界与周期起点，精确值见下文 |
 | [局部列表](LOCAL-LISTS.md) · [参考文献](REFERENCES.md) · [BibTeX](references.bib) | 二元局部取等、反例、文献与查新边界 |
 | [上轮交接存档](ROUND2-HANDOFF.md) · [智能体约定](AGENTS.md) | 授权、首批任务与回写方式 |
 
 ## 当前结果
 
+- **本轮新增，待交叉审查。** [LCS 上限三、任意词数的精确阈值和临界尺度](M3-ALL-K.md) · [生成器与回执](results/lift/) · [PR 13 独立验收](REVIEW-PR13.md)
+
 - **已验收。** $N_{2,3}(q)=\lfloor(4q+4)/3\rfloor$ 对所有 $q\ge3$ 成立。三类构造、211 个长度向量和六个无解类型通过维护者独立检查，协作者结果已合入。 [PR #11](https://github.com/catavecljr/binary-deletion-codes/pull/11)
-- **Issue #12 交付待维护者复核。** 任意 $k$ 的 $m=2$ 阈值通过反审，四词局部共存有显式见证，临界点右侧下界和部分区间的上界得到改进。[A–E、J](REVIEW-A-E-J.md) · [四词秩表](J-FOUR-WORDS.md) · [新下界](QUARTIC-BOUND.md) · [新上界](J-UPPER.md)
+- **Issue #12 已通过维护者复核。** 任意 $k$ 的 $m=2$ 阈值通过反审，四词局部共存有显式见证，临界点右侧下界和部分区间的上界得到改进。[A–E、J](REVIEW-A-E-J.md) · [四词秩表](J-FOUR-WORDS.md) · [新下界](QUARTIC-BOUND.md) · [新上界](J-UPPER.md)
 - **三个额外词，LCS 上限三。** $E_3(3)=9$，所有 $q\ge3$ 的精确阈值均已闭合，最小统一递推起点为 8。[全参数公式与见证](M3-THRESHOLD.md) · [杨表、首次可达及一手文献审阅](REVIEW-TABLEAUX.md)
-- **二元有限回放。** 本轮得到 $M_2(18,7)=5$，两个全图摘要一致，133 个最小顶点区间排除四团。$t\ge8$ 的永久稳定性仍需证明。[证据索引与复跑命令](results/issue12/README.md)
+- **二元有限回放。** 本轮得到 $M_2(18,7)=5$，三次全图重建摘要一致，133 个最小顶点区间排除四团。$t\ge8$ 的永久稳定性仍需证明。[证据索引与复跑命令](results/issue12/README.md)
 
 ## 复现
 
-新构造请先按[当前交接](CONSTRUCTION-HANDOFF.md)复跑。下列命令用于前两轮结果。
+新构造请先按[当前交接](NEXT-HANDOFF.md)复跑。下列命令用于前两轮结果。
 
 在检出根目录运行。除最后一条外均使用 Python 3.12 标准库。
 

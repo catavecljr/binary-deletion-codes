@@ -1,5 +1,7 @@
 # 当前交接｜构造、逆定理和临界曲线
 
+> 本文记录前轮进度。当前任务见[新交接](NEXT-HANDOFF.md)，三词余数已由 [PR 13](M3-THRESHOLD.md) 闭合。
+
 负责人为 **StellarMind-sci**。项目内的研究、分工、验证、工作分支和 PR 决策沿用原全权授权，可自行委托智能体。用 [Issue 12](https://github.com/catavecljr/binary-deletion-codes/issues/12) 回写，起点见其中固定提交。正在进行的旧任务保留原版本和进程，完成后按新路线解释结果。 [完整计划](PLAN.md) · [上次验收](REVIEW-PR11.md)
 
 ## 先做独立复审
