@@ -1,6 +1,6 @@
 # 四重数等长阈值的两条三词构造及多词推论
 
-后续端点研究得到 $N_{4,3}(6)=20$ 和 $N_{4,3}(8+3t)=26+8t$（$t\ge0$）。下面的表记录首轮已经验收的界。[最新证明及逐谱证据](M4-ENDPOINTS.md)
+后续端点研究得到 $N_{4,3}(6)=20$、$N_{4,3}(8+3t)=26+8t$（$t\ge0$），以及 $N_{4,3}(6+3t)=21+8t$（$t\ge1$）。下面的表记录首轮已经验收的界。[六、八字母端点](M4-ENDPOINTS.md) · [九字母实词与平移](M4-THREE-CORES.md)
 
 令 $N_{4,k}(q)$ 为 $q$ 字母表上可以同时容纳 $k$ 条额外词的最大共同长度，每词每字母重数至多四，任意两词的最长公共子序列（LCS）至多四。下述长度都大于四，因而可加入 $q$ 条常数词。PR 15 的独立复核给出允许不等长时的净超额 $E_4(k)=16\binom{k}{3}$，故 $k n\le8q+16\binom{k}{3}$。[已验收证明](https://github.com/catavecljr/binary-deletion-codes/blob/bebd7d6423d8d57a8580f4f4e4e0972c1ced61e9/07-EXTREMAL/M4-RANK.md) · [独立复核](https://github.com/catavecljr/binary-deletion-codes/blob/bebd7d6423d8d57a8580f4f4e4e0972c1ced61e9/07-EXTREMAL/REVIEW-PR15.md)
 

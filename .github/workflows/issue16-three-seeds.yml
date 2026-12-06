@@ -44,15 +44,35 @@ jobs:
           name: cut-${{ matrix.slack }}-${{ github.sha }}
           path: evidence/
           if-no-files-found: error
-  search:
-    needs: cuts
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: checker-source
+          persist-credentials: false
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: solver-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  certify:
+    needs: [cuts, solver]
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 6
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,18 +85,28 @@ jobs:
         with:
           pattern: cut-*-${{ github.sha }}
           path: cut-inputs
-      - name: Exact anchored search
+      - uses: actions/download-artifact@v4
+        with:
+          name: solver-${{ github.sha }}
+          path: solver
+      - name: Generate DIMACS and verify the SAT model or DRAT proof
         env:
           PART: ${{ matrix.part }}
-        run: bash 07-EXTREMAL/results/issue16-three/round.sh search
+        run: bash 07-EXTREMAL/results/issue16-three/round.sh certify
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: core-${{ matrix.part }}-${{ github.sha }}
           path: evidence/
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: word-proofs-${{ matrix.part }}-${{ github.sha }}
+          path: proofs/
+          if-no-files-found: error
   combine:
-    needs: search
+    needs: certify
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -94,8 +124,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: cut-*-${{ github.sha }}
-          path: evidence/inputs/cuts
-      - run: bash 07-EXTREMAL/results/issue16-three/round.sh combine
+          path: cut-inputs
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh certificate-combine
       - uses: actions/upload-artifact@v4
         if: always()
         with:

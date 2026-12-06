@@ -24,6 +24,7 @@ prepare)
     record burnside python -B "$dir/check_counts.py"
     record four-targets python -B "$dir/audit_targets.py" "$dir/evidence/pr18.zip" "$dir"
     record four-witness python -B "$dir/k4q29_witness.py"
+    record nine-witness python -B "$dir/q9_witness.py"
     record classify python -B "$dir/unify.py" --root history --rays evidence/rays/rays.jsonl --four "$dir/necessary84.txt" --out evidence/baseline
     record targets python -B "$dir/refine.py" prepare --stage evidence
     record two-blocks python -B "$dir/parallel_blocks.py" evidence/baseline/unknown-q9.txt evidence/baseline/unknown-q12.txt evidence/baseline/unknown-q15.txt evidence/baseline/unknown-q36.txt
@@ -33,6 +34,43 @@ prepare)
     record catalog-test-build g++ -std=c++17 -O3 "$dir/rank_boxes_catalog_smoke.cpp" -o /tmp/bd-catalog-test
     record catalog-test /tmp/bd-catalog-test evidence/raw-boxes.txt
     cat evidence/classify.stdout
+    ;;
+solver)
+    mkdir -p evidence/bin
+    record checker-head git -C checker-source rev-parse HEAD
+    test "$(cat evidence/checker-head.stdout)" = 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+    record packages sudo apt-get -qq update
+    record download apt-get download cadical
+    record package-version dpkg-deb -f cadical_*.deb Version
+    record unpack dpkg-deb -x cadical_*.deb /tmp/issue16-cadical
+    cp /tmp/issue16-cadical/usr/bin/cadical evidence/bin/
+    record checker-compile cc -O2 checker-source/drat-trim.c -lm -o evidence/bin/drat-trim
+    record cadical-version evidence/bin/cadical --version
+    record programs sha256sum checker-source/drat-trim.c cadical_*.deb evidence/bin/cadical evidence/bin/drat-trim
+    record encode-fixtures python -B "$dir/check_endpoint_cnf.py"
+    record case-fixtures python -B "$dir/experiment.py" --smoke --bin evidence/bin --out /tmp/issue16-cnf-fixtures
+    cp -r /tmp/issue16-cnf-fixtures evidence/fixtures
+    ;;
+certify)
+    chmod +x solver/bin/*
+    (cd solver && sha256sum --quiet -c SHA256SUMS)
+    test "$(cat solver/head.txt)" = "$GITHUB_SHA"
+    cp solver/{programs.stdout,cadical-version.stdout,package-version.stdout,checker-head.stdout} evidence/
+    record replay python -B "$dir/endpoint_certificates.py" replay --stage stage --cuts cut-inputs --head "$GITHUB_SHA" --bin solver/bin --task "$PART" --raw proofs --out evidence
+    cp evidence/{versions.txt,programs.stdout,cadical-version.stdout,package-version.stdout,checker-head.stdout,replay.command.txt,replay.exit.txt,replay.stdout,replay.stderr,queries.jsonl} proofs/
+    (cd proofs && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+    cat evidence/replay.stdout
+    ;;
+certificate-combine)
+    record receipts python -B "$dir/read_archives.py" "$dir/evidence/search-inputs.zip" evidence/inputs/history
+    record anchors python -B "$dir/read_archives.py" "$dir/evidence/anchor-inputs.zip" evidence/inputs/history/47664586710 --anchors
+    record certificates python -B "$dir/endpoint_certificates.py" combine --stage stage --cuts cut-inputs --current evidence/inputs/current --head "$GITHUB_SHA" --out evidence/inputs
+    record summary python -B "$dir/unify.py" --root evidence/inputs --rays stage/rays/rays.jsonl --four "$dir/necessary84.txt" --out evidence/result
+    record classified python -B "$dir/endpoint_certificates.py" check-summary --out evidence/result
+    record nine-witness python -B "$dir/q9_witness.py"
+    record four-witness python -B "$dir/k4q29_witness.py"
+    record witnesses python -B "$dir/report_witnesses.py" stage/rays/rays.jsonl evidence/result evidence/inputs/current
+    cat evidence/classified.stdout evidence/nine-witness.stdout evidence/four-witness.stdout
     ;;
 catalog)
     mkdir -p evidence/cuts
