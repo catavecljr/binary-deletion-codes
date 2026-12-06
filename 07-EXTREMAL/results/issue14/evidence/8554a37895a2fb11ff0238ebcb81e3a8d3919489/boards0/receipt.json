@@ -1,0 +1,151 @@
+{
+  "sha": "8554a37895a2fb11ff0238ebcb81e3a8d3919489",
+  "suite": "boards0",
+  "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "steps": [
+    {
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "exit": 0,
+      "sha256": {
+        "compiler.stdout": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8",
+        "compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_board.cpp",
+        "-o",
+        "/home/runner/work/_temp/q19-board-0"
+      ],
+      "exit": 0,
+      "sha256": {
+        "build.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_boards.py",
+        "emit",
+        "/home/runner/work/_temp/q19-masks-0.txt"
+      ],
+      "exit": 0,
+      "sha256": {
+        "masks.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "masks.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_boards.py",
+        "jobs"
+      ],
+      "exit": 0,
+      "sha256": {
+        "jobs.stdout": "219aeee325ef14c5a2373f0a8e535240547a685abffd0a9a05d4a0394d4b15fd",
+        "jobs.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-board-0",
+        "/home/runner/work/_temp/q19-masks-0.txt",
+        "112_231_0_4"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-112_231_0_4.stdout": "11ada0a8a5c7c7fb910604942faf00e367d412ef74c1fe18eacebc0237eadb2d",
+        "case-112_231_0_4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-board-0",
+        "/home/runner/work/_temp/q19-masks-0.txt",
+        "113_113_1_6"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-113_113_1_6.stdout": "d1f0f4598794d3d6c0e52275d21302ec17238f63c83aa9731f04c9edf0765eee",
+        "case-113_113_1_6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-board-0",
+        "/home/runner/work/_temp/q19-masks-0.txt",
+        "113_231_0_5"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-113_231_0_5.stdout": "c9a3e93a623cd16c256366a919edafe0f3dcbcdbffbcdf0626bc3097db4c0883",
+        "case-113_231_0_5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-board-0",
+        "/home/runner/work/_temp/q19-masks-0.txt",
+        "123_1_7"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-123_1_7.stdout": "bde1d8acc5901fdad736d98fd0621560b530da591d81d46f4526ee718ffa6a3b",
+        "case-123_1_7.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-board-0",
+        "/home/runner/work/_temp/q19-masks-0.txt",
+        "133_0_6"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-133_0_6.stdout": "42fe388ba0df6fe8ff25745951f090d5c6750cf99113df0a3feaec646be0caa6",
+        "case-133_0_6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-board-0",
+        "/home/runner/work/_temp/q19-masks-0.txt",
+        "133_133_133_0_4"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-133_133_133_0_4.stdout": "a8a22ca34bedcdfc46587bc83894ee607f6456d1c1b97626e5adf6ed2c2d7c78",
+        "case-133_133_133_0_4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-board-0",
+        "/home/runner/work/_temp/q19-masks-0.txt",
+        "233_0_4"
+      ],
+      "exit": 0,
+      "sha256": {
+        "case-233_0_4.stdout": "ee628663d0d40a18d31bbeb2e371763edad81121913fea42437951744c39b94d",
+        "case-233_0_4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "generated_mask_table": {
+    "sha256": "8c804aa7dddcf3546a8cb5716b17407dbcbc1df8820d45c04e10177a0b8e0baa",
+    "bytes": 222412
+  },
+  "certificates_sha256": {}
+}

@@ -4,11 +4,11 @@ from itertools import combinations, product
 from math import prod
 import json
 
-Q8 = ("IIBGDDAABCCHH", "HHEFCCAAEDDII", "DGGBBIADEEFF", "CFFEEHACBBGG")
-Q8 = tuple(w.replace("I", "") for w in Q8)
-BOOK = ("44ccb5aaB2ZZbAABCC11", "33E11CCAAEZZeaacce6446", "e6eZ22BBAabbZ55E3E",
+Q9 = ("IIBGDDAABCCHH", "HHEFCCAAEDDII", "DGGBBIADEEFF", "CFFEEHACBBGG")
+Q8 = tuple(w.replace("I", "") for w in Q9)
+BOOK15 = ("44ccb5aaB2ZZbAABCC11", "33E11CCAAEZZeaacce6446", "e6eZ22BBAabbZ55E3E",
         "C1EE3AC3BB22", "55b66bc4aeec")
-BOOK = tuple(w.replace("6", "") for w in BOOK)
+BOOK = tuple(w.replace("6", "") for w in BOOK15)
 CUBIC = ("0120", "110022", "220011")
 OFFSETS = (1, 2, 4, -7)
 
@@ -93,9 +93,21 @@ def main():
     assert word_check(BOOK) == (14,79)
     assert not set(BOOK[3]) & set(BOOK[4])
     assert word_check(CUBIC) == (3,16)
+    q5 = tuple("".join(a for a in w if a not in "FGHI") for w in Q9)
+    book9 = tuple("".join(a for a in w if not a.isdigit()) for w in BOOK15)
+    assert word_check(q5)==(5,30) and word_check(Q9)==(9,50)
+    assert word_check(book9)==(9,54) and word_check(BOOK15)==(15,84)
+    assert not set(BOOK15[3]) & set(BOOK15[4])
+    report = template(18, False)
+    counts = dict(report["counts"])
+    ends = [(sum(counts[j]*v for j,v in zip((0,1,2,4),q)),
+             sum(counts[j]*v for j,v in zip((0,1,2,4),w))) for q,w in
+            [((5,9,14,40),(30,54,84,240)), ((9,15,30,72),(50,84,164,400))]]
+    assert [q for q,w in ends]==[34465,61221]
+    assert all(4*(w-5*q)==5*report["T"]+680 for q,w in ends)
     print(json.dumps(dict(book=BOOK,book_lengths=list(map(len,BOOK)),
                           sign_comparisons=inverse_keys([b for _,b in signed_blocks()],32),
-                          templates=[template(3,True),template(18,False)]),indent=2))
+                          endpoint_budgets_and_lengths=ends,templates=[template(3,True),report]),indent=2))
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,73 @@
+{
+  "book": [
+    "44ccb5aaB2ZZbAABCC11",
+    "33E11CCAAEZZeaacce44",
+    "eeZ22BBAabbZ55E3E",
+    "C1EE3AC3BB22",
+    "55bbc4aeec"
+  ],
+  "book_lengths": [
+    20,
+    20,
+    17,
+    12,
+    10
+  ],
+  "sign_comparisons": 24,
+  "templates": [
+    {
+      "K": 3,
+      "counts": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "T": 256,
+      "q": 512,
+      "W": 2870,
+      "G": 822,
+      "gain4": -40,
+      "checked_order": 162
+    },
+    {
+      "K": 18,
+      "counts": [
+        [
+          0,
+          4641
+        ],
+        [
+          1,
+          1088
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "T": 27436,
+      "q": 54872,
+      "W": 308825,
+      "G": 89337,
+      "gain4": 680,
+      "checked_order": null
+    }
+  ]
+}

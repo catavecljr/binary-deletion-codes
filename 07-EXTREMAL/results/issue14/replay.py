@@ -108,6 +108,19 @@ def main():
         run("sat-version", [sys.executable,"-m","pip","show","python-sat"])
         run("bounded-search", [*bounded,"solve","--samples",out/"samples.json","--out",out,
                                "--conflicts",20000,"--face-conflicts",4000])
+        run("single-decompositions", [sys.executable,"-B",HERE/"single_decompositions.py",source])
+        run("double-full-faces", [sys.executable,"-B",HERE/"double_full_faces.py",source,out])
+        envelopes = out.parent/"q19-envelopes"
+        evaluator = out.parent/"q19-envelope-batch"
+        rules = out.parent/"envelopes.txt"
+        run("compile-envelopes", ["g++","-std=c++17","-O3",HERE/"q19_envelope.cpp","-o",envelopes])
+        run("compile-batch", ["g++","-std=c++17","-O3",HERE/"q19_env_batch.cpp","-o",evaluator])
+        run("envelopes", [envelopes,"emit",rules])
+        batch = [sys.executable,"-B",HERE/"q19_batch.py"]
+        configs = [out/f"double_mixed_{i}.json" for i in range(2)]
+        tests = run("weak-face-inputs", [*batch,"emit",*configs])
+        solved = run("weak-face-envelopes", [evaluator,rules,tests])
+        run("cross-face-results", [*batch,"join",*configs,solved])
     else:
         run("residues", [sys.executable, "-B", HERE/"residues.py"])
         run("local-audit", [sys.executable, "-B", HERE/"local_audit.py"])
@@ -115,6 +128,8 @@ def main():
         run("consequences", [sys.executable, "-B", HERE/"consequences.py", out])
         run("q19-obstruction", [sys.executable, "-B", HERE/"issue14_k4_obstruction.py"])
         run("high-layouts", [sys.executable, "-B", HERE/"high_layouts.py"])
+        for script in ("single_full_faces","single_weak","single_anchor"):
+            run(script, [sys.executable,"-B",HERE/(script+".py")])
         run("book-local", [sys.executable, "-B", HERE/"book.py"])
         run("book-76", [sys.executable, "-B", HERE/"build_book.py", "18"])
     receipt["certificates_sha256"] = {p.name:digest(p) for p in sorted(out.glob("*.json"))
