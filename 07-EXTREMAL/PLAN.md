@@ -6,6 +6,8 @@ PR 15 已正式验收。$m=3$ 的任意词数充分范围已推进到 $5inom{k}
 
 从下一轮起，StellarMind-sci 负责选题、优先级、计划更新、执行、协作者智能体分工与后续研究分支合并。本机负责独立复核、复现抽查和证据整理。一般 $m$、四重数的等长阈值、临界右侧的匹配界仍是候选方向，下一轮目标由协作者确定。试点任务单记录双机轮检的回执、候选 SHA 与合并结果。[双机试点](collaboration/README.md)
 
+本轮协作试点研究四重数的等长阈值。对两个三词余数类，给出距上界一位的无限构造。对任意四个及以上的额外词，给出七字母方格补长至四的倍数的适用参数，以及与上界相合的余数条件。逐个余数的剩余一位、其他种子能否突破补度障碍，留待后续核查。[首轮研究与证据](M4-EQUAL-PILOT.md) · [试点任务单](https://github.com/catavecljr/binary-deletion-codes/issues/16)
+
 2026-12-06，PR 13 合入后修订。研究分支 `research/high-deletion-extremal`。 [独立复核](REVIEW-PR13.md) · [最新交接](NEXT-HANDOFF.md) · [文献](REFERENCES.md) · [上版完整计划](https://github.com/catavecljr/binary-deletion-codes/blob/bf92c80b90a3657c4ce564455c82d2073cb95186/07-EXTREMAL/PLAN.md)
 
 ## 主问题和稿件定位
