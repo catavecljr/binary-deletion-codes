@@ -1,0 +1,2 @@
+numpy=2.5.3 numba=0.67.0
+LCS graph agrees: 35750 vertices, 6884320 edges, sha256=8d58e268c38aebc7d242c2596a2a3606f38079dee59dd5cb8a7a5cdd952e71ed

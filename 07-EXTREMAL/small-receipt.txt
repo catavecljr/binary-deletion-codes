@@ -1,0 +1,15 @@
+rank counts agree for j=1,...,14
+core/direct n_max m=1 q=3 k=3: 2
+core/direct n_max m=1 q=4 k=3: 3
+core/direct n_max m=1 q=5 k=3: 3
+core/direct n_max m=2 q=3 k=3: 5
+ternary q=3 m=2 n=5 candidates=90 M=6
+ternary q=3 m=3 n=8 candidates=1680 M=6
+cyclic seed checked for m=2,3,4,5,12
+local s=2 r=0 constant=2 max_center=2
+local s=2 r=1 constant=2 max_center=2
+local s=2 r=2 constant=3 max_center=3
+local s=2 r=3 constant=4 max_center=4
+local s=2 r=4 constant=5 max_center=5
+local s=2 r=5 constant=5 max_center=5
+local s=2 r=6 constant=6 max_center=6
