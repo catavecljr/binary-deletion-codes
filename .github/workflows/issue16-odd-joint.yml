@@ -1,0 +1,32 @@
+name: Issue 16 joint rank tests at the 81-word boundary
+on:
+  push:
+    branches: [collab/issue16-odd-joint]
+permissions: {contents: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'joint-solver-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  joint:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 56
+    strategy: {fail-fast: false, matrix: {mode: [base,no-seven,order]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'joint-solver-${{ github.sha }}', path: solver}
+      - env: {MODE: '${{ matrix.mode }}'}
+        run: bash 07-EXTREMAL/results/issue16-odd-joint/round.sh "$MODE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'joint-ranks-${{ matrix.mode }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
