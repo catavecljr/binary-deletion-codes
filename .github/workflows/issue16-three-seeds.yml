@@ -27,3 +27,25 @@ jobs:
           name: three-q9-${{ matrix.part }}-${{ github.sha }}
           path: evidence/
           if-no-files-found: error
+  deep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        part: [packing, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check unresolved projections and tight rank images
+        env:
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-three/deep.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

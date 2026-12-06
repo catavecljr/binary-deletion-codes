@@ -17,4 +17,4 @@ JJJJIIIIHHHHGGGGKKKFFFFEEEEQQQQPPPPOOOONNNNRRRMMMMLLLL6210362104362154362
 
 在行 $i$ 中，将含 $i$ 的三元组 $T$ 按 $\prod_{j\in T\setminus\{i\}}(i-j)$ 递增排序，平局任意打破。若两行 $i,j$ 共享 $T=\{i,j,r\}$ 与 $T'=\{i,j,s\}$，对应排序差在 $i$ 处为 $(i-j)(s-r)$、在 $j$ 处恰为其相反数，故词对中所有公共段顺序相反。各段字母表互不交，任一共同子序列只用一段。最后对新字母 `S`，在行 0 首端、行 2 末端各放四份，四行即全部长 73。行 0、2 若公共使用 `S` 就不能同时使用核心。总字母数为 $4\cdot7+1=29$。
 
-运行 `python -B k4q29_witness.py` 可重建上述四词，并用标准动态规划独立计算六个 LCS，依次均为 4。该见证本身没有判定长度 74 是否存在。
+从仓库根目录运行 `python -B 07-EXTREMAL/results/issue16-three/k4q29_witness.py` 可重建上述四词，并用标准动态规划独立计算六个 LCS，依次均为 4。长度 74 的存在性仍待判定。
