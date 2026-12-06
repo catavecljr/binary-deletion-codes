@@ -21,6 +21,9 @@ construct)
     record constructions python -B "$dir/earlier.py"
     record five-six-seven python -B "$dir/small_five.py"
     record two-loss python -B "$dir/two_high.py"
+    record shared-four python -B "$dir/four_block.py"
+    record shared-independent python -B "$dir/check_shared.py" evidence/shared-four.stdout
+    record onset python -B "$dir/high_onset.py"
     record binary python -B "$dir/small_capacity.py"
     record finite-gains python -B "$dir/five_gain.py" --out evidence/gains.jsonl
     record defective python -B "$dir/defect_faces.py" --out evidence/price-exclusions.jsonl
