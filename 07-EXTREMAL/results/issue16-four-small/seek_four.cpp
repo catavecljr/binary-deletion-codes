@@ -10,7 +10,7 @@
 #include <vector>
 using namespace std;
 
-constexpr int maxq=12, maxn=50;
+constexpr int maxq=24, maxn=64;
 int q,n;
 mt19937 rng;
 int pick(int k){return int(rng()%unsigned(k));}
