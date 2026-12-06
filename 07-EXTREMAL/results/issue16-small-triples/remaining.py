@@ -12,7 +12,7 @@ from witnesses import verify
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/"issue16-three"))
 from experiment import solve
-from q9_search import embedding, fmt, profile, project_words
+from q9_search import embedding, profile, project_words
 
 PARAMETERS = ((5,17,6),(7,23,100))
 SHARDS = 12
@@ -90,6 +90,7 @@ def combine(args):
     (args.out/"coverage.jsonl").write_text("".join(json.dumps(found[j])+"\n" for j in sorted(found)))
     (args.out/"conclusions.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary),flush=True)
+    assert tally=={5:{"UNSAT":6},7:{"UNSAT":100}} and not first and not summary["remaining"]
 
 
 if __name__=="__main__":

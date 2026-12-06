@@ -20,6 +20,7 @@ record() {
 case "$1" in
 prepare)
     record witnesses python -B "$dir/witnesses.py"
+    record independent node "$dir/word_audit.mjs" --jsonl evidence/witnesses.stdout
     record spectra python -B "$dir/equality.py" "$prior" "$dir/evidence/pr20.zip" --out evidence/spectra
     record targets cmp evidence/spectra/unknown-q10.txt "$dir/q10-targets.txt"
     cat evidence/spectra.stdout
@@ -75,6 +76,7 @@ remaining)
     cat evidence/solve.stdout
     ;;
 classify)
+    record independent-orbits python -B "$dir/check_hosted_profiles.py" profiles "$dir/evidence/pr20.zip" "$prior/evidence/pr18.zip" --head "$GITHUB_SHA"
     record classify python -B "$dir/remaining.py" combine --head "$GITHUB_SHA" --inputs profiles --shards shards --out evidence
     cat evidence/classify.stdout
     ;;
