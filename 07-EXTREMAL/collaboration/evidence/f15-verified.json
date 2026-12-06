@@ -1,0 +1,62 @@
+[
+  {
+    "suite": "boards2",
+    "steps": 11,
+    "members": 23,
+    "sha256": "02ed3a95dfff552e2566fff52c5ce3efa59aa8661a379001b090ef8ae8ce99d6"
+  },
+  {
+    "suite": "boards5",
+    "steps": 11,
+    "members": 23,
+    "sha256": "9d32f00f23fa02d001d8cd374e4a87fbee24aeb0ae6803947ab3b793ac71e6d6"
+  },
+  {
+    "suite": "boards0",
+    "steps": 11,
+    "members": 23,
+    "sha256": "18a5564bf2134b0f94eda595791ecb63b8617eb89a8bf67fe1c56a86c1814dc2"
+  },
+  {
+    "suite": "boards3",
+    "steps": 11,
+    "members": 23,
+    "sha256": "0a69a8146c32411a61f54ba292d20ad54daf71d23d85e028f216c6caae3a0de0"
+  },
+  {
+    "suite": "join",
+    "steps": 32,
+    "members": 79,
+    "sha256": "8ed1192649f9c412ca20817f22958421ea47c5b14dd7666e06a6809c37b5ab84"
+  },
+  {
+    "suite": "boards1",
+    "steps": 11,
+    "members": 23,
+    "sha256": "0d06b6b820914a1b442165ec26c1f847432cda4c80090c5920c6f6ad335197e9"
+  },
+  {
+    "suite": "ranks",
+    "steps": 10,
+    "members": 21,
+    "sha256": "b6300b4d6fd497b40e4e50d7d7f94f411554953210fea0ef5bf28e79cdde9a13"
+  },
+  {
+    "suite": "boards4",
+    "steps": 11,
+    "members": 23,
+    "sha256": "9e0044d1a54132dd1171de19864fcdb1d9104887d89ec2fc222ebab22afdfa46"
+  },
+  {
+    "suite": "review",
+    "steps": 11,
+    "members": 28,
+    "sha256": "e6ee9b04bd528ed613428a62353aaeffa4265ffe145f8a70f0ac86e41e33bb45"
+  },
+  {
+    "suite": "boards6",
+    "steps": 11,
+    "members": 23,
+    "sha256": "ef88a183761324d4d455fcd9d3ee054428affa1a05fcf55c4a5bb4ad0140970e"
+  }
+]

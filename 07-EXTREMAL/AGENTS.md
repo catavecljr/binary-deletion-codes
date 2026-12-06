@@ -1,5 +1,8 @@
 # 高删除率码研究工作约定
 
+当前轮次由 StellarMind-sci 主导计划、执行、调度、研究分支合并及下一轮交付。本机按具体提交独立复核并整理证据。交接格式及停止条件见[双机试点](collaboration/README.md)。
+此前交接是历史依据，当前研究优先级由协作者回写最新任务单。
+
 本目录由 StellarMind-sci 及受托智能体继续协作。先读 [当前计划](PLAN.md)、[本轮交接](NEXT-HANDOFF.md)、[独立复核](REVIEW-PR13.md) 和 [任意词数新证明](M3-ALL-K.md)。
 
 - 在研究工作分支提交，以 PR 向 `research/high-deletion-extremal` 交付。当前任务单回写受检提交、参数、证据、未闭合范围。旧版本与运行进程保持独立。
