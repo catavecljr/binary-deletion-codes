@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [binary16, binary18]
+        suite: [binary16, binary18, lcs18]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,6 +36,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install 'python-sat==1.8.dev24'
       - run: python -B 07-EXTREMAL/results/issue12/run.py research "$RUNNER_TEMP/output"
       - uses: actions/upload-artifact@v4
         if: always()

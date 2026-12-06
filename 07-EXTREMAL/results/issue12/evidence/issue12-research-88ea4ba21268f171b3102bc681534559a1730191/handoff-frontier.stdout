@@ -1,0 +1,149 @@
+{
+  "direct_checks": 88536,
+  "square": [
+    {
+      "d": 2,
+      "m": 3,
+      "j": 0,
+      "b": 2,
+      "lengths": [
+        15,
+        15,
+        9
+      ],
+      "e": 5,
+      "delta": 9,
+      "loss": 3,
+      "first_u": 3,
+      "first_q": 9
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "j": 0,
+      "b": 3,
+      "lengths": [
+        15,
+        15,
+        9
+      ],
+      "e": 5,
+      "delta": 9,
+      "loss": 0,
+      "first_u": 3,
+      "first_q": 9
+    },
+    {
+      "d": 4,
+      "m": 3,
+      "j": 0,
+      "b": 4,
+      "lengths": [
+        15,
+        15,
+        9
+      ],
+      "e": 5,
+      "delta": 9,
+      "loss": 6,
+      "first_u": null,
+      "first_q": null
+    },
+    {
+      "d": 2,
+      "m": 3,
+      "j": 1,
+      "b": 4,
+      "lengths": [
+        15,
+        15,
+        9
+      ],
+      "e": 5,
+      "delta": 9,
+      "loss": 6,
+      "first_u": null,
+      "first_q": null
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "j": 1,
+      "b": 5,
+      "lengths": [
+        15,
+        15,
+        9
+      ],
+      "e": 5,
+      "delta": 9,
+      "loss": 3,
+      "first_u": null,
+      "first_q": null
+    },
+    {
+      "d": 4,
+      "m": 3,
+      "j": 1,
+      "b": 6,
+      "lengths": [
+        15,
+        15,
+        9
+      ],
+      "e": 5,
+      "delta": 9,
+      "loss": 0,
+      "first_u": null,
+      "first_q": null
+    },
+    {
+      "d": 2,
+      "m": 3,
+      "j": 2,
+      "b": 6,
+      "lengths": [
+        15,
+        15,
+        9
+      ],
+      "e": 5,
+      "delta": 9,
+      "loss": 0,
+      "first_u": 2,
+      "first_q": 8
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "j": 2,
+      "b": 7,
+      "lengths": [
+        15,
+        15,
+        9
+      ],
+      "e": 5,
+      "delta": 9,
+      "loss": 6,
+      "first_u": null,
+      "first_q": null
+    },
+    {
+      "d": 4,
+      "m": 3,
+      "j": 2,
+      "b": 8,
+      "lengths": [
+        15,
+        15,
+        9
+      ],
+      "e": 5,
+      "delta": 9,
+      "loss": 3,
+      "first_u": null,
+      "first_q": null
+    }
+  ]
+}
