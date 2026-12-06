@@ -82,3 +82,84 @@ jobs:
           name: small-ten-${{ matrix.part }}-${{ github.sha }}
           path: evidence/
           if-no-files-found: error
+  short:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        q: [3, 4, 5, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          Q: ${{ matrix.q }}
+        run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh short
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-profiles-${{ matrix.q }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  probe:
+    needs: [catalogue, solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        family: [seven, eight-face]
+        part: [0, 1, 2, 3, 4, 5, 6]
+        exclude:
+          - family: eight-face
+            part: 6
+        include:
+          - family: twenty
+            part: 0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-cuts-${{ github.sha }}
+          path: cuts
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-binaries-${{ github.sha }}
+          path: solver
+      - env:
+          FAMILY: ${{ matrix.family }}
+          PART: ${{ matrix.part }}
+        run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh probe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-probe-${{ matrix.family }}-${{ matrix.part }}-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+  combine:
+    needs: [prepare, ten]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-prepare-${{ github.sha }}
+          path: stage
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-ten-*-${{ github.sha }}
+          path: verified
+      - run: bash 07-EXTREMAL/results/issue16-small-triples/round.sh combine
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-combined-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

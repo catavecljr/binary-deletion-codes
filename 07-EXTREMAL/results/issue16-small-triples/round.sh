@@ -19,6 +19,7 @@ record() {
 }
 case "$1" in
 prepare)
+    record witnesses python -B "$dir/witnesses.py"
     record spectra python -B "$dir/equality.py" "$prior" "$dir/evidence/pr20.zip" --out evidence/spectra
     record targets cmp evidence/spectra/unknown-q10.txt "$dir/q10-targets.txt"
     cat evidence/spectra.stdout
@@ -39,6 +40,31 @@ ten)
     cp solver/{programs.stdout,cadical-version.stdout,checker-head.stdout} evidence/
     record decide python -B "$dir/solve_ten.py" "$PART" cuts/cuts solver/bin evidence/case
     cat evidence/decide.stdout
+    ;;
+short)
+    case "$Q" in
+    3) lengths=(11);;
+    4) lengths=(15 14);;
+    5) lengths=(18 17);;
+    7) lengths=(23);;
+    *) exit 2;;
+    esac
+    record classify python -B "$dir/short_profiles.py" "$Q" "${lengths[@]}" --out evidence/profiles
+    cat evidence/classify.stdout
+    ;;
+probe)
+    (cd cuts && sha256sum --quiet -c SHA256SUMS)
+    (cd solver && sha256sum --quiet -c SHA256SUMS)
+    test "$(cat cuts/head.txt)" = "$GITHUB_SHA"
+    test "$(cat solver/head.txt)" = "$GITHUB_SHA"
+    chmod +x solver/bin/*
+    cp solver/{programs.stdout,cadical-version.stdout,checker-head.stdout} evidence/
+    record decide python -B "$dir/probe.py" "$FAMILY" "$PART" cuts/cuts solver/bin evidence/case
+    cat evidence/decide.stdout
+    ;;
+combine)
+    record audit python -B "$dir/combine.py" "$GITHUB_SHA" stage verified
+    cat evidence/audit.stdout
     ;;
 *) exit 2;;
 esac
