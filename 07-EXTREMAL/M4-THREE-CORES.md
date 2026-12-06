@@ -10,7 +10,7 @@ V = 88885544442355117230000116666
 W = 77773322221063434105555448888
 ```
 
-三词各长 29。按字母 $0,1,\ldots,8$ 排列，三个重数构成的列依次为 `442 442 424 424 244 244 441 414 144`。普通前缀动态规划算得 $\mathrm{LCS}(U,V)=\mathrm{LCS}(U,W)=\mathrm{LCS}(V,W)=4$。另一种核验只列举五项子序列。三词各有 2,658、2,658、2,952 个不同的五项子序列，三对交集均为空；四项公共子序列则可依次取 `0000`、`2222`、`4444`。在仓库根目录运行 `python -B 07-EXTREMAL/results/issue16-three/q9_witness.py` 即可从上面三个字符串重算这些数字。[独立检查器](results/issue16-three/q9_witness.py)
+三词各长 29。按字母 $0,1,\ldots,8$ 排列，三个重数构成的列依次为 `442 442 424 424 244 244 441 414 144`。普通前缀动态规划算得 $\mathrm{LCS}(U,V)=\mathrm{LCS}(U,W)=\mathrm{LCS}(V,W)=4$。另一种核验只列举五项子序列。三词各有 2,658、2,658、2,952 个不同的五项子序列，三对交集均为空。四项公共子序列依次可取 `0000`、`2222`、`4444`。在仓库根目录运行 `python -B 07-EXTREMAL/results/issue16-three/q9_witness.py` 即可从上面三个字符串重算这些数字。[独立检查器](results/issue16-three/q9_witness.py)
 
 ## 三个新字母的平移
 
@@ -22,9 +22,11 @@ $$
 
 三行各增八项，新字母在任一行至多出现四次。第一、二行只共享新字母 $x$，且 $x$ 在第一行的所有旧项之前，在第二行的所有旧项之后。含 $x$ 的公共子序列只能由 $x$ 组成，余下的公共子序列来自旧词。第一、三行对 $z$、第二、三行对 $y$ 同理。迭代 $t-1$ 次给出 $q=6+3t$、$n=21+8t$ 的见证。净超额界 $3n\le8q+16$ 给出同一整数上界 $\lfloor(8q+16)/3\rfloor=21+8t$。由此，[有限归约](M4-ENDPOINT-REDUCTION.md) 中 $t=1,\ldots,10$ 以及全部后续参数的上端均可达。[净超额证明](M4-RANK.md)
 
+上述检查器加 `--t 2` 会输出十二字母的三条完整词和三项 LCS。加 `--finite` 会逐组构造并核对归约中的十个代表，字母以从零起的整数表示。
+
 ## 九字母的计算覆盖
 
-以下用 $F(t)$ 表示 $q=6+3t$、$n=21+8t$ 的上端可行性。九字母共有 1,147 个通过逐列秩界的重数谱轨道。经前轮禁型筛选后有 712 个不同稠密核心。实词投影和此前的穷尽检查排除 676 个，秩格切点与打包再排除 5 个。最后 31 个核心中，17 个的秩格打包不可满足，13 个的词序公式不可满足，均有 DRAT 证明；最后一个核心给出上面的三词。唯一性限于重数谱按字母重标和三行置换所成的轨道。较大字母表的端点由平移确定，逐个重数谱的分类进度见汇总工件 `result/coverage.jsonl`。[676 个核心的回执](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47664586710) · [独立 SAT 托管运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47669834881) · [见证所在工件](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47669834881/artifacts/15996538014)
+以下用 $F(t)$ 表示 $q=6+3t$、$n=21+8t$ 的上端可行性。九字母共有 1,147 个通过逐列秩界的重数谱轨道。经前轮禁型筛选后有 712 个不同稠密核心。实词投影和此前的穷尽检查排除 676 个，秩格切点与打包再排除 5 个。最后 31 个核心中，17 个的秩格打包不可满足，13 个的词序公式不可满足，均有 DRAT 证明。最后一个核心给出上面的三词。唯一性限于重数谱按字母重标和三行置换所成的轨道。较大字母表的端点由平移确定，逐个重数谱的分类进度见汇总工件 `result/coverage.jsonl`。[676 个核心的回执](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47664586710) · [独立 SAT 托管运行](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47669834881) · [见证所在工件](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47669834881/artifacts/15996538014)
 
 ## 从参数归约到稠密核心
 

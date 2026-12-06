@@ -1,6 +1,6 @@
 # 拆分方格中央字母，补齐四重数的多词阈值
 
-维护者证明稿。基线为 [PR 18 的合并提交](https://github.com/catavecljr/binary-deletion-codes/commit/0e467a23e9af9ff0dc5ed7883ee1d6d3c13b4aa8)。这项工作沿用 [PR 18 八字母构造](M4-BLOCK-EIGHT.md)的逆序替换，并把它用作三元组之间的长度余数调节。等待协作者独立反审。
+维护者证明稿。基线为 [PR 18 的合并提交](https://github.com/catavecljr/binary-deletion-codes/commit/0e467a23e9af9ff0dc5ed7883ee1d6d3c13b4aa8)。这项工作沿用 [PR 18 八字母构造](M4-BLOCK-EIGHT.md)的逆序替换，并把它用作三元组之间的长度余数调节。协作者已完成[独立反审](https://github.com/catavecljr/binary-deletion-codes/pull/19#pullrequestreview-6211200707)。
 
 记 $C=\binom{k}{3}$。对所有 $k\ge4$，得到
 
@@ -10,7 +10,7 @@ q\ge 7C+3k
 N_{4,k}(q)=\left\lfloor\frac{8q+16C}{k}\right\rfloor.
 $$
 
-四点的显式构造还给 $N_{4,4}(28)=72$，以及 $N_{4,4}(q)=2q+16$ 对所有 $q\ge30$ 成立。$q=29$ 与更早起点留待另证。
+四点的显式构造还给 $N_{4,4}(28)=72$，以及 $N_{4,4}(q)=2q+16$ 对所有 $q\ge30$ 成立。后续[29 字母的独立端点证明](M4-FOUR-29.md)给出 $N_{4,4}(29)=73$，故公式 $2q+16$ 的最早统一起点是 30。
 
 一般 $m\ge2$ 的构造定理是
 

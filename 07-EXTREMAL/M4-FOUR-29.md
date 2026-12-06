@@ -1,6 +1,6 @@
 # 29 个字母上的四词精确阈值
 
-$N_{4,4}(29)=73$。净超额界给出 $4n\le8\cdot29+16\binom43=296$。下列四词达到 73，末节排除唯一更大的候选长度 74。字母依次编码为 `0123456789ABCDEFGHIJKLMNOPQRS`。
+$N_{4,4}(29)=73$。净超额界给出 $4n\le8\cdot29+16\binom43=296$。下列四词达到 73，末节排除唯一更大的候选长度 74。结合[所有 $q\ge30$ 的构造](SPLIT-GRID-RESIDUES.md)，四词从 30 个字母起始终达到 $2q+16$，29 个字母处恰差一项。字母依次编码为 `0123456789ABCDEFGHIJKLMNOPQRS`。
 
 ```text
 SSSSLLLLMMMMNRRRROOOOPPPPQQQQEEEEFFFFGKKKKHHHHIIIIJJJJD987AD987BAD98CBAD9

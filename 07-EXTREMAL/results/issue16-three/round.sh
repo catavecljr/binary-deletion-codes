@@ -68,6 +68,7 @@ certificate-combine)
     record summary python -B "$dir/unify.py" --root evidence/inputs --rays stage/rays/rays.jsonl --four "$dir/necessary84.txt" --out evidence/result
     record classified python -B "$dir/endpoint_certificates.py" check-summary --out evidence/result
     record nine-witness python -B "$dir/q9_witness.py"
+    record cyclic-shifts python -B "$dir/q9_witness.py" --finite
     record four-witness python -B "$dir/k4q29_witness.py"
     record witnesses python -B "$dir/report_witnesses.py" stage/rays/rays.jsonl evidence/result evidence/inputs/current
     cat evidence/classified.stdout evidence/nine-witness.stdout evidence/four-witness.stdout
