@@ -1,0 +1,94 @@
+{
+  "id": "1133-1233-0",
+  "python_sat": "1.8.dev24",
+  "solver": "m22",
+  "profile_sha256": "2713ea4518cba458526116884e46c2886fed2d530b33abc527fe9e404bcc7458",
+  "faces": [
+    {
+      "face": [
+        0,
+        1,
+        2
+      ],
+      "status": "SAT",
+      "conflicts_limit": 4000,
+      "stats": {
+        "restarts": 1,
+        "conflicts": 28,
+        "decisions": 184,
+        "propagations": 1927
+      },
+      "nvars": 507,
+      "clauses": 12643,
+      "profile_sha256": "2e2fa3d6836c578eaa1abdd262eeb30c81123d96be4cfb7cb1e9a6372f1821d3"
+    },
+    {
+      "face": [
+        0,
+        1,
+        3
+      ],
+      "status": "SAT",
+      "conflicts_limit": 4000,
+      "stats": {
+        "restarts": 2,
+        "conflicts": 112,
+        "decisions": 517,
+        "propagations": 6548
+      },
+      "nvars": 598,
+      "clauses": 14786,
+      "profile_sha256": "3deaaa7a6d4a550248f8acc6bb5a0f70dbd65c174cb21c9649f52fb4b48affcc"
+    },
+    {
+      "face": [
+        0,
+        2,
+        3
+      ],
+      "status": "SAT",
+      "conflicts_limit": 4000,
+      "stats": {
+        "restarts": 1,
+        "conflicts": 51,
+        "decisions": 284,
+        "propagations": 3317
+      },
+      "nvars": 538,
+      "clauses": 13791,
+      "profile_sha256": "1588a207c673955b9721a7cbb6db09016684da984ec809882322a31316b0ecb7"
+    },
+    {
+      "face": [
+        1,
+        2,
+        3
+      ],
+      "status": "SAT",
+      "conflicts_limit": 4000,
+      "stats": {
+        "restarts": 1,
+        "conflicts": 7,
+        "decisions": 105,
+        "propagations": 776
+      },
+      "nvars": 444,
+      "clauses": 11318,
+      "profile_sha256": "3f45bbeee7a5ef36b382f0cd5b40797ad906937a6718a4deeee1745d07c72e87"
+    }
+  ],
+  "core": {
+    "status": "UNSAT",
+    "conflicts_limit": 20000,
+    "stats": {
+      "restarts": 4,
+      "conflicts": 447,
+      "decisions": 2510,
+      "propagations": 71263
+    },
+    "nvars": 3192,
+    "clauses": 119724,
+    "profile_sha256": "2713ea4518cba458526116884e46c2886fed2d530b33abc527fe9e404bcc7458"
+  },
+  "status": "UNSAT"
+}

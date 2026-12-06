@@ -1,0 +1,357 @@
+{
+  "sha": "8554a37895a2fb11ff0238ebcb81e3a8d3919489",
+  "suite": "join",
+  "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "steps": [
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_boards.py",
+        "join",
+        "/home/runner/work/_temp/q19-tables"
+      ],
+      "exit": 0,
+      "sha256": {
+        "join.stdout": "bd608991763afabd7e3cae543ccaaa104759ee8015bf88d01f4643fcff8439fd",
+        "join.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "exit": 0,
+      "sha256": {
+        "compiler.stdout": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8",
+        "compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_board.cpp",
+        "-o",
+        "/home/runner/work/_temp/q19-trace"
+      ],
+      "exit": 0,
+      "sha256": {
+        "build-tracer.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build-tracer.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/q19_boards.py",
+        "emit",
+        "/home/runner/work/_temp/q19-trace-masks.txt"
+      ],
+      "exit": 0,
+      "sha256": {
+        "mask-table.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mask-table.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/target19_batch.py",
+        "prepare",
+        "--board",
+        "/home/runner/work/_temp/q19-trace",
+        "--masks",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "--join",
+        "/home/runner/work/_temp/issue14-output/join.stdout",
+        "--out",
+        "/home/runner/work/_temp/q19-traces"
+      ],
+      "exit": 0,
+      "sha256": {
+        "recover-profiles.stdout": "50099a0745923c8127bb8d85f3ba35dc56a4adc31a621850c872653baa2583a8",
+        "recover-profiles.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_2_5",
+        "13",
+        "15"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_2_5-13-15.stdout": "dfdc267e7c6bffe88eef34fdf66d5f7b016de803451a816a426a23f761f6cdc4",
+        "trace-113_2_5-13-15.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_2_5",
+        "15",
+        "13"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_2_5-15-13.stdout": "31254850571bbd00fe6f3f0c071f27d1d1d00eceb6dcd44696106e1be6e54ac2",
+        "trace-113_2_5-15-13.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "133_0_4",
+        "8",
+        "12"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-133_0_4-8-12.stdout": "81822549ac539ef89af6bdc65eb712463e38bb137c9a4878a0919da30eee5c84",
+        "trace-133_0_4-8-12.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_113_1_4",
+        "8",
+        "12"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_113_1_4-8-12.stdout": "7bd24f3a52f62d02eff78c4da9472be69aeec556f1372d2d5d30a801b1df4e40",
+        "trace-113_113_1_4-8-12.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_113_1_5",
+        "14",
+        "13"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_113_1_5-14-13.stdout": "d23b0223836157de26217589860c3b38f39b2a653bd8fa5570402815b0a6ac38",
+        "trace-113_113_1_5-14-13.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "133_133_0_4",
+        "10",
+        "10"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-133_133_0_4-10-10.stdout": "b65af293ec32c62da64eb6a8d366ba8f284a5c30e69acead8eff3a15a01ea3ee",
+        "trace-133_133_0_4-10-10.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "133_133_0_3",
+        "7",
+        "9"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-133_133_0_3-7-9.stdout": "0a2c148ca83c9ab5a96688f25b2296f724c233dce34a53cad8f5122400648cf8",
+        "trace-133_133_0_3-7-9.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_113_1_6",
+        "17",
+        "16"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_113_1_6-17-16.stdout": "d00343ed2700e6d8b00eac7a13fc52823e761a6b0cd26b471aa7e7fc0faae1e0",
+        "trace-113_113_1_6-17-16.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_113_1_5",
+        "10",
+        "15"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_113_1_5-10-15.stdout": "afda6fdb749d5ea199ec0f4a102379474c6a3016923053a12d57062151195546",
+        "trace-113_113_1_5-10-15.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_113_1_5",
+        "15",
+        "13"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_113_1_5-15-13.stdout": "1b1e30fabe367acc6a156ea87b5ca8cfa9f4c996c4ae090041ec4efbdef78a70",
+        "trace-113_113_1_5-15-13.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_113_1_5",
+        "13",
+        "15"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_113_1_5-13-15.stdout": "1ee28bfd008069645d4dde6f6136f1974555ac7240a6c1ec0434f52fcbf077d4",
+        "trace-113_113_1_5-13-15.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_113_1_5",
+        "15",
+        "10"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_113_1_5-15-10.stdout": "76162d3109e90dda39ad53b4e7f075a7178bedb90634c25f24a6bac303599375",
+        "trace-113_113_1_5-15-10.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_123_0_4",
+        "8",
+        "12"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_123_0_4-8-12.stdout": "17c6ac96174e49dcaf6a05a9292c954effa2a42366501240705c24f5a1bffbf5",
+        "trace-113_123_0_4-8-12.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_123_0_5",
+        "14",
+        "13"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_123_0_5-14-13.stdout": "003cf6b3d487634b76a46e02d71949792e01d2a6cf13f08f0a29e48479b458d0",
+        "trace-113_123_0_5-14-13.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "133_233_0_3",
+        "6",
+        "9"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-133_233_0_3-6-9.stdout": "2518ac29ae0ac563fe6701adcbf8abf670908f3eb16b93541823947421be9095",
+        "trace-133_233_0_3-6-9.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/q19-trace",
+        "/home/runner/work/_temp/q19-trace-masks.txt",
+        "113_123_0_6",
+        "17",
+        "16"
+      ],
+      "exit": 0,
+      "sha256": {
+        "trace-113_123_0_6-17-16.stdout": "58de938501717830f65a01f70e3f1fafe28ba2aba40087f94fd323a38ec166af",
+        "trace-113_123_0_6-17-16.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-m",
+        "pip",
+        "show",
+        "python-sat"
+      ],
+      "exit": 0,
+      "sha256": {
+        "sat-version.stdout": "6b9af540b18b877e3bb97c151b58b4aea18360ad2fb20ff5d0714ba5be87420e",
+        "sat-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/target19_batch.py",
+        "solve",
+        "--samples",
+        "/home/runner/work/_temp/issue14-output/samples.json",
+        "--out",
+        "/home/runner/work/_temp/issue14-output",
+        "--conflicts",
+        "20000",
+        "--face-conflicts",
+        "4000"
+      ],
+      "exit": 0,
+      "sha256": {
+        "bounded-search.stdout": "90f3efee25be89f0eccabcb88c3d4e4d69a01032586b48e335da7ef6cf8e9f35",
+        "bounded-search.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "certificates_sha256": {
+    "1133-0.json": "3c6acaffddb3a07d3b71bf57920480e2aac9e975b116765df85bb7a8c2b40da7",
+    "1133-1133-0.json": "3a9e4ae4e183a8ff13ea4ab9af81154c5e70731d93dab6e86fb18e5db649e28d",
+    "1133-1133-1.json": "b79ea071edc60b14e54d7cd245554ae07d9ad3dd2c4f530d71f714d4a65258b0",
+    "1133-1133-2.json": "9b73abd60585ede7e3fc4089ba6b35d6add05e95ed378edce1e741a732f67dae",
+    "1133-1133-3.json": "b15a25b196ab84f6d86635d3f2a1dbac46e071fd3ce11d1a0ef60ace29b2cdb9",
+    "1133-1133-4.json": "8b1d103c7e7975751cbd45bac646b7b4d37ef0609026006490978d2c49ac6755",
+    "1133-1133-5.json": "fae6f7350629e38baec7021bbf0be01888773ec0481f4b3d2a59f6022cf0a013",
+    "1133-1133-6.json": "04765e41de57c2110c1ac4f49435c6bb5596001d6075e183043b201d411b1eca",
+    "1133-1233-0.json": "0477504e56f4e74c65fb73f53b70463d1cc0cea4de74fa3356121b223331504d",
+    "1133-1233-1.json": "bc2964e3fa4373b02d7e0060f8dea4790ca2bbd8d090e1507e64dbca9331f448",
+    "samples.json": "289e98e829ebcad47a1c7054ef0d30dd8c75c0fa8aa655e6964c1c3a3c2e1dcc",
+    "summary.json": "967f06212f91141e980517a2010b20ec65cb787e0ae9f402a997ff7c8da21357"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "1133-1133-0",
+  "python_sat": "1.8.dev24",
+  "solver": "m22",
+  "profile_sha256": "ae2275243b4efac039fad9aa8cbb682f9f79e4f77147537a333534010f7f4d94",
+  "faces": [
+    {
+      "face": [
+        0,
+        1,
+        2
+      ],
+      "status": "SAT",
+      "conflicts_limit": 4000,
+      "stats": {
+        "restarts": 1,
+        "conflicts": 20,
+        "decisions": 145,
+        "propagations": 1351
+      },
+      "nvars": 485,
+      "clauses": 11565,
+      "profile_sha256": "da133da3234b40e633b269f8c59f3cfb253ef8a4e63883a69d3757d91acb72b2"
+    },
+    {
+      "face": [
+        0,
+        1,
+        3
+      ],
+      "status": "SAT",
+      "conflicts_limit": 4000,
+      "stats": {
+        "restarts": 1,
+        "conflicts": 69,
+        "decisions": 477,
+        "propagations": 4655
+      },
+      "nvars": 575,
+      "clauses": 13770,
+      "profile_sha256": "09277a0b7cbc0dd93a0d0bf3fc39b67a888617bb71a1edd7d5f3ec59984922ab"
+    },
+    {
+      "face": [
+        0,
+        2,
+        3
+      ],
+      "status": "SAT",
+      "conflicts_limit": 4000,
+      "stats": {
+        "restarts": 1,
+        "conflicts": 51,
+        "decisions": 284,
+        "propagations": 3317
+      },
+      "nvars": 538,
+      "clauses": 13791,
+      "profile_sha256": "1588a207c673955b9721a7cbb6db09016684da984ec809882322a31316b0ecb7"
+    },
+    {
+      "face": [
+        1,
+        2,
+        3
+      ],
+      "status": "SAT",
+      "conflicts_limit": 4000,
+      "stats": {
+        "restarts": 1,
+        "conflicts": 7,
+        "decisions": 105,
+        "propagations": 776
+      },
+      "nvars": 444,
+      "clauses": 11318,
+      "profile_sha256": "3f45bbeee7a5ef36b382f0cd5b40797ad906937a6718a4deeee1745d07c72e87"
+    }
+  ],
+  "core": {
+    "status": "UNSAT",
+    "conflicts_limit": 20000,
+    "stats": {
+      "restarts": 3,
+      "conflicts": 287,
+      "decisions": 1478,
+      "propagations": 41607
+    },
+    "nvars": 3190,
+    "clauses": 119359,
+    "profile_sha256": "ae2275243b4efac039fad9aa8cbb682f9f79e4f77147537a333534010f7f4d94"
+  },
+  "status": "UNSAT"
+}

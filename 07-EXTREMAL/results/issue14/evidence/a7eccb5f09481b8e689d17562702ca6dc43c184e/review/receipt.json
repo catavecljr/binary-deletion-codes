@@ -1,0 +1,151 @@
+{
+  "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+  "suite": "review",
+  "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "steps": [
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/residues.py"
+      ],
+      "exit": 0,
+      "sha256": {
+        "residues.stdout": "75c8dad87d3bc1b8f1a51c97db88992252aa6479baac297e68e52f39a8d7b928",
+        "residues.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/local_audit.py"
+      ],
+      "exit": 0,
+      "sha256": {
+        "local-audit.stdout": "86c9aec40060644be3e7333d3594763551bf4c9122306274349eaed604b8c8c7",
+        "local-audit.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/examples.py",
+        "/home/runner/work/_temp/issue14-output"
+      ],
+      "exit": 0,
+      "sha256": {
+        "examples.stdout": "4791eaabfd2ea94fd49b1222341e0b9518ffc0df352f10b2781dd8578e78d003",
+        "examples.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/consequences.py",
+        "/home/runner/work/_temp/issue14-output"
+      ],
+      "exit": 0,
+      "sha256": {
+        "consequences.stdout": "1630dd1aa380e270070ba6170523a91e971aa3d67f6687f8b48fe2d9742ec503",
+        "consequences.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/issue14_k4_obstruction.py"
+      ],
+      "exit": 0,
+      "sha256": {
+        "q19-obstruction.stdout": "e306639fb0edc6b26bc7117a1bb4a3248461ba4de2101d8c82ef5bebbbb359eb",
+        "q19-obstruction.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/high_layouts.py"
+      ],
+      "exit": 0,
+      "sha256": {
+        "high-layouts.stdout": "2571bbe71d6d83287ad2fb6b0d31315536131ee9401bc6124dfa81025f936834",
+        "high-layouts.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/single_full_faces.py"
+      ],
+      "exit": 0,
+      "sha256": {
+        "single_full_faces.stdout": "9873caa10dcd5d7dbf479dd7bba9e2c2d3cc42f6150edf566e1948dcf0115955",
+        "single_full_faces.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/single_weak.py"
+      ],
+      "exit": 0,
+      "sha256": {
+        "single_weak.stdout": "7068a657eec48a4bec2a9926202c4bfe59f65b2a952c3c0feb2890c84a477736",
+        "single_weak.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/single_anchor.py"
+      ],
+      "exit": 0,
+      "sha256": {
+        "single_anchor.stdout": "1ffbdd4ed0a2336a03b61cf12b9898f2860f3b2f8ec6e4adb9a92f7d3b2ae62b",
+        "single_anchor.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/book.py"
+      ],
+      "exit": 0,
+      "sha256": {
+        "book-local.stdout": "bd21762c08f54f283bf5837065eebedb1f0b7668131f037546447ad9951e98a4",
+        "book-local.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/build_book.py",
+        "18"
+      ],
+      "exit": 0,
+      "sha256": {
+        "book-76.stdout": "94428ee8f79ff72564635445ec4b1eecb3285ed71794aceaddfe354c4d3e5a45",
+        "book-76.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "certificates_sha256": {
+    "k4-q19-lower.json": "0f3939ff97b1d2f1da56d8db150b00fe870fc91f472e463d987bdd0989f5d5be",
+    "k4-q20.json": "bc2a31ef4a8a0257f61d19845066883c79955c2ab4d3e5a76d9c7cb714e5c51f",
+    "k4-q21.json": "ad53f0eb2c19d8c934227c8cc9bc4bac078ba77586a7999af4748ecc0930d879",
+    "k4-q37.json": "0e338cb9162b1c4a0aa2a16edad77bcee436ee978e64342c64dbade24ba7a197",
+    "k8-q314.json": "39566ff0178f8b55a3913678719fd4ccc9d234032477a87a1705193ac2641811"
+  }
+}

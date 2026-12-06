@@ -1,0 +1,27 @@
+{
+  "id": "1133-1133-2",
+  "python_sat": "1.8.dev24",
+  "solver": "m22",
+  "profile_sha256": "1d18792d0104b35535a036f9138da07f7a03f8f8b16c43c08c00555d2b34d82a",
+  "faces": [
+    {
+      "face": [
+        0,
+        1,
+        2
+      ],
+      "status": "UNSAT",
+      "conflicts_limit": 4000,
+      "stats": {
+        "restarts": 1,
+        "conflicts": 42,
+        "decisions": 187,
+        "propagations": 3315
+      },
+      "nvars": 587,
+      "clauses": 14479,
+      "profile_sha256": "8bd983ebd9258effcbfbaa1d667961bbffb0c5d6de3af7f4b0a87150c14aae17"
+    }
+  ],
+  "status": "UNSAT via selected face profile"
+}

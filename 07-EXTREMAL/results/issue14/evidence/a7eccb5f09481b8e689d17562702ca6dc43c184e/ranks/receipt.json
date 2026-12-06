@@ -1,0 +1,135 @@
+{
+  "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+  "suite": "ranks",
+  "cwd": "/home/runner/work/binary-deletion-codes/binary-deletion-codes",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "steps": [
+    {
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "exit": 0,
+      "sha256": {
+        "compiler.stdout": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8",
+        "compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/m4_rank.cpp",
+        "-o",
+        "/home/runner/work/_temp/issue14-rank"
+      ],
+      "exit": 0,
+      "sha256": {
+        "build.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-rank",
+        "441"
+      ],
+      "exit": 0,
+      "sha256": {
+        "ranks-441.stdout": "c441be6afba8d68d6eda7cbd2f65b9367b0c5f4785d0173ed4cb72c7c15b8206",
+        "ranks-441.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-rank",
+        "432"
+      ],
+      "exit": 0,
+      "sha256": {
+        "ranks-432.stdout": "b94e28a2cc279723e8a714530e0ec56a27925fded9587d1e4338a8a9cbe83d7a",
+        "ranks-432.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-rank",
+        "333"
+      ],
+      "exit": 0,
+      "sha256": {
+        "ranks-333.stdout": "bc9236c1715b0c959956e5911c96fb279cdd7bb34c334af8b54095a50c0828a3",
+        "ranks-333.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-rank",
+        "442"
+      ],
+      "exit": 0,
+      "sha256": {
+        "ranks-442.stdout": "71011e48d174411dbe7bd22b7030bf22d9646e48c6167f792da9826fbca6ffbe",
+        "ranks-442.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-rank",
+        "433"
+      ],
+      "exit": 0,
+      "sha256": {
+        "ranks-433.stdout": "23fb06703435406f85f27f252b751e11958e93a6d597d1a77e7f43135d113df4",
+        "ranks-433.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-rank",
+        "443"
+      ],
+      "exit": 0,
+      "sha256": {
+        "ranks-443.stdout": "36ab89050ba7f4825165607ae02f166cc112f6a8459785296bd27b6869b4eb5c",
+        "ranks-443.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/issue14-rank",
+        "444"
+      ],
+      "exit": 0,
+      "sha256": {
+        "ranks-444.stdout": "41a1ef329d62e0c12f3e93120f7509af0dd27a3aad301b87918ebdfb62d0fed7",
+        "ranks-444.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-B",
+        "/home/runner/work/binary-deletion-codes/binary-deletion-codes/07-EXTREMAL/results/issue14/rank_realization.py",
+        "--all-pairs",
+        "/home/runner/work/_temp/issue14-output/ranks-333.stdout",
+        "/home/runner/work/_temp/issue14-output/ranks-432.stdout",
+        "/home/runner/work/_temp/issue14-output/ranks-433.stdout",
+        "/home/runner/work/_temp/issue14-output/ranks-441.stdout",
+        "/home/runner/work/_temp/issue14-output/ranks-442.stdout",
+        "/home/runner/work/_temp/issue14-output/ranks-443.stdout",
+        "/home/runner/work/_temp/issue14-output/ranks-444.stdout"
+      ],
+      "exit": 0,
+      "sha256": {
+        "realize.stdout": "ae7f2e5bb7b30e45a28c13b6f073570e13acb1eb42b13cec6559c8044ee62e0c",
+        "realize.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "certificates_sha256": {}
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "suite": "boards1",
+    "run": 47627800577,
+    "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+    "id": 15978765485,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47627800577/artifacts/15978765485",
+    "sha256": "83550bb7d57b7c6ccda22d165273ad0696806915da3826c420cd5074c0392a91",
+    "size": 5335,
+    "members": 23,
+    "successful_steps": 11
+  },
+  {
+    "suite": "boards3",
+    "run": 47627800577,
+    "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+    "id": 15978705811,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47627800577/artifacts/15978705811",
+    "sha256": "51f12ab5e3aa7d8d1afca5af06671eba8a1d8fb18d2c5fd84ab71fb595f1f177",
+    "size": 5209,
+    "members": 23,
+    "successful_steps": 11
+  },
+  {
+    "suite": "boards0",
+    "run": 47627800577,
+    "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+    "id": 15978675858,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47627800577/artifacts/15978675858",
+    "sha256": "ad0227561788832f0c463675245c7bd0d5ad50cd5e0ceb4e9149c8219b8d207c",
+    "size": 5354,
+    "members": 23,
+    "successful_steps": 11
+  },
+  {
+    "suite": "boards5",
+    "run": 47627800577,
+    "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+    "id": 15978571030,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47627800577/artifacts/15978571030",
+    "sha256": "862eb38838fd66d0dd0c4b6da89666112e7afb61ce48121390b700eb24246eae",
+    "size": 5212,
+    "members": 23,
+    "successful_steps": 11
+  },
+  {
+    "suite": "ranks",
+    "run": 47627800577,
+    "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+    "id": 15978480804,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47627800577/artifacts/15978480804",
+    "sha256": "38eb113838e9aee73713cad3d7ca5a7badc86b1f313512133537f8efb8cd1234",
+    "size": 5427,
+    "members": 21,
+    "successful_steps": 10
+  },
+  {
+    "suite": "boards2",
+    "run": 47627800577,
+    "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+    "id": 15978422127,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47627800577/artifacts/15978422127",
+    "sha256": "67e1b3fcf2783a4a66dbeba463ddbdf720dd791d382bdb49bf38a0e3a9042243",
+    "size": 5121,
+    "members": 23,
+    "successful_steps": 11
+  },
+  {
+    "suite": "join",
+    "run": 47627800577,
+    "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+    "id": 15977783609,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47627800577/artifacts/15977783609",
+    "sha256": "7f4755408cf55b1133a38e36a1ccfcac037848f5fafdf10e063bfced8db29b78",
+    "size": 72834,
+    "members": 77,
+    "successful_steps": 31
+  },
+  {
+    "suite": "boards4",
+    "run": 47627800577,
+    "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+    "id": 15977783503,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47627800577/artifacts/15977783503",
+    "sha256": "d3ee99133837eaeb139811ec132d87f958f9a77a6471ee35e21a8d18ae71ec68",
+    "size": 5295,
+    "members": 23,
+    "successful_steps": 11
+  },
+  {
+    "suite": "review",
+    "run": 47627800577,
+    "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+    "id": 15977719902,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47627800577/artifacts/15977719902",
+    "sha256": "e6ac4fae0c9c6d39ec2e48c417551dcf7fcaa50133af34caa4c4baff26b95ed5",
+    "size": 10229,
+    "members": 28,
+    "successful_steps": 11
+  },
+  {
+    "suite": "boards6",
+    "run": 47627800577,
+    "sha": "a7eccb5f09481b8e689d17562702ca6dc43c184e",
+    "id": 15977709891,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47627800577/artifacts/15977709891",
+    "sha256": "9e009efdc58d8e276f28aa5eacd441edc82fa32ab7f6db376c8e7352bd117395",
+    "size": 5144,
+    "members": 23,
+    "successful_steps": 11
+  }
+]

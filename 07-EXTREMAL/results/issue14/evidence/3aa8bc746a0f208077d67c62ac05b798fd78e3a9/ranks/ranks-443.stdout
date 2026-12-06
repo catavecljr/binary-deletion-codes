@@ -1,0 +1,1 @@
+{"type":"443","index_sizes":[3,4,4],"matrix_counts":[1127,1127,1764],"first_matrix_orbits":574,"triples":2240507556,"minimum":12,"minimizers":70952,"weight_target":12,"witness_matrices":[[1,1,1,1,1,2,2,2,1,2,3,3],[1,1,1,1,2,2,2,2,3,3,3,3],[1,1,1,1,2,2,2,2,3,3,3,3,3,4,4,4]]}
