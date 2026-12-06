@@ -53,7 +53,11 @@ def main():
         records.append(dict(suite=suite,run=args.run,sha=sha,id=a["id"],
                             url=f"https://github.com/{REPO}/actions/runs/{args.run}/artifacts/{a['id']}",
                             sha256=checksum,size=len(data),members=len(files)+1,successful_steps=len(r["steps"])))
-    if {r["suite"] for r in records} != {"review", "ranks"} or len(records) != 2:
+    suites = {r["suite"] for r in records}
+    expected = {"review","ranks"}
+    if "join" in suites or any(s.startswith("boards") for s in suites):
+        expected.update(["join", *(f"boards{i}" for i in range(7))])
+    if suites != expected or len(records) != len(expected):
         raise ValueError("Incomplete suites")
     (target/"artifacts.json").write_bytes((json.dumps(records,indent=2)+"\n").encode())
     print(json.dumps(records))

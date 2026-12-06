@@ -1,0 +1,24 @@
+[
+  {
+    "suite": "ranks",
+    "run": 47626030775,
+    "sha": "f2bd43f9b8c0543f0aa5c5a2552605b3483c70e0",
+    "id": 15977760931,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47626030775/artifacts/15977760931",
+    "sha256": "7d724bc65b0e807d231280a13dfecedfcd4d67ed02491fbd0ca9bfb3d05867c5",
+    "size": 5427,
+    "members": 21,
+    "successful_steps": 10
+  },
+  {
+    "suite": "review",
+    "run": 47626030775,
+    "sha": "f2bd43f9b8c0543f0aa5c5a2552605b3483c70e0",
+    "id": 15977552559,
+    "url": "https://github.com/catavecljr/binary-deletion-codes/actions/runs/47626030775/artifacts/15977552559",
+    "sha256": "b5b353300e5d222b10ad427725cd4bb42d5bdabf8e19cb94720acf3ff8b74bff",
+    "size": 7560,
+    "members": 17,
+    "successful_steps": 6
+  }
+]

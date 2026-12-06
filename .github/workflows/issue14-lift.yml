@@ -24,3 +24,39 @@ jobs:
         with:
           name: issue14-${{ matrix.suite }}-${{ github.sha }}
           path: ${{ runner.temp }}/issue14-output
+  boards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B 07-EXTREMAL/results/issue14/replay.py boards${{ matrix.shard }} "$RUNNER_TEMP/issue14-output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue14-boards${{ matrix.shard }}-${{ github.sha }}
+          path: ${{ runner.temp }}/issue14-output
+  join:
+    needs: boards
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: issue14-boards*-${{ github.sha }}
+          path: ${{ runner.temp }}/q19-inputs
+      - run: python -B 07-EXTREMAL/results/issue14/replay.py join "$RUNNER_TEMP/issue14-output" --inputs "$RUNNER_TEMP/q19-inputs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue14-join-${{ github.sha }}
+          path: ${{ runner.temp }}/issue14-output
