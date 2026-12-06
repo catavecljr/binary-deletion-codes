@@ -1,0 +1,101 @@
+name: Issue 16 four universal letters at 12 and 14 symbols
+on:
+  push:
+    branches: [collab/issue16-four-highs]
+permissions: {contents: read, actions: read}
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-highs/round.sh prepare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-high-primary-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-high-solver-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  spectra:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        q: [12,14]
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'four-high-primary-${{ github.sha }}', path: priors}
+      - env: {Q: '${{ matrix.q }}', PART: '${{ matrix.part }}'}
+        run: |
+          (cd priors && sha256sum --quiet -c SHA256SUMS)
+          test "$(cat priors/head.txt)" = "$GITHUB_SHA"
+          bash 07-EXTREMAL/results/issue16-four-highs/replay_four_high.sh "$Q" "$PART" 32 priors/cores.txt evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-high-shard-${{ matrix.q }}-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  collect:
+    needs: spectra
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {q: [12,14]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'four-high-shard-${{ matrix.q }}-*-${{ github.sha }}', path: parts}
+      - env: {Q: '${{ matrix.q }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-highs/round.sh collect "$Q"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-high-census-${{ matrix.q }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  common-projections:
+    needs: [collect,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy: {fail-fast: false, max-parallel: 8, matrix: {q: [12,14], part: [0,1,2,3,4,5,6,7]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'four-high-census-${{ matrix.q }}-${{ github.sha }}', path: census}
+      - uses: actions/download-artifact@v4
+        with: {name: 'four-high-solver-${{ github.sha }}', path: solver}
+      - env: {Q: '${{ matrix.q }}', PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-highs/round.sh probe "$Q" "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-high-proof-${{ matrix.q }}-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'four-high-decision-${{ matrix.q }}-${{ matrix.part }}-${{ github.sha }}', path: report/, if-no-files-found: error}
+  final:
+    needs: common-projections
+    runs-on: ubuntu-24.04
+    strategy: {fail-fast: false, matrix: {q: [12,14]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'four-high-census-${{ matrix.q }}-${{ github.sha }}', path: census}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'four-high-decision-${{ matrix.q }}-*-${{ github.sha }}', path: parts}
+      - env: {Q: '${{ matrix.q }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-highs/round.sh audit "$Q"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'four-high-conclusions-${{ matrix.q }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
