@@ -117,7 +117,14 @@ if __name__=='__main__':
             s=(17*k+26)//27
             if 27*s-17*k<2*(k%2):holes.append(k%54)
         assert holes==[19,27]
-        samples=[(216,136)]+[(k,(17*k+26)//27+(k%54 in holes)) for k in range(1000,1054)]
-        samples.append((1034,(19*1034+29)//30-1))
+        samples=[(k,s) for start in (216,1000) for k in range(start,start+54)
+                 for s in range((17*k+26)//27+(k%54 in holes),(19*k+29)//30)]
         plans=[arrange(k,s) for k,s in samples]
-        print(json.dumps(dict(holes=holes,plans=len(plans),examples=[plans[0],plans[1],plans[-1]])))
+        extrema=[]
+        for d in range(4,8):
+            lengths=regular_lengths(d)
+            deltas=[n-28*comb(1+2*d,2)+12*comb(i,2) for i,n in enumerate(lengths)]
+            extrema.append((min(deltas),max(deltas)))
+        assert extrema==[(-224,79),(-340,103),(-480,127),(-644,151)]
+        print(json.dumps(dict(holes=holes,delta_extrema=extrema,plans=len(plans),
+                              examples=[plans[0],plans[1],plans[-1]])))
