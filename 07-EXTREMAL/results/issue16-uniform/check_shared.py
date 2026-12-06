@@ -16,15 +16,22 @@ def lcs(a,b):
     return old[-1]
 
 
+def check(case):
+    words=case['words']
+    assert len(set().union(*map(set,words)))==case['q']
+    assert all(max(Counter(w).values(),default=0)<=4 for w in words)
+    actual=[lcs(a,b) for a,b in combinations(words,2)]
+    assert actual==case['all_pair_lcs'] and max(actual)<=4
+    assert [len(w) for w in words]==case['lengths']
+    print(json.dumps(dict(q=case['q'],lengths=case['lengths'],pair_lcs=actual)))
+
+
 if __name__=='__main__':
     ledger=json.loads(Path(sys.argv[1]).read_text())
-    for case in ledger['blocks']+[ledger['six']]:
-        words=case['words']
-        assert len(set().union(*map(set,words)))==case['q']
-        assert all(max(Counter(w).values(),default=0)<=4 for w in words)
-        actual=[lcs(a,b) for a,b in combinations(words,2)]
-        assert actual==case['all_pair_lcs'] and max(actual)<=4
-        assert [len(w) for w in words]==case['lengths']
-        print(json.dumps(dict(q=case['q'],lengths=case['lengths'],pair_lcs=actual)))
     six=ledger['six']
     assert six['q']==141 and six['lengths']==[241]*6
+    for case in ledger['blocks']+[six]:check(case)
+    if len(sys.argv)>2:
+        rows=json.loads(Path(sys.argv[2]).read_text())
+        assert [(r['q'],r['lengths']) for r in rows]==[(68,[140]*5),(69,[141]*5)]
+        for case in rows:check(case)

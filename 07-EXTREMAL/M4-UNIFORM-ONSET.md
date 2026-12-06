@@ -1,5 +1,7 @@
 # 用共享四行的字母提前多词的等号起点
 
+下文证明带模四修正项的充分界和相应的必要界。补上两个余数类的实词后，所有 $k\ge5$、$q\ge 7\binom{k}{3}+\lceil19k/30\rceil$ 都达到 $\lfloor(8q+16\binom{k}{3})/k\rfloor$。对五、六、七词，最早对全部后续字母表成立的起点分别为 70、141、247。[两个余数类的构造](M4-UNIFORM-PARITY.md) · [五词临界排除](M4-FIVE-69.md) · [六、七词的临界点](M4-UNIFORM-LOWER.md)
+
 取 $k\ge5$，$C=\binom k3$，$D=\binom{k-1}2$，$q=7C+s$，$w$ 为 $-k$ 除以四的最小非负余数。则任意字母支持的四重数问题满足
 
 $$s\ge\left\lceil\frac{19k+w}{30}\right\rceil\quad\Longrightarrow\quad N_{4,k}(q)=\left\lfloor\frac{8q+16C}{k}\right\rfloor.$$
