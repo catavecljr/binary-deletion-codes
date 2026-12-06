@@ -14,9 +14,12 @@ using namespace std;
 using Column = array<int, 3>;
 using Words = array<string, 3>;
 using Choice = array<uint8_t, 3>;
+// At most four copies of each letter per row. After '9', the witness alphabet
+// continues with ':', ';', ... in increasing ASCII order, i.e. char('0'+j).
+constexpr int max_letters = 16;
 
 int lcs(const string& a, const string& b) {
-    array<int, 33> dp{};
+    array<int, 4*max_letters+1> dp{};
     for (char x : a) {
         int prev = 0;
         for (size_t j = 1; j <= b.size(); ++j) {
@@ -255,7 +258,7 @@ struct Search {
             return;
         }
         const auto& c = cs[i];
-        array<const vector<uint16_t>*,8> filters{};
+        array<const vector<uint16_t>*,max_letters> filters{};
         const vector<uint16_t>* shortest=nullptr;
         if (!plain) for (int k=0; k<i; ++k) {
             filters[k]=candidates(c.earlier[k],selected[k],*c.options);
@@ -331,7 +334,7 @@ struct Search {
 
 int main(int argc, char** argv) {
     if (argc==2 && string(argv[1])=="--help") {
-        cout<<"endpoint_search [--plain] [node-budget, 0=unlimited]. Each stdin line is 1..8 "
+        cout<<"endpoint_search [--plain] [node-budget, 0=unlimited]. Each stdin line is 1..16 "
               "three-digit columns (digits 0..4). UNSAT core is reusable input. SAT words and "
               "core_indices use zero-based input column indices. --plain disables the ternary "
               "index, cross-profile pruning and reversal normalization.\n";
@@ -363,7 +366,7 @@ int main(int argc, char** argv) {
                 cols.push_back({token[0]-'0',token[1]-'0',token[2]-'0'});
             }
             if (cols.empty()) continue;
-            if (cols.size()>8) throw invalid_argument("profile has more than eight columns");
+            if (cols.size()>max_letters) throw invalid_argument("profile has more than sixteen columns");
             Search s(domains,impossible,cols,limit,plain);
             s.run();
             cout<<"{\"profile\":\""<<profile<<"\",\"status\":\""
