@@ -191,7 +191,10 @@ def solve(args, inputs):
                     return dict(status="UNSAT",query=i,rows=e[0],columns=e[1])
             return None
 
-        for k in previous(args.prior):
+        hints = set(previous(args.prior))
+        if args.hints:
+            hints.update(profile(line) for line in args.hints.read_text().splitlines() if line.strip())
+        for k in sorted(hints, key=lambda x: (len(x), x)):
             if not exclude(k):
                 ask(k,"prior")
 
@@ -289,6 +292,7 @@ def main():
     parser.add_argument("--cores",type=Path,required=True)
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--prior",action="append",type=Path,default=[])
+    parser.add_argument("--hints",type=Path,help="subprofiles to replay before processing the input")
     parser.add_argument("--budget",type=int,default=3000000)
     parser.add_argument("--probe-count",type=int,default=128)
     parser.add_argument("--plain-count",type=int,default=2)

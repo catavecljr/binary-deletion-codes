@@ -19,11 +19,22 @@ record() {
 record rays node "$dir/core_rays.mjs" 2 evidence/rays
 record burnside python -B "$dir/check_counts.py"
 record compile g++ -std=c++17 -O3 -Wall -Wextra -pedantic 07-EXTREMAL/results/issue16/endpoint_search.cpp -o /tmp/issue16-search
+record gaps-compile g++ -std=c++17 -O3 -Wall -Wextra -pedantic "$dir/gap_search.cpp" -o /tmp/issue16-gaps
+record gaps-test python -B "$dir/test_gap.py" /tmp/issue16-gaps
+record four python -B "$dir/k4q29_witness.py"
 record partition awk -v "p=$PART" '(NR-1)%4==p' evidence/rays/q9-cores.txt
-record solve python -B "$dir/q9_search.py" --solver /tmp/issue16-search --cores evidence/partition.stdout --out evidence/search --budget 100000 --probe-count 64 --plain-count 1 --plain-budget 1000000
+record solve python -B "$dir/q9_search.py" --solver /tmp/issue16-search --cores evidence/partition.stdout --out evidence/search --hints "$dir/subprofile_hints.txt" --budget 3000000 --probe-count 32 --plain-count 1 --plain-budget 1000000
 record verify python -B "$dir/q9_search.py" --verify --cores evidence/partition.stdout --out evidence/search
 cat evidence/verify.stdout
-if grep -q '"status":"SAT"' evidence/search/coverage.jsonl; then
-    record witness python -B "$dir/expand_witness.py" evidence/rays/rays.jsonl evidence/search/coverage.jsonl 1
-    cat evidence/witness.stdout
-fi
+record unresolved python -c 'import json; print("\n".join(r["profile"] for r in map(json.loads,open("evidence/search/coverage.jsonl")) if r["status"]=="UNKNOWN"))'
+record gaps python -B "$dir/q9_search.py" --solver /tmp/issue16-gaps --cores evidence/unresolved.stdout --out evidence/gaps --budget 12000000 --probe-count 12 --plain-count 0
+cat evidence/gaps.stdout
+for method in search gaps; do
+    if grep -q '"status":"SAT"' "evidence/$method/coverage.jsonl"; then
+        record "witness-$method" python -B "$dir/expand_witness.py" evidence/rays/rays.jsonl "evidence/$method/coverage.jsonl" 1
+        cat "evidence/witness-$method.stdout"
+    fi
+done
+record local-compile g++ -std=c++17 -O3 "$dir/witness_search.cpp" -o /tmp/issue16-local
+record heuristic /tmp/issue16-local --q 9 --seed "$((471+PART))" --iterations 150000 --seconds 90 --repair-nodes 12000
+tail -1 evidence/heuristic.stdout
