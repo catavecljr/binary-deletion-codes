@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 from census import projections, rank
 from geometry import lengths, subsets
+from projected_residues import allowance, allowed_face, permitted, price_states
 
 here=Path(__file__).resolve().parent
 digests=("dd53dad8afc1c5768db96ba646d6fa1d1eb9d62b596618a508e2848ca5a04fc0","66c3142b37c1d5b0e37457a584ff8fd365283cc8cf63f1afb5c1254eca704cc9","873dbc5c64a6753643b9fef60358a0f1e72fbd9f73928f93bef1845610f594b1","152c3b0959156313c180e335301de422f0fa2aa7340d19ac6ba46bc0d79ce515","75508716344a973c8925e760bc3fd2d46fdbf79567bf3101463be5fa821eec50")
@@ -61,7 +62,8 @@ def menu(pub,e,ell):
             d=(i,j,total-i-j)
             if cheapest(e,tuple(sorted(d)),full,heavy)>fee:continue
             a=tuple(4*e-x for x in d)
-            if all(lengths(n,tuple(x+y for x,y in zip(a,v))) for n,v in subsets(e,pub)):
+            vectors=[(n,tuple(sorted(x+y for x,y in zip(a,v)))) for n,v in subsets(e,pub)]
+            if all(lengths(n,w) and allowed_face(n,w) for n,w in vectors):
                 out.append(d)
     return tuple(out)
 
@@ -81,7 +83,14 @@ def first(high,capacity):
     h=len(high)
     H=tuple(map(sum,zip(*high)))
     pubs=tuple(tuple(sorted(cols)) for cols in zip(*(projections(c) for c in high)))
+    conditions=sorted({(s,a["deficit"]) for a in capacity for s in a["sparse"]})
+    states={m:price_states(high,conditions,m) for m in (4,12)}
+    @lru_cache(None)
+    def attainable(s,d):
+        budgets={m:allowance(high,s,d,m) for m in (4,12)}
+        return [b for b in sparse(s,d) if all(permitted(b,budgets[m],states[m],m) for m in (4,12))]
     for a in capacity:
+        if not any(attainable(s,a["deficit"]) for s in a["sparse"]):continue
         options=[]
         for i,(pub,ell,es) in enumerate(zip(pubs,a["ell"],a["private_sizes"])):
             face={}
@@ -93,7 +102,7 @@ def first(high,capacity):
             s=25-h-sum(es)
             if s not in a["sparse"]:continue
             base=tuple(H[i]+4*(sum(es)-e)-65 for i,e in enumerate(es))
-            targets=[tuple(x+y for x,y in zip(base,v)) for v in sparse(s,a["deficit"])]
+            targets=[tuple(x+y for x,y in zip(base,v)) for v in attainable(s,a["deficit"])]
             targets=[r for r in targets if min(r)>=0]
             if not targets:continue
             upper=tuple(map(max,zip(*targets)))

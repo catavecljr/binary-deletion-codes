@@ -10,7 +10,7 @@ for h in range(1,6):
     rows=inputs(h)
     found={}
     for shard in range(12):
-        root=Path("parts")/f"budget-rows-{h}-{shard}-{head}"
+        root=Path("parts")/f"price-rows-{h}-{shard}-{head}"
         for line in (root/"SHA256SUMS").read_text().splitlines():
             want,n=line.split(maxsplit=1)
             assert sha256((root/n.removeprefix("./")).read_bytes()).hexdigest()==want

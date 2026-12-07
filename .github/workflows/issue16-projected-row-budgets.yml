@@ -1,0 +1,51 @@
+name: Exact projection-residue cuts for all one-to-five high-letter geometries
+on:
+  push:
+    branches: [collab/issue16-projected-row-budgets]
+permissions: {contents: read}
+jobs:
+  rows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {h: [1,2,3,4,5], shard: [0,1,2,3,4,5,6,7,8,9,10,11]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {H: '${{ matrix.h }}', SHARD: '${{ matrix.shard }}'}
+        run: |
+          set -eu
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          test "$(cat evidence/head.txt)" = "$GITHUB_SHA"
+          { python -V; uname -a; } > evidence/versions.txt
+          echo "python -B 07-EXTREMAL/results/issue16-fewer-highs/row_budgets.py $H $SHARD" > evidence/test.command.txt
+          rc=0
+          python -B 07-EXTREMAL/results/issue16-fewer-highs/row_budgets.py "$H" "$SHARD" > evidence/test.stdout 2>evidence/test.stderr || rc=$?
+          echo "$rc" > evidence/test.exit.txt
+          (cd evidence && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'price-rows-${{ matrix.h }}-${{ matrix.shard }}-${{ github.sha }}', path: evidence/}
+  summary:
+    needs: rows
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'price-rows-*', path: parts}
+      - run: |
+          set -eu
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          python -V > evidence/versions.txt
+          echo 'python -B 07-EXTREMAL/results/issue16-fewer-highs/row_summary.py' > evidence/coverage.command.txt
+          rc=0
+          python -B 07-EXTREMAL/results/issue16-fewer-highs/row_summary.py > evidence/coverage.stdout 2>evidence/coverage.stderr || rc=$?
+          echo "$rc" > evidence/coverage.exit.txt
+          (cd evidence && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'price-summary-${{ github.sha }}', path: evidence/}
