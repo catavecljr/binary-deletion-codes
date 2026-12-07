@@ -1,0 +1,122 @@
+{
+  "geometry": {
+    "head": "c5769fb3153a658e296dd71ef3915bcfcd5eabf9",
+    "run": 47765273996,
+    "id": 16035697384,
+    "bytes": 10845,
+    "sha256": "8b7593be185a6ba650245bf4196f6aeb05b4e6eacdb078b78bbf3695a1f48b89",
+    "fields": {
+      "total": 125,
+      "status": {
+        "no-face": 107,
+        "row-cap": 11,
+        "open": 7
+      },
+      "remaining": [
+        65,
+        84,
+        85,
+        89,
+        92,
+        93,
+        108
+      ]
+    }
+  },
+  "words": [
+    {
+      "head": "3f28b3cd33305efe760202c75deaa1dfcbb6e9d8",
+      "run": 47766661133,
+      "id": 16036008311,
+      "bytes": 13998293,
+      "sha256": "8410a05db1a074bf73463c4fd7832a689b38a4d4adac1344c3af1eb8b9660abb",
+      "fields": {
+        "q": 2807050,
+        "n": 213868,
+        "pairs": 9045,
+        "physical_words": "762b0ff0ad0a81ef90734f9f11594ba7254da6e7da0a2e54f0b292b0913ae958"
+      }
+    },
+    {
+      "head": "3f28b3cd33305efe760202c75deaa1dfcbb6e9d8",
+      "run": 47766661133,
+      "id": 16036217487,
+      "bytes": 14677529,
+      "sha256": "a26cc6666f8080747cd420da7a6e4c4a7eb030c69b9540db5171dd1789ed3dd9",
+      "fields": {
+        "q": 2807051,
+        "n": 213869,
+        "pairs": 9045,
+        "physical_words": "f1feb3e21468cd4a97a1d78e97f39dc2a2d9b144a88989042b9ebb6623c3ce08"
+      }
+    }
+  ],
+  "cases": {
+    "108": {
+      "id": 16037795619,
+      "run": 47768205924,
+      "head": "cca760d1d1dd7104eee6d15cc14ec275dddf0e90",
+      "zip_sha256": "90e51f3b2024bb2e85b4957bc1c0af77ffdcb2a51bc3c387a326c20e86f1b247",
+      "physical_cnf": "4f844028cc0154a8d3bfb622aea99078fc833944dbb0177c231753e92fa7a33d"
+    },
+    "65": {
+      "id": 16037496364,
+      "run": 47768205924,
+      "head": "cca760d1d1dd7104eee6d15cc14ec275dddf0e90",
+      "zip_sha256": "c2aae6a95650e1a1ee68b93fae5b888cacecbebbc621c93c785c203a2d2c5959",
+      "physical_cnf": "bee2b50516e4f87cc591249b3854ddd693893d489622e0dc9722bbbfae054fa7"
+    },
+    "84": {
+      "id": 16036138622,
+      "run": 47768205924,
+      "head": "cca760d1d1dd7104eee6d15cc14ec275dddf0e90",
+      "zip_sha256": "272138cf994465925d67acf0649bd34f014725060f8eb0d60b072d279eafdad3",
+      "physical_cnf": "9305df7bada3169e88c5cbd7b0c8864751ebcd6d4a15fbb98c0e8a67c2461ea1"
+    },
+    "85": {
+      "id": 16037093798,
+      "run": 47768205924,
+      "head": "cca760d1d1dd7104eee6d15cc14ec275dddf0e90",
+      "zip_sha256": "c66e23f38c87875a9e1962bb09e191f6328268d890ee0f63b32efd67cfbbb387",
+      "physical_cnf": "a2ea71d036aef45bb1f4f1f601c70ced4db35b87c2d652dea72c723523eb9dbc"
+    },
+    "89": {
+      "id": 16037556094,
+      "run": 47768205924,
+      "head": "cca760d1d1dd7104eee6d15cc14ec275dddf0e90",
+      "zip_sha256": "852d7f467548b80be2a73d6b4f8b8fe0c6f35b964020a83c044ae0a91b416f38",
+      "physical_cnf": "a30752b4e7730a7f21d9011b447b0358cb08778a35132bd9bd802aa862091abc"
+    },
+    "92": {
+      "id": 16037099345,
+      "run": 47768205924,
+      "head": "cca760d1d1dd7104eee6d15cc14ec275dddf0e90",
+      "zip_sha256": "d5691d21dc38ef2a69db0ab2912093675ceb19e947824e5260a04202742ca013",
+      "physical_cnf": "aadde6fe6bf6ba08eb580ed53d02d4f559d9c9273b4bce3f614d454e6d624108"
+    },
+    "93": {
+      "id": 16038844100,
+      "run": 47768205924,
+      "head": "cca760d1d1dd7104eee6d15cc14ec275dddf0e90",
+      "zip_sha256": "f0a6614980f97a41e46f4460752db1b2a75bac2f91980790a55bec365919677b",
+      "physical_cnf": "81bf891119f7f736d372dc097a85f3e57f37946b918b0ab1c1c8a2e79e45b446"
+    }
+  },
+  "replay93": {
+    "head": "98ae244265e30795e280b68f308278867ffab1f6",
+    "run": 47773805284,
+    "id": 16041560044,
+    "bytes": 10091,
+    "sha256": "89b2d94ecfddcba632b488847ff1f21d89db50c19fc8f7c1dcee3a22f05562f1",
+    "fields": {
+      "case": 93,
+      "solver_exit": 20,
+      "check_exit": 0,
+      "status": "UNSAT",
+      "source": "cca760d1d1dd7104eee6d15cc14ec275dddf0e90",
+      "cnf": "81bf891119f7f736d372dc097a85f3e57f37946b918b0ab1c1c8a2e79e45b446",
+      "proof": "7bcf7889ad9ed7ac17971ec4b7764f7292957ff5ce5842b0c0e52c3cde0fcf2c"
+    }
+  },
+  "uniform_from": 2807051
+}
