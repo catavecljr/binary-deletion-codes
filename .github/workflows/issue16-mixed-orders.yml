@@ -1,4 +1,4 @@
-name: Issue 16 shared word orders for mixed multiplicities
+name: Issue 16 single-exceptional spectra and inherited shared orders
 on:
   push:
     branches: [collab/issue16-mixed-orders]
@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - env: {GH_TOKEN: '${{ github.token }}'}
-        run: bash 07-EXTREMAL/results/issue16-mixed-orders/round.sh plan
+        run: bash 07-EXTREMAL/results/issue16-single-orders/round.sh plan
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'mixed-plan-${{ github.sha }}', path: evidence/}
@@ -24,14 +24,45 @@ jobs:
       - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
       - uses: actions/upload-artifact@v4
         with: {name: 'mixed-solver-${{ github.sha }}', path: evidence/}
+  origins:
+    needs: [source,solver]
+    runs-on: ubuntu-24.04
+    strategy: {fail-fast: false, matrix: {family: ['1134','1344','mixed','pure']}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'mixed-plan-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {name: 'mixed-solver-${{ github.sha }}', path: solver}
+      - env: {F: '${{ matrix.family }}'}
+        run: bash 07-EXTREMAL/results/issue16-single-orders/round.sh origins "$F"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'single-origin-${{ matrix.family }}-${{ github.sha }}', path: evidence/}
+  previous:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy: {fail-fast: false, matrix: {part: [0,1,2,3,4]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'mixed-solver-${{ github.sha }}', path: solver}
+      - env: {P: '${{ matrix.part }}', GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-single-orders/round.sh prior "$P"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'single-previous-${{ matrix.part }}-${{ github.sha }}', path: evidence/}
   decisions:
     needs: [source,solver]
     runs-on: ubuntu-24.04
     timeout-minutes: 46
     strategy:
       fail-fast: false
-      max-parallel: 12
-      matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]}
+      max-parallel: 14
+      matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71]}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -40,26 +71,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: 'mixed-plan-${{ github.sha }}', path: prep}
       - env: {P: '${{ matrix.part }}'}
-        run: bash 07-EXTREMAL/results/issue16-mixed-orders/round.sh solve "$P"
+        run: bash 07-EXTREMAL/results/issue16-single-orders/round.sh solve "$P"
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'mixed-proof-${{ matrix.part }}-${{ github.sha }}', path: evidence/, compression-level: 1}
       - uses: actions/upload-artifact@v4
         with: {name: 'mixed-decision-${{ matrix.part }}-${{ github.sha }}', path: report/}
-  pure:
-    needs: [source,solver]
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with: {persist-credentials: false}
-      - uses: actions/download-artifact@v4
-        with: {name: 'mixed-solver-${{ github.sha }}', path: solver}
-      - uses: actions/download-artifact@v4
-        with: {name: 'mixed-plan-${{ github.sha }}', path: prep}
-      - run: bash 07-EXTREMAL/results/issue16-mixed-orders/round.sh pure
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: 'mixed-pure-${{ github.sha }}', path: evidence/}
   coverage:
     needs: decisions
     runs-on: ubuntu-24.04
@@ -70,7 +87,7 @@ jobs:
         with: {name: 'mixed-plan-${{ github.sha }}', path: prep}
       - uses: actions/download-artifact@v4
         with: {pattern: 'mixed-decision-*-${{ github.sha }}', path: parts}
-      - run: bash 07-EXTREMAL/results/issue16-mixed-orders/round.sh combine
+      - run: bash 07-EXTREMAL/results/issue16-single-orders/round.sh combine
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'mixed-coverage-${{ github.sha }}', path: evidence/}
