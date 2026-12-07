@@ -1,0 +1,56 @@
+name: Sharp thresholds with at most four universally supported letters
+on:
+  push:
+    branches: [collab/issue16-four-cap-audit]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'cap-solver-${{ github.sha }}', path: evidence/}
+
+
+  witnesses:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-four-high-open/cap.sh witnesses
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'cap-words-${{ github.sha }}', path: evidence/}
+  replay:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, max-parallel: 8, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'cap-solver-${{ github.sha }}', path: solver}
+      - env: {I: '${{ matrix.i }}', GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-high-open/cap.sh proof "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'cap-replay-${{ matrix.i }}-${{ github.sha }}', path: evidence/}
+  summary:
+    needs: [replay,witnesses]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'cap-replay-*', path: parts}
+      - uses: actions/download-artifact@v4
+        with: {name: 'cap-words-${{ github.sha }}', path: words}
+      - run: bash 07-EXTREMAL/results/issue16-four-high-open/cap.sh summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'cap-thresholds-${{ github.sha }}', path: evidence/}
