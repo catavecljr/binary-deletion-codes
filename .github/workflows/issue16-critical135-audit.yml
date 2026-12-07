@@ -1,0 +1,55 @@
+name: Issue 16 both 135-word endpoints and seven original proof replays
+on:
+  push:
+    branches: [collab/issue16-critical135-audit, collab/issue16-critical135-review]
+permissions: {contents: read, actions: read}
+jobs:
+  witnesses-and-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy: {fail-fast: false, matrix: {task: [geometry, 85, 86]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {TASK: '${{ matrix.task }}'}
+        run: bash 07-EXTREMAL/results/issue16-loss-five/audit.sh "$TASK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'critical135-${{ matrix.task }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    strategy: {fail-fast: false, matrix: {case: [65,84,85,89,92,93,108]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}', INDEX: '${{ matrix.case }}'}
+        run: bash 07-EXTREMAL/results/issue16-loss-five/audit.sh proof "$INDEX"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'critical135-proof-${{ matrix.case }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  index:
+    needs: [witnesses-and-geometry, replay]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'critical135-*', path: inputs}
+      - run: |
+          set -eu
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          python -V > evidence/python-version.txt
+          echo 'python -B 07-EXTREMAL/results/issue16-loss-five/collect.py' > evidence/index.command.txt
+          rc=0
+          python -B 07-EXTREMAL/results/issue16-loss-five/collect.py > evidence/index.stdout 2>evidence/index.stderr || rc=$?
+          echo "$rc" > evidence/index.exit.txt
+          (cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          exit "$rc"
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'critical135-summary-${{ github.sha }}', path: evidence/, if-no-files-found: error}
