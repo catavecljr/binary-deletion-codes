@@ -15,18 +15,6 @@ jobs:
       - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
       - uses: actions/upload-artifact@v4
         with: {name: 'k135-solver-${{ github.sha }}', path: evidence/, if-no-files-found: error}
-  words:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    strategy: {fail-fast: false, matrix: {side: [85,86]}}
-    steps:
-      - uses: actions/checkout@v4
-        with: {persist-credentials: false}
-      - env: {SIDE: '${{ matrix.side }}'}
-        run: bash 07-EXTREMAL/results/issue16-loss-five/joint.sh words "$SIDE"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: 'k135-words-${{ matrix.side }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
   joint:
     needs: solver
     runs-on: ubuntu-24.04

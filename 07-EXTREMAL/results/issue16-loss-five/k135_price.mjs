@@ -60,9 +60,9 @@ const input=readFileSync(process.argv[2],'utf8').trim().split(/\r?\n/).map(JSON.
 if(process.argv[3]==='--profiles') {
   const c=input[Number(process.argv[4])];
   console.log(JSON.stringify({...c,pools:c.faces.map(f=>options(f,true))}));
-  process.exit(0);
-}
-const start=Number(process.argv[3]??0),stop=Number(process.argv[4]??input.length);
-for(let index=start;index<stop;index++) {
-  console.log(JSON.stringify({index,J:input[index].J,vertices:input[index].k,result:screen(input[index])}));
+} else {
+  const start=Number(process.argv[3]??0),stop=Number(process.argv[4]??input.length);
+  for(let index=start;index<stop;index++) {
+    console.log(JSON.stringify({index,J:input[index].J,vertices:input[index].k,result:screen(input[index])}));
+  }
 }

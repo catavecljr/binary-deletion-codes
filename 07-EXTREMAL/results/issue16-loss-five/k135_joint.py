@@ -1,6 +1,7 @@
 """Link the rank cubes of the high columns on any one surviving k=135 core."""
 import argparse
-from hashlib import sha256
+from hashlib import file_digest
+from shutil import copyfileobj
 from itertools import combinations,permutations,product
 from pathlib import Path
 import json
@@ -188,13 +189,10 @@ if __name__=='__main__':
                     vertices=data['k'],J=data['J'])
         if a.cnf:
             header=f'p cnf {f.variables} {f.clauses}\n'.encode('ascii')
-            digest=sha256(header)
             with a.cnf.open('wb') as out:
                 out.write(header)
-                digest.update(header)
                 tmp.seek(0)
-                while chunk:=tmp.read(1<<20):
-                    out.write(chunk)
-                    digest.update(chunk)
-            result['sha256']=digest.hexdigest()
+                copyfileobj(tmp,out,length=1<<20)
+            with a.cnf.open('rb') as saved:
+                result['sha256']=file_digest(saved,'sha256').hexdigest()
     print(json.dumps(result))

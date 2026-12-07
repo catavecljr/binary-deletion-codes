@@ -39,6 +39,9 @@ case "$1" in
     proof=evidence/proof.drat
     record encode python -B "$d/k135_joint.py" --case "$2" --cnf "$cnf"
     digest=$(python -c 'import json; print(json.load(open("evidence/encode.stdout"))["sha256"])')
+    record regenerate env PYTHONHASHSEED=121 python -B "$d/k135_joint.py" --case "$2" --cnf duplicate.cnf
+    record byte-comparison cmp "$cnf" duplicate.cnf
+    record physical-hashes sha256sum "$cnf" duplicate.cnf
     record parse python -B "$d/verify_odd_dimacs.py" "$cnf" --sha256 "$digest"
     rc=0
     record solver solver/bin/cadical -t 1200 "$cnf" "$proof" || rc=$?
