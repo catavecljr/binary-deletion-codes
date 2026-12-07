@@ -42,3 +42,7 @@ python -B "$d/q12_extension.py" "$d/../issue16-three" q12-ledger.json
 逐三行面的亏额给出完整的 17、101、273 个必要代表。在 21 字母长 57 的 17 个代表中，8 个 Hall 计数 CNF 有经 DRAT 核验的排除，另 9 个超出预算。独立整数树排除 10 个，其中包含这 8 个。两种方法合并后余 7 个。在 22 字母长 59 和 23 字母长 61 分别排除 43、82 个，剩余 58、191 个。三个一般端点仍开放。[三行面的划分和整数校验式](results/issue16-near-faces/README.md) · [整数树的开放代表](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47709060470/artifacts/16011823424) · [17 个 CNF 判决](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47706607469/artifacts/16011619643)
 
 本轮同头验收入口为 `results/issue16-four-ledger/`。其中 `originals.json` 固定 113 个来源 ZIP 的提交、运行、工件号、字节数和 SHA-256。运行时逐案重建 55 份 DIMACS，复验不可满足证明，重算阳性词列的 LCS，重放 48 份整数树分片。新探针按同头实际判决收录在 `finite-results.json`。每张新排除的四行完整表都带有可独立核对的行与字母单射。
+
+## 后续共享次序复核
+
+二十五字母的两个计算批次排除了 80 张完整四行频数表，并核验了六同向高列的 48 个规范候选。十二、十四字母在恰四高分支分别留下 63、51 张频数表。[六高分支、证书与开放范围](M4-FOUR-SHARED-ORDERS.md)
