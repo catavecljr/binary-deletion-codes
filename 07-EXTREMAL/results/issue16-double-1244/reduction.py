@@ -248,7 +248,7 @@ def finish(head,prep,parts,out):
     p=json.loads((prep/'plan.json').read_text());assert p['head']==head
     records={}
     for k in range(p['shards']):
-        d=parts/f'double-report-{k}-{head}'
+        d=parts/f'six-full-brief-{k}-{head}' if 'full_tables' in json.loads((prep/'counts.json').read_text()) else parts/f'double-report-{k}-{head}'
         assert (d/'head.txt').read_text().strip()==head and int((d/'solve.exit.txt').read_text())==0
         for r in json.loads((d/'decisions.json').read_text()):
             i=r['index'];dec=r['decision']

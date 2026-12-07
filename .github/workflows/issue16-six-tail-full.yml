@@ -1,0 +1,61 @@
+name: Full 25-letter order for the remaining six-high spectra
+on:
+  push:
+    branches: [collab/issue16-six-tail-full]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'six-full-solver-${{ github.sha }}', path: evidence/}
+
+  census:
+    runs-on: ubuntu-24.04
+    outputs: {parts: '${{ steps.plan.outputs.parts }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: plan
+        run: bash 07-EXTREMAL/results/issue16-double-1244/full-tail.sh remainder
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'six-full-plan-${{ github.sha }}', path: evidence/}
+  decisions:
+    needs: [solver,census]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {part: '${{ fromJSON(needs.census.outputs.parts) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'six-full-solver-${{ github.sha }}', path: solver}
+      - uses: actions/download-artifact@v4
+        with: {name: 'six-full-plan-${{ github.sha }}', path: prep}
+      - env: {P: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-double-1244/full-tail.sh solve "$P"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'six-full-proof-${{ matrix.part }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'six-full-brief-${{ matrix.part }}-${{ github.sha }}', path: report/}
+  finish:
+    needs: decisions
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'six-full-plan-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'six-full-brief-*-${{ github.sha }}', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-double-1244/full-tail.sh finish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'six-full-results-${{ github.sha }}', path: evidence/}
