@@ -1,0 +1,73 @@
+name: Decide every surviving one-high spectrum on fourteen letters
+on:
+  push:
+    branches: [collab/issue16-cap14-spectra]
+permissions: {contents: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'capspec-solver-${{ github.sha }}', path: evidence/}
+
+
+  spectra:
+    runs-on: ubuntu-24.04
+    strategy: {fail-fast: false, max-parallel: 8, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {I: '${{ matrix.i }}'}
+        run: bash 07-EXTREMAL/results/issue16-one-cap14/spectra.sh "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'capspec-${{ matrix.i }}-${{ github.sha }}', path: evidence/}
+  targets:
+    runs-on: ubuntu-24.04
+    needs: [spectra]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'capspec-[0-9]*', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-one-cap14/spectra.sh targets
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'capspec-plan-${{ github.sha }}', path: evidence/}
+  orders:
+    runs-on: ubuntu-24.04
+    needs: [targets, solver]
+    strategy: {fail-fast: false, max-parallel: 8, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'capspec-plan-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {name: 'capspec-solver-${{ github.sha }}', path: solver}
+      - env: {I: '${{ matrix.i }}'}
+        run: bash 07-EXTREMAL/results/issue16-one-cap14/spectra.sh solve "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'caporder-${{ matrix.i }}-${{ github.sha }}', path: evidence/}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'capdec-${{ matrix.i }}-${{ github.sha }}', path: brief/}
+  result:
+    runs-on: ubuntu-24.04
+    needs: [orders]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'capdec-*', path: briefs}
+      - uses: actions/download-artifact@v4
+        with: {name: 'capspec-plan-${{ github.sha }}', path: prep}
+      - run: bash 07-EXTREMAL/results/issue16-one-cap14/spectra.sh collect
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'cap14-final-${{ github.sha }}', path: evidence/}
