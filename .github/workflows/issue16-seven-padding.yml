@@ -1,0 +1,17 @@
+name: Project and pad every seven-letter length-21 quartet spectrum
+on:
+  push:
+    branches: [collab/issue16-seven-padding]
+permissions: {contents: read, actions: read}
+jobs:
+  certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-seven-padding/check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'seven-padding-${{ github.sha }}', path: evidence/}
