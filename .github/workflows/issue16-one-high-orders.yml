@@ -1,0 +1,85 @@
+name: Exact word orders for the one-high 21-letter frequency spectra
+on:
+  push:
+    branches: [collab/issue16-one-high-orders]
+permissions: {contents: read}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {cases: '${{ steps.plan.outputs.cases }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: plan
+        run: bash 07-EXTREMAL/results/issue16-four-one-high/order-round.sh plan
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'q21-order-tools-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  probe:
+    needs: [plan, solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {i: '${{ fromJSON(needs.plan.outputs.cases) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'q21-order-tools-${{ github.sha }}', path: solver}
+      - env: {IDX: '${{ matrix.i }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-one-high/order-round.sh probe --index "$IDX"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'probe-raw-${{ matrix.i }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'probe-brief-${{ matrix.i }}-${{ github.sha }}', path: evidence/report.json, if-no-files-found: error}
+  filter:
+    needs: probe
+    runs-on: ubuntu-24.04
+    outputs: {cases: '${{ steps.filter.outputs.cases }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'probe-brief-*', path: briefs}
+      - id: filter
+        run: bash 07-EXTREMAL/results/issue16-four-one-high/order-round.sh filter
+      - uses: actions/upload-artifact@v4
+        with: {name: 'q21-projected-coverage-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  full:
+    needs: filter
+    if: needs.filter.outputs.cases != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, max-parallel: 10, matrix: {i: '${{ fromJSON(needs.filter.outputs.cases) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'q21-order-tools-${{ github.sha }}', path: solver}
+      - env: {IDX: '${{ matrix.i }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-one-high/order-round.sh full --index "$IDX"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'full-raw-${{ matrix.i }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'full-brief-${{ matrix.i }}-${{ github.sha }}', path: evidence/report.json, if-no-files-found: error}
+  finish:
+    needs: [filter, full]
+    if: always() && needs.filter.result == 'success' && (needs.full.result == 'success' || needs.full.result == 'skipped')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: '*-brief-*', path: briefs}
+      - run: bash 07-EXTREMAL/results/issue16-four-one-high/order-round.sh finish
+      - uses: actions/upload-artifact@v4
+        with: {name: 'q21-order-coverage-${{ github.sha }}', path: evidence/, if-no-files-found: error}
