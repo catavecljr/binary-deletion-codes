@@ -1,0 +1,16 @@
+name: Issue 16 low faces at the 135-word boundary
+on:
+  push:
+    branches: [collab/issue16-loss-five]
+permissions: {contents: read}
+jobs:
+  incidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-loss-five/round.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'loss-five-${{ github.sha }}', path: evidence/, if-no-files-found: error}
