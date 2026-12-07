@@ -1,0 +1,33 @@
+name: Four 65-letter words with one through five four-supported letters
+on:
+  push:
+    branches: [collab/issue16-four-fewer-highs]
+permissions: {contents: read}
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    strategy: {fail-fast: false, matrix: {h: [1,2,3,4,5]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {H: '${{ matrix.h }}'}
+        run: |
+          set -eu
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          test "$(cat evidence/head.txt)" = "$GITHUB_SHA"
+          { python -V; gzip --version; uname -a; } > evidence/versions.txt
+          echo "python -B 07-EXTREMAL/results/issue16-fewer-highs/census.py $H --out layouts.jsonl" > evidence/census.command.txt
+          rc=0
+          python -B 07-EXTREMAL/results/issue16-fewer-highs/census.py "$H" --out layouts.jsonl > evidence/census.stdout 2>evidence/census.stderr || rc=$?
+          echo "$rc" > evidence/census.exit.txt
+          if test -f layouts.jsonl; then
+            sha256sum layouts.jsonl > evidence/physical.sha256
+            gzip -cn layouts.jsonl > evidence/layouts.jsonl.gz
+          fi
+          (cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'q25-fewer-${{ matrix.h }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
