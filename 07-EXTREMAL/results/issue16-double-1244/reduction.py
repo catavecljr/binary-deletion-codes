@@ -218,7 +218,7 @@ def census(head,prep,parts,out):
     shard_count=max(1,min(48,len(remaining)))
     plan=dict(head=head,tables=remaining,shards=shard_count)
     save(out/'plan.json',plan);lines(out/'all-tables.jsonl',all_rows);save(out/'graphs.json',by_graph)
-    totals=dict(graphs=19,low_face_full=len(all_rows),excluded_full=len(all_rows)-len(remaining),remaining=len(remaining),shards=shard_count)
+    totals=dict(graphs=len(by_graph),low_face_full=len(all_rows),excluded_full=len(all_rows)-len(remaining),remaining=len(remaining),shards=shard_count)
     save(out/'counts.json',totals);print(json.dumps(totals))
 
 

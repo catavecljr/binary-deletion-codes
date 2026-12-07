@@ -1,0 +1,56 @@
+name: Shared word-order projections of all residual six-high spectra
+on:
+  push:
+    branches: [collab/issue16-six-tail-orders]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'tail-solver-${{ github.sha }}', path: evidence/}
+
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {parts: '${{ steps.plan.outputs.parts }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: plan
+        run: bash 07-EXTREMAL/results/issue16-double-1244/tail-orders.sh plan
+      - uses: actions/upload-artifact@v4
+        with: {name: 'tail-plan-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  orders:
+    needs: [plan,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    strategy: {fail-fast: false, max-parallel: 16, matrix: {group: '${{ fromJSON(needs.plan.outputs.parts) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'tail-solver-${{ github.sha }}', path: solver}
+      - env: {GROUP: '${{ matrix.group }}'}
+        run: bash 07-EXTREMAL/results/issue16-double-1244/tail-orders.sh solve "$GROUP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'tail-proofs-${{ matrix.group }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'tail-brief-${{ matrix.group }}-${{ github.sha }}', path: brief/}
+  coverage:
+    needs: orders
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'tail-brief-*', path: briefs}
+      - run: bash 07-EXTREMAL/results/issue16-double-1244/tail-orders.sh finish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'tail-coverage-${{ github.sha }}', path: evidence/}
