@@ -30,3 +30,15 @@ python -B "$d/q12_extension.py" "$d/../issue16-three" q12-ledger.json
 ```
 
 托管工作流 `.github/workflows/issue16-four-remaining.yml` 固定证书验证器版本，记录检出提交、命令、退出码、原始 stdout/stderr 和每个成员的 SHA-256。最终 `quartet-conclusions` 工件记录一般词序判决、分支余表和真实词列。完整排除只适用于逐项核验的输入集合。
+
+## 四支持字母数和有序子谱
+
+称在四行都出现的字母为四支持字母。在 14 字母长 40 及 18 字母长 50，任一实现至少含四枚这样的字母。十四字母的三高分支先只剩九张完整表，同一三词禁谱和三组一般四词析取都排除了这九张。十八字母的九高、十九字母的十高也由有限定向排除。对于恰有四枚的 12 字母长 35 和 14 字母长 40，四行四列在重排下各有 7,880,456 个轨道。秩约束、整数配平、私面和旧词序禁型依次筛出 765、557 张完整表。第一次三词探针分别覆盖 24、154 张。单面上的可行词序只能作为该面的见证。[少高分片及词序判定](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47706607469) · [两份四高普查和 16 个原始探针](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47707134533)
+
+对 25 字母长 65 的六高分支，总频八的私列两类 0134 与 0224 均被排除。五个 1144 加一个 1234 的完整分支也被排除。对至少五个同向 1144，33 个初始高图给出 60 份粗尺寸、52 个可定向配置和 1,792 个四行亏额拆分。其中 58 个纯六同向拆分都强迫同一十一字母四词子谱，其余 1,734 个拆分被数值界或已认证禁谱排除。实际的行、字母单射和两种对该十一字母子谱等价的词序编码均可复跑。[六高枚举和逐项单射](results/issue16-four-remaining/h6-next/README.md) · [六高同向字母的块序归约](results/issue16-four-remaining/h6-block/README.md)
+
+## 21、22、23 字母各自的一个强制三行面
+
+逐三行面的亏额给出完整的 17、101、273 个必要代表。在 21 字母长 57 的 17 个代表中，8 个 Hall 计数 CNF 有经 DRAT 核验的排除，另 9 个超出预算。独立整数树排除 10 个，其中包含这 8 个。两种方法合并后余 7 个。在 22 字母长 59 和 23 字母长 61 分别排除 43、82 个，剩余 58、191 个。三个一般端点仍开放。[三行面的划分和整数校验式](results/issue16-near-faces/README.md) · [整数树的开放代表](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47709060470/artifacts/16011823424) · [17 个 CNF 判决](https://github.com/catavecljr/binary-deletion-codes/actions/runs/47706607469/artifacts/16011619643)
+
+本轮同头验收入口为 `results/issue16-four-ledger/`。其中 `originals.json` 固定 113 个来源 ZIP 的提交、运行、工件号、字节数和 SHA-256。运行时逐案重建 55 份 DIMACS，复验不可满足证明，重算阳性词列的 LCS，重放 48 份整数树分片。新探针按同头实际判决收录在 `finite-results.json`。每张新排除的四行完整表都带有可独立核对的行与字母单射。

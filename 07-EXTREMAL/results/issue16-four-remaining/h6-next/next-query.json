@@ -1,0 +1,7 @@
+{
+  "label": "six-equal-ordinary-four",
+  "arity": 4,
+  "profile": "1144 1144 1144 1144 1144 1144 4420 4420 4430 4430 4440",
+  "scope": "every q=25, n=65 spectrum whose six full-support columns are identical up to row labels",
+  "general_word_status": "pending"
+}

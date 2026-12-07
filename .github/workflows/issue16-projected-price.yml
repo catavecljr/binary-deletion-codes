@@ -1,0 +1,26 @@
+name: Issue 16 onset inequalities and exact critical band
+on:
+  push:
+    branches: [collab/issue16-projected-price]
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-uniform/projected.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'projected-evidence-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  complete-216-words:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-uniform/whole_fan.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'projected-full-216-${{ github.sha }}', path: evidence/, if-no-files-found: error}

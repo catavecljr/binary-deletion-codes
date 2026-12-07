@@ -1,0 +1,10 @@
+[
+  {"label":"four-letter-core","profile":"3244 3244 4144 4440","scope":"A hereditary four-word obstruction candidate at q=12 and q=14."},
+  {"label":"six-parallel","profile":"1144 1144 1144 1144 1144 1144 4420 4420 4430 4430 4440","scope":"Necessary for the pure parallel six-high stratum of (25,65)."},
+  {"label":"second-four-letter-core","profile":"2344 2344 2444 3404","scope":"A second hereditary four-word obstruction candidate at q=12 and q=14."},
+  {"label":"double-1134","profile":"114 114 133 133 441 441 442 443 443 444","scope":"Ternary projection shared by 21 enumerated four-word profiles."},
+  {"label":"mixed-high-a","profile":"113 141 412 414 414 414 424 434 434 444","scope":"Ternary projection shared by 14 enumerated four-word profiles."},
+  {"label":"mixed-high-b","profile":"113 141 141 141 144 414 424 424 434 434 443","scope":"Ternary projection shared by eight enumerated four-word profiles."},
+  {"label":"mixed-high-c","profile":"114 114 114 143 241 344 441 442 442 443 443","scope":"Ternary projection shared by two enumerated four-word profiles."},
+  {"label":"third-four-letter-core","profile":"2344 2344 3244 4404","scope":"A third hereditary four-word obstruction candidate at q=12 and q=14."}
+]
