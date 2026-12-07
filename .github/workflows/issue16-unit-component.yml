@@ -1,0 +1,27 @@
+name: Localize one unit of projected price slack
+on:
+  push:
+    branches: [collab/issue16-unit-component]
+permissions: {contents: read}
+jobs:
+  placements:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: |
+          set -eu
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          test "$(cat evidence/head.txt)" = "$GITHUB_SHA"
+          python -VV > evidence/python.txt
+          uname -a > evidence/system.txt
+          echo 'python -I -B 07-EXTREMAL/results/issue16-unit-component/check.py' > evidence/check.command.txt
+          rc=0
+          python -I -B 07-EXTREMAL/results/issue16-unit-component/check.py > evidence/check.stdout 2> evidence/check.stderr || rc=$?
+          echo "$rc" > evidence/check.exit.txt
+          (cd evidence && sha256sum *.txt *.stdout *.stderr > SHA256SUMS)
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'unit-placements-${{ github.sha }}', path: evidence/}
