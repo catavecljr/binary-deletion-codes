@@ -1,0 +1,119 @@
+name: Issue 16 finite quartet constructions and independent proof replay
+on:
+  push:
+    branches: [collab/issue16-four-ledger]
+permissions: {contents: read, actions: read}
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-ledger/round.sh source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'finite-source-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'finite-solver-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  replay:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        scope: [anchor,order]
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+        exclude:
+          - {scope: order, part: 12}
+          - {scope: order, part: 13}
+          - {scope: order, part: 14}
+          - {scope: order, part: 15}
+          - {scope: order, part: 16}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'finite-solver-${{ github.sha }}', path: solver}
+      - env: {GH_TOKEN: '${{ github.token }}', SCOPE: '${{ matrix.scope }}', PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-ledger/round.sh replay "$SCOPE" "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'finite-replay-${{ matrix.scope }}-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  trees:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'finite-source-${{ github.sha }}', path: priors}
+      - env: {GH_TOKEN: '${{ github.token }}', PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-ledger/round.sh trees "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'finite-trees-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  query:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    strategy: {fail-fast: false, matrix: {part: [0,1,2,3,4,5,6,7]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'finite-solver-${{ github.sha }}', path: solver}
+      - env: {PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-ledger/round.sh query "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'finite-probe-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  block:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'finite-solver-${{ github.sha }}', path: solver}
+      - run: bash 07-EXTREMAL/results/issue16-four-ledger/round.sh block
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'finite-block-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  conclusions:
+    needs: [replay,trees,query,block]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'finite-replay-*-${{ github.sha }}', path: parts}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'finite-trees-*-${{ github.sha }}', path: parts}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'finite-probe-*-${{ github.sha }}', path: parts}
+      - uses: actions/download-artifact@v4
+        with: {name: 'finite-block-${{ github.sha }}', path: 'parts/finite-block-${{ github.sha }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: 'finite-source-${{ github.sha }}', path: priors}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-ledger/round.sh aggregate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'finite-conclusions-${{ github.sha }}', path: evidence/, if-no-files-found: error}

@@ -1,0 +1,165 @@
+name: Issue 16 quartet constructions and remaining projections
+on:
+  push:
+    branches: [collab/issue16-four-remaining]
+permissions: {contents: read, actions: read}
+jobs:
+  actual-words:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-remaining/round.sh words
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'quartet-words-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'quartet-solver-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  projections:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy: {fail-fast: false, matrix: {part: [0,1,2,3]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'quartet-solver-${{ github.sha }}', path: solver}
+      - env: {PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-remaining/round.sh projection "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'quartet-probe-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  extension:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'quartet-solver-${{ github.sha }}', path: solver}
+      - env: {PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-remaining/round.sh extension "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'quartet-lift-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  original-inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-remaining/round.sh fetch
+      - uses: actions/upload-artifact@v4
+        with: {name: 'quartet-inputs-${{ github.sha }}', path: archives/, compression-level: 0, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'quartet-source-check-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  partition:
+    needs: original-inputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: {mode: [low,six], part: [0,1,2,3,4,5,6,7,8,9,10,11]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'quartet-inputs-${{ github.sha }}', path: archives}
+      - env: {MODE: '${{ matrix.mode }}', PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-remaining/round.sh partition "$MODE" "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'quartet-set-${{ matrix.mode }}-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  conclusions:
+    needs: [partition,projections,extension,actual-words]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'quartet-set-*-${{ github.sha }}', path: parts}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'quartet-probe-*-${{ github.sha }}', path: parts}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'quartet-lift-*-${{ github.sha }}', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-four-remaining/round.sh join
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'quartet-conclusions-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  small-support:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {q: [14,18]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {Q: '${{ matrix.q }}', GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-remaining/replay_few_high.sh "$Q" evidence archives
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'quartet-few-${{ matrix.q }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  follow:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy: {fail-fast: false, matrix: {part: [0,1,2,3,4,5]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'quartet-solver-${{ github.sha }}', path: solver}
+      - env: {PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-remaining/round.sh follow "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'quartet-extra-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'quartet-digest-follow-${{ matrix.part }}-${{ github.sha }}', path: summary/, if-no-files-found: error}
+  q21:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy: {fail-fast: false, max-parallel: 10, matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'quartet-solver-${{ github.sha }}', path: solver}
+      - env: {PART: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-remaining/round.sh q21 "$PART"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'quartet-anchor-${{ matrix.part }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'quartet-digest-q21-${{ matrix.part }}-${{ github.sha }}', path: summary/, if-no-files-found: error}
+  follow-results:
+    needs: [follow,q21,small-support]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'quartet-digest-*-${{ github.sha }}', path: parts}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'quartet-few-*-${{ github.sha }}', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-four-remaining/round.sh follow-join
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'quartet-follow-results-${{ github.sha }}', path: evidence/, if-no-files-found: error}

@@ -1,0 +1,4 @@
+[
+  {"label":"six-parallel-ordinary","arity":3,"profile":"114 114 114 114 114 114 442 442 443 443 444","covers":"all six full-support columns equal 1144 up to rows"},
+  {"label":"five-parallel-raised-weak","arity":3,"profile":"144 144 144 144 144 244 344 344 434","covers":"five equal 1144 columns and either a 1244 or a 1344 with the same two full rows"}
+]

@@ -1,0 +1,85 @@
+{
+ "144 344 434 443": {
+  "member": "inputs/history/47662902449/15992959307/search/queries.jsonl",
+  "index": 2
+ },
+ "144 434 434 434": {
+  "member": "inputs/history/47662902449/15992959307/search/queries.jsonl",
+  "index": 3
+ },
+ "212 244 244 344 344 444": {
+  "group": "coupled-query-3",
+  "member": "case-39/result.json"
+ },
+ "234 434 434 443": {
+  "member": "inputs/history/47662902449/15992959307/search/queries.jsonl",
+  "index": 6
+ },
+ "244 244 344 424 433": {
+  "member": "inputs/history/47662902449/15992959307/search/queries.jsonl",
+  "index": 34
+ },
+ "244 244 424 424 443": {
+  "member": "inputs/history/47662902449/15992959307/search/queries.jsonl",
+  "index": 35
+ },
+ "244 244 433 444": {
+  "member": "inputs/history/47662902449/15992959307/search/queries.jsonl",
+  "index": 9
+ },
+ "244 244 434 443": {
+  "member": "inputs/history/47662902449/15992674273/four/queries.jsonl",
+  "index": 4
+ },
+ "244 334 434 434": {
+  "member": "inputs/history/47662902449/15992959307/search/queries.jsonl",
+  "index": 12
+ },
+ "244 424 444": {
+  "member": "inputs/history/47662902449/15992959307/search/queries.jsonl",
+  "index": 0
+ },
+ "344 344 424 423 414": {
+  "member": "inputs/history/47661767932/15991754907/gaps/queries.jsonl",
+  "index": 13
+ },
+ "344 344 424 424 441": {
+  "member": "inputs/history/47664586710/core-0-4babbdd82d65b877cf62177244bf20452f51015c/tail/queries.jsonl",
+  "index": 101
+ },
+ "344 344 424 432 414": {
+  "member": "inputs/history/47661767932/15993590052/gaps/queries.jsonl",
+  "index": 15
+ },
+ "344 344 433 244 244 441 341": {
+  "member": "inputs/history/47662902449/15993745884/gaps/queries.jsonl",
+  "index": 4
+ },
+ "344 424 424 424 244 441": {
+  "member": "inputs/history/47662902449/15993562124/search/queries.jsonl",
+  "index": 24
+ },
+ "344 433 433 244": {
+  "member": "inputs/history/47664586710/core-5-4babbdd82d65b877cf62177244bf20452f51015c/twelve/queries.jsonl",
+  "index": 64
+ },
+ "434 344 344 414 414": {
+  "member": "inputs/history/47664586710/core-2-4babbdd82d65b877cf62177244bf20452f51015c/tail/queries.jsonl",
+  "index": 310
+ },
+ "434 344 344 441 414": {
+  "member": "inputs/history/47664586710/core-1-4babbdd82d65b877cf62177244bf20452f51015c/tail/queries.jsonl",
+  "index": 311
+ },
+ "434 344 344 441 441": {
+  "member": "inputs/history/47664586710/core-11-4babbdd82d65b877cf62177244bf20452f51015c/tail/queries.jsonl",
+  "index": 311
+ },
+ "444 344 414": {
+  "member": "inputs/history/47664586710/core-1-4babbdd82d65b877cf62177244bf20452f51015c/tail/queries.jsonl",
+  "index": 362
+ },
+ "444 444": {
+  "elementary": true
+ }
+}
