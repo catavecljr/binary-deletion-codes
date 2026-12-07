@@ -31,21 +31,12 @@ assert sha256(data).hexdigest()=="247a18311addd7f48d567992acfd88b811488de7aec8fd
 cores=list(map(json.loads,data.splitlines()))
 totals=json.loads(original("k127-totals","sum.stdout","d15db266d9b5977e8a1d568a7d2fe26179814cae7cd2f0b20d4ae30eee757382"))
 assert len(cores)==5428 and len(totals["remaining"])==145
-by=defaultdict(list)
-dropped={}
-for i in totals["remaining"]:
-    proof=next(reductions(cores[i]),None)
-    if proof is None:by[cores[i]["profile"]].append(i)
-    else:dropped[i]=proof
-pick=[min(v,key=lambda i:(cores[i]["k"],len(cores[i]["faces"]),i)) for _,v in sorted(by.items())]
-assert len(dropped)==67 and pick==[342,1935,3097,4123,4818,5319,5377]
-subprocess.run([sys.executable,"-B",str(here/"k127_small_two.py"),"--out",str(out/"tiny.jsonl")],check=True)
-tiny=list(map(json.loads,(out/"tiny.jsonl").read_bytes().splitlines()))
-assert len(tiny)==4
-records=[dict(tag="local-"+str(i),core=tiny[i]) for i in (1,2)]
-records += [dict(tag="global-"+str(i),core=cores[i]) for i in pick]
-for r in records:
-    # Every worker re-encodes just its four-to-nine-row core as line zero.
-    (out/(r["tag"]+".jsonl")).write_text(json.dumps(r["core"])+"\n")
-(out/"selection.json").write_text(json.dumps(dict(source=source,by_profile=dict(by),component_exclusions=dropped,probes=[r["tag"] for r in records]))+"\n")
-print(json.dumps([r["tag"] for r in records]))
+from direct_summary import seven
+prior=seven()
+remaining=sorted(set(totals["remaining"])-set(prior))
+assert len(remaining)==138 and len(prior)==7
+for i in remaining:
+    (out/f"global-{i}.jsonl").write_text(json.dumps(cores[i])+"\n")
+tags=[f"global-{i}" for i in remaining]
+(out/"selection.json").write_text(json.dumps(dict(source=source,all_geometries=sorted(totals["remaining"]),scheduled=remaining,probes=tags))+"\n")
+print(json.dumps(tags))

@@ -1,0 +1,70 @@
+name: Direct joint rank certificates for all 145 surviving 127-word geometries
+on:
+  push:
+    branches: [collab/issue16-critical127-direct]
+permissions: {contents: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'direct127-solver-${{ github.sha }}', path: evidence/}
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {tasks: '${{ steps.plan.outputs.tasks }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: plan
+        run: bash 07-EXTREMAL/results/issue16-critical127/probes.sh plan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'direct127-plan-${{ github.sha }}', path: evidence/}
+  probes:
+    needs: [solver,plan]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {tag: '${{ fromJSON(needs.plan.outputs.tasks) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'direct127-plan-${{ github.sha }}', path: inputs}
+      - uses: actions/download-artifact@v4
+        with: {name: 'direct127-solver-${{ github.sha }}', path: solver}
+      - env: {TAG: '${{ matrix.tag }}'}
+        run: bash 07-EXTREMAL/results/issue16-critical127/probes.sh joint "$TAG"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'direct127-${{ matrix.tag }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'direct127-brief-${{ matrix.tag }}-${{ github.sha }}', path: brief/}
+  collect:
+    needs: probes
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'direct127-brief-*', path: briefs}
+      - uses: actions/download-artifact@v4
+        with: {name: 'direct127-plan-${{ github.sha }}', path: inputs}
+      - run: |
+          set -eu
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          python -V > evidence/python-version.txt
+          echo 'python -B 07-EXTREMAL/results/issue16-critical127/direct_summary.py' > evidence/collect.command.txt
+          rc=0
+          python -B 07-EXTREMAL/results/issue16-critical127/direct_summary.py > evidence/collect.stdout 2>evidence/collect.stderr || rc=$?
+          echo "$rc" > evidence/collect.exit.txt
+          (cd evidence && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'direct127-summary-${{ github.sha }}', path: evidence/}

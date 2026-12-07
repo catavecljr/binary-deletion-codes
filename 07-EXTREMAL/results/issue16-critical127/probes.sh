@@ -58,6 +58,7 @@ case "$1" in
     jq -n --arg head "$GITHUB_SHA" --arg tag "$2" --arg status "$result" --arg cnf "$dg" --argjson solver_exit "$rc" '{head:$head,tag:$tag,status:$status,physical_cnf:$cnf,solver_exit:$solver_exit}' > evidence/result.json
     mkdir brief
     cp evidence/{head.txt,result.json,encode.stdout,solve.exit.txt} brief/
+    if [[ "$result" == UNSAT ]]; then cp evidence/{check.exit.txt,verdict.stdout} brief/; fi
     ;;
   *) exit 2 ;;
 esac
