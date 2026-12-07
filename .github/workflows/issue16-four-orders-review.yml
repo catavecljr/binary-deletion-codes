@@ -1,0 +1,77 @@
+name: Issue 16 four-word shared orders review
+on:
+  push:
+    branches: [collab/issue16-four-orders-review]
+permissions: {contents: read, actions: read}
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-orders-review/round.sh source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'orders-source-${{ github.sha }}', path: evidence/}
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'orders-solver-${{ github.sha }}', path: evidence/}
+  origins:
+    needs: [source,solver]
+    runs-on: ubuntu-24.04
+    strategy: {fail-fast: false, matrix: {family: ['mixed','pure','1134','1344']}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'orders-source-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {name: 'orders-solver-${{ github.sha }}', path: solver}
+      - env: {F: '${{ matrix.family }}'}
+        run: bash 07-EXTREMAL/results/issue16-single-orders/round.sh origins "$F"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'orders-origin-${{ matrix.family }}-${{ github.sha }}', path: evidence/}
+  proofs:
+    needs: [source,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'orders-source-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {name: 'orders-solver-${{ github.sha }}', path: solver}
+      - env: {P: '${{ matrix.part }}', GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-four-orders-review/round.sh replay "$P"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'orders-replay-${{ matrix.part }}-${{ github.sha }}', path: evidence/, compression-level: 0}
+  coverage:
+    needs: [origins,proofs]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'orders-source-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'orders-replay-*-${{ github.sha }}', path: parts}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'orders-origin-*-${{ github.sha }}', path: origins}
+      - run: bash 07-EXTREMAL/results/issue16-four-orders-review/round.sh combine
+      - uses: actions/upload-artifact@v4
+        with: {name: 'orders-review-summary-${{ github.sha }}', path: summary/}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'orders-review-${{ github.sha }}', path: evidence/, compression-level: 0}
