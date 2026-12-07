@@ -1,0 +1,56 @@
+name: Issue 16 loss-five unit-slack 127-word geometry and witnesses
+on:
+  push:
+    branches: [collab/issue16-critical127-compute]
+permissions: {contents: read}
+jobs:
+  cores:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-critical127/round.sh cores
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'k127-cores-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  price:
+    needs: cores
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy: {fail-fast: false, matrix: {piece: [0,1,2,3]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'k127-cores-${{ github.sha }}', path: inputs}
+      - env: {PIECE: '${{ matrix.piece }}'}
+        run: bash 07-EXTREMAL/results/issue16-critical127/round.sh price "$PIECE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'k127-price-${{ matrix.piece }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  totals:
+    needs: price
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'k127-price-*-${{ github.sha }}', path: inputs}
+      - run: bash 07-EXTREMAL/results/issue16-critical127/round.sh totals
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'k127-totals-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  words:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy: {fail-fast: false, matrix: {side: [80,81]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {SIDE: '${{ matrix.side }}'}
+        run: bash 07-EXTREMAL/results/issue16-critical127/round.sh words "$SIDE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'k127-words-${{ matrix.side }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
