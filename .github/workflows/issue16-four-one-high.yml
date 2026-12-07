@@ -1,0 +1,38 @@
+name: Enumerate the unrestricted single-high frequency family on 21 letters
+on:
+  push:
+    branches: [collab/issue16-four-one-high]
+permissions: {contents: read}
+jobs:
+  spectra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - shell: bash
+        run: |
+          set -eu
+          results=07-EXTREMAL/results
+          d=$results/issue16-four-one-high
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          test "$(cat evidence/head.txt)" = "$GITHUB_SHA"
+          { python -V; uname -a; } > evidence/versions.txt
+          trap '(cd evidence && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)' EXIT
+          run() {
+            local name=$1 rc=0
+            shift
+            printf '%q ' "$@" > "evidence/$name.command.txt"
+            printf '\n' >> "evidence/$name.command.txt"
+            "$@" > "evidence/$name.stdout" 2> "evidence/$name.stderr" || rc=$?
+            echo "$rc" > "evidence/$name.exit.txt"
+            return "$rc"
+          }
+          run projections sha256sum "$d/negative-projections.json"
+          run double python -I -B "$d/q21_spectra.py" "$results" "$d/negative-projections.json" 0
+          run cycle python -I -B "$d/q21_spectra.py" "$results" "$d/negative-projections.json" 1
+          run families python -I -B "$d/q21_one_high.py" "$results" "$d/negative-projections.json" evidence/spectra.jsonl
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'one-high-frequencies-${{ github.sha }}', path: evidence/, if-no-files-found: error}
