@@ -133,7 +133,6 @@ def enumerate_graph(index,prep,out):
 
     @lru_cache(None)
     def options(i,pub,e,ell,df):
-        assert 4*ell==sum(map(rank,pub))
         choices=[]
         fee=4*ell-sum(map(rank,pub))
         assert 0<=fee<=4-2*t
