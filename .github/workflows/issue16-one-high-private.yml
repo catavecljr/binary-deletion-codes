@@ -1,0 +1,41 @@
+name: Restore oriented private frequencies for all surviving one-high layouts on 25 letters
+on:
+  push:
+    branches: [collab/issue16-one-high-private]
+permissions: {contents: read}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {parts: '${{ steps.plan.outputs.parts }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: plan
+        run: bash 07-EXTREMAL/results/issue16-fewer-highs/private.sh plan
+      - uses: actions/upload-artifact@v4
+        with: {name: 'one-private-plan-${{ github.sha }}', path: evidence/}
+  private:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy: {fail-fast: false, max-parallel: 10, matrix: {i: '${{ fromJSON(needs.plan.outputs.parts) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {I: '${{ matrix.i }}'}
+        run: bash 07-EXTREMAL/results/issue16-fewer-highs/private.sh private "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'private-orbit-${{ matrix.i }}-${{ github.sha }}', path: evidence/}
+  summary:
+    needs: private
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'private-orbit-*', path: raw}
+      - run: bash 07-EXTREMAL/results/issue16-fewer-highs/private.sh summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'one-private-summary-${{ github.sha }}', path: evidence/}
