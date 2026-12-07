@@ -1,0 +1,122 @@
+"""Decide all length-21 seven-letter spectra with at most four universally supported symbols."""
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+from zipfile import ZipFile
+
+here=Path(__file__).resolve().parent
+res=here.parent
+out=Path("evidence")
+sys.path[:0]=[str(res/"issue16-seven-padding"),str(res/"issue16-eight-nine"),str(res/"issue16-four-small")]
+from read import source
+from eight_nine import source as checked_zip,tools
+
+def prepare():
+    source()
+    by={3:[],4:[]};hist=Counter()
+    with Path("tables.txt").open("rb") as f:
+        for line in f:
+            h=sum(48 not in token for token in line.split());hist[h]+=1
+            if h in by:by[h].append(line.decode().strip())
+    assert sum(hist.values())==6822584 and hist[0]+hist[1]+hist[2]==0
+    assert (hist[3],hist[4])==(2161,62425)
+    seq=by[3]+by[4];assert len(set(seq))==len(seq)
+    (out/"tables.txt").write_text("".join(s+"\n" for s in seq))
+    with checked_zip("obstructions.zip","614433be79c44e9b7cf52e455fcb69c2ad39c5f2d9cc8c2a10c2935d8951f8ca","44eb3a952e0328e41b659280d357043c4c347010") as z:
+        cores=[r for r in json.loads(z.read("cores.json")) if len(r["profile"].split())<=7]
+    (out/"cores.txt").write_text("".join(r["profile"]+"\n" for r in cores))
+    (out/"sources.json").write_text(json.dumps(cores)+"\n")
+    print(json.dumps(hist))
+
+def qualify():
+    seq=(out/"tables.txt").read_text().splitlines()
+    obs=[s.split() for s in (out/"cores.txt").read_text().splitlines()]
+    hits={}
+    for l in (out/"embed.stdout").read_text().splitlines():
+        ii,j,perm,*labels=l.split()
+        i=int(ii);cols=seq[i].split();cs=obs[int(j)]
+        p=list(map(int,perm));dest=list(map(int,labels))
+        assert len(set(p))==len(p)==len(cs[0]) and all(0<=x<4 for x in p)
+        assert len(set(dest))==len(dest)==len(cs) and all(0<=x<7 for x in dest)
+        assert all(c[v]<=cols[d][row] for c,d in zip(cs,dest) for v,row in enumerate(p))
+        assert i not in hits;hits[i]=[int(j),p,dest]
+    live=[i for i in range(len(seq)) if i not in hits]
+    # Preserve strata across group boundaries for independent cap conclusions.
+    groups=[]
+    for h in (3,4):
+        ids=[i for i in live if (3 if i<2161 else 4)==h]
+        groups.extend([ids[i:i+96] for i in range(0,len(ids),96)])
+    assert len(seq)==len(hits)+sum(map(len,groups))
+    (out/"maps.json").write_text(json.dumps(hits)+"\n")
+    (out/"groups.json").write_text(json.dumps(groups)+"\n");print(len(groups))
+
+def orders(i):
+    from eight_nine import tools
+    solve,check=tools()
+    seq=Path("prep/tables.txt").read_text().splitlines()
+    groups=json.loads(Path("prep/groups.json").read_bytes());items=[]
+    for j in range(i,len(groups),64):
+        ids=groups[j];block=[seq[t] for t in ids]
+        d=solve(block,Path("solver/bin"),out/f"group-{j}",300)
+        assert d.pop("profiles")==block
+        if d["status"]=="SAT":
+            assert d["exit"]==10 and d["witness_profile"] in block
+            w=check(d["witness_profile"],d["words"],d["lcs"]);assert all(len(a)==21 for a in w)
+        elif d["status"]=="UNSAT":
+            assert (d["exit"],d["proof_exit"])==(20,0) and "s VERIFIED" in (out/f"group-{j}/verify.stdout").read_text().splitlines()
+        else:assert d["status"]=="UNKNOWN"
+        items.append(dict(group=j,ids=ids,decision=d))
+    (out/"decisions.json").write_text(json.dumps(items)+"\n")
+
+def collect():
+    from eight_nine import tools
+    _,check=tools()
+    seq=Path("prep/tables.txt").read_text().splitlines()
+    groups=json.loads(Path("prep/groups.json").read_bytes())
+    coverage={h:Counter() for h in (3,4)}
+    for i in json.loads(Path("prep/maps.json").read_bytes()):coverage[3 if int(i)<2161 else 4]["embedded"]+=1
+    seen=set();pending=[];examples=[]
+    for i in range(64):
+        p,=Path("briefs").glob(f"sevord-brief-{i}-*/decisions.json")
+        assert (p.parent/"head.txt").read_bytes()==(out/"head.txt").read_bytes() and int((p.parent/"solve.exit.txt").read_bytes())==0
+        for r in json.loads(p.read_bytes()):
+            j=r["group"];ids=r["ids"];d=r["decision"]
+            assert j not in seen and j%64==i and ids==groups[j];seen.add(j)
+            h,={3 if k<2161 else 4 for k in ids}
+            coverage[h][d["status"]]+=len(ids)
+            if d["status"]!="UNSAT":pending.append(dict(group=j,high=h,ids=ids,status=d["status"]))
+            if d["status"]=="SAT":
+                assert d["witness_profile"] in [seq[k] for k in ids]
+                w=check(d["witness_profile"],d["words"],d["lcs"])
+                assert len(w)==4 and all(len(a)==21 for a in w)
+                examples.append(dict(words=w,lcs=d["lcs"],profile=d["witness_profile"]))
+    assert len(seen)==len(groups) and [sum(coverage[h].values()) for h in (3,4)]==[2161,62425]
+    src=res/"issue16-four-certificates/support3-more.jsonl"
+    r,=[r for r in map(json.loads,src.read_bytes().splitlines()) if r.get("q")==7 and r.get("n")==20 and r.get("words")]
+    w=r["words"];assert not set.intersection(*map(set,w)) and len(set.union(*map(set,w)))==7
+    from itertools import combinations
+    from bisect import bisect_left
+    pair=[]
+    for a,b in combinations(w,2):
+        ends=[]
+        for x in a:
+            for j in reversed(range(len(b))):
+                if b[j]==x:
+                    k=bisect_left(ends,j)
+                    if k==len(ends):ends.append(j)
+                    else:ends[k]=j
+        pair.append(len(ends))
+    assert all(len(a)==20 and max(Counter(a).values())<=4 for a in w) and max(pair)<=4
+    d=dict(coverage=coverage,groups=len(groups),unexcluded=pending,witnesses=examples,lower=dict(words=w,lcs=pair,high=len(set.intersection(*map(set,w)))))
+    (out/"result.json").write_text(json.dumps(d)+"\n");print(json.dumps(coverage))
+
+if __name__=="__main__":
+    mode=sys.argv[1]
+    if mode=="prepare":prepare()
+    elif mode=="qualify":qualify()
+    elif mode=="orders":orders(int(sys.argv[2]))
+    else:
+        assert mode=="collect"
+        collect()
