@@ -1,0 +1,66 @@
+name: Unrestricted four-word endpoint decision over anchor multiplicities
+on:
+  push:
+    branches: [collab/issue16-free-four]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'free-solver-${{ github.sha }}', path: evidence/}
+
+
+
+  plan:
+    needs: solver
+    runs-on: ubuntu-24.04
+    outputs: {cases: '${{ steps.plan.outputs.cases }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'free-solver-${{ github.sha }}', path: solver}
+      - id: plan
+        run: bash 07-EXTREMAL/results/issue16-free-four/free.sh plan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'free-seeds-${{ github.sha }}', path: evidence/}
+  projections:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {fail-fast: false, max-parallel: 4, matrix: {i: '${{ fromJSON(needs.plan.outputs.cases) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'free-solver-${{ github.sha }}', path: solver}
+      - uses: actions/download-artifact@v4
+        with: {name: 'free-seeds-${{ github.sha }}', path: inputs}
+      - env: {I: '${{ matrix.i }}'}
+        run: bash 07-EXTREMAL/results/issue16-free-four/free.sh solve "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'free-proof-${{ matrix.i }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'free-brief-${{ matrix.i }}-${{ github.sha }}', path: brief/}
+  summary:
+    needs: projections
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'free-seeds-${{ github.sha }}', path: inputs}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'free-brief-*', path: briefs}
+      - run: bash 07-EXTREMAL/results/issue16-free-four/free.sh summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'free-results-${{ github.sha }}', path: evidence/}
