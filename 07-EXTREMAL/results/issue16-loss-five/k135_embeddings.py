@@ -55,8 +55,9 @@ def embeddings(case):
 
 def geometry(case, masks):
     n=len(case["ell"]); faces=display(masks,n); k=len(masks)
-    P={}; U={}; fees=[0]*k
+    P={}; U={}; fees=[0]*k; columns=[]
     def insert(frequencies):
+        columns.append(tuple(frequencies.get(i,0) for i in range(k)))
         for face in combinations(frequencies,3):
             t=tuple(sorted(face)); col="".join(str(frequencies[v]) for v in t)
             target=P if sorted(col)==["1","4","4"] and sorted(frequencies.values())==[1,1,4,4] else U
@@ -77,7 +78,7 @@ def geometry(case, masks):
         ell=loss.get(t,0); unsel=U.get(t,[])
         assert sum(3 if sorted(col)==["1","3","4"] else 1 for col in unsel)==4*ell
         result.append(dict(vertices=t,ell=ell,U=unsel,P=P.get(t,[]),gap=0))
-    return dict(k=k,J=case["J"],fees=fees,faces=result)
+    return dict(k=k,J=case["J"],fees=fees,faces=result,columns=columns)
 
 
 if __name__=="__main__":
