@@ -1,0 +1,48 @@
+name: Issue 16 q21 independent multiplicity trees
+on:
+  push:
+    branches: [compute/issue16-q21-signatures]
+permissions: {contents: read}
+jobs:
+  signatures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install --only-binary=:all: numpy==2.4.4 scipy==1.17.1
+      - env: {OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+        run: bash 07-EXTREMAL/results/issue16-q21-signatures/round.sh tree ${{ matrix.i }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'q21-signature-${{ matrix.i }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-q21-signatures/round.sh sources
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'q21-sources-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  certify:
+    needs: [signatures, sources]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'q21-*-${{ github.sha }}', path: shards}
+      - run: bash 07-EXTREMAL/results/issue16-q21-signatures/round.sh collect shards
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'q21-portable-${{ github.sha }}', path: evidence/, if-no-files-found: error}
