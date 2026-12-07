@@ -1,0 +1,92 @@
+name: Issue 16 double 1244 residual graphs
+on:
+  push:
+    branches: [collab/issue16-double-1244]
+permissions: {contents: read, actions: read}
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-double-1244/round.sh source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'double-source-${{ github.sha }}', path: evidence/}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'double-history-${{ github.sha }}', path: archives/, compression-level: 0}
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'double-solver-${{ github.sha }}', path: evidence/}
+  graph:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {index: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'double-source-${{ github.sha }}', path: prep}
+      - env: {I: '${{ matrix.index }}'}
+        run: bash 07-EXTREMAL/results/issue16-double-1244/round.sh graph "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'double-graph-${{ matrix.index }}-${{ github.sha }}', path: evidence/}
+  census:
+    needs: graph
+    runs-on: ubuntu-24.04
+    outputs: {parts: '${{ steps.census.outputs.parts }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'double-source-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'double-graph-*-${{ github.sha }}', path: parts}
+      - id: census
+        run: bash 07-EXTREMAL/results/issue16-double-1244/round.sh census
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'double-census-${{ github.sha }}', path: evidence/}
+  decisions:
+    needs: [solver,census]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {part: '${{ fromJSON(needs.census.outputs.parts) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'double-solver-${{ github.sha }}', path: solver}
+      - uses: actions/download-artifact@v4
+        with: {name: 'double-census-${{ github.sha }}', path: prep}
+      - env: {P: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-double-1244/round.sh solve "$P"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'double-proof-${{ matrix.part }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'double-report-${{ matrix.part }}-${{ github.sha }}', path: report/}
+  finish:
+    needs: decisions
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'double-census-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'double-report-*-${{ github.sha }}', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-double-1244/round.sh finish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'double-results-${{ github.sha }}', path: evidence/}
