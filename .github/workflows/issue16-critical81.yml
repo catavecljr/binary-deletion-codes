@@ -1,0 +1,18 @@
+name: Issue 16 exact 81-word boundary and both word lists
+on:
+  push:
+    branches: [collab/issue16-critical81]
+permissions: {contents: read}
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-critical81/round.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'critical81-${{ github.sha }}', path: evidence/, if-no-files-found: error}
