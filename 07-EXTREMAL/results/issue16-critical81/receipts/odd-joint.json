@@ -1,0 +1,130 @@
+{
+  "source_sha256": {
+    "odd_joint_cnf.py": "e80f9adb1f5f1ada2be4d55bedc89e994d7c18ca00e6ebd30f06af933ed36a43",
+    "odd_loss_three.mjs": "4c00b5aab6a8cde63845f86370996c7de9bd24b707b416af3157c6c6001d4f19",
+    "five-69-inputs.json": "2bc5e44026133e364bd4b71b70ae886bec4f5048f3708d6caca425e5a67346af",
+    "five-69-queries.jsonl": "a4b7cf325a9c92d829caf462318ca820718676378bca1e03df091774e135f65d",
+    "verify_odd_dimacs.py": "663bc0f9c1aae8f29732e774fe20fce925642c509fddfb019bace947a89abf9e",
+    "odd_mask_cuts.py": "f09c70db3d0436888c16d27da03876435eae06542bb512a95782005bd9ad66e6"
+  },
+  "commands": [
+    {
+      "command": [
+        "python",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "9c748ae5493d6a4ae3fd3b56b6a69cb7f551dba94a5ed46c7d2ebe1cae05eb7c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ed7de8ea0cd4b667ff55ad318ae19bed3b87fd3e7f1027a7ce127bb04df124c4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "odd_loss_three.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "dc46dce06a8738d8804c013c5b81b4020eab520ec4dcd13b4cfa9fbe96bfc2ee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "odd_loss_three.mjs",
+        "--profiles"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "dfd9f1405cbb250de148d1d85020f5b990ca8bb262a4543b3cf372e92a631859",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "odd_mask_cuts.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bb36c20de3d158f713fe224a2d29147a20a0dacd2e9a0981c6e3f73c1d0c52b8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "odd_joint_cnf.py",
+        "--cnf",
+        "joint.cnf"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ba30e7408b818a9d19031404f5b689cb26e9d8bc0b8bd6bfd3fd779a97c3ffaf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "verify_odd_dimacs.py",
+        "joint.cnf"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "37f61fb5ffc6e11bbc500325f48acd24b18c59c99647a4246df47c86546c67ee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "odd_joint_cnf.py",
+        "--without-seven",
+        "--cnf",
+        "joint.cnf"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "870c9d65cbea7cb864be2afed53a920b5c0cdda28d3a071035c140abd5e197aa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "verify_odd_dimacs.py",
+        "joint.cnf"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "24ac6a45f4d93607ff9648b09669811d91c9bc73e85ded6da086a3737e9b1038",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "odd_joint_cnf.py",
+        "--order-only",
+        "--cnf",
+        "joint.cnf"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bbd3436d053906f2b0c4dd610d8ee1d8483e51a4775f62e8a08e365dc9253173",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "verify_odd_dimacs.py",
+        "joint.cnf"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f0bc0370a1fcf2ddc3ab3c82bf0d362db0eb58b538681d5996940af4378476b3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
