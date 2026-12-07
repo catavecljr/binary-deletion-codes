@@ -1,0 +1,76 @@
+name: Issue 16 shared word orders for mixed multiplicities
+on:
+  push:
+    branches: [collab/issue16-mixed-orders]
+permissions: {contents: read, actions: read}
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-mixed-orders/round.sh plan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'mixed-plan-${{ github.sha }}', path: evidence/}
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'mixed-solver-${{ github.sha }}', path: evidence/}
+  decisions:
+    needs: [source,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 46
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'mixed-solver-${{ github.sha }}', path: solver}
+      - uses: actions/download-artifact@v4
+        with: {name: 'mixed-plan-${{ github.sha }}', path: prep}
+      - env: {P: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-mixed-orders/round.sh solve "$P"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'mixed-proof-${{ matrix.part }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'mixed-decision-${{ matrix.part }}-${{ github.sha }}', path: report/}
+  pure:
+    needs: [source,solver]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'mixed-solver-${{ github.sha }}', path: solver}
+      - uses: actions/download-artifact@v4
+        with: {name: 'mixed-plan-${{ github.sha }}', path: prep}
+      - run: bash 07-EXTREMAL/results/issue16-mixed-orders/round.sh pure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'mixed-pure-${{ github.sha }}', path: evidence/}
+  coverage:
+    needs: decisions
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'mixed-plan-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'mixed-decision-*-${{ github.sha }}', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-mixed-orders/round.sh combine
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'mixed-coverage-${{ github.sha }}', path: evidence/}

@@ -1,0 +1,19 @@
+[
+ {
+  "head": "1281d198d29968da6e874bc52c7ebb91dc967995",
+  "run": 47672722302,
+  "id": 15997851612,
+  "archive": "combined-1281d198d29968da6e874bc52c7ebb91dc967995.zip",
+  "sha256": "1070186f7afada4890d12dfd5795687d1e2b6d5335c365af04be046a059cd6e8",
+  "repo_path": "07-EXTREMAL/results/issue16-small-triples/evidence/pr20.zip",
+  "group": "pr20"
+ },
+ {
+  "head": "ca757360577e93fdff111f2229e5e42b21659d6c",
+  "run": 47761462730,
+  "id": 16034033945,
+  "archive": "next-proof-0-ca757360577e93fdff111f2229e5e42b21659d6c.zip",
+  "sha256": "fe209e0d56a26651a1f17ac7dd7451f5ccdc1fc4935b58c18c850e7d21b15520",
+  "group": "pure"
+ }
+]
