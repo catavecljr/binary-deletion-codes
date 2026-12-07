@@ -157,7 +157,7 @@ def combine(prep,parts,origins,out,head):
     print(json.dumps(result,separators=(',',':')))
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path('.'));ap.add_argument('--cache',type=Path,default=Path('archives'));ap.add_argument('--out',type=Path,default=Path('evidence'));ap.add_argument('--prep',type=Path,default=Path('prep'))
+    ap=ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path('.'));ap.add_argument('--cache',type=Path,default=Path('archives'));ap.add_argument('--out',type=Path,default=Path('evidence'));ap.add_argument('--prep',type=Path,default=Path('prep'))
     sp=ap.add_subparsers(dest='command',required=True);sp.add_parser('source');q=sp.add_parser('replay');q.add_argument('part',type=int);q.add_argument('--parts',type=int,default=16);q.add_argument('--bin',type=Path,default=Path('solver/bin'));q.add_argument('--originals',action='store_true')
     q=sp.add_parser('combine');q.add_argument('head');q.add_argument('--parts',type=Path,default=Path('parts'));q.add_argument('--origins',type=Path,default=Path('origins'))
     a=ap.parse_args();setup(a.repo)
