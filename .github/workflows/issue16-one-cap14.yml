@@ -1,0 +1,29 @@
+name: Four 39-position words with one universally supported letter
+on:
+  push:
+    branches: [collab/issue16-one-cap14]
+permissions: {contents: read}
+jobs:
+  shapes:
+    runs-on: ubuntu-24.04
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {I: '${{ matrix.i }}'}
+        run: bash 07-EXTREMAL/results/issue16-one-cap14/run.sh "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'onecap-${{ matrix.i }}-${{ github.sha }}', path: evidence/}
+  summarize:
+    needs: shapes
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'onecap-*', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-one-cap14/run.sh summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'cap14-results-${{ github.sha }}', path: evidence/}
