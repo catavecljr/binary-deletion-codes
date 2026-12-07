@@ -1,0 +1,50 @@
+{
+  "head": "5cdfaceeb226b697b76fc6208d29ed79600a5cd1",
+  "run": 47764175587,
+  "cases": {
+    "27": {
+      "artifact": 16035780902,
+      "size": 4467830,
+      "zip_sha256": "04898236f8a67dabe31fe9509995e49591e3a8f921b535b2291e808dcbb28337",
+      "proof_gz_sha256": "d711b1859cc96a1d9d8fc40135fa2165553a0e290ed875406577f51bd095b83e",
+      "cnf_gz_sha256": "e0e0241b53cee745b23e3b075e10851e30c5fadb3ab4ee7a9fc7827510daf6b2",
+      "cnf_sha256": "c8b4e08e3345c82efbe13a47905426cb3b531b9a0395e6e481b262ca065a2bac",
+      "original_encoder_reported_sha256": "68358b572c1953e8df15c08b5ef37e3bd63aa00946d4126dce378b7eda678873",
+      "variables": 27292,
+      "clauses": 403087
+    },
+    "28": {
+      "artifact": 16035667603,
+      "size": 152502600,
+      "zip_sha256": "bec204c37e544f6a724c61a18e0244f2113e3232037bcf3d26a6a3fa5e164bf2",
+      "proof_gz_sha256": "346e27d2537f1298b697e984bd2a0d6591e5ec3fe3ba1d30ef6525ce1429bfba",
+      "cnf_gz_sha256": "1531085a6c5b25c7b84830c4b20b897eb66c90b6d84462cb24a2b452fd2dceb3",
+      "cnf_sha256": "37e46d33656e108d1cffb764814a1044e28d8d951792a31cab934e34d968f1a0",
+      "original_encoder_reported_sha256": "4bea07aa81170ee7a2959beac2c3a70ea84a8ba383b09bfe8739eb8ac2919c4c",
+      "variables": 27954,
+      "clauses": 347013
+    },
+    "31": {
+      "artifact": 16035785670,
+      "size": 28310800,
+      "zip_sha256": "176087a4eb7d82416f97a86ae127f9372a05feb7c6e472e596a7278f2a2d3c32",
+      "proof_gz_sha256": "205e5f29f45aed30361ec21d8d6aa23d88d0fdde00eb2f701e39cac89367bac8",
+      "cnf_gz_sha256": "60a1e47d15a71c70c808bb8794895ca72ec8128380c14d946da35009fa188796",
+      "cnf_sha256": "5226c4465f674c507423e76ab4d76912e02cfb48eb60eae94d7df419fa456b70",
+      "original_encoder_reported_sha256": "82ab284eec5f7636f528c90322451c0c5888ee322eecec54ce8d3e1ecc55e105",
+      "variables": 26628,
+      "clauses": 316081
+    },
+    "33": {
+      "artifact": 16036254210,
+      "size": 425094738,
+      "zip_sha256": "bb820d4f7645ea4d321e81a7f5f40c84ce5c4d2e1837b739e9b92342884cad35",
+      "proof_gz_sha256": "8eac17b62cdfc19421d3283311dcfab22aaa33763113e989d0e0502f96d213af",
+      "cnf_gz_sha256": "8730b41bcca1cb6d5a8b061025cdfa4bc5bbbfa54d105f31dcc2a2dd0c2f815e",
+      "cnf_sha256": "039083c8cfffe848f3dc45c2da92f68d4aa1bdca77411f2082d0187675ddca09",
+      "original_encoder_reported_sha256": "0ebff54cc8a354ced753475cf7cbf8568c0a8514b74fd96eefffe4f928789e8e",
+      "variables": 33220,
+      "clauses": 1477092
+    }
+  }
+}

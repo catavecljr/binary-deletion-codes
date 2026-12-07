@@ -1,0 +1,106 @@
+name: Issue 16 73-word exact values and original DRAT replay
+on:
+  push:
+    branches: [collab/issue16-critical73-review]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'k73-replay-tools-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  reductions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-critical73/round.sh reductions
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'k73-replay-reductions-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'k73-brief-reductions-${{ github.sha }}'
+          if-no-files-found: error
+          path: |
+            evidence/head.txt
+            evidence/compare.stdout
+            evidence/compare.exit.txt
+  words:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {side: [46,47]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {SIDE: '${{ matrix.side }}'}
+        run: bash 07-EXTREMAL/results/issue16-critical73/round.sh words "$SIDE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'k73-replay-words-${{ matrix.side }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'k73-brief-words-${{ matrix.side }}-${{ github.sha }}'
+          if-no-files-found: error
+          path: |
+            evidence/head.txt
+            evidence/compare.stdout
+            evidence/compare.exit.txt
+  replay:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy: {fail-fast: false, matrix: {case: [27,28,31,33]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: 5cdfaceeb226b697b76fc6208d29ed79600a5cd1, path: frozen, persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'k73-replay-tools-${{ github.sha }}', path: solver}
+      - env: {CASE_NUMBER: '${{ matrix.case }}', GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-critical73/round.sh joint "$CASE_NUMBER"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'k73-replay-joint-${{ matrix.case }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'k73-brief-joint-${{ matrix.case }}-${{ github.sha }}'
+          if-no-files-found: error
+          path: |
+            evidence/head.txt
+            evidence/check.stdout
+            evidence/check.exit.txt
+            evidence/verdict.stdout
+            evidence/physical.stdout
+
+  summary:
+    needs: [reductions, words, replay]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'k73-brief-*', path: briefs}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        shell: bash
+        run: |
+          set -eu
+          mkdir evidence
+          python -V > evidence/python-version.txt
+          echo 'python -B 07-EXTREMAL/results/issue16-critical73/collect_review.py' > evidence/collect.command.txt
+          rc=0
+          python -B 07-EXTREMAL/results/issue16-critical73/collect_review.py > evidence/collect.stdout 2>evidence/collect.stderr || rc=$?
+          echo "$rc" > evidence/collect.exit.txt
+          (cd evidence && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'critical73-summary-${{ github.sha }}', path: evidence/, if-no-files-found: error}
