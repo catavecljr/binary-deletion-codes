@@ -1,0 +1,68 @@
+name: Two transferable local obstructions and seven representative global 127-word cores
+on:
+  push:
+    branches: [collab/issue16-critical127-probes]
+permissions: {contents: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'probe127-solver-${{ github.sha }}', path: evidence/}
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {tasks: '${{ steps.plan.outputs.tasks }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: plan
+        run: bash 07-EXTREMAL/results/issue16-critical127/probes.sh plan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'probe127-plan-${{ github.sha }}', path: evidence/}
+  probes:
+    needs: [solver,plan]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {tag: '${{ fromJSON(needs.plan.outputs.tasks) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'probe127-plan-${{ github.sha }}', path: inputs}
+      - uses: actions/download-artifact@v4
+        with: {name: 'probe127-solver-${{ github.sha }}', path: solver}
+      - env: {TAG: '${{ matrix.tag }}'}
+        run: bash 07-EXTREMAL/results/issue16-critical127/probes.sh joint "$TAG"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'probe127-${{ matrix.tag }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'probe127-brief-${{ matrix.tag }}-${{ github.sha }}', path: brief/}
+  collect:
+    needs: probes
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'probe127-brief-*', path: briefs}
+      - run: |
+          set -eu
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          python -V > evidence/python-version.txt
+          echo "validate and collect the nine necessary formula outcomes" > evidence/collect.command.txt
+          rc=0
+          python -c 'import json,os; from pathlib import Path; rows=[json.loads(p.read_bytes()) for p in sorted(Path("briefs").glob("*/result.json"))]; assert len(rows)==9 and all(r["head"]==os.environ["GITHUB_SHA"] for r in rows) and {r["tag"] for r in rows}==set("local-1 local-2 global-342 global-1935 global-3097 global-4123 global-4818 global-5319 global-5377".split()); print(json.dumps(rows))' > evidence/collect.stdout 2>evidence/collect.stderr || rc=$?
+          echo "$rc" > evidence/collect.exit.txt
+          (cd evidence && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'probe127-summary-${{ github.sha }}', path: evidence/}
