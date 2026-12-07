@@ -37,7 +37,7 @@ grep -q 's TIMEOUT' original/check.stdout
 printf '%s  %s\n' "$cnf" original/instance.cnf "$proof" original/proof.drat > evidence/case-checksums.txt
 record formula-proof sha256sum -c evidence/case-checksums.txt
 record parse python -B "$root/verify_odd_dimacs.py" original/instance.cnf --sha256 "$cnf"
-record build gcc -O2 checker-source/drat-trim.c -o drat-trim
+record build cc -O2 checker-source/drat-trim.c -lm -o drat-trim
 record checker-hash sha256sum drat-trim
 record verify ./drat-trim original/instance.cnf original/proof.drat -t 14400
 record verdict grep -F 's VERIFIED' evidence/verify.stdout
