@@ -1,0 +1,79 @@
+name: Issue 16 selected private faces and the two critical residue classes
+on:
+  push:
+    branches: [collab/issue16-next-finite]
+permissions: {contents: read, actions: read}
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-next-finite/round.sh plan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'next-plan-${{ github.sha }}', path: evidence/}
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'next-solver-${{ github.sha }}', path: evidence/}
+  words:
+    runs-on: ubuntu-24.04
+    strategy: {fail-fast: false, matrix: {side: [51,52]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {S: '${{ matrix.side }}'}
+        run: bash 07-EXTREMAL/results/issue16-next-finite/round.sh k81 "$S"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'next-81-${{ matrix.side }}-${{ github.sha }}', path: evidence/}
+  seventy-three:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-next-finite/round.sh k73
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'next-73-${{ github.sha }}', path: evidence/}
+  private:
+    needs: [source,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'next-solver-${{ github.sha }}', path: solver}
+      - uses: actions/download-artifact@v4
+        with: {name: 'next-plan-${{ github.sha }}', path: prep}
+      - env: {P: '${{ matrix.part }}'}
+        run: bash 07-EXTREMAL/results/issue16-next-finite/round.sh solve "$P"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'next-proof-${{ matrix.part }}-${{ github.sha }}', path: evidence/}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'next-decision-${{ matrix.part }}-${{ github.sha }}', path: report/}
+  coverage:
+    needs: private
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'next-plan-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'next-decision-*-${{ github.sha }}', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-next-finite/round.sh combine
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'next-coverage-${{ github.sha }}', path: evidence/}
