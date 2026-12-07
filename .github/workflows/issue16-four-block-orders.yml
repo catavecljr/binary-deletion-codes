@@ -1,0 +1,38 @@
+name: Four short blocks at 21 letters
+on:
+  push:
+    branches: [collab/issue16-four-block-orders]
+permissions: {contents: read}
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - shell: bash
+        run: |
+          set -eu
+          dir=07-EXTREMAL/results/issue16-four-block-orders
+          seed=07-EXTREMAL/results/issue16-four-small
+          mkdir evidence
+          git rev-parse HEAD > evidence/head.txt
+          test "$(cat evidence/head.txt)" = "$GITHUB_SHA"
+          { python --version; uname -a; } > evidence/versions.txt
+          trap '(cd evidence && find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)' EXIT
+          run() {
+            local name=$1 rc=0
+            shift
+            printf '%q ' "$@" > "evidence/$name.command.txt"
+            printf '\n' >> "evidence/$name.command.txt"
+            "$@" > "evidence/$name.stdout" 2> "evidence/$name.stderr" || rc=$?
+            echo "$rc" > "evidence/$name.exit.txt"
+            return "$rc"
+          }
+          run widths python -I -B "$dir/q21_widths.py"
+          run paths python -I -B "$dir/q21_independent.py" "$seed"
+          run insert python -I -B "$dir/q21_insert.py" "$seed" --full
+          run checks python -c 'import json; load=lambda s:json.load(open("evidence/"+s+".stdout")); a,b,c=map(load,["widths","paths","insert"]); assert (a["widths_after_private_capacity"],a["cases"],a["after_rank_cells"])==(45,156,0); assert b["verification"]==dict(monotone_paths=20,cases_after_coarse_bound=112896,remaining=0); assert all(r["pair_lcs"]==[4]*6 for r in b["witnesses"]); assert c["one_insert_quartets"]==c["two_insert_quartets"]==0'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'four-short-blocks-${{ github.sha }}', path: evidence/, if-no-files-found: error}
