@@ -1,0 +1,54 @@
+name: Issue 16 four joint rank tests and both 73-word witnesses
+on:
+  push:
+    branches: [collab/issue16-critical73-compute]
+permissions: {contents: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'k73-solver-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  reductions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-critical73/round.sh reductions
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'k73-reductions-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  words:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy: {fail-fast: false, matrix: {side: [46,47]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {SIDE: '${{ matrix.side }}'}
+        run: bash 07-EXTREMAL/results/issue16-critical73/round.sh words "$SIDE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'k73-words-${{ matrix.side }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
+  joint:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    strategy: {fail-fast: false, matrix: {case: [27,28,31,33]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'k73-solver-${{ github.sha }}', path: solver}
+      - env: {CASE_NUMBER: '${{ matrix.case }}'}
+        run: bash 07-EXTREMAL/results/issue16-critical73/round.sh joint "$CASE_NUMBER"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'k73-joint-${{ matrix.case }}-${{ github.sha }}', path: evidence/, if-no-files-found: error}
