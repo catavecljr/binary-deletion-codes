@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 import argparse
 import json
+import os
 import sys
 
 HERE=Path(__file__).resolve().parent
@@ -112,7 +113,9 @@ def enumerate_graph(index,prep,out):
     all_sources=json.loads((prep/'cores.json').read_text())
     cores=[(i,columns(r['profile'])) for i,r in enumerate(all_sources)]
     grp=json.loads((prep/'graphs.json').read_text())[index]
-    high=columns(grp['high']);assert sorted(tuple(sorted(c)) for c in high)==[(1,1,4,4)]*4+[(1,2,4,4)]*2
+    high=columns(grp['high'])
+    t=grp.get('special_count',2)
+    assert sorted(tuple(sorted(c)) for c in high)==[(1,1,4,4)]*(6-t)+[(1,2,4,4)]*t
     stats=Counter();injections={};menus={};catalog={};layouts=[]
 
     @lru_cache(None)
@@ -132,8 +135,10 @@ def enumerate_graph(index,prep,out):
     def options(i,pub,e,ell,df):
         assert 4*ell==sum(map(rank,pub))
         choices=[]
-        for private in exact(e,ell,0,df):
-            assert all(sorted(c)[1:]==[4,4] for c in private)
+        fee=4*ell-sum(map(rank,pub))
+        assert 0<=fee<=4-2*t
+        for private in exact(e,ell,fee,df):
+            assert sum(rank(c)-4*(sum(c)-8) for c in private)<=fee
             face=tuple(sorted(pub+private))
             if sum(map(rank,face))>64 or sum(sum(c)>=11 for c in face)>3:continue
             if any(sum(max(0,sum(c)-8-j) for c in face)>(4-j)**2 for j in range(4)):continue
@@ -146,7 +151,8 @@ def enumerate_graph(index,prep,out):
 
     for e,s,ell,pub,H in size_cases(high):
         if s>1:continue
-        assert all(4*l==sum(map(rank,p)) for l,p in zip(ell,pub))
+        fees=[4*l-sum(map(rank,p)) for l,p in zip(ell,pub)]
+        assert min(fees)>=0 and sum(fees)==4-2*t
         stats['coarse_sizes']+=1
         menus_by_face=[menu(pub[i],e[i],ell[i]) for i in range(4)]
         for edge in combinations(range(4),2) if s else [()]:
@@ -189,7 +195,8 @@ def census(head,prep,parts,out):
     gs=json.loads((prep/'graphs.json').read_text());cs=json.loads((prep/'cores.json').read_text())
     all_rows=[];remaining=[];by_graph=[];seen=set()
     for i,graph in enumerate(gs):
-        d=parts/f'double-graph-{i}-{head}'
+        prefix=os.environ.get('Q25_GRAPH_PREFIX','double-graph')
+        d=parts/f'{prefix}-{i}-{head}'
         assert (d/'head.txt').read_text().strip()==head and int((d/'enumerate.exit.txt').read_text())==0
         rec=json.loads((d/'census.json').read_text());assert rec['graph']==graph and rec['shard']==i
         for raw in (d/'injections.jsonl').read_text().splitlines():
@@ -208,7 +215,7 @@ def census(head,prep,parts,out):
             all_rows.append(dict(graph=graph['ordinal'],**t))
         assert (len(tables),rest)==(rec['stats']['complete_before_full_cuts'],rec['stats']['remaining'])
         by_graph.append(rec)
-    assert len(gs)==len(by_graph)==19 and len(seen)==len(all_rows)
+    assert len(gs)==len(by_graph)==(40 if os.environ.get('Q25_GRAPH_PREFIX')=='six-tail-graph' else 19) and len(seen)==len(all_rows)
     shard_count=max(1,min(48,len(remaining)))
     plan=dict(head=head,tables=remaining,shards=shard_count)
     save(out/'plan.json',plan);lines(out/'all-tables.jsonl',all_rows);save(out/'graphs.json',by_graph)

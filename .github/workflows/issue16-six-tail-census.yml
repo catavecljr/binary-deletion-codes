@@ -1,0 +1,48 @@
+name: Census of the remaining two six-high families
+on:
+  push:
+    branches: [collab/issue16-six-tail-census]
+permissions: {contents: read, actions: read}
+env: {Q25_GRAPH_PREFIX: six-tail-graph}
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-double-1244/tail-source.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'six-tail-source-${{ github.sha }}', path: evidence/}
+  graph:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {index: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'six-tail-source-${{ github.sha }}', path: prep}
+      - env: {I: '${{ matrix.index }}'}
+        run: bash 07-EXTREMAL/results/issue16-double-1244/round.sh graph "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'six-tail-graph-${{ matrix.index }}-${{ github.sha }}', path: evidence/}
+  census:
+    needs: graph
+    runs-on: ubuntu-24.04
+    outputs: {parts: '${{ steps.census.outputs.parts }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'six-tail-source-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'six-tail-graph-*-${{ github.sha }}', path: parts}
+      - id: census
+        run: bash 07-EXTREMAL/results/issue16-double-1244/round.sh census
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'six-tail-census-${{ github.sha }}', path: evidence/}
