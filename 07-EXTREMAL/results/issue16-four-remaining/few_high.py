@@ -38,7 +38,7 @@ def face_cap(f, parts):
 
 
 @lru_cache(None)
-def length_ok(f, lens, strict):
+def length_ok(f, lens, strict, ordinary_nine=False):
     if lens[0]<f or lens[-1]>4*f or sum(lens)>8*f+benefit(f):
         return False
     if f<=7 and sum(lens)==8*f+benefit(f) and lens!=(benefit(f),4*f,4*f):
@@ -47,7 +47,7 @@ def length_ok(f, lens, strict):
     if sum((4*f-x)//4 for x in lens)<3-loss or (f,lens) in NEAR or strict and (f,lens) in EXTRA:
         return False
     for e in range(len(N3)-f):
-        goal = N3[f+e]+1-int(f+e==9 and e>0)
+        goal = N3[f+e]+1-int(not ordinary_nine and f+e==9 and e>0)
         needs = [max(0,(goal-x+3)//4) for x in lens]
         if max(needs)<=e and sum(needs)<=2*e:
             return False
@@ -146,7 +146,7 @@ def run(a):
                     if not possible(canonical(private+p)):
                         continue
                 good=all(length_ok(f+k,tuple(sorted(v+sum(c[i] for c in subset)
-                                for i,v in enumerate(w))),mode!='lengths')
+                                for i,v in enumerate(w))),mode!='lengths',a.length is not None)
                          for k in range(len(p)+1) for subset in combinations(p,k))
                 if good:
                     options.append(w)
@@ -158,6 +158,9 @@ def run(a):
         return tuple(s for s in sorted(ordered) if possible(canonical(p+s)))
 
     q,n,h=a.q,{12:35,14:40,18:50}[a.q],a.h
+    if a.length is not None:
+        assert (q,h,a.length)==(14,1,39)
+        n=a.length
     stats=Counter()
     table_groups=[]
     lines=[]
@@ -249,6 +252,7 @@ if __name__=='__main__':
     ap.add_argument('--sizes',type=Path)
     ap.add_argument('--tables',type=Path)
     ap.add_argument('--helpers',type=Path,help='optional explicit directory with face_odd_cases.py and q16_reduction.py')
+    ap.add_argument('--length',type=int,choices=[39],help='one-high fourteen-letter lower endpoint')
     args=ap.parse_args()
     if args.h>=3 and args.sizes is None or args.mode=='spectra' and args.tables is None:
         ap.error('at least three universal symbols require --sizes, spectra require --tables')
