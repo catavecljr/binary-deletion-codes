@@ -1,0 +1,41 @@
+name: Independent eight-letter obstruction and all immediate predecessors
+on:
+  push:
+    branches: [collab/issue16-kernel-min]
+permissions: {contents: read}
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          curl -fLsS --retry 3 https://github.com/catavecljr/binary-deletion-codes/releases/download/extremal-preprint-v0.3.0/hall-five-independent.zip -o source.zip
+          echo '9dbc9b7349474cb5ccdbc6b1d022d91c3165431f039246ff1b21d4ff1c9d0cab  source.zip' | sha256sum -c
+          unzip -l source.zip
+      - uses: actions/upload-artifact@v4
+        with: {name: 'eight-source-${{ github.sha }}', path: source.zip, compression-level: 0}
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'eight-solver-${{ github.sha }}', path: evidence/}
+
+
+
+  predecessors:
+    needs: solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'eight-solver-${{ github.sha }}', path: solver}
+      - run: bash 07-EXTREMAL/results/issue16-kernel-min/minus.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'eight-results-${{ github.sha }}', path: evidence/}
