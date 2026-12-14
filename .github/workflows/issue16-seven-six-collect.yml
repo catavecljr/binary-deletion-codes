@@ -1,0 +1,16 @@
+name: Reconcile the original 128 six-common shards without solving again
+on:
+  push:
+    branches: [collab/issue16-seven-six-collect]
+permissions: {contents: read, actions: read}
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-seven-six/recollect.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'six-checked-${{ github.sha }}', path: evidence/}

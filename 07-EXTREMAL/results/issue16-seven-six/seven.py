@@ -85,8 +85,8 @@ def collect():
     assert sorted([*hits]+[j for g in groups for j in g])==list(range(2699691))
     seen=set();pending=[];examples=[]
     for i in range(128):
-        p,=Path("briefs").glob(f"sevfive-brief-{i}-*/decisions.json")
-        assert (p.parent/"head.txt").read_bytes()==(out/"head.txt").read_bytes() and int((p.parent/"solve.exit.txt").read_bytes())==0
+        p,=Path("briefs").glob(f"sevsix-brief-{i}-1bdb1f7225e596974871415ccfc720334fa2f866/decisions.json")
+        assert (p.parent/"head.txt").read_bytes()==Path("prep/head.txt").read_bytes() and int((p.parent/"solve.exit.txt").read_bytes())==0
         for r in json.loads(p.read_bytes()):
             j=r["group"];ids=r["ids"];d=r["decision"]
             if d["status"]=="UNSAT":
@@ -118,7 +118,7 @@ def collect():
         pair.append(len(ends))
     assert all(len(a)==20 and max(Counter(a).values())<=4 for a in w) and max(pair)<=4
     d=dict(coverage=coverage,groups=len(groups),unexcluded=pending,witnesses=examples,lower=dict(words=w,lcs=pair,high=len(set.intersection(*map(set,w)))))
-    d.update(head=(out/"head.txt").read_text().strip(),table_sha256=sha256(Path("prep/tables.txt").read_bytes()).hexdigest(),group_sha256=sha256(Path("prep/groups.json").read_bytes()).hexdigest())
+    d.update(source="1bdb1f7225e596974871415ccfc720334fa2f866",head=(out/"head.txt").read_text().strip(),table_sha256=sha256(Path("prep/tables.txt").read_bytes()).hexdigest(),group_sha256=sha256(Path("prep/groups.json").read_bytes()).hexdigest())
     (out/"result.json").write_text(json.dumps(d)+"\n");print(json.dumps(coverage))
 
 if __name__=="__main__":
