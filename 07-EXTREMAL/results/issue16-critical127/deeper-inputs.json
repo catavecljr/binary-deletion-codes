@@ -1,0 +1,101 @@
+{
+  "5416-0-1-2-9": {
+    "digest": "cf3e0efd7b8af5049a9bf6c005a39cab13cb706fa98515e25db93e377f1f7e13",
+    "id": 16788208777,
+    "result": {
+      "head": "39fc10ce74fafadf8723dfa399d7d03e10463a7e",
+      "physical_cnf": "f0826d8e7e4bc07c60a97d0c894af34bececa05a03c171f629ac59b47c7d95de",
+      "solver_exit": 20,
+      "status": "PROOF_NOT_VERIFIED",
+      "tag": "5416-0-1-2-9"
+    }
+  },
+  "5416-0-1-5-8-3": {
+    "digest": "4b2c38344f562d676413a572c418728fec1669cdf7db4f3dbca8fd4fb60b3ff8",
+    "id": 16759308541,
+    "result": {
+      "head": "39fc10ce74fafadf8723dfa399d7d03e10463a7e",
+      "physical_cnf": "699ed96ed643bf1f721303f341f0198bafcd7dfc058338eafaeadad42a5833ca",
+      "solver_exit": 0,
+      "status": "UNKNOWN",
+      "tag": "5416-0-1-5-8-3"
+    }
+  },
+  "5416-0-1-5-8-7": {
+    "digest": "75a6a156aa30a894cc4dc2f16301c42fb6157cf270f4bbe50966e077fc113d00",
+    "id": 16772436180,
+    "result": {
+      "head": "39fc10ce74fafadf8723dfa399d7d03e10463a7e",
+      "physical_cnf": "d80a8b5eddbd204c80faf7fe3cc833eb9e7ad06f0fe8e92b36a2e15d08143311",
+      "solver_exit": 0,
+      "status": "UNKNOWN",
+      "tag": "5416-0-1-5-8-7"
+    }
+  },
+  "5416-0-5-1-4-7": {
+    "digest": "73062989caffbf576ad903c2267365c05606c7e5a0451127e57fa03cc01c6de3",
+    "id": 16796055562,
+    "result": {
+      "head": "39fc10ce74fafadf8723dfa399d7d03e10463a7e",
+      "physical_cnf": "5732396600993b369b1b3d06f8445e83c946e4c2c444c1b9696d6e1e0564f415",
+      "solver_exit": 0,
+      "status": "UNKNOWN",
+      "tag": "5416-0-5-1-4-7"
+    }
+  },
+  "5416-0-5-1-4-8": {
+    "digest": "3692c1ba2c16a4bded4032bf0858d84f9a2e8f29dc1c75dd0683d4099debc89a",
+    "id": 16796292627,
+    "result": {
+      "head": "39fc10ce74fafadf8723dfa399d7d03e10463a7e",
+      "physical_cnf": "f6870f8e9335854da05a469165bc5792e53f7bc38e44ffbfc75cb40a0224667d",
+      "solver_exit": 0,
+      "status": "UNKNOWN",
+      "tag": "5416-0-5-1-4-8"
+    }
+  },
+  "5416-0-5-1-4-9": {
+    "digest": "5fc9d330dca6e14f8f34d0ec986a761f53b8db6be9afe497f555dd84430dc984",
+    "id": 16802299257,
+    "result": {
+      "head": "39fc10ce74fafadf8723dfa399d7d03e10463a7e",
+      "physical_cnf": "4b893738809b58ef984d346ed9e45b612ba0a27abf07d630f846fa245a95aa03",
+      "solver_exit": 0,
+      "status": "UNKNOWN",
+      "tag": "5416-0-5-1-4-9"
+    }
+  },
+  "5416-0-5-1-9-6": {
+    "digest": "2ff71efe8c84629e8a54aec51648b70eefb31ace23e68a5ba358a6f05846a1c7",
+    "id": 16808739800,
+    "result": {
+      "head": "39fc10ce74fafadf8723dfa399d7d03e10463a7e",
+      "physical_cnf": "ab58dff490e4bf16cdf711ed53c18b411b786dbb4ee72ddb684f94cb60f2697e",
+      "solver_exit": 0,
+      "status": "UNKNOWN",
+      "tag": "5416-0-5-1-9-6"
+    }
+  },
+  "5416-0-5-1-9-7": {
+    "digest": "faaee44472e76b1edf220b6116f38cfe0a8afd01ae04efa8ba15486b0fe6e8ae",
+    "id": 16811691337,
+    "result": {
+      "head": "39fc10ce74fafadf8723dfa399d7d03e10463a7e",
+      "physical_cnf": "f6de2727031b4049b3d32237c3643f79c1884c89f52bcb2b99e1e02a942290b6",
+      "solver_exit": 0,
+      "status": "UNKNOWN",
+      "tag": "5416-0-5-1-9-7"
+    }
+  },
+  "5416-0-5-6-2": {
+    "digest": "cc38f29e0fa7251071e8ac632ca67d16c237a09ad142e9e92063e1ea69dda276",
+    "id": 16783633766,
+    "result": {
+      "head": "39fc10ce74fafadf8723dfa399d7d03e10463a7e",
+      "physical_cnf": "7d64b42f2b174674ab5c0b8aa6fcdb9069e82f01c452fa7a013d57b980784ef2",
+      "solver_exit": 20,
+      "status": "PROOF_NOT_VERIFIED",
+      "tag": "5416-0-5-6-2"
+    }
+  }
+}
