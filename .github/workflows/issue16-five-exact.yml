@@ -1,0 +1,81 @@
+name: Four words on 14 letters with at most five common letters
+on:
+  push:
+    branches: [collab/issue16-five-exact]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'five-solver-${{ github.sha }}', path: evidence/}
+
+
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-five-exact/exact.sh prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'five-input-${{ github.sha }}', path: evidence/}
+  core:
+    needs: [prepare, solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'five-input-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {name: 'five-solver-${{ github.sha }}', path: solver}
+      - run: bash 07-EXTREMAL/results/issue16-five-exact/exact.sh core
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'five-core-${{ github.sha }}', path: evidence/}
+  replay:
+    needs: [prepare, solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'five-input-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {name: 'five-solver-${{ github.sha }}', path: solver}
+      - run: bash 07-EXTREMAL/results/issue16-five-exact/exact.sh replay "$I"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          I: ${{ matrix.i }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'five-replay-${{ matrix.i }}-${{ github.sha }}', path: evidence/}
+  total:
+    needs: [core, replay]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'five-input-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {name: 'five-core-${{ github.sha }}', path: independent}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'five-replay-*-${{ github.sha }}', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-five-exact/exact.sh total
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'five-summary-${{ github.sha }}', path: evidence/}
