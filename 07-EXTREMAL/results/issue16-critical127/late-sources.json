@@ -1,0 +1,62 @@
+{
+  "5416-0-5-6-8": {
+    "head": "2e64989d5c8e708bd09e0ea2a4788702bd4360e8",
+    "tag": "5416-0-5-6-8",
+    "status": "PROOF_NOT_VERIFIED",
+    "physical_cnf": "e9065d443496d3fe22dd3c7afdb73d8b9176b01572fbd65a0829442ed74a7a6e",
+    "solver_exit": 20,
+    "id": 16719814684,
+    "size": 2595328339,
+    "digest": "1cb68810ef04b21c4ae66409e1a5935725a8817ee2ace75c40c2693da4de4905",
+    "brief": 16720593279,
+    "brief_sha256": "sha256:1146dc7e63becc9871ae05f913cfa3c550eb8daefa1226f53d0481ae51aabe75"
+  },
+  "5416-0-5-8-1": {
+    "head": "2e64989d5c8e708bd09e0ea2a4788702bd4360e8",
+    "tag": "5416-0-5-8-1",
+    "status": "PROOF_NOT_VERIFIED",
+    "physical_cnf": "3cd13804e79b933b70fecfda1545071276fe57729eed5b7ed82d076084c327a1",
+    "solver_exit": 20,
+    "id": 16720049916,
+    "size": 2129050641,
+    "digest": "2d29490bddec54c963259569da03d7001c61be807bfdef105c55c5e042753f81",
+    "brief": 16720950370,
+    "brief_sha256": "sha256:85a05d5ab6a270c912b7eb9f0fca7d254dffd9dd3c64f5e945e65e50e2bd5f1a"
+  },
+  "5416-0-5-8-3": {
+    "head": "2e64989d5c8e708bd09e0ea2a4788702bd4360e8",
+    "tag": "5416-0-5-8-3",
+    "status": "PROOF_NOT_VERIFIED",
+    "physical_cnf": "4fbcb740ee098d8cd6004447f140c0af1b43489d0edba48572d20518a2f4853b",
+    "solver_exit": 20,
+    "id": 16721957732,
+    "size": 2284988133,
+    "digest": "6742ab7f13e9f5bc6aa6c1b5ef2c353f87640c5859aca213424524fcc5e88ff2",
+    "brief": 16720879807,
+    "brief_sha256": "sha256:7a8856a272d41285bf44b194006a80747e50ac8d579a131d9d9715992ca83e06"
+  },
+  "5416-0-5-8-6": {
+    "head": "2e64989d5c8e708bd09e0ea2a4788702bd4360e8",
+    "tag": "5416-0-5-8-6",
+    "status": "PROOF_NOT_VERIFIED",
+    "physical_cnf": "2aa7ee8c8ab1e9cfd552e0fbfc1cd49b98b0ee6eedf8bbeb51139b6700054b04",
+    "solver_exit": 20,
+    "id": 16729536515,
+    "size": 2293289955,
+    "digest": "d5625e3e6bf8b90d9ead822d79659781b5c0e35346456f85753035461b827b23",
+    "brief": 16730200124,
+    "brief_sha256": "sha256:a408ad5cf30b0a6209b282c0150add0a664c378f0d699e9ffb7d4347a5db6b88"
+  },
+  "5416-0-5-8-9": {
+    "head": "2e64989d5c8e708bd09e0ea2a4788702bd4360e8",
+    "tag": "5416-0-5-8-9",
+    "status": "PROOF_NOT_VERIFIED",
+    "physical_cnf": "cb7ad8cd2f190939662762f30a152378ca5073d1963cef9bfe131b5e4d7a473e",
+    "solver_exit": 20,
+    "id": 16727467021,
+    "size": 2103949310,
+    "digest": "f4106cf7d7aa152499590a26830c0d19382f18bfad140977905452863f6dfbfd",
+    "brief": 16727871209,
+    "brief_sha256": "sha256:b4f9899dc35daecaaced072d2374a009e091a8f8eaa7d5e170697ec555706375"
+  }
+}
