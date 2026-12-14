@@ -1,0 +1,18 @@
+name: Upper common-letter strata for 14 symbols and length 40
+on:
+  push:
+    branches: [collab/issue16-tight-orient]
+permissions: {contents: read}
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {include: [{"h": 13, "i": 0, "n": 8}, {"h": 13, "i": 1, "n": 8}, {"h": 13, "i": 2, "n": 8}, {"h": 13, "i": 3, "n": 8}, {"h": 13, "i": 4, "n": 8}, {"h": 13, "i": 5, "n": 8}, {"h": 13, "i": 6, "n": 8}, {"h": 13, "i": 7, "n": 8}, {"h": 12, "i": 0, "n": 40}, {"h": 12, "i": 1, "n": 40}, {"h": 12, "i": 2, "n": 40}, {"h": 12, "i": 3, "n": 40}, {"h": 12, "i": 4, "n": 40}, {"h": 12, "i": 5, "n": 40}, {"h": 12, "i": 6, "n": 40}, {"h": 12, "i": 7, "n": 40}, {"h": 12, "i": 8, "n": 40}, {"h": 12, "i": 9, "n": 40}, {"h": 12, "i": 10, "n": 40}, {"h": 12, "i": 11, "n": 40}, {"h": 12, "i": 12, "n": 40}, {"h": 12, "i": 13, "n": 40}, {"h": 12, "i": 14, "n": 40}, {"h": 12, "i": 15, "n": 40}, {"h": 12, "i": 16, "n": 40}, {"h": 12, "i": 17, "n": 40}, {"h": 12, "i": 18, "n": 40}, {"h": 12, "i": 19, "n": 40}, {"h": 12, "i": 20, "n": 40}, {"h": 12, "i": 21, "n": 40}, {"h": 12, "i": 22, "n": 40}, {"h": 12, "i": 23, "n": 40}, {"h": 12, "i": 24, "n": 40}, {"h": 12, "i": 25, "n": 40}, {"h": 12, "i": 26, "n": 40}, {"h": 12, "i": 27, "n": 40}, {"h": 12, "i": 28, "n": 40}, {"h": 12, "i": 29, "n": 40}, {"h": 12, "i": 30, "n": 40}, {"h": 12, "i": 31, "n": 40}, {"h": 12, "i": 32, "n": 40}, {"h": 12, "i": 33, "n": 40}, {"h": 12, "i": 34, "n": 40}, {"h": 12, "i": 35, "n": 40}, {"h": 12, "i": 36, "n": 40}, {"h": 12, "i": 37, "n": 40}, {"h": 12, "i": 38, "n": 40}, {"h": 12, "i": 39, "n": 40}]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {I: '${{ matrix.i }}', N: '${{ matrix.n }}', H: '${{ matrix.h }}'}
+        run: bash 07-EXTREMAL/results/issue16-tight-orient/tight.sh "$H" "$I" "$N"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'tight-${{ matrix.i }}-${{ matrix.h }}-${{ github.sha }}', path: evidence/}
