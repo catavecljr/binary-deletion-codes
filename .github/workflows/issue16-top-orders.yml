@@ -1,0 +1,66 @@
+name: Check all remaining length-40 orders with 12 common letters
+on:
+  push:
+    branches: [collab/issue16-top-orders]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'topord-solver-${{ github.sha }}', path: evidence/}
+
+
+
+  plan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-top-orders/open.sh prepare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'topord-plan-${{ github.sha }}', path: evidence/}
+  orders:
+    needs: [plan,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'topord-solver-${{ github.sha }}', path: solver}
+      - uses: actions/download-artifact@v4
+        with: {name: 'topord-plan-${{ github.sha }}', path: prep}
+      - env: {I: '${{ matrix.i }}'}
+        run: bash 07-EXTREMAL/results/issue16-top-orders/open.sh solve "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'topord-raw-${{ matrix.i }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'topord-brief-${{ matrix.i }}-${{ github.sha }}', path: report/}
+  collect:
+    needs: orders
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'topord-plan-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'topord-brief-*', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-top-orders/open.sh finish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'topord-results-${{ github.sha }}', path: evidence/}
