@@ -1,0 +1,62 @@
+name: Seven letters at length 21 with exactly seven universally supported letters
+on:
+  push:
+    branches: [collab/issue16-seven-all]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'sevall-solver-${{ github.sha }}', path: evidence/}
+
+
+
+  plan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-seven-all/order.sh plan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'sevall-plan-${{ github.sha }}', path: evidence/}
+  orders:
+    needs: [plan,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy: {fail-fast: false, max-parallel: 5, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'sevall-plan-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {name: 'sevall-solver-${{ github.sha }}', path: solver}
+      - env: {I: '${{ matrix.i }}'}
+        run: bash 07-EXTREMAL/results/issue16-seven-all/order.sh orders "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'sevall-proof-${{ matrix.i }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'sevall-brief-${{ matrix.i }}-${{ github.sha }}', path: brief/}
+  collect:
+    needs: orders
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'sevall-plan-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'sevall-brief-*', path: briefs}
+      - run: bash 07-EXTREMAL/results/issue16-seven-all/order.sh collect
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'sevall-results-${{ github.sha }}', path: evidence/}
