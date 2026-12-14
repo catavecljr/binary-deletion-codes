@@ -1,0 +1,18 @@
+name: Upper common-letter strata for 14 symbols and length 40
+on:
+  push:
+    branches: [collab/issue16-fourteen-ceiling]
+permissions: {contents: read}
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy: {fail-fast: false, matrix: {h: [14, 13, 12]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {H: '${{ matrix.h }}'}
+        run: bash 07-EXTREMAL/results/issue16-fourteen-ceiling/count.sh "$H"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'fourteen-high-${{ matrix.h }}-${{ github.sha }}', path: evidence/}
