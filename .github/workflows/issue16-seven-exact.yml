@@ -1,0 +1,102 @@
+name: Seven-letter four-word threshold
+on:
+  push:
+    branches: [collab/issue16-seven-exact]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'toolchain-${{ github.sha }}', path: evidence/}
+
+
+  all:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-seven-exact/finish7.sh all
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'seven-all-${{ github.sha }}', path: evidence/, compression-level: 1}
+  low:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-seven-exact/finish7.sh low
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'seven-low-${{ github.sha }}', path: evidence/, compression-level: 1}
+  five:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-seven-exact/finish7.sh five
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'seven-five-${{ github.sha }}', path: evidence/, compression-level: 1}
+  six:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-seven-exact/finish7.sh six
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'seven-six-${{ github.sha }}', path: evidence/, compression-level: 1}
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-seven-exact/finish7.sh census
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'seven-census-${{ github.sha }}', path: evidence/, compression-level: 1}
+  rerun:
+    needs: [solver, all]
+    strategy: {fail-fast: false, max-parallel: 10, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'toolchain-${{ github.sha }}', path: solver}
+      - uses: actions/download-artifact@v4
+        with: {name: 'seven-all-${{ github.sha }}', path: prep}
+      - run: bash 07-EXTREMAL/results/issue16-seven-exact/finish7.sh rerun "$I"
+        env: {I: '${{ matrix.i }}'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'seven-${{ matrix.i }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+  total:
+    needs: [low, five, six, all, census, rerun]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'seven-*-${{ github.sha }}', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-seven-exact/finish7.sh total
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'seven-total-${{ github.sha }}', path: evidence/, compression-level: 1}
