@@ -1,0 +1,66 @@
+name: Replay 40 archived proofs and split only unresolved group 375
+on:
+  push:
+    branches: [collab/issue16-eleven-retry19]
+permissions: {contents: read, actions: read}
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: marijnheule/drat-trim, ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985, path: checker-source, persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-three/round.sh solver
+      - uses: actions/upload-artifact@v4
+        with: {name: 'h11retry-solver-${{ github.sha }}', path: evidence/}
+
+
+
+  plan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash 07-EXTREMAL/results/issue16-eleven-orders/retry19.sh prepare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'h11retry-plan-${{ github.sha }}', path: evidence/}
+  orders:
+    needs: [plan,solver]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        i: [55, 113, 152, 157, 158, 171, 173, 176, 194, 196, 197, 250, 252, 257, 260, 261, 267, 283, 299, 322, 325, 355, 375, 396, 400, 498, 652, 668, 670, 671, 701, 763, 790, 797, 835, 885, 914, 919, 927, 933, 980]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'h11retry-solver-${{ github.sha }}', path: solver}
+      - uses: actions/download-artifact@v4
+        with: {name: 'h11retry-plan-${{ github.sha }}', path: prep}
+      - env: {GH_TOKEN: '${{ github.token }}', I: '${{ matrix.i }}'}
+        run: bash 07-EXTREMAL/results/issue16-eleven-orders/retry19.sh solve "$I"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'h11retry-raw-${{ matrix.i }}-${{ github.sha }}', path: evidence/, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'h11retry-brief-${{ matrix.i }}-${{ github.sha }}', path: report/}
+  collect:
+    needs: orders
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: 'h11retry-plan-${{ github.sha }}', path: prep}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'h11retry-brief-*', path: parts}
+      - run: bash 07-EXTREMAL/results/issue16-eleven-orders/retry19.sh finish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'h11retry-results-${{ github.sha }}', path: evidence/}
