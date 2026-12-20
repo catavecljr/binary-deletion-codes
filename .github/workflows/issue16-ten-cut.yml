@@ -1,0 +1,19 @@
+name: Check seven-column witnesses on the ten-common census
+on:
+  push:
+    branches: [collab/issue16-ten-cut]
+permissions: {contents: read, actions: read}
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-ten-cut/screen20.sh
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'ten-full-${{ github.sha }}', path: evidence/}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'ten-brief-${{ github.sha }}', path: brief/}
