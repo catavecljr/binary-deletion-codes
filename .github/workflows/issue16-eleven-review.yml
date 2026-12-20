@@ -1,0 +1,19 @@
+name: Audit length 40 on fourteen letters with eleven common symbols
+on:
+  push:
+    branches: [collab/issue16-eleven-review]
+permissions: {contents: read, actions: read}
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash 07-EXTREMAL/results/issue16-eleven-review/review.sh
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'eleven-full-${{ github.sha }}', path: evidence/}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'eleven-receipt-${{ github.sha }}', path: receipt/}
